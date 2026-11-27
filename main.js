@@ -14262,7 +14262,7 @@ Error generating stack: ` + i.message + `
   var ziad_default = "./UCBA7HXQ.jpg";
 
   // src/photos/ragab.jpg
-  var ragab_default = "./LJVLLFGN.jpg";
+  var ragab_default = "./VDZOYXSD.jpg";
 
   // src/fonts/baloo-arabic.woff2
   var baloo_arabic_default = "./U2PWYYYN.woff2";
@@ -14290,7 +14290,7 @@ Error generating stack: ` + i.message + `
 }`;
   var nav = [
     { label: "\u0645\u064A\u0646 \u0623\u0646\u0627", id: "ali-about" },
-    { label: "\u062F\u0631\u0627\u0633\u062A\u064A", id: "ali-subjects" },
+    { label: "\u0637\u0631\u064A\u0642\u064A", id: "ali-path" },
     { label: "\u0635\u062D\u0627\u0628\u064A", id: "ali-friends" },
     { label: "\u0637\u0645\u0648\u062D\u064A", id: "ali-dream" },
     { label: "\u062A\u0627\u0628\u0639\u0646\u064A", id: "ali-social" },
@@ -14313,23 +14313,23 @@ Error generating stack: ` + i.message + `
   function SocialIcon({ name }) {
     return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", { className: "zn-social-svg", viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: icons[name], fill: "currentColor" }) });
   }
-  var subjects = [
-    "\u0627\u0644\u0644\u063A\u0629 \u0627\u0644\u0639\u0631\u0628\u064A\u0629",
-    "\u0627\u0644\u0644\u063A\u0629 \u0627\u0644\u0625\u0646\u062C\u0644\u064A\u0632\u064A\u0629",
-    "\u0627\u0644\u0623\u062D\u064A\u0627\u0621 \u0648\u0627\u0644\u062C\u064A\u0648\u0644\u0648\u062C\u064A\u0627",
-    "\u0627\u0644\u0641\u064A\u0632\u064A\u0627\u0621",
-    "\u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621"
+  var pillars = [
+    "\u0627\u062C\u062A\u0647\u0627\u062F",
+    "\u062A\u0639\u0644\u0651\u0645",
+    "\u0627\u0644\u062A\u0632\u0627\u0645",
+    "\u0635\u0628\u0631",
+    "\u0634\u063A\u0644"
   ];
   var people = [
     { name: "\u0632\u064A\u0627\u062F \u0645\u062D\u0645\u062F \u063A\u0632\u0627\u0644", tag: "\u0635\u0627\u062D\u0628 \u0639\u0645\u0631\u064A", img: ziad_default, text: null, body: "\u0623\u0639\u0632 \u062D\u062F \u0641\u064A \u062D\u064A\u0627\u062A\u064A \u0648\u0623\u062E\u0648\u064A\u0627... \u0648\u0627\u0642\u0641 \u062C\u0646\u0628\u064A \u0641\u064A \u0643\u0644 \u062D\u0627\u062C\u0629 \u0645\u0646 \u0648\u0627\u062D\u0646\u0627 \u0635\u063A\u064A\u0631\u064A\u0646." },
     { name: "\u0645\u062D\u0645\u062F \u0631\u062C\u0628", tag: "\u0627\u0644\u0633\u0646\u062F", img: ragab_default, text: null, body: "\u0645\u0646 \u0642\u0631\u064A\u0629 \u0637\u0648\u0647\u060C \u0648\u0645\u0646 \u0623\u063A\u0644\u0649 \u0627\u062A\u0646\u064A\u0646 \u0639\u0644\u0649 \u0642\u0644\u0628\u064A. \u0627\u0644\u0633\u0646\u062F \u0648\u0642\u062A \u0627\u0644\u062C\u062F \u0648\u0627\u0644\u0636\u062D\u0643\u0629 \u0648\u0642\u062A \u0627\u0644\u0647\u0632\u0627\u0631." },
-    { name: "\u0623\u0647\u0644\u064A", tag: "\u0643\u0644 \u062D\u0627\u062C\u0629", img: null, text: "\u0623\u0647\u0644\u064A", body: "\u062A\u0639\u0628\u0648\u0627 \u0639\u0634\u0627\u0646\u064A \u0643\u062A\u064A\u0631\u060C \u0648\u0643\u0644 \u0633\u0647\u0631\u0629 \u0645\u0630\u0627\u0643\u0631\u0629 \u0647\u064A \u0645\u062D\u0627\u0648\u0644\u0629 \u0645\u0646\u064A \u0623\u0634\u0648\u0641 \u0627\u0644\u062F\u0646\u064A\u0627 \u0641\u064A \u0639\u064A\u0646\u064A\u0647\u0645." }
+    { name: "\u0623\u0647\u0644\u064A", tag: "\u0643\u0644 \u062D\u0627\u062C\u0629", img: null, text: "\u0623\u0647\u0644\u064A", body: "\u062A\u0639\u0628\u0648\u0627 \u0639\u0634\u0627\u0646\u064A \u0643\u062A\u064A\u0631\u060C \u0648\u0643\u0644 \u062E\u0637\u0648\u0629 \u0628\u0639\u0645\u0644\u0647\u0627 \u0647\u064A \u0645\u062D\u0627\u0648\u0644\u0629 \u0645\u0646\u064A \u0623\u0634\u0648\u0641 \u0627\u0644\u062F\u0646\u064A\u0627 \u0641\u064A \u0639\u064A\u0646\u064A\u0647\u0645." }
   ];
   var filters = ["\u0627\u0644\u0643\u0644", "\u0627\u0644\u0633\u0646\u0629 \u062F\u064A", "\u0628\u0639\u062F \u0643\u062F\u0647", "\u0645\u064A\u0646 \u0623\u0646\u0627"];
   var dreamCards = [
-    { cat: "\u0627\u0644\u0633\u0646\u0629 \u062F\u064A", tag: "\u062F\u0641\u0639\u0629 \u0662\u0660\u0662\u0667", title: "\u0627\u0644\u0645\u062C\u0645\u0648\u0639 \u0627\u0644\u0623\u0648\u0644", body: "\u0623\u062E\u0644\u0651\u0635 \u062A\u0627\u0644\u062A\u0629 \u062B\u0627\u0646\u0648\u064A \u0628\u0645\u062C\u0645\u0648\u0639 \u064A\u0641\u062A\u062D\u0644\u064A \u0628\u0627\u0628 \u0627\u0644\u0643\u0644\u064A\u0629 \u0627\u0644\u0644\u064A \u0641\u064A \u062F\u0645\u0627\u063A\u064A.", link: "\u0634\u0648\u0641 \u0645\u0648\u0627\u062F\u0651\u064A", target: "ali-subjects", mediaText: "\u0662\u0660\u0662\u0667", mediaImg: null },
-    { cat: "\u0628\u0639\u062F \u0643\u062F\u0647", tag: "\u0627\u0644\u062D\u0644\u0645", title: "\u0627\u0644\u0643\u0644\u064A\u0629 \u0627\u0644\u0644\u064A \u0641\u064A \u062F\u0645\u0627\u063A\u064A", body: "\u0644\u0633\u0647 \u0641\u064A \u0623\u0648\u0644 \u0627\u0644\u0637\u0631\u064A\u0642\u060C \u0628\u0633 \u0648\u0627\u0635\u0644 \u0625\u0646 \u0634\u0627\u0621 \u0627\u0644\u0644\u0647... \u0648\u0627\u0644\u062D\u0644\u0645 \u0645\u0634 \u0628\u064A\u062A\u0641\u0627\u0648\u0636 \u0639\u0644\u064A\u0647.", link: "\u0643\u0644\u0645\u064A\u0646\u064A", target: "ali-contact", mediaText: "\u062D\u0644\u0645 \u0643\u0628\u064A\u0631", mediaImg: null },
-    { cat: "\u0645\u064A\u0646 \u0623\u0646\u0627", tag: "\u0645\u064A\u0646 \u0623\u0646\u0627", title: "\u0635\u0627\u062D\u0628 \u0627\u0644\u062D\u0643\u0627\u064A\u0629", body: "\u0637\u0627\u0644\u0628 \u0645\u0646 \u0646\u0632\u0644\u0629 \u0627\u0644\u0645\u0634\u0627\u0631\u0642\u0629\u060C \u0645\u0631\u0643\u0632 \u0625\u0647\u0646\u0627\u0633\u064A\u0627\u060C \u0628\u0646\u064A \u0633\u0648\u064A\u0641. \u0628\u064A\u062D\u0644\u0645 \u0628\u0643\u0631\u0629 \u0623\u062D\u0633\u0646.", link: "\u0627\u0642\u0631\u0623 \u062D\u0643\u0627\u064A\u062A\u064A", target: "ali-about", mediaText: null, mediaImg: portrait_default }
+    { cat: "\u0627\u0644\u0633\u0646\u0629 \u062F\u064A", tag: "\u0627\u0644\u0633\u0646\u0629 \u062F\u064A", title: "\u0627\u0633\u0645\u064A \u064A\u0628\u0642\u0649 \u0645\u0639\u0631\u0648\u0641", body: "\u0623\u0628\u0646\u064A \u0627\u0633\u0645\u064A \u062E\u0637\u0648\u0629 \u0628\u062E\u0637\u0648\u0629\u060C \u0648\u0623\u062E\u0644\u0651\u064A \u0623\u064A \u062D\u062F \u064A\u0633\u0645\u0639 \u0639\u0646\u0651\u064A \u064A\u0639\u0631\u0641 \u0625\u0646\u064A \u062C\u0627\u064A \u0628\u062C\u062F.", link: "\u0634\u0648\u0641 \u0637\u0631\u064A\u0642\u064A", target: "ali-path", mediaText: "\u0627\u0644\u0633\u0646\u0629 \u062F\u064A", mediaImg: null },
+    { cat: "\u0628\u0639\u062F \u0643\u062F\u0647", tag: "\u0627\u0644\u062D\u0644\u0645", title: "\u062D\u064A\u0627\u0629 \u062A\u0644\u064A\u0642 \u0628\u0623\u0647\u0644\u064A", body: "\u0623\u0648\u0635\u0644 \u0644\u062D\u064A\u0627\u0629 \u062A\u0644\u064A\u0642 \u0628\u0623\u0647\u0644\u064A\u060C \u0648\u0623\u0631\u062F\u0651 \u0644\u0647\u0645 \u062C\u0632\u0621 \u0645\u0646 \u0627\u0644\u0644\u064A \u0639\u0645\u0644\u0648\u0647 \u0639\u0634\u0627\u0646\u064A... \u0648\u0627\u0644\u062D\u0644\u0645 \u0645\u0634 \u0628\u064A\u062A\u0641\u0627\u0648\u0636 \u0639\u0644\u064A\u0647.", link: "\u0643\u0644\u0645\u064A\u0646\u064A", target: "ali-contact", mediaText: "\u062D\u0644\u0645 \u0643\u0628\u064A\u0631", mediaImg: null },
+    { cat: "\u0645\u064A\u0646 \u0623\u0646\u0627", tag: "\u0645\u064A\u0646 \u0623\u0646\u0627", title: "\u0635\u0627\u062D\u0628 \u0627\u0644\u062D\u0643\u0627\u064A\u0629", body: "\u0645\u0646 \u0646\u0632\u0644\u0629 \u0627\u0644\u0645\u0634\u0627\u0631\u0642\u0629\u060C \u0645\u0631\u0643\u0632 \u0625\u0647\u0646\u0627\u0633\u064A\u0627\u060C \u0628\u0646\u064A \u0633\u0648\u064A\u0641. \u0628\u064A\u062D\u0644\u0645 \u0628\u0628\u0643\u0631\u0629 \u0623\u062D\u0633\u0646 \u0648\u0628\u064A\u0634\u062A\u063A\u0644 \u0639\u0644\u064A\u0647.", link: "\u0627\u0642\u0631\u0623 \u062D\u0643\u0627\u064A\u062A\u064A", target: "ali-about", mediaText: null, mediaImg: portrait_default }
   ];
   var scrollTo = (id2) => (event) => {
     event.preventDefault();
@@ -14345,26 +14345,26 @@ Error generating stack: ` + i.message + `
         /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", { id: "ali-about", className: "zn-hero", children: [
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "zn-hero-circle" }),
           /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "zn-hero-text", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "zn-overline", children: "\u0637\u0627\u0644\u0628 \u062B\u0627\u0646\u0648\u064A\u0629 \u0639\u0627\u0645\u0629 \u2022 \u0639\u0644\u0645\u064A \u0639\u0644\u0648\u0645 \u2022 \u062F\u0641\u0639\u0629 \u0662\u0660\u0662\u0667" }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "zn-overline", children: "\u0634\u0627\u0628 \u0645\u0646 \u0628\u0646\u064A \u0633\u0648\u064A\u0641 \u2022 \u0637\u0645\u0648\u062D \u0643\u0628\u064A\u0631" }),
             /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "zn-rule" }),
             /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", { className: "zn-name", children: "\u0639\u0644\u0649 \u0623\u062D\u0645\u062F" }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "zn-bio", children: "\u0645\u0646 \u0642\u0631\u064A\u0629 \u0635\u063A\u064A\u0631\u0629 \u0641\u064A \u0628\u0646\u064A \u0633\u0648\u064A\u0641\u060C \u0628\u0630\u0627\u0643\u0631 \u0643\u0644 \u064A\u0648\u0645 \u0639\u0634\u0627\u0646 \u062D\u0644\u0645 \u0643\u0628\u064A\u0631: \u0623\u0641\u0631\u0651\u062D \u0623\u0647\u0644\u064A\u060C \u0648\u0623\u0648\u0635\u0644 \u0644\u0644\u0643\u0644\u064A\u0629 \u0627\u0644\u0644\u064A \u0641\u064A \u062F\u0645\u0627\u063A\u064A." }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "zn-bio", children: "\u0645\u0646 \u0642\u0631\u064A\u0629 \u0635\u063A\u064A\u0631\u0629 \u0641\u064A \u0628\u0646\u064A \u0633\u0648\u064A\u0641\u060C \u0628\u0634\u062A\u063A\u0644 \u0643\u0644 \u064A\u0648\u0645 \u0639\u0634\u0627\u0646 \u062D\u0644\u0645 \u0643\u0628\u064A\u0631: \u0623\u0641\u0631\u0651\u062D \u0623\u0647\u0644\u064A\u060C \u0648\u0623\u0628\u0646\u064A \u0627\u0633\u0645\u064A \u0628\u0625\u064A\u062F\u064A\u0627." }),
             /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "zn-ctas", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { className: "zn-cta zn-cta-dark", href: "#ali-subjects", onClick: scrollTo("ali-subjects"), children: "\u0634\u0648\u0641 \u062F\u0631\u0627\u0633\u062A\u064A" }),
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { className: "zn-cta zn-cta-dark", href: "#ali-path", onClick: scrollTo("ali-path"), children: "\u0634\u0648\u0641 \u0637\u0631\u064A\u0642\u064A" }),
               /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { className: "zn-cta zn-cta-pink", href: "#ali-contact", onClick: scrollTo("ali-contact"), children: "\u0643\u0644\u0645\u064A\u0646\u064A" })
             ] })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "zn-hero-photo", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", { src: portrait_default, alt: "\u0639\u0644\u0649 \u0623\u062D\u0645\u062F \u0648\u0627\u0642\u0641 \u0628\u0628\u062F\u0644\u0629 \u0633\u0648\u062F\u0627\u0621 \u0623\u0646\u064A\u0642\u0629 \u0628\u0627\u0644\u0644\u064A\u0644 \u062C\u0646\u0628 \u0639\u0631\u0628\u064A\u0629 \u0643\u0644\u0627\u0633\u064A\u0643" }) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", { id: "ali-subjects", className: "zn-section", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", { className: "zn-heading", children: "\u0628\u0630\u0627\u0643\u0631 \u0625\u064A\u0647\u061F" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", { id: "ali-path", className: "zn-section", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", { className: "zn-heading", children: "\u0637\u0631\u064A\u0642\u064A" }),
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "zn-bar" }),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "zn-chips", children: subjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "zn-chip", children: subject }, subject)) }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "zn-chips", children: pillars.map((pillar) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "zn-chip", children: pillar }, pillar)) }),
           /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", { className: "zn-card", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "zn-card-media", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", { src: study_default, alt: "\u0631\u0633\u0645\u0629 \u062A\u0648\u0636\u064A\u062D\u064A\u0629: \u0645\u0643\u062A\u0628 \u0645\u0630\u0627\u0643\u0631\u0629 \u0628\u0627\u0644\u0644\u064A\u0644 \u062C\u0646\u0628 \u0634\u0628\u0627\u0643 \u0639\u0644\u064A\u0647 \u0642\u0645\u0631 \u0648\u0646\u062C\u0648\u0645" }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "zn-tag", children: "\u0645\u0630\u0627\u0643\u0631\u0629" }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "zn-card-media", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", { src: study_default, alt: "\u0631\u0633\u0645\u0629 \u062A\u0648\u0636\u064A\u062D\u064A\u0629: \u0645\u0643\u062A\u0628 \u0628\u0627\u0644\u0644\u064A\u0644 \u0639\u0644\u064A\u0647 \u0643\u062A\u0628 \u0648\u0643\u0648\u0628\u0627\u064A\u0629 \u0634\u0627\u064A \u062C\u0646\u0628 \u0634\u0628\u0627\u0643 \u0639\u0644\u064A\u0647 \u0642\u0645\u0631" }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "zn-tag", children: "\u0634\u063A\u0644" }),
             /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", { className: "zn-card-title", children: "\u0633\u0647\u0631 \u0643\u0644 \u0644\u064A\u0644\u0629" }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "zn-card-body", children: "\u0627\u0644\u0645\u0643\u062A\u0628 \u0648\u0627\u0644\u0634\u0627\u064A \u0648\u0627\u0644\u0645\u0646\u0647\u062C \u0642\u062F\u0627\u0645\u064A... \u0643\u0644 \u0644\u064A\u0644\u0629 \u0628\u0642\u0631\u0628 \u062E\u0637\u0648\u0629 \u0645\u0646 \u0627\u0644\u062D\u0644\u0645." }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "zn-card-body", children: "\u0627\u0644\u0645\u0643\u062A\u0628 \u0648\u0627\u0644\u0634\u0627\u064A \u0648\u0627\u0644\u0641\u0643\u0631\u0629 \u0642\u062F\u0627\u0645\u064A... \u0643\u0644 \u0644\u064A\u0644\u0629 \u0628\u0642\u0631\u0651\u0628 \u062E\u0637\u0648\u0629 \u0645\u0646 \u0627\u0644\u062D\u0644\u0645." }),
             /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { className: "zn-card-link", href: "#ali-dream", onClick: scrollTo("ali-dream"), children: "\u0627\u0639\u0631\u0641 \u0637\u0645\u0648\u062D\u064A" })
           ] })
         ] }),
