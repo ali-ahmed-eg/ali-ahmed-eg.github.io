@@ -26,7 +26,7 @@
     var big = el('span', 'ms-big', '▶');
     cover.append(img, big); stage.appendChild(cover);
     var meta = el('div', 'ms-meta');
-    var np = el('span', 'ms-np', '\u0627\u0644\u062a\u0644\u0627\u0648\u0629 \u0627\u0644\u062d\u0627\u0644\u064a\u0629');
+    var np = el('span', 'ms-np', '\u0627\u0644\u062d\u0644\u0642\u0629 \u0627\u0644\u062d\u0627\u0644\u064a\u0629');
     var nt = el('div', 'ms-nt'); var na = el('div', 'ms-na');
     var ctr = el('div', 'ms-ctr');
     var prev = el('button', 'ms-btn', '›'); var next = el('button', 'ms-btn', '‹');
