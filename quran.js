@@ -89,7 +89,7 @@
   }
   function place() {
     if (document.getElementById('ali-quran')) return;
-    var f = document.getElementById('ali-songs');
+    var f = document.getElementById('ali-friends');
     if (!f) return;
     f.insertAdjacentElement('afterend', build());
   }
