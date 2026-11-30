@@ -1,0 +1,11 @@
+.mq .ms-qtitle{margin:0 0 8px;font-size:clamp(40px,9vw,72px);font-weight:800;color:var(--zn-cream)}
+.mq .zn-bar{margin-bottom:12px}
+.mq{padding-top:36px}
+.mq .ms-qtitle{font-size:clamp(56px,14vw,104px);line-height:1.1}
+.mq .ms-sub{font-size:18px}
+.mq .ms-player{padding:18px 18px 26px}
+.mq .ms-nt{font-size:clamp(26px,7vw,36px)}
+.mq .ms-rt{font-size:18px}
+.mq .ms-t{width:104px;height:60px}
+.mq .ms-rowbtn{padding:12px 16px 12px 12px}
+.mq .ms-more{margin:14px 0 0;width:100%;padding:14px;border-radius:999px;background:var(--zn-cream);color:var(--zn-ink-on-pink);font-weight:800;font-size:17px}
