@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>إحصائيات الزيارات</title>
+<style>
+:root{--ink:#071512;--card:rgba(245,238,221,.05);--gold:#cba86a;--gold2:#e7d2a3;--cream:#f5eedd;--dim:rgba(245,238,221,.62);--faint:rgba(245,238,221,.4);--line:rgba(203,168,106,.26)}
+*{box-sizing:border-box}
+body{margin:0;padding:22px 16px 40px;background:radial-gradient(120% 70% at 50% -10%,#123a30 0%,#0b241e 45%,#06110f 100%),var(--ink);color:var(--cream);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.7;min-height:100vh}
+.wrap{max-width:620px;margin:0 auto}
+h1{font-size:1.25rem;margin:0 0 4px;color:#fff8ea}
+.sub{font-size:.82rem;color:var(--faint);margin:0 0 22px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px}
+.card .n{font-size:1.9rem;font-weight:700;color:#fff8ea;line-height:1.2;font-variant-numeric:tabular-nums}
+.card .l{font-size:.76rem;color:var(--dim)}
+.card.wide{grid-column:1/-1}
+h2{font-size:.9rem;color:var(--gold2);margin:26px 0 10px;font-weight:600}
+.chart{display:flex;align-items:flex-end;gap:5px;height:110px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+.bar i{display:block;width:100%;background:linear-gradient(180deg,var(--gold2),rgba(203,168,106,.35));border-radius:3px 3px 0 0;min-height:2px}
+.bar span{font-size:.55rem;color:var(--faint);white-space:nowrap}
+.rows{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:flex;align-items:center;gap:10px;padding:9px 13px;border-bottom:1px solid rgba(245,238,221,.06);font-size:.86rem}
+.row:last-child{border-bottom:none}
+.row .k{flex:0 0 96px;color:var(--cream)}
+.row .track{flex:1;height:6px;background:rgba(245,238,221,.08);border-radius:4px;overflow:hidden}
+.row .track i{display:block;height:100%;background:linear-gradient(90deg,rgba(203,168,106,.5),var(--gold));border-radius:4px}
+.row .v{flex:0 0 54px;text-align:left;color:var(--gold2);font-variant-numeric:tabular-nums}
+.empty{padding:14px;font-size:.82rem;color:var(--faint);text-align:center}
+.note{margin-top:26px;font-size:.74rem;color:var(--faint);line-height:1.9;border-top:1px solid rgba(245,238,221,.08);padding-top:14px}
+.err{font-size:.78rem;color:#e7b3a3;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>إحصائيات الزيارات</h1>
+  <p class="sub">صفحة صدقة جارية على روح خالد عبد العظيم زيدان — الصفحة دي خاصة، متشيرهاش.</p>
+
+  <div class="cards">
+    <div class="card"><div class="n" id="total">—</div><div class="l">إجمالي الزيارات</div></div>
+    <div class="card"><div class="n" id="today">—</div><div class="l">زيارات النهارده</div></div>
+    <div class="card wide"><div class="n" id="week">—</div><div class="l">آخر ٧ أيام</div></div>
+  </div>
+
+  <h2>آخر ١٤ يوم</h2>
+  <div class="chart" id="chart"></div>
+
+  <h2>الأجهزة</h2>
+  <div class="rows" id="devices"></div>
+
+  <h2>الدول</h2>
+  <div class="rows" id="countries"></div>
+
+  <p class="err" id="err"></p>
+
+  <p class="note">
+    كل زيارة بتتحسب مرة واحدة لكل جلسة تصفح. مفيش أسماء ولا أرقام ولا بيانات شخصية متخزنة — بس عدد الزيارات، والتاريخ، ونوع الجهاز، والدولة.
+    الدولة بتتحدد من خدمة مجانية خارجية (ipwho.is) من غير ما نحفظ الـ IP.
+    الدول اللي مش في القايمة بتتحسب في الإجمالي بس.
+  </p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var NS = 'khaled-sadaqa-7c1';
+  var API = 'https://abacus.jasoncameron.dev/get/' + NS + '/';
+
+  function get(k){
+    return fetch(API + k, {mode:'cors'}).then(function(r){
+      if (!r.ok) return 0;
+      return r.json().then(function(j){ return (j && j.value) || 0; });
+    }).catch(function(){ return 0; });
+  }
+
+  function cairoDate(offsetDays){
+    var d = new Date(Date.now() - offsetDays * 86400000);
+    return d.toLocaleDateString('en-CA', {timeZone:'Africa/Cairo'});
+  }
+
+  var COUNTRIES = ['EG','SA','AE','KW','QA','BH','OM','JO','LB','SY','PS','IQ','YE','SD','LY','TN','DZ','MA','MR','TR','US','GB','DE','FR','IT','ES','NL','BE','SE','NO','DK','FI','RU','UA','PL','RO','GR','PT','CH','AT','IE','CA','AU','NZ','IN','PK','BD','ID','MY','SG','PH','TH','VN','CN','JP','KR','BR','AR','MX','ZA','NG','KE','GH','ET','SO','AF','IR','AZ','KZ','UZ'];
+  var NAMES = {EG:'مصر',SA:'السعودية',AE:'الإمارات',KW:'الكويت',QA:'قطر',BH:'البحرين',OM:'عُمان',JO:'الأردن',LB:'لبنان',SY:'سوريا',PS:'فلسطين',IQ:'العراق',YE:'اليمن',SD:'السودان',LY:'ليبيا',TN:'تونس',DZ:'الجزائر',MA:'المغرب',MR:'موريتانيا',TR:'تركيا',US:'أمريكا',GB:'بريطانيا',DE:'ألمانيا',FR:'فرنسا',IT:'إيطاليا',ES:'إسبانيا',NL:'هولندا',BE:'بلجيكا',SE:'السويد',NO:'النرويج',DK:'الدنمارك',FI:'فنلندا',RU:'روسيا',UA:'أوكرانيا',PL:'بولندا',RO:'رومانيا',GR:'اليونان',PT:'البرتغال',CH:'سويسرا',AT:'النمسا',IE:'أيرلندا',CA:'كندا',AU:'أستراليا',NZ:'نيوزيلندا',IN:'الهند',PK:'باكستان',BD:'بنغلاديش',ID:'إندونيسيا',MY:'ماليزيا',SG:'سنغافورة',PH:'الفلبين',TH:'تايلاند',VN:'فيتنام',CN:'الصين',JP:'اليابان',KR:'كوريا',BR:'البرازيل',AR:'الأرجنتين',MX:'المكسيك',ZA:'جنوب أفريقيا',NG:'نيجيريا',KE:'كينيا',GH:'غانا',ET:'إثيوبيا',SO:'الصومال',AF:'أفغانستان',IR:'إيران',AZ:'أذربيجان',KZ:'كازاخستان',UZ:'أوزبكستان'};
+
+  var days = [];
+  for (var i = 13; i >= 0; i--) days.push(cairoDate(i));
+
+  var jobs = [get('total'), get('dev-mobile'), get('dev-desktop')]
+    .concat(days.map(function(d){ return get('day-' + d); }))
+    .concat(COUNTRIES.map(function(c){ return get('c-' + c); }));
+
+  Promise.all(jobs).then(function(res){
+    var total = res[0], devM = res[1], devD = res[2];
+    var dayVals = res.slice(3, 3 + days.length);
+    var cVals = res.slice(3 + days.length);
+
+    document.getElementById('total').textContent = total;
+    var todayIdx = days.length - 1;
+    document.getElementById('today').textContent = dayVals[todayIdx] || 0;
+    var week = 0;
+    for (var i = Math.max(0, days.length - 7); i < days.length; i++) week += dayVals[i] || 0;
+    document.getElementById('week').textContent = week;
+
+    var max = Math.max.apply(null, dayVals.concat([1]));
+    var chart = document.getElementById('chart');
+    chart.innerHTML = '';
+    dayVals.forEach(function(v, i){
+      var h = Math.round((v / max) * 78);
+      var bar = document.createElement('div');
+      bar.className = 'bar';
+      var fill = document.createElement('i');
+      fill.style.height = (v ? Math.max(h, 3) : 2) + 'px';
+      fill.title = v + ' — ' + days[i];
+      var lbl = document.createElement('span');
+      lbl.textContent = days[i].slice(8);
+      bar.appendChild(fill); bar.appendChild(lbl);
+      chart.appendChild(bar);
+    });
+
+    function rows(el, items){
+      el.innerHTML = '';
+      var sum = items.reduce(function(a, b){ return a + b.v; }, 0) || 1;
+      if (!items.length){ el.innerHTML = '<div class="empty">لسه مفيش بيانات</div>'; return; }
+      items.forEach(function(it){
+        var r = document.createElement('div');
+        r.className = 'row';
+        r.innerHTML = '<span class="k"></span><span class="track"><i style="width:' +
+          Math.round(it.v / sum * 100) + '%"></i></span><span class="v"></span>';
+        r.querySelector('.k').textContent = it.k;
+        r.querySelector('.v').textContent = it.v;
+        el.appendChild(r);
+      });
+    }
+
+    rows(document.getElementById('devices'), [
+      {k:'موبايل', v: devM}, {k:'كمبيوتر', v: devD}
+    ].filter(function(x){ return x.v > 0; }));
+
+    var cs = COUNTRIES.map(function(c, i){ return {k: NAMES[c] || c, v: cVals[i] || 0}; })
+      .filter(function(x){ return x.v > 0; })
+      .sort(function(a, b){ return b.v - a.v; });
+    rows(document.getElementById('countries'), cs);
+  }).catch(function(){
+    document.getElementById('err').textContent = 'مش قادر أقرأ الأرقام دلوقتي، جرّب تحديث الصفحة.';
+  });
+})();
+</script>
+</body>
+</html>
