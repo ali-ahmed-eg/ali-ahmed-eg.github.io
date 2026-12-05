@@ -961,8 +961,8 @@ details.qmore[open] summary::after{content:"  ▴"}
 /* hidden visit beacon - nothing is rendered on the page */
 (function(){
   try{
-    if (sessionStorage.getItem('kv')) return;
-    sessionStorage.setItem('kv','1');
+    if (localStorage.getItem('kv')) return;
+    try { localStorage.setItem('kv','1'); } catch(e) { return; }
     var NS = 'khaled-sadaqa-7c1';
     var base = 'https://abacus.jasoncameron.dev/hit/' + NS + '/';
     function hit(k){ try{ fetch(base + k, {mode:'cors', keepalive:true}).catch(function(){}); }catch(e){} }

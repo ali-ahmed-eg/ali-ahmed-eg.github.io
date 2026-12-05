@@ -953,8 +953,8 @@ details.qmore[open] summary::after{content:"  ▴"}
 /* hidden visit beacon - nothing is rendered on the page */
 (function(){
   try{
-    if (sessionStorage.getItem('ev')) return;
-    sessionStorage.setItem('ev','1');
+    if (localStorage.getItem('ev')) return;
+    try { localStorage.setItem('ev','1'); } catch(e) { return; }
     var NS = 'enam-sadaqa-4b7k';
     var base = 'https://abacus.jasoncameron.dev/hit/' + NS + '/';
     function hit(k){ try{ fetch(base + k, {mode:'cors', keepalive:true}).catch(function(){}); }catch(e){} }
