@@ -347,9 +347,13 @@ h1{
 .photo-cap{font-size:.78rem;color:var(--cream-faint);letter-spacing:.05em}
 
 /* ---------- share + footer ---------- */
-.share{display:flex;gap:10px;justify-content:center;margin:8px 0 0;flex-wrap:wrap}
+.share{display:grid;grid-template-columns:1fr;gap:10px;margin:8px 0 0}
+.share .btn{width:100%}
+.btn[hidden]{display:none!important}
+.btn.quiet{background:transparent;border-color:transparent;color:var(--cream-faint);font-weight:400;padding:6px 12px;justify-self:center;width:auto}
+.btn.quiet:hover{color:var(--cream-dim)}
 .btn{
-  display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:.85rem;font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--sans);font-size:.85rem;font-weight:600;
   border-radius:999px;padding:11px 20px;cursor:pointer;text-decoration:none;
   border:1px solid var(--gold-line);color:var(--gold-2);background:rgba(203,168,106,.07);
 }
@@ -603,9 +607,13 @@ html.js .rv.in{opacity:1;transform:none}
     <div class="share">
       <a class="btn primary" id="waShare" href="#" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.2-.9s-3.5-3.4-3.6-3.6c-.1-.2-.9-1.3-.9-2.4s.6-1.7.8-1.9c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.3-.1.6.2.3.7 1.1 1.4 1.7.9.8 1.6 1 1.9 1.2.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.3 0 .1 0 .7-.2 1.3z"/></svg>
-        شارك الصفحة
+        شارك على واتساب
       </a>
-      <button class="btn" id="copyLink" type="button">
+      <a class="btn" id="fbShare" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.5-3.91 3.77-3.91 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.45 2.9h-2.33V22c4.78-.76 8.45-4.92 8.45-9.94z"/></svg>
+        شارك على فيسبوك
+      </a>
+      <button class="btn quiet" id="copyLink" type="button">
         <svg viewBox="0 0 24 24"><path d="M9 9h9v11H9zM6 15H5V4h9v1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
         انسخ الرابط
       </button>
@@ -724,8 +732,12 @@ html.js .rv.in{opacity:1;transform:none}
 
   /* ---------- share ---------- */
   var wa = document.getElementById('waShare');
+  var fb = document.getElementById('fbShare');
   var shareText = 'صدقة جارية على روح خالد عبد العظيم زيدان — اقرأ الفاتحة وادعُ له 🤍\n';
-  function syncShare(){ wa.href = 'https://wa.me/?text=' + encodeURIComponent(shareText + location.href); }
+  function syncShare(){
+    wa.href = 'https://wa.me/?text=' + encodeURIComponent(shareText + location.href);
+    fb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(location.href);
+  }
   syncShare();
 
   var copyBtn = document.getElementById('copyLink');
