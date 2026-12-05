@@ -8,12 +8,10 @@
 <meta name="theme-color" content="#071512">
 <meta property="og:title" content="صدقة جارية على روح خالد عبد العظيم زيدان">
 <meta property="og:description" content="قرآن ودعاء وتسبيح — نسألكم الفاتحة والدعاء له.">
-<meta property="og:image" content="https://ali-ahmed-eg.github.io/khaled/khaled-hero.jpg">
+<meta property="og:image" content="img/khaled-hero.jpg">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://ali-ahmed-eg.github.io/khaled/">
 <meta property="og:site_name" content="خالد عبد العظيم زيدان">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b241e'/%3E%3Cpath d='M32 12l4.4 12.6L49 29l-12.6 4.4L32 46l-4.4-12.6L15 29l12.6-4.4z' fill='none' stroke='%23cba86a' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="canonical" href="https://ali-ahmed-eg.github.io/khaled/">
 <link rel="stylesheet" href="fonts.css">
 <style>
 :root{
@@ -375,6 +373,52 @@ html.js .rv.in{opacity:1;transform:none}
   .rv{opacity:1;transform:none;transition:none}
   html{scroll-behavior:auto}
 }
+/* ---------- quran cards ---------- */
+.qlist{display:flex;flex-direction:column;gap:14px}
+.qcard{
+  position:relative;background:linear-gradient(175deg,#f8f2e4 0%,#efe4ce 100%);color:#0d2a23;
+  border-radius:20px;padding:20px 20px 16px;
+  box-shadow:0 26px 55px -32px rgba(0,0,0,.95), 0 1px 0 rgba(255,255,255,.5) inset;
+  overflow:hidden;
+}
+.qcard::before{content:"";position:absolute;inset:8px;border:1px solid rgba(150,116,52,.22);border-radius:14px;pointer-events:none}
+.qhead{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.qname{font-family:var(--serif);font-size:1.18rem;color:#7a5a1e;font-weight:700}
+.qmeta{font-size:.7rem;color:rgba(13,42,35,.55);font-variant-numeric:tabular-nums;white-space:nowrap}
+.basmala{font-family:var(--serif);font-size:1.02rem;text-align:center;color:#8a6a2e;margin:0 0 8px;opacity:.9}
+.qcard .quran{font-size:clamp(1.16rem,4.6vw,1.34rem);line-height:2.45;margin:0}
+.qcard .quran.long{font-size:clamp(1.04rem,4vw,1.18rem);line-height:2.35}
+.qcard .player{margin-top:12px}
+.qshelf{display:flex;flex-direction:column}
+.qrow{padding:15px 0 13px;border-bottom:1px solid rgba(150,116,52,.16)}
+.qrow:first-child{padding-top:4px}
+.qrow:last-child{border-bottom:none;padding-bottom:0}
+.qrow-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.qrow-name{font-family:var(--serif);font-size:1.08rem;color:#7a5a1e;font-weight:700}
+.qrow-meta{font-size:.7rem;color:rgba(13,42,35,.55);font-variant-numeric:tabular-nums;white-space:nowrap}
+.quran .bsm{display:block;color:#8a6a2e;font-size:.92em;margin-bottom:6px}
+.qrow .player{margin-top:6px;padding:7px 10px;background:rgba(13,42,35,.045)}
+.qrow .qmore{margin-top:8px}
+.qrow .qmore summary{padding-top:9px}
+details.qmore{margin-top:10px}
+details.qmore summary{
+  cursor:pointer;list-style:none;font-size:.8rem;font-weight:600;color:#7a5a1e;
+  padding:9px 0 0;border-top:1px solid rgba(150,116,52,.2);
+}
+details.qmore summary::-webkit-details-marker{display:none}
+details.qmore summary::after{content:"  ▾";opacity:.55}
+details.qmore[open] summary::after{content:"  ▴"}
+.tap .dhikr-in.sm{font-size:.78rem;line-height:1.55;max-width:82%;text-align:center}
+
+/* ---------- reciter picker ---------- */
+.voice-pick{display:flex;align-items:center;justify-content:center;gap:6px;margin:14px auto 16px;flex-wrap:wrap}
+.voice-pick .vp-label{font-size:.72rem;color:var(--cream-faint);letter-spacing:.06em;margin-inline-end:2px}
+.vp{
+  font-family:var(--sans);font-size:.76rem;font-weight:600;color:var(--cream-dim);
+  background:transparent;border:1px solid rgba(245,238,221,.14);border-radius:999px;
+  padding:6px 13px;cursor:pointer;transition:all .2s ease;
+}
+.vp[aria-pressed="true"]{color:#0b201a;background:linear-gradient(180deg,var(--gold-2),var(--gold));border-color:transparent}
 </style>
 </head>
 <body>
@@ -393,7 +437,7 @@ html.js .rv.in{opacity:1;transform:none}
 
     <div class="portrait-zone">
       <div class="portrait">
-        <img src="khaled-hero.jpg" alt="صورة خالد عبد العظيم زيدان" width="900" height="1125">
+        <img src="img/khaled-hero.jpg" alt="صورة خالد عبد العظيم زيدان" width="900" height="1125">
       </div>
     </div>
 
@@ -422,29 +466,137 @@ html.js .rv.in{opacity:1;transform:none}
   <section class="rv">
     <div class="sec">
       <h2>من كتاب الله</h2>
-      <p>آيات عن النفس المطمئنة ورجوعها إلى ربها</p>
+      <p>اقرأ واسمع، واهدِ ثواب ما تقرأ لروحه</p>
     </div>
 
-    <div class="paper">
-      <p class="quran">
-        يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ <span class="ayah-num">﴿٢٧﴾</span>
-        ارْجِعِي إِلَىٰ رَبِّكِ رَاضِيَةً مَرْضِيَّةً <span class="ayah-num">﴿٢٨﴾</span>
-        فَادْخُلِي فِي عِبَادِي <span class="ayah-num">﴿٢٩﴾</span>
-        وَادْخُلِي جَنَّتِي <span class="ayah-num">﴿٣٠﴾</span>
-      </p>
-      <p class="src">سورة الفجر</p>
+    <div class="voice-pick" role="group" aria-label="اختيار القارئ">
+      <span class="vp-label">الصوت</span>
+      <button class="vp" type="button" data-v="0" aria-pressed="true">مشاري العفاسي</button>
+      <button class="vp" type="button" data-v="1" aria-pressed="false">عبد الباسط عبد الصمد</button>
+    </div>
 
-      <div class="player" data-src="fajr.mp3">
-        <button class="pbtn" type="button" aria-label="تشغيل التلاوة">
-          <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          <svg class="i-pause" viewBox="0 0 24 24" style="display:none"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
-        </button>
-        <div class="pmeta">
-          <span class="ptitle">تلاوة الآيات</span>
-          <span class="psub">مشاري العفاسي</span>
+    <div class="qlist">
+      <article class="qcard">
+        <div class="qhead"><span class="qname">سورة الفجر</span><span class="qmeta">الآيات 27–30</span></div>
+        <p class="quran">يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ <span class="ayah-num">﴿٢٧﴾</span> ارْجِعِي إِلَىٰ رَبِّكِ رَاضِيَةً مَرْضِيَّةً <span class="ayah-num">﴿٢٨﴾</span> فَادْخُلِي فِي عِبَادِي <span class="ayah-num">﴿٢٩﴾</span> وَادْخُلِي جَنَّتِي <span class="ayah-num">﴿٣٠﴾</span></p>
+        <div class="player" data-src="audio/fajr.mp3" data-alt="audio/v2_fajr.mp3" data-sub0="مشاري العفاسي" data-sub1="عبد الباسط عبد الصمد">
+          <button class="pbtn" type="button" aria-label="تشغيل تلاوة الآيات">
+            <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" style="display:none"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <div class="pmeta"><span class="ptitle">تلاوة الآيات</span><span class="psub">مشاري العفاسي</span></div>
+          <div class="pbar"><i></i></div>
         </div>
-        <div class="pbar"><i></i></div>
-      </div>
+      </article>
+      <article class="qcard">
+        <div class="qhead"><span class="qname">سورة الضحى</span><span class="qmeta">11 آية</span></div>
+        <p class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <p class="quran">وَالضُّحَىٰ <span class="ayah-num">﴿١﴾</span> وَاللَّيْلِ إِذَا سَجَىٰ <span class="ayah-num">﴿٢﴾</span> مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ <span class="ayah-num">﴿٣﴾</span> وَلَلْآخِرَةُ خَيْرٌ لَكَ مِنَ الْأُولَىٰ <span class="ayah-num">﴿٤﴾</span> وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ <span class="ayah-num">﴿٥﴾</span> أَلَمْ يَجِدْكَ يَتِيمًا فَآوَىٰ <span class="ayah-num">﴿٦﴾</span> وَوَجَدَكَ ضَالًّا فَهَدَىٰ <span class="ayah-num">﴿٧﴾</span> وَوَجَدَكَ عَائِلًا فَأَغْنَىٰ <span class="ayah-num">﴿٨﴾</span> فَأَمَّا الْيَتِيمَ فَلَا تَقْهَرْ <span class="ayah-num">﴿٩﴾</span> وَأَمَّا السَّائِلَ فَلَا تَنْهَرْ <span class="ayah-num">﴿١٠﴾</span> وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ <span class="ayah-num">﴿١١﴾</span></p>
+        <div class="player" data-src="audio/surah93.mp3" data-alt="audio/v2_duha.mp3" data-sub0="مشاري العفاسي" data-sub1="عبد الباسط عبد الصمد">
+          <button class="pbtn" type="button" aria-label="تشغيل تلاوة">
+            <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" style="display:none"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <div class="pmeta"><span class="ptitle">تلاوة</span><span class="psub">مشاري العفاسي</span></div>
+          <div class="pbar"><i></i></div>
+        </div>
+      </article>
+      <article class="qcard">
+        <div class="qhead"><span class="qname">سورة الشرح</span><span class="qmeta">8 آيات</span></div>
+        <p class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <p class="quran">أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ <span class="ayah-num">﴿١﴾</span> وَوَضَعْنَا عَنْكَ وِزْرَكَ <span class="ayah-num">﴿٢﴾</span> الَّذِي أَنْقَضَ ظَهْرَكَ <span class="ayah-num">﴿٣﴾</span> وَرَفَعْنَا لَكَ ذِكْرَكَ <span class="ayah-num">﴿٤﴾</span> فَإِنَّ مَعَ الْعُسْرِ يُسْرًا <span class="ayah-num">﴿٥﴾</span> إِنَّ مَعَ الْعُسْرِ يُسْرًا <span class="ayah-num">﴿٦﴾</span> فَإِذَا فَرَغْتَ فَانْصَبْ <span class="ayah-num">﴿٧﴾</span> وَإِلَىٰ رَبِّكَ فَارْغَبْ <span class="ayah-num">﴿٨﴾</span></p>
+        <div class="player" data-src="audio/surah94.mp3" data-alt="audio/v2_sharh.mp3" data-sub0="مشاري العفاسي" data-sub1="عبد الباسط عبد الصمد">
+          <button class="pbtn" type="button" aria-label="تشغيل تلاوة">
+            <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" style="display:none"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <div class="pmeta"><span class="ptitle">تلاوة</span><span class="psub">مشاري العفاسي</span></div>
+          <div class="pbar"><i></i></div>
+        </div>
+      </article>
+      <article class="qcard">
+        <div class="qhead"><span class="qname">البقرة · آية الكرسي</span><span class="qmeta">الآية 255</span></div>
+        <p class="quran">اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ <span class="ayah-num">﴿٢٥٥﴾</span></p>
+        <div class="player" data-src="audio/ayah262.mp3" data-alt="audio/v2_ayah262.mp3" data-sub0="مشاري العفاسي" data-sub1="عبد الباسط عبد الصمد">
+          <button class="pbtn" type="button" aria-label="تشغيل تلاوة الآية">
+            <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" style="display:none"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <div class="pmeta"><span class="ptitle">تلاوة الآية</span><span class="psub">مشاري العفاسي</span></div>
+          <div class="pbar"><i></i></div>
+        </div>
+      </article>
+      <article class="qcard">
+        <div class="qhead"><span class="qname">آل عمران</span><span class="qmeta">الآية 185</span></div>
+        <p class="quran">كُلُّ نَفْسٍ ذَائِقَةُ الْمَوْتِ ۗ وَإِنَّمَا تُوَفَّوْنَ أُجُورَكُمْ يَوْمَ الْقِيَامَةِ ۖ فَمَنْ زُحْزِحَ عَنِ النَّارِ وَأُدْخِلَ الْجَنَّةَ فَقَدْ فَازَ ۗ وَمَا الْحَيَاةُ الدُّنْيَا إِلَّا مَتَاعُ الْغُرُورِ <span class="ayah-num">﴿١٨٥﴾</span></p>
+        <div class="player" data-src="audio/ayah478.mp3" data-alt="audio/v2_ayah478.mp3" data-sub0="مشاري العفاسي" data-sub1="عبد الباسط عبد الصمد">
+          <button class="pbtn" type="button" aria-label="تشغيل تلاوة الآية">
+            <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" style="display:none"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <div class="pmeta"><span class="ptitle">تلاوة الآية</span><span class="psub">مشاري العفاسي</span></div>
+          <div class="pbar"><i></i></div>
+        </div>
+      </article>
+      <article class="qcard">
+        <div class="qhead"><span class="qname">الزمر</span><span class="qmeta">الآية 53</span></div>
+        <p class="quran">۞ قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنْفُسِهِمْ لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا ۚ إِنَّهُ هُوَ الْغَفُورُ الرَّحِيمُ <span class="ayah-num">﴿٥٣﴾</span></p>
+        <div class="player" data-src="audio/ayah4111.mp3" data-alt="audio/v2_ayah4111.mp3" data-sub0="مشاري العفاسي" data-sub1="عبد الباسط عبد الصمد">
+          <button class="pbtn" type="button" aria-label="تشغيل تلاوة الآية">
+            <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" style="display:none"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <div class="pmeta"><span class="ptitle">تلاوة الآية</span><span class="psub">مشاري العفاسي</span></div>
+          <div class="pbar"><i></i></div>
+        </div>
+      </article>
+      <article class="qcard">
+        <div class="qhead"><span class="qname">سور كاملة</span><span class="qmeta">3 سور · 36 دقيقة</span></div>
+        <div class="qshelf">
+          <div class="qrow">
+            <div class="qrow-top"><span class="qrow-name">سورة يس</span><span class="qrow-meta">83 آية · 17:36</span></div>
+            <div class="player" data-src="audio/surah36.mp3">
+          <button class="pbtn" type="button" aria-label="تشغيل تلاوة السورة">
+            <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" style="display:none"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <div class="pmeta"><span class="ptitle">تلاوة السورة</span><span class="psub">مشاري العفاسي</span></div>
+          <div class="pbar"><i></i></div>
+        </div>
+            <details class="qmore"><summary>اقرأ النص كامل</summary>
+              <p class="quran long"><span class="bsm">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span> يس <span class="ayah-num">﴿١﴾</span> وَالْقُرْآنِ الْحَكِيمِ <span class="ayah-num">﴿٢﴾</span> إِنَّكَ لَمِنَ الْمُرْسَلِينَ <span class="ayah-num">﴿٣﴾</span> عَلَىٰ صِرَاطٍ مُسْتَقِيمٍ <span class="ayah-num">﴿٤﴾</span> تَنْزِيلَ الْعَزِيزِ الرَّحِيمِ <span class="ayah-num">﴿٥﴾</span> لِتُنْذِرَ قَوْمًا مَا أُنْذِرَ آبَاؤُهُمْ فَهُمْ غَافِلُونَ <span class="ayah-num">﴿٦﴾</span> لَقَدْ حَقَّ الْقَوْلُ عَلَىٰ أَكْثَرِهِمْ فَهُمْ لَا يُؤْمِنُونَ <span class="ayah-num">﴿٧﴾</span> إِنَّا جَعَلْنَا فِي أَعْنَاقِهِمْ أَغْلَالًا فَهِيَ إِلَى الْأَذْقَانِ فَهُمْ مُقْمَحُونَ <span class="ayah-num">﴿٨﴾</span> وَجَعَلْنَا مِنْ بَيْنِ أَيْدِيهِمْ سَدًّا وَمِنْ خَلْفِهِمْ سَدًّا فَأَغْشَيْنَاهُمْ فَهُمْ لَا يُبْصِرُونَ <span class="ayah-num">﴿٩﴾</span> وَسَوَاءٌ عَلَيْهِمْ أَأَنْذَرْتَهُمْ أَمْ لَمْ تُنْذِرْهُمْ لَا يُؤْمِنُونَ <span class="ayah-num">﴿١٠﴾</span> إِنَّمَا تُنْذِرُ مَنِ اتَّبَعَ الذِّكْرَ وَخَشِيَ الرَّحْمَٰنَ بِالْغَيْبِ ۖ فَبَشِّرْهُ بِمَغْفِرَةٍ وَأَجْرٍ كَرِيمٍ <span class="ayah-num">﴿١١﴾</span> إِنَّا نَحْنُ نُحْيِي الْمَوْتَىٰ وَنَكْتُبُ مَا قَدَّمُوا وَآثَارَهُمْ ۚ وَكُلَّ شَيْءٍ أَحْصَيْنَاهُ فِي إِمَامٍ مُبِينٍ <span class="ayah-num">﴿١٢﴾</span> وَاضْرِبْ لَهُمْ مَثَلًا أَصْحَابَ الْقَرْيَةِ إِذْ جَاءَهَا الْمُرْسَلُونَ <span class="ayah-num">﴿١٣﴾</span> إِذْ أَرْسَلْنَا إِلَيْهِمُ اثْنَيْنِ فَكَذَّبُوهُمَا فَعَزَّزْنَا بِثَالِثٍ فَقَالُوا إِنَّا إِلَيْكُمْ مُرْسَلُونَ <span class="ayah-num">﴿١٤﴾</span> قَالُوا مَا أَنْتُمْ إِلَّا بَشَرٌ مِثْلُنَا وَمَا أَنْزَلَ الرَّحْمَٰنُ مِنْ شَيْءٍ إِنْ أَنْتُمْ إِلَّا تَكْذِبُونَ <span class="ayah-num">﴿١٥﴾</span> قَالُوا رَبُّنَا يَعْلَمُ إِنَّا إِلَيْكُمْ لَمُرْسَلُونَ <span class="ayah-num">﴿١٦﴾</span> وَمَا عَلَيْنَا إِلَّا الْبَلَاغُ الْمُبِينُ <span class="ayah-num">﴿١٧﴾</span> قَالُوا إِنَّا تَطَيَّرْنَا بِكُمْ ۖ لَئِنْ لَمْ تَنْتَهُوا لَنَرْجُمَنَّكُمْ وَلَيَمَسَّنَّكُمْ مِنَّا عَذَابٌ أَلِيمٌ <span class="ayah-num">﴿١٨﴾</span> قَالُوا طَائِرُكُمْ مَعَكُمْ ۚ أَئِنْ ذُكِّرْتُمْ ۚ بَلْ أَنْتُمْ قَوْمٌ مُسْرِفُونَ <span class="ayah-num">﴿١٩﴾</span> وَجَاءَ مِنْ أَقْصَى الْمَدِينَةِ رَجُلٌ يَسْعَىٰ قَالَ يَا قَوْمِ اتَّبِعُوا الْمُرْسَلِينَ <span class="ayah-num">﴿٢٠﴾</span> اتَّبِعُوا مَنْ لَا يَسْأَلُكُمْ أَجْرًا وَهُمْ مُهْتَدُونَ <span class="ayah-num">﴿٢١﴾</span> وَمَا لِيَ لَا أَعْبُدُ الَّذِي فَطَرَنِي وَإِلَيْهِ تُرْجَعُونَ <span class="ayah-num">﴿٢٢﴾</span> أَأَتَّخِذُ مِنْ دُونِهِ آلِهَةً إِنْ يُرِدْنِ الرَّحْمَٰنُ بِضُرٍّ لَا تُغْنِ عَنِّي شَفَاعَتُهُمْ شَيْئًا وَلَا يُنْقِذُونِ <span class="ayah-num">﴿٢٣﴾</span> إِنِّي إِذًا لَفِي ضَلَالٍ مُبِينٍ <span class="ayah-num">﴿٢٤﴾</span> إِنِّي آمَنْتُ بِرَبِّكُمْ فَاسْمَعُونِ <span class="ayah-num">﴿٢٥﴾</span> قِيلَ ادْخُلِ الْجَنَّةَ ۖ قَالَ يَا لَيْتَ قَوْمِي يَعْلَمُونَ <span class="ayah-num">﴿٢٦﴾</span> بِمَا غَفَرَ لِي رَبِّي وَجَعَلَنِي مِنَ الْمُكْرَمِينَ <span class="ayah-num">﴿٢٧﴾</span> ۞ وَمَا أَنْزَلْنَا عَلَىٰ قَوْمِهِ مِنْ بَعْدِهِ مِنْ جُنْدٍ مِنَ السَّمَاءِ وَمَا كُنَّا مُنْزِلِينَ <span class="ayah-num">﴿٢٨﴾</span> إِنْ كَانَتْ إِلَّا صَيْحَةً وَاحِدَةً فَإِذَا هُمْ خَامِدُونَ <span class="ayah-num">﴿٢٩﴾</span> يَا حَسْرَةً عَلَى الْعِبَادِ ۚ مَا يَأْتِيهِمْ مِنْ رَسُولٍ إِلَّا كَانُوا بِهِ يَسْتَهْزِئُونَ <span class="ayah-num">﴿٣٠﴾</span> أَلَمْ يَرَوْا كَمْ أَهْلَكْنَا قَبْلَهُمْ مِنَ الْقُرُونِ أَنَّهُمْ إِلَيْهِمْ لَا يَرْجِعُونَ <span class="ayah-num">﴿٣١﴾</span> وَإِنْ كُلٌّ لَمَّا جَمِيعٌ لَدَيْنَا مُحْضَرُونَ <span class="ayah-num">﴿٣٢﴾</span> وَآيَةٌ لَهُمُ الْأَرْضُ الْمَيْتَةُ أَحْيَيْنَاهَا وَأَخْرَجْنَا مِنْهَا حَبًّا فَمِنْهُ يَأْكُلُونَ <span class="ayah-num">﴿٣٣﴾</span> وَجَعَلْنَا فِيهَا جَنَّاتٍ مِنْ نَخِيلٍ وَأَعْنَابٍ وَفَجَّرْنَا فِيهَا مِنَ الْعُيُونِ <span class="ayah-num">﴿٣٤﴾</span> لِيَأْكُلُوا مِنْ ثَمَرِهِ وَمَا عَمِلَتْهُ أَيْدِيهِمْ ۖ أَفَلَا يَشْكُرُونَ <span class="ayah-num">﴿٣٥﴾</span> سُبْحَانَ الَّذِي خَلَقَ الْأَزْوَاجَ كُلَّهَا مِمَّا تُنْبِتُ الْأَرْضُ وَمِنْ أَنْفُسِهِمْ وَمِمَّا لَا يَعْلَمُونَ <span class="ayah-num">﴿٣٦﴾</span> وَآيَةٌ لَهُمُ اللَّيْلُ نَسْلَخُ مِنْهُ النَّهَارَ فَإِذَا هُمْ مُظْلِمُونَ <span class="ayah-num">﴿٣٧﴾</span> وَالشَّمْسُ تَجْرِي لِمُسْتَقَرٍّ لَهَا ۚ ذَٰلِكَ تَقْدِيرُ الْعَزِيزِ الْعَلِيمِ <span class="ayah-num">﴿٣٨﴾</span> وَالْقَمَرَ قَدَّرْنَاهُ مَنَازِلَ حَتَّىٰ عَادَ كَالْعُرْجُونِ الْقَدِيمِ <span class="ayah-num">﴿٣٩﴾</span> لَا الشَّمْسُ يَنْبَغِي لَهَا أَنْ تُدْرِكَ الْقَمَرَ وَلَا اللَّيْلُ سَابِقُ النَّهَارِ ۚ وَكُلٌّ فِي فَلَكٍ يَسْبَحُونَ <span class="ayah-num">﴿٤٠﴾</span> وَآيَةٌ لَهُمْ أَنَّا حَمَلْنَا ذُرِّيَّتَهُمْ فِي الْفُلْكِ الْمَشْحُونِ <span class="ayah-num">﴿٤١﴾</span> وَخَلَقْنَا لَهُمْ مِنْ مِثْلِهِ مَا يَرْكَبُونَ <span class="ayah-num">﴿٤٢﴾</span> وَإِنْ نَشَأْ نُغْرِقْهُمْ فَلَا صَرِيخَ لَهُمْ وَلَا هُمْ يُنْقَذُونَ <span class="ayah-num">﴿٤٣﴾</span> إِلَّا رَحْمَةً مِنَّا وَمَتَاعًا إِلَىٰ حِينٍ <span class="ayah-num">﴿٤٤﴾</span> وَإِذَا قِيلَ لَهُمُ اتَّقُوا مَا بَيْنَ أَيْدِيكُمْ وَمَا خَلْفَكُمْ لَعَلَّكُمْ تُرْحَمُونَ <span class="ayah-num">﴿٤٥﴾</span> وَمَا تَأْتِيهِمْ مِنْ آيَةٍ مِنْ آيَاتِ رَبِّهِمْ إِلَّا كَانُوا عَنْهَا مُعْرِضِينَ <span class="ayah-num">﴿٤٦﴾</span> وَإِذَا قِيلَ لَهُمْ أَنْفِقُوا مِمَّا رَزَقَكُمُ اللَّهُ قَالَ الَّذِينَ كَفَرُوا لِلَّذِينَ آمَنُوا أَنُطْعِمُ مَنْ لَوْ يَشَاءُ اللَّهُ أَطْعَمَهُ إِنْ أَنْتُمْ إِلَّا فِي ضَلَالٍ مُبِينٍ <span class="ayah-num">﴿٤٧﴾</span> وَيَقُولُونَ مَتَىٰ هَٰذَا الْوَعْدُ إِنْ كُنْتُمْ صَادِقِينَ <span class="ayah-num">﴿٤٨﴾</span> مَا يَنْظُرُونَ إِلَّا صَيْحَةً وَاحِدَةً تَأْخُذُهُمْ وَهُمْ يَخِصِّمُونَ <span class="ayah-num">﴿٤٩﴾</span> فَلَا يَسْتَطِيعُونَ تَوْصِيَةً وَلَا إِلَىٰ أَهْلِهِمْ يَرْجِعُونَ <span class="ayah-num">﴿٥٠﴾</span> وَنُفِخَ فِي الصُّورِ فَإِذَا هُمْ مِنَ الْأَجْدَاثِ إِلَىٰ رَبِّهِمْ يَنْسِلُونَ <span class="ayah-num">﴿٥١﴾</span> قَالُوا يَا وَيْلَنَا مَنْ بَعَثَنَا مِنْ مَرْقَدِنَا ۜ ۗ هَٰذَا مَا وَعَدَ الرَّحْمَٰنُ وَصَدَقَ الْمُرْسَلُونَ <span class="ayah-num">﴿٥٢﴾</span> إِنْ كَانَتْ إِلَّا صَيْحَةً وَاحِدَةً فَإِذَا هُمْ جَمِيعٌ لَدَيْنَا مُحْضَرُونَ <span class="ayah-num">﴿٥٣﴾</span> فَالْيَوْمَ لَا تُظْلَمُ نَفْسٌ شَيْئًا وَلَا تُجْزَوْنَ إِلَّا مَا كُنْتُمْ تَعْمَلُونَ <span class="ayah-num">﴿٥٤﴾</span> إِنَّ أَصْحَابَ الْجَنَّةِ الْيَوْمَ فِي شُغُلٍ فَاكِهُونَ <span class="ayah-num">﴿٥٥﴾</span> هُمْ وَأَزْوَاجُهُمْ فِي ظِلَالٍ عَلَى الْأَرَائِكِ مُتَّكِئُونَ <span class="ayah-num">﴿٥٦﴾</span> لَهُمْ فِيهَا فَاكِهَةٌ وَلَهُمْ مَا يَدَّعُونَ <span class="ayah-num">﴿٥٧﴾</span> سَلَامٌ قَوْلًا مِنْ رَبٍّ رَحِيمٍ <span class="ayah-num">﴿٥٨﴾</span> وَامْتَازُوا الْيَوْمَ أَيُّهَا الْمُجْرِمُونَ <span class="ayah-num">﴿٥٩﴾</span> ۞ أَلَمْ أَعْهَدْ إِلَيْكُمْ يَا بَنِي آدَمَ أَنْ لَا تَعْبُدُوا الشَّيْطَانَ ۖ إِنَّهُ لَكُمْ عَدُوٌّ مُبِينٌ <span class="ayah-num">﴿٦٠﴾</span> وَأَنِ اعْبُدُونِي ۚ هَٰذَا صِرَاطٌ مُسْتَقِيمٌ <span class="ayah-num">﴿٦١﴾</span> وَلَقَدْ أَضَلَّ مِنْكُمْ جِبِلًّا كَثِيرًا ۖ أَفَلَمْ تَكُونُوا تَعْقِلُونَ <span class="ayah-num">﴿٦٢﴾</span> هَٰذِهِ جَهَنَّمُ الَّتِي كُنْتُمْ تُوعَدُونَ <span class="ayah-num">﴿٦٣﴾</span> اصْلَوْهَا الْيَوْمَ بِمَا كُنْتُمْ تَكْفُرُونَ <span class="ayah-num">﴿٦٤﴾</span> الْيَوْمَ نَخْتِمُ عَلَىٰ أَفْوَاهِهِمْ وَتُكَلِّمُنَا أَيْدِيهِمْ وَتَشْهَدُ أَرْجُلُهُمْ بِمَا كَانُوا يَكْسِبُونَ <span class="ayah-num">﴿٦٥﴾</span> وَلَوْ نَشَاءُ لَطَمَسْنَا عَلَىٰ أَعْيُنِهِمْ فَاسْتَبَقُوا الصِّرَاطَ فَأَنَّىٰ يُبْصِرُونَ <span class="ayah-num">﴿٦٦﴾</span> وَلَوْ نَشَاءُ لَمَسَخْنَاهُمْ عَلَىٰ مَكَانَتِهِمْ فَمَا اسْتَطَاعُوا مُضِيًّا وَلَا يَرْجِعُونَ <span class="ayah-num">﴿٦٧﴾</span> وَمَنْ نُعَمِّرْهُ نُنَكِّسْهُ فِي الْخَلْقِ ۖ أَفَلَا يَعْقِلُونَ <span class="ayah-num">﴿٦٨﴾</span> وَمَا عَلَّمْنَاهُ الشِّعْرَ وَمَا يَنْبَغِي لَهُ ۚ إِنْ هُوَ إِلَّا ذِكْرٌ وَقُرْآنٌ مُبِينٌ <span class="ayah-num">﴿٦٩﴾</span> لِيُنْذِرَ مَنْ كَانَ حَيًّا وَيَحِقَّ الْقَوْلُ عَلَى الْكَافِرِينَ <span class="ayah-num">﴿٧٠﴾</span> أَوَلَمْ يَرَوْا أَنَّا خَلَقْنَا لَهُمْ مِمَّا عَمِلَتْ أَيْدِينَا أَنْعَامًا فَهُمْ لَهَا مَالِكُونَ <span class="ayah-num">﴿٧١﴾</span> وَذَلَّلْنَاهَا لَهُمْ فَمِنْهَا رَكُوبُهُمْ وَمِنْهَا يَأْكُلُونَ <span class="ayah-num">﴿٧٢﴾</span> وَلَهُمْ فِيهَا مَنَافِعُ وَمَشَارِبُ ۖ أَفَلَا يَشْكُرُونَ <span class="ayah-num">﴿٧٣﴾</span> وَاتَّخَذُوا مِنْ دُونِ اللَّهِ آلِهَةً لَعَلَّهُمْ يُنْصَرُونَ <span class="ayah-num">﴿٧٤﴾</span> لَا يَسْتَطِيعُونَ نَصْرَهُمْ وَهُمْ لَهُمْ جُنْدٌ مُحْضَرُونَ <span class="ayah-num">﴿٧٥﴾</span> فَلَا يَحْزُنْكَ قَوْلُهُمْ ۘ إِنَّا نَعْلَمُ مَا يُسِرُّونَ وَمَا يُعْلِنُونَ <span class="ayah-num">﴿٧٦﴾</span> أَوَلَمْ يَرَ الْإِنْسَانُ أَنَّا خَلَقْنَاهُ مِنْ نُطْفَةٍ فَإِذَا هُوَ خَصِيمٌ مُبِينٌ <span class="ayah-num">﴿٧٧﴾</span> وَضَرَبَ لَنَا مَثَلًا وَنَسِيَ خَلْقَهُ ۖ قَالَ مَنْ يُحْيِي الْعِظَامَ وَهِيَ رَمِيمٌ <span class="ayah-num">﴿٧٨﴾</span> قُلْ يُحْيِيهَا الَّذِي أَنْشَأَهَا أَوَّلَ مَرَّةٍ ۖ وَهُوَ بِكُلِّ خَلْقٍ عَلِيمٌ <span class="ayah-num">﴿٧٩﴾</span> الَّذِي جَعَلَ لَكُمْ مِنَ الشَّجَرِ الْأَخْضَرِ نَارًا فَإِذَا أَنْتُمْ مِنْهُ تُوقِدُونَ <span class="ayah-num">﴿٨٠﴾</span> أَوَلَيْسَ الَّذِي خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ بِقَادِرٍ عَلَىٰ أَنْ يَخْلُقَ مِثْلَهُمْ ۚ بَلَىٰ وَهُوَ الْخَلَّاقُ الْعَلِيمُ <span class="ayah-num">﴿٨١﴾</span> إِنَّمَا أَمْرُهُ إِذَا أَرَادَ شَيْئًا أَنْ يَقُولَ لَهُ كُنْ فَيَكُونُ <span class="ayah-num">﴿٨٢﴾</span> فَسُبْحَانَ الَّذِي بِيَدِهِ مَلَكُوتُ كُلِّ شَيْءٍ وَإِلَيْهِ تُرْجَعُونَ <span class="ayah-num">﴿٨٣﴾</span></p>
+            </details>
+          </div>
+          <div class="qrow">
+            <div class="qrow-top"><span class="qrow-name">سورة الملك</span><span class="qrow-meta">30 آية · 7:24</span></div>
+            <div class="player" data-src="audio/surah67.mp3">
+          <button class="pbtn" type="button" aria-label="تشغيل تلاوة السورة">
+            <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" style="display:none"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <div class="pmeta"><span class="ptitle">تلاوة السورة</span><span class="psub">مشاري العفاسي</span></div>
+          <div class="pbar"><i></i></div>
+        </div>
+            <details class="qmore"><summary>اقرأ النص كامل</summary>
+              <p class="quran long"><span class="bsm">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span> تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ <span class="ayah-num">﴿١﴾</span> الَّذِي خَلَقَ الْمَوْتَ وَالْحَيَاةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا ۚ وَهُوَ الْعَزِيزُ الْغَفُورُ <span class="ayah-num">﴿٢﴾</span> الَّذِي خَلَقَ سَبْعَ سَمَاوَاتٍ طِبَاقًا ۖ مَا تَرَىٰ فِي خَلْقِ الرَّحْمَٰنِ مِنْ تَفَاوُتٍ ۖ فَارْجِعِ الْبَصَرَ هَلْ تَرَىٰ مِنْ فُطُورٍ <span class="ayah-num">﴿٣﴾</span> ثُمَّ ارْجِعِ الْبَصَرَ كَرَّتَيْنِ يَنْقَلِبْ إِلَيْكَ الْبَصَرُ خَاسِئًا وَهُوَ حَسِيرٌ <span class="ayah-num">﴿٤﴾</span> وَلَقَدْ زَيَّنَّا السَّمَاءَ الدُّنْيَا بِمَصَابِيحَ وَجَعَلْنَاهَا رُجُومًا لِلشَّيَاطِينِ ۖ وَأَعْتَدْنَا لَهُمْ عَذَابَ السَّعِيرِ <span class="ayah-num">﴿٥﴾</span> وَلِلَّذِينَ كَفَرُوا بِرَبِّهِمْ عَذَابُ جَهَنَّمَ ۖ وَبِئْسَ الْمَصِيرُ <span class="ayah-num">﴿٦﴾</span> إِذَا أُلْقُوا فِيهَا سَمِعُوا لَهَا شَهِيقًا وَهِيَ تَفُورُ <span class="ayah-num">﴿٧﴾</span> تَكَادُ تَمَيَّزُ مِنَ الْغَيْظِ ۖ كُلَّمَا أُلْقِيَ فِيهَا فَوْجٌ سَأَلَهُمْ خَزَنَتُهَا أَلَمْ يَأْتِكُمْ نَذِيرٌ <span class="ayah-num">﴿٨﴾</span> قَالُوا بَلَىٰ قَدْ جَاءَنَا نَذِيرٌ فَكَذَّبْنَا وَقُلْنَا مَا نَزَّلَ اللَّهُ مِنْ شَيْءٍ إِنْ أَنْتُمْ إِلَّا فِي ضَلَالٍ كَبِيرٍ <span class="ayah-num">﴿٩﴾</span> وَقَالُوا لَوْ كُنَّا نَسْمَعُ أَوْ نَعْقِلُ مَا كُنَّا فِي أَصْحَابِ السَّعِيرِ <span class="ayah-num">﴿١٠﴾</span> فَاعْتَرَفُوا بِذَنْبِهِمْ فَسُحْقًا لِأَصْحَابِ السَّعِيرِ <span class="ayah-num">﴿١١﴾</span> إِنَّ الَّذِينَ يَخْشَوْنَ رَبَّهُمْ بِالْغَيْبِ لَهُمْ مَغْفِرَةٌ وَأَجْرٌ كَبِيرٌ <span class="ayah-num">﴿١٢﴾</span> وَأَسِرُّوا قَوْلَكُمْ أَوِ اجْهَرُوا بِهِ ۖ إِنَّهُ عَلِيمٌ بِذَاتِ الصُّدُورِ <span class="ayah-num">﴿١٣﴾</span> أَلَا يَعْلَمُ مَنْ خَلَقَ وَهُوَ اللَّطِيفُ الْخَبِيرُ <span class="ayah-num">﴿١٤﴾</span> هُوَ الَّذِي جَعَلَ لَكُمُ الْأَرْضَ ذَلُولًا فَامْشُوا فِي مَنَاكِبِهَا وَكُلُوا مِنْ رِزْقِهِ ۖ وَإِلَيْهِ النُّشُورُ <span class="ayah-num">﴿١٥﴾</span> أَأَمِنْتُمْ مَنْ فِي السَّمَاءِ أَنْ يَخْسِفَ بِكُمُ الْأَرْضَ فَإِذَا هِيَ تَمُورُ <span class="ayah-num">﴿١٦﴾</span> أَمْ أَمِنْتُمْ مَنْ فِي السَّمَاءِ أَنْ يُرْسِلَ عَلَيْكُمْ حَاصِبًا ۖ فَسَتَعْلَمُونَ كَيْفَ نَذِيرِ <span class="ayah-num">﴿١٧﴾</span> وَلَقَدْ كَذَّبَ الَّذِينَ مِنْ قَبْلِهِمْ فَكَيْفَ كَانَ نَكِيرِ <span class="ayah-num">﴿١٨﴾</span> أَوَلَمْ يَرَوْا إِلَى الطَّيْرِ فَوْقَهُمْ صَافَّاتٍ وَيَقْبِضْنَ ۚ مَا يُمْسِكُهُنَّ إِلَّا الرَّحْمَٰنُ ۚ إِنَّهُ بِكُلِّ شَيْءٍ بَصِيرٌ <span class="ayah-num">﴿١٩﴾</span> أَمَّنْ هَٰذَا الَّذِي هُوَ جُنْدٌ لَكُمْ يَنْصُرُكُمْ مِنْ دُونِ الرَّحْمَٰنِ ۚ إِنِ الْكَافِرُونَ إِلَّا فِي غُرُورٍ <span class="ayah-num">﴿٢٠﴾</span> أَمَّنْ هَٰذَا الَّذِي يَرْزُقُكُمْ إِنْ أَمْسَكَ رِزْقَهُ ۚ بَلْ لَجُّوا فِي عُتُوٍّ وَنُفُورٍ <span class="ayah-num">﴿٢١﴾</span> أَفَمَنْ يَمْشِي مُكِبًّا عَلَىٰ وَجْهِهِ أَهْدَىٰ أَمَّنْ يَمْشِي سَوِيًّا عَلَىٰ صِرَاطٍ مُسْتَقِيمٍ <span class="ayah-num">﴿٢٢﴾</span> قُلْ هُوَ الَّذِي أَنْشَأَكُمْ وَجَعَلَ لَكُمُ السَّمْعَ وَالْأَبْصَارَ وَالْأَفْئِدَةَ ۖ قَلِيلًا مَا تَشْكُرُونَ <span class="ayah-num">﴿٢٣﴾</span> قُلْ هُوَ الَّذِي ذَرَأَكُمْ فِي الْأَرْضِ وَإِلَيْهِ تُحْشَرُونَ <span class="ayah-num">﴿٢٤﴾</span> وَيَقُولُونَ مَتَىٰ هَٰذَا الْوَعْدُ إِنْ كُنْتُمْ صَادِقِينَ <span class="ayah-num">﴿٢٥﴾</span> قُلْ إِنَّمَا الْعِلْمُ عِنْدَ اللَّهِ وَإِنَّمَا أَنَا نَذِيرٌ مُبِينٌ <span class="ayah-num">﴿٢٦﴾</span> فَلَمَّا رَأَوْهُ زُلْفَةً سِيئَتْ وُجُوهُ الَّذِينَ كَفَرُوا وَقِيلَ هَٰذَا الَّذِي كُنْتُمْ بِهِ تَدَّعُونَ <span class="ayah-num">﴿٢٧﴾</span> قُلْ أَرَأَيْتُمْ إِنْ أَهْلَكَنِيَ اللَّهُ وَمَنْ مَعِيَ أَوْ رَحِمَنَا فَمَنْ يُجِيرُ الْكَافِرِينَ مِنْ عَذَابٍ أَلِيمٍ <span class="ayah-num">﴿٢٨﴾</span> قُلْ هُوَ الرَّحْمَٰنُ آمَنَّا بِهِ وَعَلَيْهِ تَوَكَّلْنَا ۖ فَسَتَعْلَمُونَ مَنْ هُوَ فِي ضَلَالٍ مُبِينٍ <span class="ayah-num">﴿٢٩﴾</span> قُلْ أَرَأَيْتُمْ إِنْ أَصْبَحَ مَاؤُكُمْ غَوْرًا فَمَنْ يَأْتِيكُمْ بِمَاءٍ مَعِينٍ <span class="ayah-num">﴿٣٠﴾</span></p>
+            </details>
+          </div>
+          <div class="qrow">
+            <div class="qrow-top"><span class="qrow-name">سورة الرحمن</span><span class="qrow-meta">78 آية · 11:30</span></div>
+            <div class="player" data-src="audio/surah55.mp3">
+          <button class="pbtn" type="button" aria-label="تشغيل تلاوة السورة">
+            <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" style="display:none"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <div class="pmeta"><span class="ptitle">تلاوة السورة</span><span class="psub">مشاري العفاسي</span></div>
+          <div class="pbar"><i></i></div>
+        </div>
+            <details class="qmore"><summary>اقرأ النص كامل</summary>
+              <p class="quran long"><span class="bsm">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span> الرَّحْمَٰنُ <span class="ayah-num">﴿١﴾</span> عَلَّمَ الْقُرْآنَ <span class="ayah-num">﴿٢﴾</span> خَلَقَ الْإِنْسَانَ <span class="ayah-num">﴿٣﴾</span> عَلَّمَهُ الْبَيَانَ <span class="ayah-num">﴿٤﴾</span> الشَّمْسُ وَالْقَمَرُ بِحُسْبَانٍ <span class="ayah-num">﴿٥﴾</span> وَالنَّجْمُ وَالشَّجَرُ يَسْجُدَانِ <span class="ayah-num">﴿٦﴾</span> وَالسَّمَاءَ رَفَعَهَا وَوَضَعَ الْمِيزَانَ <span class="ayah-num">﴿٧﴾</span> أَلَّا تَطْغَوْا فِي الْمِيزَانِ <span class="ayah-num">﴿٨﴾</span> وَأَقِيمُوا الْوَزْنَ بِالْقِسْطِ وَلَا تُخْسِرُوا الْمِيزَانَ <span class="ayah-num">﴿٩﴾</span> وَالْأَرْضَ وَضَعَهَا لِلْأَنَامِ <span class="ayah-num">﴿١٠﴾</span> فِيهَا فَاكِهَةٌ وَالنَّخْلُ ذَاتُ الْأَكْمَامِ <span class="ayah-num">﴿١١﴾</span> وَالْحَبُّ ذُو الْعَصْفِ وَالرَّيْحَانُ <span class="ayah-num">﴿١٢﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿١٣﴾</span> خَلَقَ الْإِنْسَانَ مِنْ صَلْصَالٍ كَالْفَخَّارِ <span class="ayah-num">﴿١٤﴾</span> وَخَلَقَ الْجَانَّ مِنْ مَارِجٍ مِنْ نَارٍ <span class="ayah-num">﴿١٥﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿١٦﴾</span> رَبُّ الْمَشْرِقَيْنِ وَرَبُّ الْمَغْرِبَيْنِ <span class="ayah-num">﴿١٧﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿١٨﴾</span> مَرَجَ الْبَحْرَيْنِ يَلْتَقِيَانِ <span class="ayah-num">﴿١٩﴾</span> بَيْنَهُمَا بَرْزَخٌ لَا يَبْغِيَانِ <span class="ayah-num">﴿٢٠﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿٢١﴾</span> يَخْرُجُ مِنْهُمَا اللُّؤْلُؤُ وَالْمَرْجَانُ <span class="ayah-num">﴿٢٢﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿٢٣﴾</span> وَلَهُ الْجَوَارِ الْمُنْشَآتُ فِي الْبَحْرِ كَالْأَعْلَامِ <span class="ayah-num">﴿٢٤﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿٢٥﴾</span> كُلُّ مَنْ عَلَيْهَا فَانٍ <span class="ayah-num">﴿٢٦﴾</span> وَيَبْقَىٰ وَجْهُ رَبِّكَ ذُو الْجَلَالِ وَالْإِكْرَامِ <span class="ayah-num">﴿٢٧﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿٢٨﴾</span> يَسْأَلُهُ مَنْ فِي السَّمَاوَاتِ وَالْأَرْضِ ۚ كُلَّ يَوْمٍ هُوَ فِي شَأْنٍ <span class="ayah-num">﴿٢٩﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿٣٠﴾</span> سَنَفْرُغُ لَكُمْ أَيُّهَ الثَّقَلَانِ <span class="ayah-num">﴿٣١﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿٣٢﴾</span> يَا مَعْشَرَ الْجِنِّ وَالْإِنْسِ إِنِ اسْتَطَعْتُمْ أَنْ تَنْفُذُوا مِنْ أَقْطَارِ السَّمَاوَاتِ وَالْأَرْضِ فَانْفُذُوا ۚ لَا تَنْفُذُونَ إِلَّا بِسُلْطَانٍ <span class="ayah-num">﴿٣٣﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿٣٤﴾</span> يُرْسَلُ عَلَيْكُمَا شُوَاظٌ مِنْ نَارٍ وَنُحَاسٌ فَلَا تَنْتَصِرَانِ <span class="ayah-num">﴿٣٥﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿٣٦﴾</span> فَإِذَا انْشَقَّتِ السَّمَاءُ فَكَانَتْ وَرْدَةً كَالدِّهَانِ <span class="ayah-num">﴿٣٧﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿٣٨﴾</span> فَيَوْمَئِذٍ لَا يُسْأَلُ عَنْ ذَنْبِهِ إِنْسٌ وَلَا جَانٌّ <span class="ayah-num">﴿٣٩﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿٤٠﴾</span> يُعْرَفُ الْمُجْرِمُونَ بِسِيمَاهُمْ فَيُؤْخَذُ بِالنَّوَاصِي وَالْأَقْدَامِ <span class="ayah-num">﴿٤١﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿٤٢﴾</span> هَٰذِهِ جَهَنَّمُ الَّتِي يُكَذِّبُ بِهَا الْمُجْرِمُونَ <span class="ayah-num">﴿٤٣﴾</span> يَطُوفُونَ بَيْنَهَا وَبَيْنَ حَمِيمٍ آنٍ <span class="ayah-num">﴿٤٤﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿٤٥﴾</span> وَلِمَنْ خَافَ مَقَامَ رَبِّهِ جَنَّتَانِ <span class="ayah-num">﴿٤٦﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿٤٧﴾</span> ذَوَاتَا أَفْنَانٍ <span class="ayah-num">﴿٤٨﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿٤٩﴾</span> فِيهِمَا عَيْنَانِ تَجْرِيَانِ <span class="ayah-num">﴿٥٠﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿٥١﴾</span> فِيهِمَا مِنْ كُلِّ فَاكِهَةٍ زَوْجَانِ <span class="ayah-num">﴿٥٢﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿٥٣﴾</span> مُتَّكِئِينَ عَلَىٰ فُرُشٍ بَطَائِنُهَا مِنْ إِسْتَبْرَقٍ ۚ وَجَنَى الْجَنَّتَيْنِ دَانٍ <span class="ayah-num">﴿٥٤﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿٥٥﴾</span> فِيهِنَّ قَاصِرَاتُ الطَّرْفِ لَمْ يَطْمِثْهُنَّ إِنْسٌ قَبْلَهُمْ وَلَا جَانٌّ <span class="ayah-num">﴿٥٦﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿٥٧﴾</span> كَأَنَّهُنَّ الْيَاقُوتُ وَالْمَرْجَانُ <span class="ayah-num">﴿٥٨﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿٥٩﴾</span> هَلْ جَزَاءُ الْإِحْسَانِ إِلَّا الْإِحْسَانُ <span class="ayah-num">﴿٦٠﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿٦١﴾</span> وَمِنْ دُونِهِمَا جَنَّتَانِ <span class="ayah-num">﴿٦٢﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿٦٣﴾</span> مُدْهَامَّتَانِ <span class="ayah-num">﴿٦٤﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿٦٥﴾</span> فِيهِمَا عَيْنَانِ نَضَّاخَتَانِ <span class="ayah-num">﴿٦٦﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿٦٧﴾</span> فِيهِمَا فَاكِهَةٌ وَنَخْلٌ وَرُمَّانٌ <span class="ayah-num">﴿٦٨﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿٦٩﴾</span> فِيهِنَّ خَيْرَاتٌ حِسَانٌ <span class="ayah-num">﴿٧٠﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿٧١﴾</span> حُورٌ مَقْصُورَاتٌ فِي الْخِيَامِ <span class="ayah-num">﴿٧٢﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿٧٣﴾</span> لَمْ يَطْمِثْهُنَّ إِنْسٌ قَبْلَهُمْ وَلَا جَانٌّ <span class="ayah-num">﴿٧٤﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿٧٥﴾</span> مُتَّكِئِينَ عَلَىٰ رَفْرَفٍ خُضْرٍ وَعَبْقَرِيٍّ حِسَانٍ <span class="ayah-num">﴿٧٦﴾</span> فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-num">﴿٧٧﴾</span> تَبَارَكَ اسْمُ رَبِّكَ ذِي الْجَلَالِ وَالْإِكْرَامِ <span class="ayah-num">﴿٧٨﴾</span></p>
+            </details>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -528,6 +680,10 @@ html.js .rv.in{opacity:1;transform:none}
         <button class="dtab" role="tab" aria-selected="true" data-key="subhan" data-dhikr="سُبْحَانَ اللهِ">سبحان الله</button>
         <button class="dtab" role="tab" aria-selected="false" data-key="hamd" data-dhikr="الْحَمْدُ لِلَّهِ">الحمد لله</button>
         <button class="dtab" role="tab" aria-selected="false" data-key="akbar" data-dhikr="اللهُ أَكْبَرُ">الله أكبر</button>
+        <button class="dtab" role="tab" aria-selected="false" data-key="tawhid" data-dhikr="لَا إِلَهَ إِلَّا اللهُ">لا إله إلا الله</button>
+        <button class="dtab" role="tab" aria-selected="false" data-key="istighfar" data-dhikr="أَسْتَغْفِرُ اللهَ">أستغفر الله</button>
+        <button class="dtab" role="tab" aria-selected="false" data-key="hawla" data-dhikr="لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ">لا حول ولا قوة إلا بالله</button>
+        <button class="dtab" role="tab" aria-selected="false" data-key="subhanhamd" data-dhikr="سُبْحَانَ اللهِ وَبِحَمْدِهِ">سبحان الله وبحمده</button>
       </div>
 
       <button class="tap" id="tap" type="button" aria-label="اضغط للتسبيح">
@@ -573,7 +729,7 @@ html.js .rv.in{opacity:1;transform:none}
       </p>
       <p class="src">سورة الفاتحة</p>
 
-      <div class="player" data-src="fatiha.mp3">
+      <div class="player" data-src="audio/fatiha.mp3" data-alt="audio/v2_fatiha.mp3" data-sub0="مشاري العفاسي" data-sub1="عبد الباسط عبد الصمد">
         <button class="pbtn" type="button" aria-label="تشغيل سورة الفاتحة">
           <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
           <svg class="i-pause" viewBox="0 0 24 24" style="display:none"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
@@ -597,7 +753,7 @@ html.js .rv.in{opacity:1;transform:none}
   <section class="rv">
     <div class="photo-band">
       <div class="photo-frame">
-        <img src="khaled-2.jpg" alt="صورة أخرى لخالد عبد العظيم زيدان" width="900" height="900">
+        <img src="img/khaled-2.jpg" alt="صورة أخرى لخالد عبد العظيم زيدان" width="900" height="900">
       </div>
       <p class="photo-cap">من صوره</p>
     </div>
@@ -646,14 +802,19 @@ html.js .rv.in{opacity:1;transform:none}
     revealAll();
   }
 
-  /* ---------- audio players (one at a time) ---------- */
+  /* ---------- audio players (one at a time, two reciters) ---------- */
   var current = null, currentUi = null;
+  var players = [];
   document.querySelectorAll('.player').forEach(function(ui){
     var btn = ui.querySelector('.pbtn');
     var bar = ui.querySelector('.pbar i');
     var playIcon = ui.querySelector('.i-play');
     var pauseIcon = ui.querySelector('.i-pause');
-    var audio = new Audio(ui.dataset.src);
+    var sub = ui.querySelector('.psub');
+    var srcs = [ui.dataset.src, ui.dataset.alt || ui.dataset.src];
+    var subs = [ui.dataset.sub0 || '', ui.dataset.sub1 || ''];
+    var voice = 0;
+    var audio = new Audio(srcs[0]);
     audio.preload = 'none';
 
     function setUI(playing){
@@ -661,34 +822,70 @@ html.js .rv.in{opacity:1;transform:none}
       pauseIcon.style.display = playing ? '' : 'none';
       btn.setAttribute('aria-label', playing ? 'إيقاف التلاوة' : 'تشغيل التلاوة');
     }
+    function bind(a){
+      a.addEventListener('timeupdate', function(){
+        if (a.duration) bar.style.width = (a.currentTime / a.duration * 100) + '%';
+      });
+      a.addEventListener('ended', function(){ bar.style.width = '0%'; setUI(false); });
+    }
+    bind(audio);
+
+    var api = {
+      reset: function(){ audio.pause(); bar.style.width = '0%'; setUI(false); },
+      setVoice: function(v){
+        if (v === voice) return;
+        voice = v;
+        var wasPlaying = !audio.paused;
+        audio.pause();
+        audio = new Audio(srcs[voice]);
+        audio.preload = 'none';
+        bind(audio);
+        bar.style.width = '0%';
+        setUI(false);
+        if (sub && subs[voice]) sub.textContent = subs[voice];
+        if (wasPlaying){
+          current = audio; currentUi = api;
+          audio.play().then(function(){ setUI(true); }).catch(function(){ setUI(false); });
+        }
+      }
+    };
+    players.push(api);
+
     btn.addEventListener('click', function(){
       if (current && current !== audio){ current.pause(); if (currentUi) currentUi.reset(); }
       if (audio.paused){
-        current = audio; currentUi = {reset: function(){ bar.style.width = '0%'; setUI(false); }};
+        current = audio; currentUi = api;
         audio.play().then(function(){ setUI(true); }).catch(function(){ setUI(false); });
       } else {
         audio.pause(); setUI(false);
       }
     });
-    audio.addEventListener('timeupdate', function(){
-      if (audio.duration) bar.style.width = (audio.currentTime / audio.duration * 100) + '%';
-    });
-    audio.addEventListener('ended', function(){ bar.style.width = '0%'; setUI(false); });
   });
+
+  var voiceBtns = Array.prototype.slice.call(document.querySelectorAll('.vp'));
+  function setVoice(v){
+    voiceBtns.forEach(function(b){ b.setAttribute('aria-pressed', +b.dataset.v === v ? 'true' : 'false'); });
+    players.forEach(function(p){ p.setVoice(v); });
+    try { localStorage.setItem(VOICE_KEY, String(v)); } catch(e){}
+  }
+  voiceBtns.forEach(function(b){
+    b.addEventListener('click', function(){ setVoice(+b.dataset.v); });
+  });
+  try { if (localStorage.getItem(VOICE_KEY) === '1') setVoice(1); } catch(e){}
 
   /* ---------- tasbih ---------- */
   function toAr(n){ return String(n); }
 
   var KEY = 'khaled-sadaqa-tasbih-v1';
+  var VOICE_KEY = 'khaled-sadaqa-tasbih-v1-voice';
   var TARGET = 33;
-  var state = {subhan:0, hamd:0, akbar:0, active:'subhan'};
+  var KEYS = ['subhan','hamd','akbar','tawhid','istighfar','hawla','subhanhamd'];
+  var state = {subhan:0, hamd:0, akbar:0, tawhid:0, istighfar:0, hawla:0, subhanhamd:0, active:'subhan'};
   try {
     var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (saved && typeof saved === 'object') {
-      state.subhan = +saved.subhan || 0;
-      state.hamd = +saved.hamd || 0;
-      state.akbar = +saved.akbar || 0;
-      if (['subhan','hamd','akbar'].indexOf(saved.active) > -1) state.active = saved.active;
+      KEYS.forEach(function(k){ state[k] = +saved[k] || 0; });
+      if (KEYS.indexOf(saved.active) > -1) state.active = saved.active;
     }
   } catch(e){}
 
@@ -707,7 +904,10 @@ html.js .rv.in{opacity:1;transform:none}
     ring.style.setProperty('--p', Math.min(100, (n % TARGET) / TARGET * 100));
     tabs.forEach(function(t){ t.setAttribute('aria-selected', t.dataset.key === state.active ? 'true' : 'false'); });
     var active = tabs.filter(function(t){ return t.dataset.key === state.active; })[0];
-    if (active) dhikrLine.textContent = active.dataset.dhikr;
+    if (active) {
+      dhikrLine.textContent = active.dataset.dhikr;
+      dhikrLine.classList.toggle('sm', active.dataset.dhikr.length > 16);
+    }
   }
 
   tap.addEventListener('click', function(){
