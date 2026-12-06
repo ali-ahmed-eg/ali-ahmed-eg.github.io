@@ -83,8 +83,8 @@
       h += '<a class="lr" href="#/s/' + sid + '/v/' + esc(v.id) + '">' +
         '<span class="th"><img src="https://i.ytimg.com/vi/' + esc(v.id) + '/mqdefault.jpg" alt="" loading="lazy" width="112" height="63"><span class="dur">' + esc(v.dur || '') + '</span></span>' +
         '<span class="lm"><span class="n">' + (i + 1) + '</span><span class="lt">' + esc(v.title || v.lesson) + '</span>' +
-        '<span class="lc">' + esc(v.lesson || '') + '</span>' +
-        (ex ? '<span class="lx' + (st && st.best != null ? ' ok' : '') + '">' + (st && st.best != null ? st.best + '/' + st.total : 'امتحان') + '</span>' : '') +
+        '<span class="lc">' + esc((v.lesson || '').split(':')[0]) + '</span>' +
+        (st && st.best != null ? '<span class="lx ok">' + st.best + '/' + st.total + '</span>' : '') +
         '</span></a>';
     });
     h += '</div></div>';
