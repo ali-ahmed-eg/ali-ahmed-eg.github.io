@@ -7,7 +7,7 @@ window.SUBJECTS = [
       { n: 1, name: 'النحو', exam: 1, parts: [
         { t: 'المحاضرة التأسيسية في النحو ٢٠٢٧', dur: '3:13:07', vid: '1l6-MzGJ5DA' }
       ] },
-      { n: 2, name: 'البلاغة', parts: [
+      { n: 2, name: 'البلاغة', exam: 2, parts: [
         { t: 'المحاضرة التأسيسية في البلاغة ٢٠٢٧', dur: '2:49:33', vid: 'xpndcdEmJVs' }
       ] },
       { n: 3, name: 'الأدب', teacher: 'عبدالله الشهاوي', year: '2026', parts: [
@@ -31,7 +31,7 @@ window.SUBJECTS = [
       { n: 1, name: 'الفصل الأول: الدعامة والحركة', exam: 2, parts: [
         { t: 'الفصل الأول كامل — الدعامة والحركة', dur: '3:25:17', vid: 'Nhf0ibXCOic' }
       ] },
-      { n: 2, name: 'الفصل الثاني: التنسيق الهرموني', parts: [
+      { n: 2, name: 'الفصل الثاني: التنسيق الهرموني', exam: 3, parts: [
         { t: 'مقدمة الهرمونات والهرمونات النباتية', dur: '1:49:24', vid: 'CXlwSKmNwic' },
         { t: 'الغدة الدرقية وجارات الدرقية والكظرية', dur: '1:52:07', vid: 'Vj2oxMwEoho' },
         { t: 'البنكرياس والمناسل وهرمونات القناة الهضمية', dur: '1:24:52', vid: 'HIx1nXsRldE' },
@@ -44,13 +44,13 @@ window.SUBJECTS = [
         { t: 'التلقيح والإخصاب', dur: '1:07:54', vid: '_5-pdHE6uBE' },
         { t: 'الجهاز التناسلي الذكري', vid: 'F42pOYGlXWo' }
       ] },
-      { n: 4, name: 'الفصل الرابع: المناعة', teacher: 'أ/ أمنية السعيد', year: '2026', parts: [
+      { n: 4, name: 'الفصل الرابع: المناعة', exam: 5, teacher: 'أ/ أمنية السعيد', year: '2026', parts: [
         { t: 'شرح المناعة في الإنسان', dur: '1:05:39', vid: 'TrDQUUl-MBI' }
       ] },
-      { n: 5, name: 'الفصل الخامس: الحمض النووي DNA', teacher: 'هشام غنيم', year: '2026', parts: [
+      { n: 5, name: 'الفصل الخامس: الحمض النووي DNA', exam: 6, teacher: 'هشام غنيم', year: '2026', parts: [
         { t: 'أقوى مراجعة DNA', dur: '2:22:01', vid: 'r2Qz9hKfjBg' }
       ] },
-      { n: 6, name: 'الفصل السادس: الأحماض النووية وتخليق البروتين', teacher: 'د. هشام عبد الحكيم', year: '2026', parts: [
+      { n: 6, name: 'الفصل السادس: الأحماض النووية وتخليق البروتين', exam: 7, teacher: 'د. هشام عبد الحكيم', year: '2026', parts: [
         { t: 'بداية فصل RNA وتخليق البروتين', dur: '0:52:45', vid: 'Wz8LVb940wU' }
       ] },
       { n: 7, name: 'الفصل السابع: الأحياء وعلوم الأرض', parts: [
@@ -65,7 +65,7 @@ window.SUBJECTS = [
     id: 'chemistry', code: 'CH', name: 'الكيمياء',
     teacher: 'د. عبدالله حبشي', channel: 'Abdullah Habashy', channelUrl: 'https://www.youtube.com/@Abdullah-Habashy',
     chapters: [
-      { n: 1, name: 'الفصل الأول: العناصر الانتقالية', parts: [
+      { n: 1, name: 'الفصل الأول: العناصر الانتقالية', exam: 1, parts: [
         { t: 'معسكر الباب الأول كامل', dur: '3:52:49', vid: 'k945xuEgHEA' },
         { t: 'تأسيس: بنية الذرة والنظائر', dur: '0:27:31', vid: '13gzRxNZWYA' }
       ] },
@@ -79,7 +79,7 @@ window.SUBJECTS = [
     id: 'physics', code: 'PH', name: 'الفيزياء',
     teacher: 'م/ علي مصطفى', channel: 'Eng Ali Mostafa', channelUrl: 'https://www.youtube.com/@Eng.Ali.Mostafa',
     chapters: [
-      { n: 1, name: 'الفصل الأول: التيار الكهربي وقانون أوم', parts: [
+      { n: 1, name: 'الفصل الأول: التيار الكهربي وقانون أوم', exam: 1, parts: [
         { t: 'شرح التيار الكهربي وقانون أوم — الجزء الأول', dur: '2:23:34', vid: 'QwHfIDfL8jI' }
       ] },
       { n: 2, name: 'الفصل الثاني: التأثير المغناطيسي للتيار الكهربي', parts: [] },
@@ -92,7 +92,7 @@ window.SUBJECTS = [
     id: 'english', code: 'EN', name: 'English',
     teacher: 'مستر عمرو رجب', channel: 'amroragab', channelUrl: 'https://www.youtube.com/@amroragab',
     chapters: [
-      { n: 1, name: 'Unit 1', parts: [
+      { n: 1, name: 'Unit 1', exam: 1, parts: [
         { t: 'Complete Unit 1 Grammar', dur: '1:03:59', vid: '8XcEmn5iG44' },
         { t: 'Unit 1 Review', vid: 'cXt3FKRrKs' }
       ] },

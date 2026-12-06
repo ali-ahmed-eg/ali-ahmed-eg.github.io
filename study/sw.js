@@ -1,12 +1,13 @@
 /* منصة علوه — شبكة الأول: البيلد الجديد مايتخباش ورا كاش قديم */
-var CACHE = 'alowa-v10';
+var CACHE = 'alowa-v12';
 var SHELL = [
   'index.html',
-  'app.css?v=10',
-  'app.js?v=10',
+  'app.css?v=12',
+  'app.js?v=12',
   'data/subjects.js',
   'data/content-ar.js',
   'data/content-bio.js',
+  'data/content-exams.js',
   'assets/fonts/cairo-arabic.woff2',
   'assets/fonts/cairo-latin.woff2'
 ];
