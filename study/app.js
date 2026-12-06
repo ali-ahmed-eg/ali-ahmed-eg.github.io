@@ -66,7 +66,7 @@
       '<div class="home-hd"><h1>علوه</h1><p>تالتة ثانوي</p></div>' +
       '<nav class="list">';
     (window.SUBJECTS || []).forEach(function (s) {
-      h += '<a class="row" href="#/s/' + s.id + '"><span class="t">' + esc(s.name) + '</span><span class="ar">›</span></a>';
+      h += '<a class="row" href="#/s/' + s.id + '"><span class="main"><span class="t">' + esc(s.name) + '</span></span><span class="ar">›</span></a>';
     });
     h += '</nav></div>';
     app.innerHTML = h;
@@ -84,9 +84,9 @@
       var rd = (window.PROGRAM && window.PROGRAM.rounds || []).filter(function (r) { return r.id === p.round; })[0];
       var sub = (rd ? rd.friday + ' · ' : '') + (p.covers || '');
       if (!ready) {
-        h += '<div class="row off"><span class="t">' + esc(p.label) + '</span><span class="s">' + esc(sub) + '</span><span class="st">لسه</span></div>';
+        h += '<div class="row off"><span class="main"><span class="t">' + esc(p.label) + '</span><span class="s">' + esc(sub) + '</span></span><span class="st">لسه</span></div>';
       } else {
-        h += '<a class="row" href="#/s/' + sid + '/p/' + p.n + '/review"><span class="t">' + esc(p.label) + '</span><span class="s">' + esc(sub) + '</span><span class="st' + (done ? ' ok' : '') + '">' + (done ? 'خلصت' : 'ابدأ') + '</span></a>';
+        h += '<a class="row" href="#/s/' + sid + '/p/' + p.n + '/review"><span class="main"><span class="t">' + esc(p.label) + '</span><span class="s">' + esc(sub) + '</span></span><span class="st' + (done ? ' ok' : '') + '">' + (done ? 'خلصت' : 'ابدأ') + '</span></a>';
       }
     });
     h += '</div>';

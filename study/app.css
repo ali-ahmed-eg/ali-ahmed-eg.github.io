@@ -35,8 +35,9 @@ button{font-family:inherit;font-size:inherit;color:inherit;background:none;borde
 .list{display:block}
 .row{display:flex;align-items:center;gap:14px;padding:22px 0;border-bottom:1px solid var(--line);width:100%;text-align:right}
 .row:first-child{border-top:1px solid var(--line)}
-.row .t{font-size:19px;font-weight:700;flex:1;min-width:0}
-.row .s{display:block;font-size:14px;color:var(--ink2);font-weight:400;margin-top:3px}
+.row .main{flex:1;min-width:0}
+.row .t{display:block;font-size:19px;font-weight:700;line-height:1.55}
+.row .s{display:block;font-size:14.5px;color:var(--ink2);font-weight:400;margin-top:4px;line-height:1.65}
 .row .ar{color:var(--accent);font-size:22px;line-height:1}
 .row .st{font-size:13.5px;color:var(--ink2);white-space:nowrap}
 .row .st.ok{color:var(--accent)}
