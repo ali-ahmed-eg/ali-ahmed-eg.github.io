@@ -37,6 +37,7 @@
   }
   var WA = 'https://wa.me/201226585929';
 
+  document.documentElement.setAttribute('data-build','v11');
   var app = document.getElementById('app');
   var examTimer = null;
   function go(h) { location.hash = h; }
