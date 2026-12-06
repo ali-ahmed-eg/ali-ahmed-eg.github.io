@@ -133,10 +133,10 @@ textarea{width:100%;min-height:120px;background:var(--surface);border:1px solid 
 .lr .dur { position: absolute; inset-inline-end: 4px; bottom: 4px; background: rgba(0,0,0,.82); color: #fff; font-size: 11px; padding: 1px 5px; border-radius: 4px; font-variant-numeric: tabular-nums; }
 .lr .dur:empty { display: none; }
 .lr .lm { flex: 1; min-width: 0; }
-.lr .n { display: inline-block; font-size: 13px; color: var(--dim); margin-inline-end: 6px; font-variant-numeric: tabular-nums; }
+.lr .n { display: inline-block; font-size: 13px; color: var(--ink2); margin-inline-end: 6px; font-variant-numeric: tabular-nums; }
 .lr .lt { font-size: 17px; font-weight: 700; line-height: 1.45; }
-.lr .lc { display: block; font-size: 14px; color: var(--dim); margin-top: 3px; line-height: 1.5; }
-.lr .lx { display: inline-block; margin-top: 6px; font-size: 13px; color: var(--acc); }
+.lr .lc { display: block; font-size: 14px; color: var(--ink2); margin-top: 3px; line-height: 1.5; }
+.lr .lx { display: inline-block; margin-top: 6px; font-size: 13px; color: var(--accent); }
 .lr .lx.ok { color: var(--ok, #4ade80); }
 
 /* ---- محاضرة ---- */
@@ -144,8 +144,8 @@ textarea{width:100%;min-height:120px;background:var(--surface);border:1px solid 
 .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .vtitle { font-size: 17px; font-weight: 700; margin: 14px 0 4px; line-height: 1.5; }
 .examrow { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding: 18px 4px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; font-size: 18px; font-weight: 700; }
-.examrow.off { color: var(--dim); font-weight: 400; }
-.ex-meta { font-size: 14px; color: var(--dim); font-weight: 400; }
-.exbar { display: flex; justify-content: space-between; font-size: 14px; color: var(--dim); margin: 6px 0 10px; }
+.examrow.off { color: var(--ink2); font-weight: 400; }
+.ex-meta { font-size: 14px; color: var(--ink2); font-weight: 400; }
+.exbar { display: flex; justify-content: space-between; font-size: 14px; color: var(--ink2); margin: 6px 0 10px; }
 .codebox { margin-top: 18px; }
-.codebox button { margin-inline-start: 10px; background: none; border: 1px solid var(--line); color: var(--acc); border-radius: 8px; padding: 6px 12px; font: inherit; font-size: 14px; }
+.codebox button { margin-inline-start: 10px; background: none; border: 1px solid var(--line); color: var(--accent); border-radius: 8px; padding: 6px 12px; font: inherit; font-size: 14px; }
