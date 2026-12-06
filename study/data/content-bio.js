@@ -45,7 +45,7 @@ var FIG_SARCOMERE = '<svg viewBox="0 0 340 170" xmlns="http://www.w3.org/2000/sv
   '<text x="170" y="150" fill="#748aa6">القطعة العضلية: الأكتين بينزلق على الميوسين فيقصر الطول</text>' +
   '</g></svg>';
 
-window.CONTENT.bio = {
+window.CONTENT.biology = window.CONTENT.bio = {
   /* ---------- الجزء الأول: تصحيح امتحان ١٠ ديسمبر ---------- */
   1: {
     review: {
