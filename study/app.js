@@ -170,6 +170,7 @@
         '<div class="lec-meta"><span class="badge">' + (c.parts.length > 1 ? c.parts.length + ' مقاطع' : 'فيديو واحد') + '</span>' +
           (st && st.best != null ? '<span class="clock ok">درجتك ' + st.best + '/' + st.total + '</span>' : '') +
           (c.unsure ? '<span class="clock">اسم الفصل محتاج تأكيد</span>' : '') +
+          (c.teacher ? '<span class="clock">' + esc(c.teacher) + (c.year ? ' · ' + esc(c.year) : '') + '</span>' : '') +
         '</div>' +
         '<div class="lec-th"><img src="https://i.ytimg.com/vi/' + esc(first.vid) + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">' +
           '<div class="lec-ov"><b>محتوى الفصل</b><ul>' + c.parts.slice(0, 3).map(function (p) { return '<li>' + esc(p.t) + '</li>'; }).join('') +
@@ -191,7 +192,7 @@
     var st = c.exam != null ? P(sid, c.exam).exam : null;
     var total = c.parts.length;
     var h = '<div class="light">' + crumbs(s.name) +
-      '<div class="lhead"><b>' + esc(c.name) + '</b><span>' + esc(s.teacher) + ' · ' + total + ' فيديو</span></div>' +
+      '<div class="lhead"><b>' + esc(c.name) + '</b><span>' + esc(c.teacher || s.teacher) + (c.year ? ' · ' + esc(c.year) : '') + ' · ' + total + ' فيديو</span></div>' +
       '<h2 class="sec-t">الفيديوهات (' + total + ')</h2>';
     if (!total) {
       h += '<div class="vpart"><span class="vmeta">لا يوجد فيديو لهذا الفصل بعد</span><span class="chip grey">مقفل</span></div>';
