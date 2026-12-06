@@ -83,7 +83,7 @@ body.theme-light{background:#f2f5f9}
 .clock.ok{color:var(--green);font-weight:700}
 .lec-th{position:relative;margin-top:10px;border-radius:10px;overflow:hidden;background:#e8eef6}
 .lec-th img{width:100%;height:auto;display:block}
-.lec-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,22,38,.35) 0%,rgba(8,22,38,.88) 100%);color:#fff;padding:12px}
+.lec-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,22,38,.82) 0%,rgba(8,22,38,.45) 38%,rgba(8,22,38,0) 68%);color:#fff;padding:10px 12px}
 .lec-ov b{font-size:11.5px;font-weight:700;color:#ffd23f}
 .lec-ov ul{margin:4px 0 0;padding-inline-start:15px}
 .lec-ov li{font-size:11px;line-height:1.6;opacity:.95}

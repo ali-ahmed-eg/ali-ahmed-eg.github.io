@@ -67,7 +67,7 @@
     document.body.className = 'theme-landing';
     app.innerHTML =
       '<div class="land">' +
-        '<button class="burger" aria-label="القائمة">☰</button>' +
+        '<a class="burger" href="#/login" aria-label="القائمة">☰</a>' +
         '<div class="land-in">' +
           '<h1>مرحباً بك في منصة <span>علوه</span></h1>' +
           '<p class="land-sub">منصة تالتة ثانوي: شرح، امتحان بعد كل محاضرة، ودرجتك على طول.</p>' +
