@@ -166,7 +166,7 @@
       }
       h += '<a class="lec" href="#/s/' + sid + '/c/' + c.n + '">' +
         '<div class="lec-hd"><span class="lec-n">' + c.n + '</span><span class="lec-t">' + esc(c.name) + '</span></div>' +
-        '<div class="lec-meta"><span class="badge">' + (c.parts.length > 1 ? c.parts.length + ' فيديو' : 'فيديو') + '</span>' +
+        '<div class="lec-meta"><span class="badge">' + (c.parts.length > 1 ? c.parts.length + ' مقاطع' : 'فيديو واحد') + '</span>' +
           (st && st.best != null ? '<span class="clock ok">درجتك ' + st.best + '/' + st.total + '</span>' : '') +
           (c.unsure ? '<span class="clock">اسم الفصل محتاج تأكيد</span>' : '') +
         '</div>' +
@@ -227,7 +227,8 @@
     if (!s || !c) return renderChapters(sid);
     document.body.className = 'theme-light';
     var ex = c.exam || {}, qs = ex.questions || [];
-    var h = '<div class="light">' + crumbs(s.name) + '<div class="lhead"><b>' + esc(p ? p.label : 'امتحان') + '</b><span>' + qs.length + ' سؤال · ' + (ex.minutes || 15) + ' دقيقة</span></div>';
+    var ch = null; (s.chapters || []).forEach(function (x) { if (x.exam === n) ch = x; });
+    var h = '<div class="light">' + crumbs(s.name) + '<div class="lhead"><b>' + esc(ch ? ch.name : 'امتحان') + '</b><span>' + qs.length + ' سؤال · ' + (ex.minutes || 15) + ' دقيقة</span></div>';
     if (!qs.length) { app.innerHTML = h + '<div class="soon"><span>قريب</span></div></div>'; return; }
     var st = P(sid, n).exam;
     h += (st && st.best != null ? '<div class="exbar"><span>أحسن نتيجة</span><b>' + st.best + '/' + st.total + '</b></div>' : '') + '<div id="body"></div></div>';
