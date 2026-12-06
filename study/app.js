@@ -1,7 +1,7 @@
-/* منصة علوه — شاشات: ترحيب ← لوحة ← دروس ← محاضرة ← امتحان */
+/* منصة علوه — ترحيب ← لوحة ← فصول ← فصل ← امتحان */
 (function () {
   'use strict';
-  var KEY = 'alowa.study.v5', AKEY = 'alowa.auth';
+  var KEY = 'alowa.study.v6', AKEY = 'alowa.auth';
   var DB = {};
   try { DB = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { DB = {}; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) {} }
@@ -13,8 +13,7 @@
   function subj(id) { return (window.SUBJECTS || []).filter(function (s) { return s.id === id; })[0]; }
   function content(sid, n) { return (window.CONTENT && window.CONTENT[sid] && window.CONTENT[sid][n]) || null; }
   function part(sid, n) { var s = subj(sid); if (!s) return null; return (s.parts || []).filter(function (p) { return p.n === n; })[0]; }
-  function track(s) { return (s.tracks || [])[0] || null; }
-  function video(sid, vid) { var t = track(subj(sid) || {}); if (!t) return null; return (t.videos || []).filter(function (v) { return v.id === vid; })[0] || null; }
+  function chap(sid, n) { var s = subj(sid); if (!s) return null; return (s.chapters || []).filter(function (c) { return c.n === n; })[0]; }
   function points() {
     var n = 0;
     Object.keys(DB).forEach(function (sid) { Object.keys(DB[sid]).forEach(function (k) { var p = DB[sid][k]; if (p.exam && p.exam.best != null) n += p.exam.best * 10; }); });
@@ -50,14 +49,14 @@
     var seg = (location.hash || '#/').replace(/^#/, '').split('/').filter(Boolean);
     if (!seg.length) { if (authed()) { go('#/home'); return; } return renderLanding(); }
     if (seg[0] === 'login') return renderLogin();
-    if (!authed() && seg[0] !== 's') { go('#/'); return; }
+    if (!authed()) { go('#/'); return; }
     if (seg[0] === 'home') return renderDash();
     if (seg[0] === 'subjects') return renderSubjects();
     if (seg[0] === 'soon') return renderSoon(seg[1] || '');
     if (seg[0] === 's' && seg[1]) {
-      if (seg[2] === 'v' && seg[3]) return renderLecture(seg[1], seg[3]);
+      if (seg[2] === 'c' && seg[3]) return renderChapter(seg[1], parseInt(seg[3], 10));
       if (seg[2] === 'p' && seg[3] && seg[4] === 'exam') return renderExam(seg[1], parseInt(seg[3], 10));
-      return renderLectures(seg[1]);
+      return renderChapters(seg[1]);
     }
     renderLanding();
   }
@@ -70,10 +69,10 @@
         '<a class="burger" href="#/login" aria-label="القائمة">☰</a>' +
         '<div class="land-in">' +
           '<h1>مرحباً بك في منصة <span>علوه</span></h1>' +
-          '<p class="land-sub">منصة تالتة ثانوي: شرح، امتحان بعد كل محاضرة، ودرجتك على طول.</p>' +
+          '<p class="land-sub">منصة تالتة ثانوي: شرح كل فصل، امتحان بعد كل فصل، ودرجتك على طول.</p>' +
           '<div class="feat">' +
-            '<div class="fc"><b>شرح مبسط</b><span>كل محاضرة فيديو</span></div>' +
-            '<div class="fc"><b>متابعة مستمرة</b><span>امتحان بعد كل محاضرة</span></div>' +
+            '<div class="fc"><b>شرح مبسط</b><span>فصل واحد فيديو</span></div>' +
+            '<div class="fc"><b>متابعة مستمرة</b><span>امتحان بعد كل فصل</span></div>' +
             '<div class="fc"><b>نتائج مميزة</b><span>درجة وكود تسليم</span></div>' +
           '</div>' +
           '<a class="btn-yellow" href="#/login">سجل دخولك</a>' +
@@ -106,7 +105,7 @@
   /* ---------- ٢ لوحة الطالب ---------- */
   function renderDash() {
     document.body.className = 'theme-dash';
-    var h = '<div class="dash">' +
+    app.innerHTML = '<div class="dash">' +
       '<div class="strip"><span class="strip-brand">علوه</span><button class="ic" id="out" aria-label="خروج">⎋</button></div>' +
       '<h1 class="dash-h">مرحباً بك من جديد<br><span class="cy">علوه</span></h1>' +
       '<a class="pill-grey" href="#/subjects">الدخول للمحاضرات الآن</a>' +
@@ -121,7 +120,6 @@
       '</nav>' +
       '<button class="btn-red" id="out2">تسجيل خروج</button>' +
     '</div>';
-    app.innerHTML = h;
     var out = function () { setAuth(false); go('#/'); };
     document.getElementById('out').addEventListener('click', out);
     document.getElementById('out2').addEventListener('click', out);
@@ -143,33 +141,38 @@
 
   function renderSubjects() {
     document.body.className = 'theme-light';
-    var h = '<div class="light">' + crumbs('');
-    h += '<div class="cards">';
+    var h = '<div class="light">' + crumbs('') + '<div class="cards">';
     (window.SUBJECTS || []).forEach(function (s) {
-      var t = track(s);
-      h += '<a class="subj" href="#/s/' + s.id + '"><b>' + esc(s.name) + '</b><span>' + esc(t ? t.teacher : '') + '</span><i>‹</i></a>';
+      var vids = 0; (s.chapters || []).forEach(function (c) { vids += (c.parts || []).length; });
+      h += '<a class="subj" href="#/s/' + s.id + '"><b>' + esc(s.name) + '</b><span>' + esc(s.teacher) + ' · ' + vids + ' فيديو</span><i>‹</i></a>';
     });
     h += '</div></div>';
     app.innerHTML = h;
     window.scrollTo(0, 0);
   }
 
-  /* ---------- ٤ قايمة المحاضرات ---------- */
-  function renderLectures(sid) {
+  /* ---------- ٤ قايمة الفصول ---------- */
+  function renderChapters(sid) {
     var s = subj(sid); if (!s) return renderSubjects();
     document.body.className = 'theme-light';
-    var t = track(s);
     var h = '<div class="light">' + crumbs(s.name) + '<div class="cards">';
-    (t ? t.videos : []).forEach(function (v, i) {
-      var st = v.exam != null ? P(sid, v.exam).exam : null;
-      h += '<a class="lec" href="#/s/' + sid + '/v/' + esc(v.id) + '">' +
-        '<div class="lec-hd"><span class="lec-n">' + (i + 1) + '</span><span class="lec-t">' + esc(v.title || v.lesson) + '</span></div>' +
-        '<div class="lec-meta"><span class="badge">المحاضرة</span>' +
-          (v.dur ? '<span class="clock">⏱ ' + esc(v.dur) + '</span>' : '') +
+    (s.chapters || []).forEach(function (c) {
+      var first = (c.parts || [])[0];
+      var st = c.exam != null ? P(sid, c.exam).exam : null;
+      if (!first) {
+        h += '<div class="lec empty-ch"><div class="lec-hd"><span class="lec-n">' + c.n + '</span><span class="lec-t">' + esc(c.name) + '</span></div>' +
+          '<div class="lec-meta"><span class="badge grey">لا يوجد فيديو بعد</span>' + (c.unsure ? '<span class="clock">اسم الفصل محتاج تأكيد</span>' : '') + '</div></div>';
+        return;
+      }
+      h += '<a class="lec" href="#/s/' + sid + '/c/' + c.n + '">' +
+        '<div class="lec-hd"><span class="lec-n">' + c.n + '</span><span class="lec-t">' + esc(c.name) + '</span></div>' +
+        '<div class="lec-meta"><span class="badge">' + (c.parts.length > 1 ? c.parts.length + ' فيديو' : 'فيديو') + '</span>' +
           (st && st.best != null ? '<span class="clock ok">درجتك ' + st.best + '/' + st.total + '</span>' : '') +
+          (c.unsure ? '<span class="clock">اسم الفصل محتاج تأكيد</span>' : '') +
         '</div>' +
-        '<div class="lec-th"><img src="https://i.ytimg.com/vi/' + esc(v.id) + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">' +
-          '<div class="lec-ov"><b>محتوى المحاضرة</b><ul><li>' + esc((v.lesson || '').split(':')[0]) + '</li></ul></div>' +
+        '<div class="lec-th"><img src="https://i.ytimg.com/vi/' + esc(first.vid) + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">' +
+          '<div class="lec-ov"><b>محتوى الفصل</b><ul>' + c.parts.slice(0, 3).map(function (p) { return '<li>' + esc(p.t) + '</li>'; }).join('') +
+          (c.parts.length > 3 ? '<li>و' + (c.parts.length - 3) + ' كمان</li>' : '') + '</ul></div>' +
         '</div></a>';
     });
     h += '</div></div>';
@@ -177,33 +180,43 @@
     window.scrollTo(0, 0);
   }
 
-  /* ---------- ٥ المحاضرة ---------- */
-  function renderLecture(sid, vid) {
-    var s = subj(sid), v = video(sid, vid);
-    if (!s || !v) return renderLectures(sid);
+  /* ---------- ٥ الفصل ---------- */
+  function renderChapter(sid, n) {
+    var s = subj(sid), c = chap(sid, n);
+    if (!s || !c) return renderChapters(sid);
     document.body.className = 'theme-light';
-    var t = track(s);
-    var ex = v.exam != null ? content(sid, v.exam) : null;
+    var ex = c.exam != null ? content(sid, c.exam) : null;
     var exMeta = ex ? ((ex.exam || {}).questions || []).length : 0;
-    var st = v.exam != null ? P(sid, v.exam).exam : null;
+    var st = c.exam != null ? P(sid, c.exam).exam : null;
+    var total = c.parts.length;
     var h = '<div class="light">' + crumbs(s.name) +
-      '<div class="lhead"><b>' + esc(v.title || v.lesson) + '</b><span>' + (v.dur ? '⏱ ' + esc(v.dur) : esc(t ? t.teacher : '')) + '</span></div>' +
-      '<h2 class="sec-t">الفيديوهات' + (v.dur ? ' (' + esc(v.dur) + ')' : '') + '</h2>' +
-      '<div class="vpart" id="vpart"><span class="play">▶</span><span class="vmeta">' + (v.dur ? '⏱ ' + esc(v.dur) : '') + '</span><span class="open">مفتوح</span>' +
-      '<button class="btn-blue" id="watch">مشاهدة</button></div>' +
-      '<div id="vwrap"></div>' +
-      '<h2 class="sec-t">المهام المطلوبة</h2>' +
+      '<div class="lhead"><b>' + esc(c.name) + '</b><span>' + esc(s.teacher) + ' · ' + total + ' فيديو</span></div>' +
+      '<h2 class="sec-t">الفيديوهات (' + total + ')</h2>';
+    if (!total) {
+      h += '<div class="vpart"><span class="vmeta">لا يوجد فيديو لهذا الفصل بعد</span><span class="chip grey">مقفل</span></div>';
+    } else {
+      c.parts.forEach(function (p, i) {
+        h += '<div class="vpart"><span class="play">▶</span><span class="vname">' + esc(p.t) + '</span>' +
+          (p.dur ? '<span class="vmeta">⏱ ' + esc(p.dur) + '</span>' : '') +
+          '<span class="open">مفتوح</span>' +
+          '<button class="btn-blue" data-vid="' + esc(p.vid) + '">مشاهدة</button></div>';
+      });
+      h += '<div id="vwrap"></div>';
+    }
+    h += '<h2 class="sec-t">المهام المطلوبة</h2>' +
       (ex ? '<div class="task"><span class="tname">الامتحان · ' + exMeta + ' سؤال</span>' +
               (st && st.best != null ? '<span class="chip done">خلصت ' + st.best + '/' + st.total + '</span>' : '<span class="chip ready">جاهز للبدء</span>') +
-              '<a class="btn-green" href="#/s/' + sid + '/p/' + v.exam + '/exam">' + (st && st.best != null ? 'تاني' : 'ابدأ') + '</a></div>'
+              '<a class="btn-green" href="#/s/' + sid + '/p/' + c.exam + '/exam">' + (st && st.best != null ? 'تاني' : 'ابدأ') + '</a></div>'
            : '<div class="task"><span class="tname">لا يوجد الآن</span><span class="chip grey">مقفل</span></div>') +
       '<a class="feedback" href="#/soon/feedback">شاركنا رأيك في هذا الدرس</a>' +
       '</div>';
     app.innerHTML = h;
-    document.getElementById('watch').addEventListener('click', function () {
-      var w = document.getElementById('vwrap');
-      w.innerHTML = '<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?rel=0&modestbranding=1&playsinline=1&autoplay=1" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
-      w.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    Array.prototype.forEach.call(document.querySelectorAll('.btn-blue'), function (b) {
+      b.addEventListener('click', function () {
+        var vid = b.getAttribute('data-vid'), w = document.getElementById('vwrap');
+        w.innerHTML = '<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?rel=0&modestbranding=1&playsinline=1&autoplay=1" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
+        w.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
     });
     window.scrollTo(0, 0);
   }
@@ -211,7 +224,7 @@
   /* ---------- امتحان ---------- */
   function renderExam(sid, n) {
     var s = subj(sid), c = content(sid, n), p = part(sid, n);
-    if (!s || !c) return renderLectures(sid);
+    if (!s || !c) return renderChapters(sid);
     document.body.className = 'theme-light';
     var ex = c.exam || {}, qs = ex.questions || [];
     var h = '<div class="light">' + crumbs(s.name) + '<div class="lhead"><b>' + esc(p ? p.label : 'امتحان') + '</b><span>' + qs.length + ' سؤال · ' + (ex.minutes || 15) + ' دقيقة</span></div>';

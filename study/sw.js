@@ -1,5 +1,5 @@
 /* منصة علوه — كاش خفيف عشان تشتغل والباقة ضعيفة */
-var CACHE = 'alowa-v7';
+var CACHE = 'alowa-v8';
 var FILES = [
   './',
   'index.html',

@@ -1,178 +1,92 @@
-/* بيانات المنصة — مبنيّة على ملف برنامج ٤-١ (program-41-all-subjects.json) */
-window.PROGRAM = {
-  name: 'برنامج ٤-١ على كل المواد',
-  source: 'https://www.youtube.com/watch?v=Fusb6Nz-n6M',
-  sourceName: 'تفاصيل المراجعة الشهرية — أ. محمد صلاح / بسطتهالك',
-  rounds: [
-    { id: 'r1', short: '١', label: 'الجولة الأولى', friday: 'الجمعة ١١ ديسمبر', window: 'من فجر الجمعة ١١ لحد الخميس ١٧ ديسمبر', state: 'البداية' },
-    { id: 'r2', short: '٢', label: 'الجولة التانية', friday: 'الجمعة ١٨ ديسمبر', window: 'من فجر الجمعة ١٨ لحد الخميس ٢٤ ديسمبر', state: 'بعده' },
-    { id: 'r3', short: '٣', label: 'الجولة التالتة', friday: 'الجمعة ٢٥ ديسمبر', window: 'من فجر الجمعة ٢٥ لحد الخميس ٣١ ديسمبر', state: 'بعده' }
-  ],
-  weekly: [
-    { day: 'الجمعة', blocks: ['نزول جولة العربي', 'مراجعة العربي ساعتين', 'اختبار قصير'], note: 'اليوم فاضي' },
-    { day: 'السبت', blocks: ['واجب محاضرة العربي', 'اختبارات قصيرة', '١٠م: بلوك المادة اللي عليها الدور'], note: 'فيزياء ١٢م بني سويف' },
-    { day: 'الأحد', blocks: ['كيمياء ١١:٣٠ هناسيا', '١٠م: مذاكرة'], note: '' },
-    { day: 'الاثنين', blocks: ['أحياء ١٢م بني سويف', 'عربي ٦م', '١٠م: مذاكرة'], note: '' },
-    { day: 'الثلاثاء', blocks: ['فيزياء ١٢م بني سويف', 'محاضرة عربي جديدة', '١٠م: مذاكرة'], note: '' },
-    { day: 'الأربع', blocks: ['كيمياء ١١:٣٠ هناسيا', '١٠م: مذاكرة'], note: '' },
-    { day: 'الخميس', blocks: ['أحياء ١٢م بني سويف', 'عربي ٦م', '١٠م: قفل الجولة وتسليم الاختبارات'], note: '' }
-  ],
-  rules: [
-    'مفيش مذاكرة بعد نص الليل في يوم فيه درس تاني يوم',
-    'الإنجليزي ملغي بصفة دائمة — مذاكرة ذاتية بس',
-    'اختبار كل مادة لازم يتسلّم قبل الخميس بالليل، وإلا الجزء ما يعدّيش'
-  ]
-};
-
+/* المنهج على شكل فصول — كل فصل مدخل واحد، وجواه فيديو أو أكتر */
 window.SUBJECTS = [
   {
-    id: 'arabic', code: 'AR', name: 'اللغة العربية', icon: 'ع', color: '#2dd4bf',
-    tag: 'المدرس: أ. محمد صلاح',
-    intro: 'برنامج المدرس نفسه: نحو، بعدين بلاغة ونصوص، بعدين أدب وقراءة. الترتيب مش من عندي.',
-    parts: [
-      {
-        n: 1, id: 'ar-p1', label: 'الجزء الأول', round: 'r1',
-        covers: 'المحاضرات ١–٤ من الـ١٢ (٤٠٪ من المنهج)',
-        builtAs: 'المحتوى المبني هنا: النحو كامل (الوحدات ١–٤)',
-        verified: false,
-        assumption: 'الفيديو بيقول المنهج مقسوم ٣ أجزاء من غير ما يسمّي محتوى كل جزء. التقسيم هنا افتراض بترتيب المحاضرات ١–٤ / ٥–٨ / ٩–١٢، ومحتوى الجزء الأول مبني على النحو.',
-        exam: { q: 20, min: 20 }, ready: true
-      },
-      { n: 2, id: 'ar-p2', label: 'الجزء التاني', round: 'r2', covers: 'المحاضرات ٥–٨', verified: false, assumption: 'نفس افتراض الترتيب، ومعاها محاضرة ١٣ و١٤ اللي بتنزل نفس الأسبوع.', exam: { q: 20, min: 20 }, ready: false },
-      { n: 3, id: 'ar-p3', label: 'الجزء التالت', round: 'r3', covers: 'المحاضرات ٩–١٢ (بيقفل الـ١٢ محاضرة)', verified: false, assumption: 'نفس الافتراض، ومعاها محاضرة ١٥.', exam: { q: 20, min: 20 }, ready: false }
-    ],
-    later: ['التعبير والقصة: «الأيام» لطه حسين (١١ فصل)', 'كورسات الفروع المتفرقة بعد الأسبوع التالت'],
-    where: 'المحاضرات على منصة بسطتهالك (مجانية، محتاج حساب)، مش على يوتيوب.',
-    tracks: [
-      {
-        teacher: 'أ. محمد صلاح', channel: 'بسطتهالك', url: 'https://www.youtube.com/@mohamedsalah.basthalk',
-        note: 'المدرس اللي على بيتابعه — ده المتاح على يوتيوب من قناته لدفعة ٢٠٢٧.',
-        videos: [
-          { lesson: 'تأسيس النحو', id: '1l6-MzGJ5DA', exam: 1, title: 'المحاضرة التأسيسية في النحو ٢٠٢٧', dur: '3:13:07' },
-          { lesson: 'تأسيس البلاغة', id: 'xpndcdEmJVs', title: 'المحاضرة التأسيسية في البلاغة ٢٠٢٧', dur: '2:49:33' },
-          { lesson: 'شرح البرنامج نفسه', id: 'Fusb6Nz-n6M', title: 'تفاصيل المراجعة الشهرية — ثالثة ثانوي ٢٠٢٧', dur: '24:27' }
-        ]
-      }
+    id: 'arabic', code: 'AR', name: 'اللغة العربية',
+    teacher: 'أ. محمد صلاح', channel: 'بسطتهالك', channelUrl: 'https://www.youtube.com/@mohamedsalah.basthalk',
+    chapters: [
+      { n: 1, name: 'النحو', exam: 1, parts: [
+        { t: 'المحاضرة التأسيسية في النحو ٢٠٢٧', dur: '3:13:07', vid: '1l6-MzGJ5DA' }
+      ] },
+      { n: 2, name: 'البلاغة', parts: [
+        { t: 'المحاضرة التأسيسية في البلاغة ٢٠٢٧', dur: '2:49:33', vid: 'xpndcdEmJVs' }
+      ] },
+      { n: 3, name: 'الأدب', parts: [] },
+      { n: 4, name: 'النصوص', parts: [] },
+      { n: 5, name: 'القراءة', parts: [] },
+      { n: 6, name: 'القصة: الأيام لطه حسين', parts: [] }
     ]
   },
   {
-    id: 'biology', code: 'BIO', name: 'الأحياء', icon: 'أ', color: '#4ade80',
-    tag: 'المدرس: عبد الرحمن الباز',
-    intro: 'الجولة الأولى تصحيح امتحان ١٠ ديسمبر، وبعدها الباب الأول من أوله. الأبواب بترتيب الكتاب.',
-    parts: [
-      {
-        n: 1, id: 'bio-p1', label: 'الجزء الأول', round: 'r1',
-        covers: 'تصحيح امتحان ١٠ ديسمبر (امتحان رحلة إسكندرية) — الأبواب ١–٣',
-        verified: true,
-        note: 'الامتحان الخميس ١٠ ديسمبر شامل الأبواب ١–٣، فالجولة الأولى بعديه بيوم مكانها تصحيح مش منهج جديد.',
-        exam: { q: 10, min: 15 }, ready: true
-      },
-      { n: 2, id: 'bio-p2', label: 'الجزء التاني', round: 'r2', covers: 'الباب الأول: الدعامة والحركة من أوله', verified: true, exam: { q: 12, min: 15 }, ready: true },
-      { n: 3, id: 'bio-p3', label: 'الجزء التالت', round: 'r3', covers: 'الباب التاني (الهرمونات)', verified: false, assumption: 'اسم الباب التاني متسجل في المصدر كـ«الباب التاني» بس — الاسم هنا من فهرس الكتاب ومحتاج تأكيد منك.', exam: { q: 12, min: 15 }, ready: false }
-    ],
-    later: ['الباب ٣: التكاثر', 'الباب ٤: المناعة', 'الباب ٥: الحمض النووي DNA', 'الباب ٦: الأحماض النووية وتخليق البروتين', 'الباب ٧: الأحياء وعلوم الأرض (الجيولوجيا)'],
-    where: 'شرح المدرس على يوتيوب، والدروس بترتيب الكتاب.',
-    tracks: [
-      {
-        teacher: 'عبد الرحمن الباز', channel: 'Mr.Abdelrahman Elbaz', url: 'https://www.youtube.com/@mr.abdelrahmanelbaz',
-        note: 'سلسلة ٢٠٢٧ كاملة على يوتيوب، بترتيب الكتاب نفسه.',
-        videos: [
-          { lesson: 'الباب ١ · محاضرة ١: الدعامة في النبات', id: 'ewC7v2B0OVY', exam: 2, title: 'المحاضرة الاولى — الدعامة في النبات' },
-          { lesson: 'الباب ١ · محاضرة ٢: الدعامة في الإنسان — الجهاز الهيكلي', id: 'Im0LX_gRVbY', exam: 2, title: 'المحاضرة الثانية — الجهاز الهيكلي' },
-          { lesson: 'الباب ١ · محاضرة ٣: الهيكل الطرفي', id: 'YYMhV8A-VRM', exam: 2, title: 'المحاضرة الثالثة — الهيكل الطرفي' },
-          { lesson: 'الباب ١ · محاضرة ٤: المفاصل والغضاريف والأربطة والأوتار', id: 'ZwA_2dJ_1gQ', exam: 2, title: 'المحاضرة الرابعة — المفاصل والغضاريف' },
-          { lesson: 'الباب ١ · محاضرة ٥: الحركة في النبات', id: '5jPxw5frrCY', exam: 2, title: 'المحاضرة الخامسة — الحركة في النبات' },
-          { lesson: 'الباب ١ · الحركة في الإنسان (الجزء الأخير)', id: 'JoIE9huTDVk', exam: 2, title: 'الدرس الثاني — الحركة في الإنسان' },
-          { lesson: 'الباب ١ كامل في محاضرة واحدة (مراجعة)', id: 'Nhf0ibXCOic', exam: 2, title: 'الفصل الأول كامل — الدعامة والحركة' },
-          { lesson: 'الباب ٢ · مقدمة الهرمونات والهرمونات النباتية', id: 'CXlwSKmNwic', title: 'أول محاضرة هرمونات' },
-          { lesson: 'الباب ٢ · الغدة الدرقية وجارات الدرقية والكظرية', id: 'Vj2oxMwEoho', title: 'المحاضرة الثالثة في الهرمونات' },
-          { lesson: 'الباب ٢ · البنكرياس والمناسل وهرمونات القناة الهضمية', id: 'HIx1nXsRldE', title: 'المحاضرة الأخيرة في الهرمونات' },
-          { lesson: 'الباب ٢ · ورشة الهرمونات كاملة', id: 'G75W3goRc9k', title: 'ورشة الهرمونات — شرح وحل' },
-          { lesson: 'الباب ٣ · التكاثر اللاجنسي', id: 'FP-oobMaw88', title: 'المحاضرة الأولى في التكاثر' },
-          { lesson: 'الباب ٣ · الاقتران ودورة حياة البلازموديوم والسراخس', id: '5VvMroJH4JM', title: 'المحاضرة الثانية في التكاثر' },
-          { lesson: 'الباب ٣ · التكاثر في النباتات الزهرية', id: 'jKHpwuh14jw', title: 'التكاثر في النباتات الزهرية (ج١)' },
-          { lesson: 'الباب ٣ · التلقيح والإخصاب', id: '_5-pdHE6uBE', title: 'التلقيح والاخصاب في النباتات الزهرية' },
-          { lesson: 'الباب ٣ · الجهاز التناسلي الذكري', id: 'F42pOYGlXWo', title: 'الجهاز التناسلي الذكري' },
-          { lesson: 'الباب ٧ · جيولوجيا: مكونات كوكب الأرض', id: 'pUMKoYN-_Ow', title: 'المحاضرة الأولى في الجيولوجيا' },
-          { lesson: 'الباب ٧ · جيولوجيا: المعادن', id: 'HKG11iZf948', title: 'جيولوجيا المعادن' },
-          { lesson: 'الباب ٧ · جيولوجيا: الفوالق والفواصل', id: 'UMF5mxoHf2k', title: 'الفوالق والفواصل' },
-          { lesson: 'الباب ٧ · جيولوجيا: أسطح عدم التوافق', id: '4bt5n4YiyPo', title: 'أسطح عدم التوافق' }
-        ]
-      }
+    id: 'biology', code: 'BIO', name: 'الأحياء',
+    teacher: 'عبد الرحمن الباز', channel: 'Mr.Abdelrahman Elbaz', channelUrl: 'https://www.youtube.com/@mr.abdelrahmanelbaz',
+    chapters: [
+      { n: 1, name: 'الفصل الأول: الدعامة والحركة', exam: 2, parts: [
+        { t: 'الفصل الأول كامل — الدعامة والحركة', vid: 'Nhf0ibXCOic' }
+      ] },
+      { n: 2, name: 'الفصل الثاني: التنسيق الهرموني', parts: [
+        { t: 'مقدمة الهرمونات والهرمونات النباتية', vid: 'CXlwSKmNwic' },
+        { t: 'الغدة الدرقية وجارات الدرقية والكظرية', vid: 'Vj2oxMwEoho' },
+        { t: 'البنكرياس والمناسل وهرمونات القناة الهضمية', vid: 'HIx1nXsRldE' },
+        { t: 'ورشة الهرمونات كاملة — شرح وحل', vid: 'G75W3goRc9k' }
+      ] },
+      { n: 3, name: 'الفصل الثالث: التكاثر', parts: [
+        { t: 'التكاثر اللاجنسي', vid: 'FP-oobMaw88' },
+        { t: 'الاقتران ودورة حياة البلازموديوم والسراخس', vid: '5VvMroJH4JM' },
+        { t: 'التكاثر في النباتات الزهرية', vid: 'jKHpwuh14jw' },
+        { t: 'التلقيح والإخصاب', vid: '_5-pdHE6uBE' },
+        { t: 'الجهاز التناسلي الذكري', vid: 'F42pOYGlXWo' }
+      ] },
+      { n: 4, name: 'الفصل الرابع: المناعة', parts: [] },
+      { n: 5, name: 'الفصل الخامس: الحمض النووي DNA', parts: [] },
+      { n: 6, name: 'الفصل السادس: الأحماض النووية وتخليق البروتين', parts: [] },
+      { n: 7, name: 'الفصل السابع: الأحياء وعلوم الأرض', parts: [
+        { t: 'مكونات كوكب الأرض', vid: 'pUMKoYN-_Ow' },
+        { t: 'المعادن', vid: 'HKG11iZf948' },
+        { t: 'الفوالق والفواصل', vid: 'UMF5mxoHf2k' },
+        { t: 'أسطح عدم التوافق', vid: '4bt5n4YiyPo' }
+      ] }
     ]
   },
   {
-    id: 'chemistry', code: 'CH', name: 'الكيمياء', icon: 'ك', color: '#fbbf24',
-    tag: 'المدرس: د. عبدالله حبشي',
-    intro: 'قولت «أي حد»، فاخترت د. عبدالله حبشي لأنه بيعمل سلسلة ٢٠٢٧ كاملة على يوتيوب بترتيب الأبواب. ينفع نغيّره في أي وقت.',
-    parts: [
-      { n: 1, id: 'chem-p1', label: 'الجزء الأول', round: 'r1', covers: 'الباب الأول: العناصر الانتقالية من أوله، والدرس الأول اللي ناقص', verified: true, exam: { q: 10, min: 15 }, ready: false },
-      { n: 2, id: 'chem-p2', label: 'الجزء التاني', round: 'r2', covers: 'الباب التاني: الكاتيونات والأنيونات', verified: true, exam: { q: 12, min: 15 }, ready: false },
-      { n: 3, id: 'chem-p3', label: 'الجزء التالت', round: 'r3', covers: 'الباب التالت', verified: false, assumption: 'عنوان الباب التالت مش متأكد منه في المصدر — محتاج يتأكد من فهرس الكتاب.', exam: { q: 12, min: 15 }, ready: false }
-    ],
-    later: ['الباب ٤: الكيمياء الكهربية', 'الباب ٥: الكيمياء العضوية'],
-    where: 'شرح مجاني على يوتيوب.',
-    tracks: [
-      {
-        teacher: 'د. عبدالله حبشي', channel: 'Abdullah Habashy', url: 'https://www.youtube.com/@Abdullah-Habashy',
-        note: 'سلسلة ٢٠٢٧ — بنضيف باقي دروس الأبواب بالترتيب.',
-        videos: [
-          { lesson: 'الباب ١ · معسكر العناصر الانتقالية والحديد كامل', id: 'k945xuEgHEA', title: 'معسكر الباب الأول كيمياء ٣ ثانوي ٢٠٢٧' },
-          { lesson: 'تأسيس قبل الباب ١ · بنية الذرة والنظائر', id: '13gzRxNZWYA', title: 'الكورس التأسيسي ٢٠٢٧ — المحاضرة الأولى' },
-          { lesson: 'تفاصيل كورس ٢٠٢٧', id: 'QSz11V4Z6P8', title: 'تفاصيل الكورس التأسيسي كيمياء ٣ ثانوي ٢٠٢٧' }
-        ]
-      }
+    id: 'chemistry', code: 'CH', name: 'الكيمياء',
+    teacher: 'د. عبدالله حبشي', channel: 'Abdullah Habashy', channelUrl: 'https://www.youtube.com/@Abdullah-Habashy',
+    chapters: [
+      { n: 1, name: 'الفصل الأول: العناصر الانتقالية', parts: [
+        { t: 'معسكر الباب الأول كامل', vid: 'k945xuEgHEA' },
+        { t: 'تأسيس: بنية الذرة والنظائر', vid: '13gzRxNZWYA' }
+      ] },
+      { n: 2, name: 'الفصل الثاني: الكاتيونات والأنيونات', parts: [] },
+      { n: 3, name: 'الفصل الثالث', parts: [], unsure: true },
+      { n: 4, name: 'الفصل الرابع: الكيمياء الكهربية', parts: [] },
+      { n: 5, name: 'الفصل الخامس: الكيمياء العضوية', parts: [] }
     ]
   },
   {
-    id: 'physics', code: 'PH', name: 'الفيزياء', icon: 'ف', color: '#818cf8',
-    tag: 'المدرس: م/ علي مصطفى',
-    intro: 'قولت «أي حد»، فاخترت م/ علي مصطفى لأن شرحه لدفعة ٢٠٢٧ على يوتيوب. ينفع نغيّره.',
-    parts: [
-      { n: 1, id: 'phy-p1', label: 'الجزء الأول', round: 'r1', covers: 'الدرس الأول والتاني', verified: true, exam: { q: 8, min: 10 }, ready: false },
-      { n: 2, id: 'phy-p2', label: 'الجزء التاني', round: 'r2', covers: 'اللي خدته في الدروس بعده', verified: false, assumption: 'مش معروف عدد الدروس ولا أسماؤها — الجزء ده بيتظبط من جدول الدرس.', exam: { q: 10, min: 12 }, ready: false },
-      { n: 3, id: 'phy-p3', label: 'الجزء التالت', round: 'r3', covers: 'اللي خدته لحد آخر ديسمبر', verified: false, assumption: 'نفس السبب.', exam: { q: 10, min: 12 }, ready: false }
-    ],
-    later: ['الفصل ٤: دوائر التيار المتردد', 'الوحدة ٢: الفيزياء الحديثة'],
-    where: 'شرح مجاني على يوتيوب.',
-    tracks: [
-      {
-        teacher: 'م/ علي مصطفى', channel: 'Eng Ali Mostafa', url: 'https://www.youtube.com/@Eng.Ali.Mostafa',
-        note: 'سلسلة ٢٠٢٧ — الدرس الأول والتاني، وباقي الدروس بتتضاف.',
-        videos: [
-          { lesson: 'الدرس ١ · التيار الكهربي وقانون أوم (ج١)', id: 'QwHfIDfL8jI', title: 'شرح التيار الكهربي وقانون أوم — الجزء الأول ٢٠٢٧' }
-        ]
-      },
-      {
-        teacher: 'مدرستنا ٣ | ثانوي (الوزارة)', channel: 'Madrasetna3tv', url: 'https://www.youtube.com/@Madrasetna3tv',
-        note: 'مسار تاني لو حبيت: شرح الوزارة نفسه لنفس الفصل.',
-        videos: [
-          { lesson: 'الفصل ١ · التيار الكهربي وقانون أوم', id: 'W_SSGOyrOnU', title: 'التيار الكهربي وقانون أوم — الصف الثالث الثانوي' },
-          { lesson: 'الفصل ١ · الخلاصة', id: '38BeQqzHjqU', title: 'الفصل الأول — الخلاصة أن' }
-        ]
-      }
+    id: 'physics', code: 'PH', name: 'الفيزياء',
+    teacher: 'م/ علي مصطفى', channel: 'Eng Ali Mostafa', channelUrl: 'https://www.youtube.com/@Eng.Ali.Mostafa',
+    chapters: [
+      { n: 1, name: 'الفصل الأول: التيار الكهربي وقانون أوم', parts: [
+        { t: 'شرح التيار الكهربي وقانون أوم — الجزء الأول', vid: 'QwHfIDfL8jI' }
+      ] },
+      { n: 2, name: 'الفصل الثاني: التأثير المغناطيسي للتيار الكهربي', parts: [] },
+      { n: 3, name: 'الفصل الثالث: الحث الكهرومغناطيسي', parts: [] },
+      { n: 4, name: 'الفصل الرابع: دوائر التيار المتردد', parts: [] },
+      { n: 5, name: 'الوحدة الثانية: الفيزياء الحديثة', parts: [] }
     ]
   },
   {
-    id: 'english', code: 'EN', name: 'English', icon: 'E', color: '#fb7185',
-    tag: 'المدرس: مستر عمرو رجب',
-    intro: 'مذاكرة ذاتية بعد ما الدرس اتلغى. اخترت مستر عمرو رجب، وشرحه للوحدة الأولى ٢٠٢٧ موجود على يوتيوب.',
-    parts: [
-      { n: 1, id: 'en-p1', label: 'الجزء الأول', round: 'r1', covers: 'الوحدة الأولى: كلمات وقواعد (٣٠ دقيقة)', verified: false, assumption: 'مستواك في الإنجليزي مش متسجل، فافترضت إنك من أول المنهج.', exam: { q: 20, min: 10 }, ready: false },
-      { n: 2, id: 'en-p2', label: 'الجزء التاني', round: 'r2', covers: 'الوحدة التانية', verified: false, assumption: 'نفس السبب.', exam: { q: 20, min: 10 }, ready: false },
-      { n: 3, id: 'en-p3', label: 'الجزء التالت', round: 'r3', covers: 'الوحدة التالتة', verified: false, assumption: 'نفس السبب.', exam: { q: 20, min: 10 }, ready: false }
-    ],
-    later: ['Unit 4: Marine life', 'Unit 5: From muscles to mindset', 'Unit 6: Let\u2019s hang out', 'القصة المقررة'],
-    where: 'مذاكرة ذاتية، ٣٠ دقيقة في الجولة.',
-    tracks: [
-      {
-        teacher: 'مستر عمرو رجب', channel: 'amroragab', url: 'https://www.youtube.com/@amroragab',
-        note: 'شرح ومراجعة الوحدة الأولى لدفعة ٢٠٢٧.',
-        videos: [
-          { lesson: 'Unit 1 · قواعد الوحدة كاملة', id: '8XcEmn5iG44', title: 'Complete Unit 1 Grammar — 3rd Secondary 2027' },
-          { lesson: 'Unit 1 · مراجعة كلمات وقواعد وأسئلة', id: 'ckXt3FKRrKs', title: 'Unit 1 Review for 3rd Year Secondary 2027' }
-        ]
-      }
+    id: 'english', code: 'EN', name: 'English',
+    teacher: 'مستر عمرو رجب', channel: 'amroragab', channelUrl: 'https://www.youtube.com/@amroragab',
+    chapters: [
+      { n: 1, name: 'Unit 1', parts: [
+        { t: 'Complete Unit 1 Grammar', vid: '8XcEmn5iG44' },
+        { t: 'Unit 1 Review', vid: 'cXt3FKRrKs' }
+      ] },
+      { n: 2, name: 'Unit 2', parts: [] },
+      { n: 3, name: 'Unit 3', parts: [] },
+      { n: 4, name: 'Unit 4: Marine life', parts: [] },
+      { n: 5, name: 'Unit 5: From muscles to mindset', parts: [] },
+      { n: 6, name: 'Unit 6: Let\u2019s hang out', parts: [] }
     ]
   }
 ];
