@@ -99,7 +99,8 @@
   /* ---------- home ---------- */
   function renderHome() {
     var g = globalProgress();
-    var rounds = window.ROUNDS || [];
+    var prog = window.PROGRAM || { rounds: [], weekly: [], rules: [] };
+    var rounds = prog.rounds || [];
     var h = topbar('منصة علوه', 'تالتة ثانوي ٢٠٢٧');
     h += '<div class="wrap">';
     h += '<section class="hero"><span class="kicker">برنامج ٤-١ على كل المواد</span>' +
@@ -111,12 +112,12 @@
       '<div class="stat"><b>' + (window.SUBJECTS || []).length + '</b><span>مواد</span></div>' +
       '</div><div class="bar" style="margin-top:10px"><i style="width:' + g.pct + '%"></i></div>';
 
-    h += '<div class="stitle"><h2>مواعيد البرنامج</h2><div class="line"></div><span class="tag">٣ جمعات</span></div><div class="rounds">';
-    rounds.forEach(function (r) {
-      var isNow = r.now;
-      h += '<div class="round' + (isNow ? ' now' : '') + '"><div class="n">' + esc(r.short) + '</div><div class="t"><b>' + esc(r.title) + '</b><span>' + esc(r.sub) + '</span></div><span class="st">' + esc(r.state) + '</span></div>';
+    h += '<div class="stitle"><h2>مواعيد البرنامج</h2><div class="line"></div><span class="tag">٣ جولات</span></div><div class="rounds">';
+    rounds.forEach(function (r, i) {
+      h += '<div class="round' + (i === 0 ? ' now' : '') + '"><div class="n">' + esc(r.short) + '</div><div class="t"><b>' + esc(r.friday) + '</b><span>' + esc(r.window) + '</span></div><span class="st">' + esc(r.state) + '</span></div>';
     });
     h += '</div>';
+    h += '<div class="note" style="margin-top:10px">كل جولة: مراجعة مركزة + تدريبات محلولة + اختبار قصير بوقت. مفيش جزء بيعدّي من غير الاختبار، والتسليم قبل الخميس بالليل.</div>';
 
     h += '<div class="stitle"><h2>المواد</h2><div class="line"></div><span class="tag">اضغط على المادة</span></div><div class="grid two">';
     (window.SUBJECTS || []).forEach(function (s) {
@@ -131,6 +132,16 @@
     });
     h += '</div>';
 
+    if (prog.weekly && prog.weekly.length) {
+      h += '<div class="stitle"><h2>جدول الأسبوع</h2><div class="line"></div><span class="tag">من البرنامج</span></div><div class="card"><table class="kv">';
+      prog.weekly.forEach(function (d) {
+        h += '<tr><th style="width:74px">' + esc(d.day) + '</th><td>' + d.blocks.map(function (b) { return esc(b); }).join(' · ') + (d.note ? '<div class="muted" style="margin-top:4px">' + esc(d.note) + '</div>' : '') + '</td></tr>';
+      });
+      h += '</table></div>';
+    }
+    if (prog.rules && prog.rules.length) {
+      h += '<div class="card"><h3><span class="bd"></span>قواعد ثابتة</h3><ul>' + prog.rules.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></div>';
+    }
     h += '<div class="stitle"><h2>إزاي المنصة شغالة</h2><div class="line"></div></div>' +
       '<div class="card"><h3><span class="bd"></span>٤ خطوات لكل جزء</h3><ul>' +
       '<li><b>مراجعة:</b> ملخص مركز بالشرح والصور بالبلدي.</li>' +
@@ -150,6 +161,7 @@
     var h = topbar(s.name, s.tag, '#/');
     h += '<div class="wrap" style="--c:' + s.color + '">';
     h += '<section class="shead"><div class="ico">' + esc(s.icon) + '</div><h1>' + esc(s.name) + '</h1><p>' + esc(s.intro || '') + '</p>' +
+      (s.where ? '<p class="muted" style="margin-top:6px">' + esc(s.where) + '</p>' : '') +
       '<div class="bar" style="margin-top:14px"><i style="width:' + pr.pct + '%;background:' + s.color + '"></i></div>' +
       '<div class="muted" style="margin-top:6px">' + pr.done + ' من ' + pr.total + ' خطوات</div></section>';
 
@@ -157,7 +169,18 @@
     s.parts.forEach(function (p) {
       var st = partState(s.id, p.n);
       var ready = p.ready !== false && !!content(sid, p.n);
-      h += '<div class="pcard"><div class="ph"><div class="n">' + p.n + '</div><div style="min-width:0"><b>' + esc(p.title) + '</b><small>' + esc(p.sub || '') + '</small></div></div>' +
+      var rd = (window.PROGRAM && window.PROGRAM.rounds || []).filter(function (r) { return r.id === p.round; })[0];
+      h += '<div class="pcard"><div class="ph"><div class="n">' + p.n + '</div><div style="min-width:0">' +
+        '<b>' + esc(p.label || ('الجزء ' + p.n)) + '</b>' +
+        '<small>' + esc(p.covers || p.sub || '') + '</small>' +
+        '<div class="chips" style="margin-top:6px">' +
+          (rd ? '<span class="chip">' + esc(rd.friday) + '</span>' : '') +
+          (p.exam ? '<span class="chip">' + p.exam.q + ' سؤال · ' + p.exam.min + ' دقيقة</span>' : '') +
+          (p.verified === false ? '<span class="chip warnc">محتاج تأكيد</span>' : '<span class="chip okc">متفق عليه</span>') +
+        '</div>' +
+        '</div></div>' +
+        (p.builtAs ? '<div class="note" style="margin-top:10px">' + esc(p.builtAs) + '</div>' : '') +
+        (p.assumption ? '<div class="tip" style="margin-top:8px">' + esc(p.assumption) + '</div>' : '') +
         '<div class="steps">' +
         STEPS.map(function (x) {
           var done = !!st[x.k];
@@ -165,7 +188,7 @@
           if (!ready) return '<div class="step lock"><span class="dot"></span>' + x.t + '</div>';
           return '<a class="step' + (done ? ' done' : '') + '" href="#/s/' + sid + '/p/' + p.n + '/' + x.k + '"><span class="dot">' + (done ? '✓' : '') + '</span>' + esc(label) + '</a>';
         }).join('') + '</div>' +
-        (ready ? '' : '<div class="muted" style="margin-top:10px">المحتوى بيتجهز — الهيكل جاهز والجزء ده هيتفتح قريب.</div>') +
+        (ready ? '' : '<div class="muted" style="margin-top:10px">الهيكل جاهز، والمحتوى بيتكتب — الجزء ده هيتفتح قريب.</div>') +
         '</div>';
     });
 
@@ -180,7 +203,9 @@
     if (s.tracks && s.tracks.length) {
       s.tracks.forEach(function (t) {
         h += '<div class="track"><div class="th"><b>' + esc(t.teacher) + '</b><span>' + esc(t.channel) + '</span></div>' +
-          '<div class="muted">' + esc(t.note || '') + '</div><div class="vlist">';
+          '<div class="muted">' + esc(t.note || '') + '</div>' +
+          (t.url ? '<div class="muted" style="margin-top:2px"><a href="' + esc(t.url) + '" target="_blank" rel="noopener" style="color:var(--gold)">القناة على يوتيوب</a></div>' : '') +
+          '<div class="vlist">';
         t.videos.forEach(function (v, i) {
           h += '<button class="vrow" data-vid="' + esc(v.id) + '" data-vt="' + esc(v.title) + '"><span class="pn">' + (i + 1) + '</span>' +
             '<span class="vt"><b>' + esc(v.lesson) + '</b><small>' + esc(v.title) + (v.dur ? ' · ' + esc(v.dur) : '') + '</small></span>' +
@@ -213,8 +238,15 @@
     var p = s.parts.filter(function (x) { return x.n === n; })[0];
     var c = content(sid, n);
     var st = partState(sid, n);
-    var h = topbar(s.name + ' · جزء ' + n, p ? p.title : '', '#/s/' + sid);
+    var h = topbar(s.name + ' · ' + (p ? (p.label || ('جزء ' + n)) : ('جزء ' + n)), p && p.covers ? p.covers : '', '#/s/' + sid);
     h += '<div class="wrap" style="--c:' + s.color + '">';
+    h += '<div class="card" style="padding:12px 14px;margin-top:12px"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
+      (p && p.exam ? '<span class="chip">' + p.exam.q + ' سؤال · ' + p.exam.min + ' دقيقة</span>' : '') +
+      (p && p.verified === false ? '<span class="chip warnc">محتاج تأكيد</span>' : '<span class="chip okc">متفق عليه</span>') +
+      (p && p.covers ? '<span class="muted" style="font-size:12px">' + esc(p.covers) + '</span>' : '') +
+      '</div>' +
+      (p && p.assumption ? '<div class="tip" style="margin:10px 0 0">' + esc(p.assumption) + '</div>' : '') +
+      '</div>';
     h += '<div class="tabs">' + STEPS.map(function (x) {
       return '<button class="tab' + (x.k === tab ? ' on' : '') + '" data-tab="' + x.k + '">' + x.t + (x.k === 'exam' && st.exam ? ' · ' + st.exam.best + '/' + st.exam.total : '') + '</button>';
     }).join('') + '</div>';

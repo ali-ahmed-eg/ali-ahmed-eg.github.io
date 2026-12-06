@@ -74,6 +74,8 @@ button{font-family:inherit;font-size:inherit;cursor:pointer;border:0;background:
 .chips{display:flex;gap:5px;flex-wrap:wrap}
 .chip{font-size:10.5px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--dim2);background:#0d1826}
 .chip.on{color:#06251c;background:var(--ok);border-color:transparent;font-weight:700}
+.chip.warnc{color:#ffd9a3;border-color:rgba(243,201,105,.45);background:rgba(243,201,105,.12);font-weight:700}
+.chip.okc{color:#a7f3d0;border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.1);font-weight:700}
 .chip.part{color:var(--c);border-color:color-mix(in srgb,var(--c) 40%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent)}
 .ring{margin-inline-start:auto;width:40px;height:40px;flex:0 0 auto}
 
