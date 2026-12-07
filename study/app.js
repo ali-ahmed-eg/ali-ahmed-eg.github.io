@@ -117,7 +117,7 @@
         '<div class="land-in">' +
           '<span class="kicker">تالتة ثانوي · ' + st.subjects + ' مواد · ' + st.total + ' فصل</span>' +
           '<h1>مرحباً بك في<br>منصة <em>علوه</em></h1>' +
-          '<p class="land-sub">منصة تالتة ثانوي: شرح كل فصل، امتحان بعد كل فصل، ودرجتك على طول.</p>' +
+          '<p class="land-sub">منصة تالتة ثانوي: امتحان بعد كل فصل، ودرجتك على طول.</p>' +
           '<div class="feat">' +
             '<div class="fc"><span class="fi">' + IC.book + '</span><span><b>المنهج كامل</b><span>' + st.total + ' فصل بالترتيب</span></span></div>' +
             '<div class="fc"><span class="fi">' + IC.chart + '</span><span><b>متابعة مستمرة</b><span>امتحان بعد كل فصل</span></span></div>' +
@@ -258,7 +258,7 @@
     var pct = examPct(sid, c);
     var h = '<div class="light">' + crumbs(s.name) +
       '<div class="lhead"><div class="lhi"><b>' + esc(c.name) + '</b>' +
-        '<span>' + esc(c.teacher || s.teacher) + (c.year ? ' · ' + esc(c.year) : '') + (exMeta ? ' · ' + exMeta + ' سؤال' : '') + '</span></div>' +
+        '<span>' + esc(c.teacher || s.teacher) + (c.year ? ' · ' + esc(c.year) : '') + '</span></div>' +
         (pct > 0 ? ring(pct, 60, 5) : (exMeta ? '<span class="badge-hero">' + exMeta + ' سؤال</span>' : '')) + '</div>' +
       '<h2 class="sec-t">المهام المطلوبة</h2>' +
       (ex ? '<div class="task"><span class="ti">' + IC.exam + '</span>' +
