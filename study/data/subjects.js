@@ -89,25 +89,48 @@ window.SUBJECTS = [
       { n: 1, name: 'الفصل الأول: التيار الكهربي وقانون أوم', exam: 1, parts: [
         { t: 'شرح التيار الكهربي وقانون أوم — الجزء الأول', dur: '2:23:34', vid: 'QwHfIDfL8jI' }
       ] },
-      { n: 2, name: 'الفصل الثاني: التأثير المغناطيسي للتيار الكهربي', parts: [] },
-      { n: 3, name: 'الفصل الثالث: الحث الكهرومغناطيسي', parts: [] },
-      { n: 4, name: 'الفصل الرابع: دوائر التيار المتردد', parts: [] },
-      { n: 5, name: 'الوحدة الثانية: الفيزياء الحديثة', parts: [] }
+      { n: 2, name: 'الفصل الثاني: التأثير المغناطيسي للتيار الكهربي', exam: 2, parts: [
+        { t: 'التأثير المغناطيسي ومجال السلك — المحاضرة الأولى', dur: '4:52:26', vid: '0DzgI3XPZ6U' },
+        { t: 'الملف الدائري — تابع التأثير المغناطيسي', dur: '2:45:32', vid: 't7H7-7lHXmI' },
+        { t: 'الملف اللولبي', dur: '2:17:18', vid: 'gSB8mRh8LlI' }
+      ] },
+      { n: 3, name: 'الفصل الثالث: الحث الكهرومغناطيسي', exam: 3, year: '2026', parts: [
+        { t: 'الحث الكهرومغناطيسي وقاعدة لنز والتيار المستحث', dur: '4:20:42', vid: 'vS4FH4_hT4Q' }
+      ] },
+      { n: 4, name: 'الفصل الرابع: دوائر التيار المتردد', exam: 4, year: '2026', parts: [
+        { t: 'الأميتر الحراري ودوائر التيار المتردد', dur: '3:46:29', vid: 'ggvZ0rRW4rI' },
+        { t: 'تابع دوائر التيار المتردد RC - RL - RCL', dur: '2:11:47', vid: 'HIhwMpFGobk' }
+      ] },
+      { n: 5, name: 'الوحدة الثانية: الفيزياء الحديثة', exam: 5, year: '2026', parts: [
+        { t: 'إشعاع الجسم الأسود — المحاضرة الأولى', dur: '3:58:53', vid: 'YYvDf2pjc7E' },
+        { t: 'ظاهرة كومتون والطبيعة الموجية للجسيم', dur: '2:13:20', vid: 'Dqw1hbsIr1o' },
+        { t: 'الأطياف الذرية — المحاضرة الثالثة', dur: '2:50:34', vid: 'RxGTs-UqOiw' },
+        { t: 'الترانزستور والإلكترونيات التناظرية والرقمية', dur: '2:34:39', vid: 'MBHhe47hThE' }
+      ] }
     ]
   },
   {
     id: 'english', code: 'EN', name: 'English',
-    teacher: 'مستر عمرو رجب', channel: 'amroragab', channelUrl: 'https://www.youtube.com/@amroragab',
+    teacher: 'مستر محمود رضوان', channel: 'إنجلشاوي', channelUrl: 'https://www.youtube.com/results?search_query=%D8%A7%D9%86%D8%AC%D9%84%D8%B4%D8%A7%D9%88%D9%8A',
     chapters: [
-      { n: 1, name: 'Unit 1', exam: 1, parts: [
-        { t: 'Complete Unit 1 Grammar', dur: '1:03:59', vid: '8XcEmn5iG44' },
-        { t: 'Unit 1 Review', vid: 'cXt3FKRrKs' }
+      { n: 1, name: 'Unit 1', exam: 1, year: '2026', parts: [
+        { t: 'Unit 1 Review — كلمات وجرامر ومستويات عليا', dur: '1:54:06', vid: 'Cc4_XNLOcUE' }
       ] },
-      { n: 2, name: 'Unit 2', parts: [] },
-      { n: 3, name: 'Unit 3', parts: [] },
-      { n: 4, name: 'Unit 4: Marine life', parts: [] },
-      { n: 5, name: 'Unit 5: From muscles to mindset', parts: [] },
-      { n: 6, name: 'Unit 6: Let\u2019s hang out', parts: [] }
+      { n: 2, name: 'Unit 2', exam: 2, year: '2026', parts: [
+        { t: 'مراجعة الوحدة الثانية — Reported speech', dur: '2:04:03', vid: 'ymz4m73EFOM' }
+      ] },
+      { n: 3, name: 'Unit 3', exam: 3, year: '2026', parts: [
+        { t: 'مراجعة الوحدة الثالثة — Deduction', dur: '2:27:20', vid: 'Si85N_rpdpg' }
+      ] },
+      { n: 4, name: 'Unit 4: Marine life', exam: 4, year: '2026', parts: [
+        { t: 'مراجعة الوحدة الرابعة — Compound adjectives', dur: '2:03:40', vid: '40IO7VGw17o' }
+      ] },
+      { n: 5, name: 'Unit 5: From muscles to mindset', exam: 5, year: '2026', parts: [
+        { t: 'مراجعة الوحدة الخامسة — Causative', dur: '1:37:18', vid: 'k99hLOAkJAs' }
+      ] },
+      { n: 6, name: 'Unit 6: Let\u2019s hang out', exam: 6, year: '2026', parts: [
+        { t: 'مراجعة الوحدة السادسة — Reported questions', dur: '1:58:38', vid: 'suBeCLtgGbg' }
+      ] }
     ]
   }
 ];

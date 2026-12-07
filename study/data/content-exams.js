@@ -220,4 +220,140 @@ window.CONTENT = window.CONTENT || {};
     { q: 'الإستر يتكون من:', o: ['حمض + كحول', 'حمض + قاعدة', 'كحول + ماء', 'ألدهيد + كيتون'], c: 0, e: 'الأسترة بين حمض عضوي وكحول.' }
   ] } };
 
+  /* ---------- فيزياء: الفصل الثاني التأثير المغناطيسي ---------- */
+  C.physics[2] = { exam: { minutes: 12, questions: [
+    { q: 'وحدة قياس كثافة الفيض المغناطيسي:', o: ['الفيبر', 'التسلا', 'الهنري', 'الأوم'], c: 1, e: 'التسلا = وبر لكل متر مربع.' },
+    { q: 'كثافة الفيض عند نقطة تبعد مسافة d عن سلك طويل يمر به تيار I:', o: ['μI / 2πd', 'μI / 2r', 'μNI / L', 'μI d'], c: 0, e: 'قانون السلك الطويل: B = μI / 2πd.' },
+    { q: 'معامل النفاذية المغناطيسية للفراغ μ يساوي:', o: ['4π×10⁻⁷ وبر/أمبير.متر', '9×10⁹ نيوتن.متر²/كولوم²', '3×10⁸ متر/ثانية', '6.6×10⁻³⁴ جول.ثانية'], c: 0, e: 'μ = 4π×10⁻⁷ وبر/(أمبير.متر).' },
+    { q: 'كثافة الفيض في مركز ملف دائري نصف قطره r وعدد لفاته N:', o: ['μNI / 2r', 'μI / 2πr', 'μNI / L', 'μNI r'], c: 0, e: 'مركز الملف الدائري: B = μNI / 2r.' },
+    { q: 'كثافة الفيض داخل ملف لولبي لا تعتمد على:', o: ['شدة التيار', 'عدد اللفات', 'طول الملف', 'نصف قطر الملف'], c: 3, e: 'B = μNI/L، فمفيش نصف قطر في القانون.' },
+    { q: 'عزم الازدواج المؤثر على ملف في مجال مغناطيسي:', o: ['BIAN sinθ', 'BIL sinθ', 'μNI / 2r', 'BA cosθ'], c: 0, e: 'عزم الازدواج = B I A N sinθ.' },
+    { q: 'الجلفانومتر يقيس:', o: ['تيارات صغيرة جدًا', 'جهود عالية فقط', 'مقاومات كبيرة', 'قدرة كهربية'], c: 0, e: 'الجلفانومتر حساس للتيارات الصغيرة.' },
+    { q: 'لتحويل الجلفانومتر إلى أميتر نوصل معه مقاومة:', o: ['على التوالي كبيرة', 'على التوازي صغيرة (شنت)', 'على التوازي كبيرة', 'بدون مقاومة'], c: 1, e: 'الشنت على التوازي بياخد أكبر جزء من التيار.' },
+    { q: 'لتحويل الجلفانومتر إلى فولتميتر نوصل معه مقاومة:', o: ['على التوالي كبيرة (مضاعف جهد)', 'على التوازي صغيرة', 'على التوازي كبيرة', 'لا نحتاج مقاومة'], c: 0, e: 'مضاعف الجهد على التوالي بيزود مدى الجهاز.' },
+    { q: 'سلكان متوازيان يمر بهما تياران في اتجاهين متضادين:', o: ['يتجاذبان', 'يتنافران', 'لا يتأثران', 'يدوران'], c: 1, e: 'التياران المتضادان تنافر، والمتوازيان تجاذب.' },
+    { q: 'مقاومة الأميتر صغيرة جدًا حتى:', o: ['لا تغير شدة التيار في الدائرة', 'تتحمل جهد عالي', 'تقيس الجهد', 'تزود حساسية الجهاز'], c: 0, e: 'الأميتر على التوالي، فلو مقاومته كبيرة هيغير التيار.' }
+  ] } };
+
+  /* ---------- فيزياء: الفصل الثالث الحث الكهرومغناطيسي ---------- */
+  C.physics[3] = { exam: { minutes: 12, questions: [
+    { q: 'قانون فاراداي للحث: القوة الدافعة المستحثة تتناسب مع:', o: ['معدل تغير الفيض المغناطيسي', 'شدة التيار', 'المقاومة', 'السعة'], c: 0, e: 'emf = -N ΔΦ/Δt.' },
+    { q: 'قاعدة لنز: التيار المستحث اتجاهه بحيث:', o: ['يعارض التغير المسبب له', 'يزيد التغير', 'يمنع المجال', 'يعكس القطبين'], c: 0, e: 'لنز: التيار المستحث يعارض السبب في نشوئه.' },
+    { q: 'وحدة الفيبر تساوي:', o: ['تسلا × متر مربع', 'تسلا / متر', 'أمبير × متر', 'جول / كولوم'], c: 0, e: 'الفيبر وحدة الفيض = تسلا.م².' },
+    { q: 'القوة الدافعة المستحثة في سلك يتحرك في مجال مغناطيسي:', o: ['BLv sinθ', 'BIAN sinθ', 'μI/2πd', 'VIt'], c: 0, e: 'سلك متحرك: emf = B L v sinθ.' },
+    { q: 'ملف عدد لفاته 100 وتغير الفيض فيه بمقدار 0.02 وبر في 0.1 ثانية، القوة الدافعة المستحثة:', o: ['20 فولت', '2 فولت', '200 فولت', '0.2 فولت'], c: 0, e: 'emf = N ΔΦ/Δt = 100 × 0.2 = 20 فولت.' },
+    { q: 'وحدة معامل الحث الذاتي:', o: ['الهنري', 'التسلا', 'الفيبر', 'الفاراد'], c: 0, e: 'معامل الحث L وحدته الهنري.' },
+    { q: 'المولد الكهربي يحول:', o: ['طاقة ميكانيكية إلى كهربية', 'كهربية إلى ميكانيكية', 'حرارة إلى كهربية', 'كهربية إلى ضوء'], c: 0, e: 'المولد: حركة (ميكانيكا) تنتج كهرباء.' },
+    { q: 'المحول الرافع للجهد يكون فيه:', o: ['عدد لفات الملف الثانوي أكبر من الابتدائي', 'عدد لفات الثانوي أقل', 'عدد اللفات متساوي', 'بدون ملف ثانوي'], c: 0, e: 'Vs/Vp = Ns/Np، فالرفع معناه Ns أكبر.' },
+    { q: 'محول مثالي عدد لفات ابتدائيه 200 وثانويه 1000 وجهد الابتدائي 20 فولت، جهد الثانوي:', o: ['100 فولت', '4 فولت', '20 فولت', '200 فولت'], c: 0, e: 'Vs = 20 × 1000/200 = 100 فولت.' },
+    { q: 'القوة الدافعة المستحثة تكون أكبر ما يمكن عندما يكون مستوى الملف:', o: ['موازيًا لخطوط الفيض', 'عموديًا على خطوط الفيض', 'بزاوية 45 درجة', 'ساكنًا'], c: 0, e: 'لما الفيض نفسه يساوي صفر، معدل تغيره أكبر ما يمكن.' },
+    { q: 'القلب الحديدي للمحول يُصنع من شرائح معزولة لتقليل:', o: ['تيارات إيدي', 'المقاومة', 'عدد اللفات', 'الفيض'], c: 0, e: 'الشرائح تقطع مسار تيارات إيدي المفقودة للطاقة.' }
+  ] } };
+
+  /* ---------- فيزياء: الفصل الرابع دوائر التيار المتردد ---------- */
+  C.physics[4] = { exam: { minutes: 12, questions: [
+    { q: 'المفاعلة الحثية لملف:', o: ['2πfL', '1/2πfC', '√(R²+X²)', 'fL'], c: 0, e: 'XL = 2πfL وتزيد بزيادة التردد.' },
+    { q: 'المفاعلة السعوية لمكثف:', o: ['1 / 2πfC', '2πfC', '2πfL', 'RC'], c: 0, e: 'XC = 1/2πfC وتقل بزيادة التردد.' },
+    { q: 'المعاوقة في دائرة RLC:', o: ['√(R² + (XL − XC)²)', 'R + XL + XC', '√(XL² + XC²)', 'R + XL − XC'], c: 0, e: 'Z = √(R² + (XL − XC)²).' },
+    { q: 'عند الرنين في دائرة RLC:', o: ['XL = XC و Z = R', 'XL = 0', 'XC = 0', 'Z = XL + XC'], c: 0, e: 'الرنين بيخلي المفاعلتين يلغوا بعض فتصبح Z = R.' },
+    { q: 'تردد الرنين في دائرة RLC:', o: ['1 / (2π√(LC))', '2π√(LC)', '1 / 2πL', 'R / 2πL'], c: 0, e: 'عند الرنين f = 1/(2π√(LC)).' },
+    { q: 'معامل القدرة في دائرة متردد:', o: ['R / Z', 'Z / R', 'XL / XC', 'V / I'], c: 0, e: 'cos φ = R/Z.' },
+    { q: 'القدرة المتوسطة في دائرة تيار متردد:', o: ['Vrms Irms cos φ', 'Vrms Irms', 'VI R', 'I² R sin φ'], c: 0, e: 'القدرة المتوسطة = Vrms Irms cos φ.' },
+    { q: 'القيمة الفعالة للتيار المتردد:', o: ['Imax / √2', 'Imax × √2', 'Imax / 2', 'Imax'], c: 0, e: 'Irms = Imax/√2 = 0.707 Imax.' },
+    { q: 'الأميتر الحراري يقيس:', o: ['القيمة الفعالة للتيار', 'القيمة العظمى فقط', 'الفرق بين القيمتين', 'الجهد'], c: 0, e: 'الأميتر الحراري بيقيس Irms (الفعالة).' },
+    { q: 'في دائرة تحتوي مقاومة وملفًا فقط (RL):', o: ['التيار يتأخر عن الجهد', 'التيار يتقدم على الجهد', 'التيار والجهد متفقان', 'التيار صفر'], c: 0, e: 'الملف بيخلي التيار يتأخر عن الجهد.' },
+    { q: 'عند زيادة تردد المصدر في دائرة سعوية فقط:', o: ['XC تقل والتيار يزيد', 'XC تزيد والتيار يقل', 'XC ثابتة', 'التيار يصبح صفر'], c: 0, e: 'XC = 1/2πfC، فزيادة f بتقلل XC وبتزود التيار.' }
+  ] } };
+
+  /* ---------- فيزياء: الفصل الخامس الفيزياء الحديثة ---------- */
+  C.physics[5] = { exam: { minutes: 12, questions: [
+    { q: 'حسب بلانك طاقة الفوتون:', o: ['E = hf', 'E = mc²', 'E = ½mv²', 'E = VIt'], c: 0, e: 'الطاقة تتناسب مع التردد: E = hf.' },
+    { q: 'بزيادة درجة حرارة الجسم المشع فإن الطول الموجي عند ذروة الإشعاع:', o: ['يقل', 'يزيد', 'يثبت', 'يصبح صفر'], c: 0, e: 'قانون فين: ذروة الإشعاع بتتحرك نحو الأطوال الأقصر.' },
+    { q: 'ظاهرة كومتون تثبت أن للضوء:', o: ['طبيعة جسيمية', 'طبيعة موجية فقط', 'كتلة سكون', 'شحنة كهربية'], c: 0, e: 'تشتت الفوتون على إلكترون بيثبت الطبيعة الجسيمية.' },
+    { q: 'الطول الموجي لدي برولي لجسيم:', o: ['h / mv', 'mv / h', 'hf', 'h / f'], c: 0, e: 'λ = h/mv — للجسيم طبيعة موجية.' },
+    { q: 'في التأثير الكهروضوئي زيادة شدة الضوء الساقط تؤدي إلى:', o: ['زيادة عدد الإلكترونات المنبعثة', 'زيادة طاقة كل إلكترون', 'زيادة التردد', 'إيقاف الانبعاث'], c: 0, e: 'الشدة بتزود عدد الفوتونات، وطاقة الإلكترون بتعتمد على التردد.' },
+    { q: 'طاقة الفوتون تتناسب طرديًا مع:', o: ['التردد', 'الطول الموجي', 'شدة الضوء', 'سرعة المصدر'], c: 0, e: 'E = hf، فالعلاقة طردية مع التردد.' },
+    { q: 'الأطياف الذرية الخطية دليل على:', o: ['وجود مستويات طاقة كمية في الذرة', 'الطبيعة الموجية فقط', 'عدم وجود نواة', 'تساوي كل المستويات'], c: 0, e: 'كل خط معناه انتقال بين مستويين محددين.' },
+    { q: 'ضوء الليزر يتميز بأنه:', o: ['مترابط (coherent)', 'غير مترابط', 'متعدد الأطوال الموجية', 'غير مستقطب'], c: 0, e: 'الليزر ضوء مترابط أحادي اللون.' },
+    { q: 'شبه الموصل المشوب نوع n يحتوي على:', o: ['فائض من الإلكترونات', 'فائض من الفجوات', 'شوائب ثلاثية التكافؤ فقط', 'لا حاملات شحنة'], c: 0, e: 'التشويب بخماسي التكافؤ بيضيف إلكترونات حرة.' },
+    { q: 'الترانزستور يُستخدم في:', o: ['التكبير والعمل كمفتاح', 'قياس الجهد فقط', 'توليد المجال المغناطيسي', 'تخزين الشحنة'], c: 0, e: 'الترانزستور مكبر ومفتاح إلكتروني.' },
+    { q: 'الإلكترون فولت يساوي:', o: ['1.6×10⁻¹⁹ جول', '9.1×10⁻³¹ جول', '6.6×10⁻³⁴ جول', '3×10⁸ جول'], c: 0, e: '1 eV = شحنة الإلكترون بالجول = 1.6×10⁻¹⁹ جول.' }
+  ] } };
+
+  /* ---------- إنجليزي: Unit 2 Reported speech ---------- */
+  C.english[2] = { exam: { minutes: 10, questions: [
+    { q: '"I am tired," he said. → He said he ____ tired.', o: ['is', 'was', 'has been', 'will be'], c: 1, e: 'Present simple changes to past simple in reported speech.' },
+    { q: '"We will meet tomorrow," she said. → She said they ____ the next day.', o: ['will meet', 'would meet', 'meet', 'have met'], c: 1, e: 'will changes to would.' },
+    { q: '"I saw him yesterday," he said. → He said he had seen him the ____ day.', o: ['next', 'previous', 'following', 'last'], c: 1, e: 'yesterday becomes the previous day.' },
+    { q: '"I can swim," he said. → He said he ____ swim.', o: ['can', 'could', 'will', 'may'], c: 1, e: 'can changes to could.' },
+    { q: '"I have finished," she said. → She said she ____ finished.', o: ['has', 'had', 'have', 'was'], c: 1, e: 'Present perfect changes to past perfect.' },
+    { q: '"I am living in Cairo," he said. → He said he ____ living in Cairo.', o: ['is', 'was', 'has been', 'were'], c: 1, e: 'Present continuous changes to past continuous.' },
+    { q: '"I must go now," he said. → He said he ____ go then.', o: ['must', 'had to', 'has to', 'would must'], c: 1, e: 'must becomes had to; now becomes then.' },
+    { q: '"Did you see the match?" he asked. → He asked ____ I had seen the match.', o: ['that', 'if', 'what', 'do'], c: 1, e: 'Yes/no questions take if or whether.' },
+    { q: 'In reported speech, "this" usually becomes:', o: ['that', 'these', 'it', 'here'], c: 0, e: 'this changes to that.' },
+    { q: '"I will call you tomorrow," he said. → He said he would call me ____.', o: ['tomorrow', 'the following day', 'yesterday', 'today'], c: 1, e: 'tomorrow becomes the following day.' },
+    { q: '"I do not like coffee," she said. → She said she ____ like coffee.', o: ['does not', 'did not', 'has not', 'will not'], c: 1, e: 'do not changes to did not.' }
+  ] } };
+
+  /* ---------- إنجليزي: Unit 3 Deduction ---------- */
+  C.english[3] = { exam: { minutes: 10, questions: [
+    { q: 'He has three cars. He ____ be rich.', o: ['must', 'can not', 'should', 'would'], c: 0, e: 'must shows strong certainty.' },
+    { q: 'She never eats meat. That ____ be beef.', o: ['must', 'can not', 'may', 'should'], c: 1, e: 'can not shows something is impossible.' },
+    { q: 'The sky is very dark. It ____ rain later.', o: ['could', 'must', 'can not', 'should not'], c: 0, e: 'could shows possibility.' },
+    { q: 'You look ill. You ____ see a doctor.', o: ['must', 'should', 'can not', 'might'], c: 1, e: 'should gives advice.' },
+    { q: 'The lights are off. He ____ be at home.', o: ['must', 'can not', 'should', 'may'], c: 1, e: 'Off lights make it impossible that he is home.' },
+    { q: 'The ground is wet. It ____ have rained.', o: ['must', 'can not', 'should', 'would'], c: 0, e: 'must have + past participle for strong past certainty.' },
+    { q: 'She is very organized. She ____ have forgotten the meeting.', o: ['must', 'can not', 'should', 'may'], c: 1, e: 'can not have + past participle shows impossibility.' },
+    { q: '____ you help me with this bag, please?', o: ['Could', 'Must', 'Can not', 'Should not'], c: 0, e: 'Could is used for polite requests.' },
+    { q: 'He ____ be in the library; I am not sure.', o: ['might', 'must', 'can not', 'should'], c: 0, e: 'might shows weak possibility.' },
+    { q: 'Which modal shows the strongest certainty?', o: ['might', 'could', 'must', 'may'], c: 2, e: 'must is the strongest deduction.' },
+    { q: 'Which modal shows impossibility?', o: ['must', 'can not', 'should', 'may'], c: 1, e: 'can not rules the idea out.' }
+  ] } };
+
+  /* ---------- إنجليزي: Unit 4 Compound adjectives ---------- */
+  C.english[4] = { exam: { minutes: 10, questions: [
+    { q: 'A journey that takes three hours is a ____ journey.', o: ['three hours', 'three-hour', 'three hour', 'three-houred'], c: 1, e: 'Number + singular noun + hyphen.' },
+    { q: 'A boy with blue eyes is a ____ boy.', o: ['blue-eye', 'blue-eyed', 'blue eyes', 'eyed-blue'], c: 1, e: 'Noun + ed forms the adjective.' },
+    { q: 'A story that breaks the heart is a ____ story.', o: ['heart-breaking', 'broken-heart', 'heart-broken', 'breaking-heart'], c: 0, e: 'Noun + present participle.' },
+    { q: 'A man with a kind heart is a ____ man.', o: ['kind-heart', 'kind-hearted', 'hearted-kind', 'heart-kind'], c: 1, e: 'Noun + ed: kind-hearted.' },
+    { q: 'A film that is well known is a ____ film.', o: ['well-known', 'well-knowing', 'known-well', 'good-known'], c: 0, e: 'Adverb + past participle.' },
+    { q: 'A building with ten storeys is a ____ building.', o: ['ten-storeys', 'ten-storey', 'ten storey', 'storey-ten'], c: 1, e: 'Number + singular noun.' },
+    { q: 'A machine that saves time is a ____ machine.', o: ['time-saving', 'saved-time', 'time-saved', 'saving-time'], c: 0, e: 'Noun + present participle.' },
+    { q: 'Which compound adjective is formed from an adverb + past participle?', o: ['well-known', 'kind-hearted', 'time-saving', 'three-hour'], c: 0, e: 'well is an adverb, known is a past participle.' },
+    { q: 'A girl with curly hair is a ____ girl.', o: ['curly-hair', 'curly-haired', 'hair-curly', 'haired-curly'], c: 1, e: 'Noun + ed after the description.' },
+    { q: 'A trip that lasts two days is a ____ trip.', o: ['two-days', 'two-day', 'two day', 'day-two'], c: 1, e: 'The noun stays singular in a compound adjective.' },
+    { q: 'Compound adjectives are usually joined with:', o: ['a comma', 'a hyphen', 'a full stop', 'nothing'], c: 1, e: 'A hyphen links the parts before the noun.' }
+  ] } };
+
+  /* ---------- إنجليزي: Unit 5 Causative ---------- */
+  C.english[5] = { exam: { minutes: 10, questions: [
+    { q: 'I ____ my car repaired yesterday.', o: ['had', 'made', 'let', 'did'], c: 0, e: 'have something done: someone else does the work.' },
+    { q: 'She ____ her brother clean the room.', o: ['made', 'had', 'got', 'let'], c: 0, e: 'make + object + infinitive without to.' },
+    { q: 'He ____ me to help him with the bags.', o: ['made', 'got', 'let', 'had'], c: 1, e: 'get + object + to + infinitive.' },
+    { q: 'The teacher ____ us stay after the lesson.', o: ['made', 'got', 'allowed', 'had'], c: 0, e: 'make + object + infinitive without to.' },
+    { q: 'They do not ____ smoking in the building.', o: ['allow', 'make', 'have', 'get'], c: 0, e: 'allow + verb-ing or allow + object + to + infinitive.' },
+    { q: 'I will ____ my hair cut tomorrow.', o: ['have', 'make', 'let', 'do'], c: 0, e: 'have + object + past participle.' },
+    { q: 'She was made ____ the truth.', o: ['tell', 'to tell', 'telling', 'told'], c: 1, e: 'In the passive, make takes to + infinitive.' },
+    { q: 'We ____ the plumber to fix the sink.', o: ['got', 'made', 'let', 'had'], c: 0, e: 'get + object + to + infinitive.' },
+    { q: 'They ____ him go home early.', o: ['let', 'made', 'got', 'allowed'], c: 0, e: 'let + object + infinitive without to.' },
+    { q: '"Have something done" means:', o: ['you do it yourself', 'someone else does it for you', 'you refuse to do it', 'you do it twice'], c: 1, e: 'The action is done by another person.' },
+    { q: 'Which verb is followed by an object + infinitive without to?', o: ['get', 'allow', 'make', 'ask'], c: 2, e: 'make (and let) take the bare infinitive.' }
+  ] } };
+
+  /* ---------- إنجليزي: Unit 6 Reported questions ---------- */
+  C.english[6] = { exam: { minutes: 10, questions: [
+    { q: '"Where do you live?" → He asked me where I ____.', o: ['live', 'lived', 'do live', 'am living'], c: 1, e: 'Present simple backshifts to past simple.' },
+    { q: '"Are you ready?" → She asked me ____ I was ready.', o: ['that', 'if', 'what', 'do'], c: 1, e: 'Yes/no questions take if or whether.' },
+    { q: '"What time is it?" → He asked what time it ____.', o: ['is', 'was', 'will be', 'has been'], c: 1, e: 'is changes to was.' },
+    { q: '"Can you swim?" → She asked ____ I could swim.', o: ['if', 'that', 'what', 'which'], c: 0, e: 'can changes to could and takes if.' },
+    { q: '"Why did you come?" → He asked why I ____.', o: ['came', 'had come', 'did come', 'come'], c: 1, e: 'Past simple backshifts to past perfect.' },
+    { q: 'In reported questions the word order is:', o: ['question order', 'statement order', 'either order', 'no order'], c: 1, e: 'No auxiliary inversion: subject before verb.' },
+    { q: '"Do you like tea?" → He asked me ____ I liked tea.', o: ['that', 'whether', 'what', 'if not'], c: 1, e: 'whether works like if.' },
+    { q: '"How long have you been here?" → She asked how long I ____ been there.', o: ['have', 'had', 'has', 'was'], c: 1, e: 'Present perfect backshifts to past perfect.' },
+    { q: 'A reported question ends with:', o: ['a question mark', 'a full stop', 'an exclamation mark', 'a comma'], c: 1, e: 'It is now a statement, so a full stop.' },
+    { q: '"Will you come?" → He asked ____ I would come.', o: ['that', 'if', 'what', 'who'], c: 1, e: 'will changes to would and takes if.' },
+    { q: '"Who broke the window?" → She asked who ____ the window.', o: ['broke', 'had broken', 'did break', 'breaks'], c: 1, e: 'Past simple backshifts to past perfect.' }
+  ] } };
+
+
 })();
