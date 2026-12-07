@@ -213,6 +213,30 @@
     window.scrollTo(0, 0);
   }
 
+  /* ---------- أدوات الفيديوهات ---------- */
+  function vlistHTML(parts) {
+    var h = '<div class="vlist">';
+    (parts || []).forEach(function (p) {
+      h += '<div class="vpart"><span class="vthumb"><img src="https://i.ytimg.com/vi/' + esc(p.vid) + '/mqdefault.jpg" alt="" loading="lazy" width="86" height="52"><span class="vp">' + IC.play + '</span></span>' +
+        '<span class="vinfo"><span class="vname">' + esc(p.t) + '</span><span class="vmeta">' + (p.dur ? '\u23f1 ' + esc(p.dur) : '') + '</span></span>' +
+        '<button class="btn-blue" data-vid="' + esc(p.vid) + '" data-start="' + (p.start || 0) + '">\u0645\u0634\u0627\u0647\u062f\u0629</button></div>';
+    });
+    return h + '</div>';
+  }
+  function wirePlayers() {
+    Array.prototype.forEach.call(document.querySelectorAll('.btn-blue[data-vid]'), function (b) {
+      b.addEventListener('click', function () {
+        var vid = b.getAttribute('data-vid'), st0 = parseInt(b.getAttribute('data-start') || '0', 10);
+        var list = b.parentNode && b.parentNode.parentNode;
+        if (!list) return;
+        var w = list.nextElementSibling;
+        if (!w || String(w.className).indexOf('vwrap') < 0) { w = document.createElement('div'); w.className = 'vwrap'; list.parentNode.insertBefore(w, list.nextSibling); }
+        w.innerHTML = '<div class="player"><iframe src="https://www.youtube.com/embed/' + encodeURIComponent(vid) + '?rel=0&modestbranding=1&playsinline=1&autoplay=1' + (st0 ? '&start=' + st0 : '') + '" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
+        w.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
+  }
+
   /* ---------- ٤ قايمة الفصول ---------- */
   function renderChapters(sid) {
     var s = subj(sid); if (!s) return renderSubjects();
@@ -242,7 +266,7 @@
           '</div>';
       h += '<a class="lec" href="#/s/' + sid + '/c/' + c.n + '">' + th +
         '<div class="lec-body"><div class="lec-meta">' +
-          (first ? '<span class="badge">مراجعة الوحدة</span>' : '') +
+          (first ? '<span class="badge">' + esc(c.vlabel || (c.parts.length + ' فيديو')) + '</span>' : '') +
           (exq ? '<span class="badge' + (first ? ' grey' : '') + '">امتحان · ' + exq + ' سؤال</span>' : '<span class="badge grey">مقفل</span>') +
           (st && st.best != null ? '<span class="clock ok">درجتك ' + st.best + '/' + st.total + '</span>' : '') +
           (c.teacher ? '<span class="clock">' + esc(c.teacher) + (c.year ? ' · ' + esc(c.year) : '') + '</span>' : '') +
@@ -251,8 +275,16 @@
         '<div class="lec-row"><span class="prog"><i style="width:' + pct + '%"></i></span>' +
           '<span class="clock">' + (pct > 0 ? pct + '%' : 'لسه') + '</span></div></div></a>';
     });
-    h += '</div></div>';
+    h += '</div>';
+    (s.extras || []).forEach(function (g) {
+      if (!g.parts || !g.parts.length) return;
+      h += '<h2 class="sec-t">' + esc(g.t) + '</h2>' +
+        '<div class="srcnote">' + esc(g.src || ('من قناة ' + (s.channel || s.teacher) + ' الرسمية')) + '</div>' +
+        vlistHTML(g.parts) + '<div class="vwrap"></div>';
+    });
+    h += '</div>';
     app.innerHTML = h;
+    wirePlayers();
     window.scrollTo(0, 0);
   }
 
@@ -273,13 +305,8 @@
         (pct > 0 ? ring(pct, 60, 5) : chip) + '</div>';
     if (total) {
       h += '<h2 class="sec-t">الفيديوهات (' + total + ')</h2>' +
-        '<div class="srcnote">مراجعة الوحدة من قناة إنجلشاوي الرسمية</div><div class="vlist">';
-      parts.forEach(function (p) {
-        h += '<div class="vpart"><span class="vthumb"><img src="https://i.ytimg.com/vi/' + esc(p.vid) + '/mqdefault.jpg" alt="" loading="lazy" width="86" height="52"><span class="vp">' + IC.play + '</span></span>' +
-          '<span class="vinfo"><span class="vname">' + esc(p.t) + '</span><span class="vmeta">' + (p.dur ? '⏱ ' + esc(p.dur) : '') + '</span></span>' +
-          '<button class="btn-blue" data-vid="' + esc(p.vid) + '" data-start="' + (p.start || 0) + '">مشاهدة</button></div>';
-      });
-      h += '</div><div id="vwrap"></div>';
+        '<div class="srcnote">' + esc(c.vsrc || ('من قناة ' + (s.channel || s.teacher) + ' الرسمية')) + '</div>' +
+        vlistHTML(parts) + '<div class="vwrap"></div>';
     }
     if (c.pdf) {
       h += '<a class="pdfrow" href="' + esc(c.pdf.url) + '" target="_blank" rel="noopener">' +
@@ -294,13 +321,7 @@
       '<a class="feedback" href="#/soon/feedback">شاركنا رأيك في هذا الدرس</a>' +
       '</div>';
     app.innerHTML = h;
-    Array.prototype.forEach.call(document.querySelectorAll('.btn-blue'), function (b) {
-      b.addEventListener('click', function () {
-        var vid = b.getAttribute('data-vid'), st0 = parseInt(b.getAttribute('data-start') || '0', 10), w = document.getElementById('vwrap');
-        w.innerHTML = '<div class="player"><iframe src="https://www.youtube.com/embed/' + encodeURIComponent(vid) + '?rel=0&modestbranding=1&playsinline=1&autoplay=1' + (st0 ? '&start=' + st0 : '') + '" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
-        w.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      });
-    });
+    wirePlayers();
     window.scrollTo(0, 0);
   }
 
