@@ -115,7 +115,7 @@ body.theme-light .soon span{background:#efecf9;color:#8b93ab}
 /* ================= ٣–٥ الشاشات الفاتحة ================= */
 body.theme-light{background:var(--page)}
 .light{max-width:560px;margin:0 auto;padding-bottom:44px}
-.crumbs{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:13px 16px;font-size:12.5px;color:var(--muted);flex-wrap:wrap;position:sticky;top:0;z-index:3}
+.crumbs{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:13px 16px;font-size:12.5px;color:var(--muted);flex-wrap:wrap;position:sticky;top:0;z-index:3}
 .crumbs a{color:var(--v500);font-weight:800}
 .crumbs i{font-style:normal;opacity:.4}
 .crumbs span{color:var(--ink);font-weight:800}
@@ -174,6 +174,11 @@ body.theme-light{background:var(--page)}
 .ring.light-r .ring-t{fill:var(--ink)}
 .sec-t{font-size:13.5px;font-weight:900;color:var(--ink);margin:20px 16px 9px;display:flex;align-items:center;gap:7px}
 .sec-t:before{content:"";width:4px;height:14px;border-radius:2px;background:linear-gradient(180deg,var(--v500),var(--v400))}
+.srcnote{padding:0 16px;margin:-4px 0 10px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.pdfrow{display:flex;align-items:center;gap:10px;margin:12px 14px 0;background:var(--card);border:1px solid rgba(233,230,245,.9);border-radius:var(--r-md);box-shadow:var(--sh1);padding:12px 14px;text-decoration:none}
+.pdfrow .pi{background:#fdecec;color:#c0392b;border-radius:8px;padding:3px 8px;font-size:10.5px;font-weight:900;letter-spacing:.5px}
+.pdfrow .pn{flex:1;min-width:0;font-size:13px;font-weight:800;color:var(--ink)}
+.pdfrow .pa{font-size:12px;font-weight:800;color:var(--v600)}
 .vlist{display:grid;gap:10px;padding:0 14px}
 .vpart{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:var(--r-md);box-shadow:var(--sh1);padding:10px;border:1px solid rgba(233,230,245,.9);transition:transform .16s ease}
 .vpart:active{transform:scale(.99)}

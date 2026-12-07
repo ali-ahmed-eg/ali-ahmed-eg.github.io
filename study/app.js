@@ -79,7 +79,7 @@
     return { total: total, done: done, exams: exams, videos: videos, best: best, subjects: (window.SUBJECTS || []).length };
   }
 
-  document.documentElement.setAttribute('data-build', 'v17');
+  document.documentElement.setAttribute('data-build', 'v18');
   var app = document.getElementById('app');
   var examTimer = null;
   function go(h) { location.hash = h; }
@@ -228,13 +228,22 @@
       var exm = c.exam != null ? (content(sid, c.exam) || {}).exam : null;
       var exq = exm ? ((exm.questions) || []).length : 0;
       var pct = examPct(sid, c);
-      h += '<a class="lec" href="#/s/' + sid + '/c/' + c.n + '">' +
-        '<div class="lec-th noimg">' +
-          '<span class="chnum">' + c.n + '</span>' +
-          '<div class="chtitle">' + esc(c.name) + '</div>' +
-        '</div>' +
+      var first = (c.parts || [])[0];
+      var th = first
+        ? '<div class="lec-th">' +
+            '<span class="chnum">' + c.n + '</span>' +
+            '<span class="chplay">' + IC.play + '</span>' +
+            '<img src="https://i.ytimg.com/vi/' + esc(first.vid) + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">' +
+            '<div class="chtitle">' + esc(c.name) + '</div>' +
+          '</div>'
+        : '<div class="lec-th noimg">' +
+            '<span class="chnum">' + c.n + '</span>' +
+            '<div class="chtitle">' + esc(c.name) + '</div>' +
+          '</div>';
+      h += '<a class="lec" href="#/s/' + sid + '/c/' + c.n + '">' + th +
         '<div class="lec-body"><div class="lec-meta">' +
-          (exq ? '<span class="badge">امتحان · ' + exq + ' سؤال</span>' : '<span class="badge grey">مقفل</span>') +
+          (first ? '<span class="badge">مراجعة الوحدة</span>' : '') +
+          (exq ? '<span class="badge' + (first ? ' grey' : '') + '">امتحان · ' + exq + ' سؤال</span>' : '<span class="badge grey">مقفل</span>') +
           (st && st.best != null ? '<span class="clock ok">درجتك ' + st.best + '/' + st.total + '</span>' : '') +
           (c.teacher ? '<span class="clock">' + esc(c.teacher) + (c.year ? ' · ' + esc(c.year) : '') + '</span>' : '') +
           (c.unsure ? '<span class="clock">اسم الفصل محتاج تأكيد</span>' : '') +
@@ -256,11 +265,27 @@
     var exMeta = ex ? ((ex.exam || {}).questions || []).length : 0;
     var st = c.exam != null ? P(sid, c.exam).exam : null;
     var pct = examPct(sid, c);
+    var parts = c.parts || [], total = parts.length;
+    var chip = total ? '<span class="badge-hero">' + total + ' فيديو</span>' : (exMeta ? '<span class="badge-hero">' + exMeta + ' سؤال</span>' : '');
     var h = '<div class="light">' + crumbs(s.name) +
       '<div class="lhead"><div class="lhi"><b>' + esc(c.name) + '</b>' +
         '<span>' + esc(c.teacher || s.teacher) + (c.year ? ' · ' + esc(c.year) : '') + '</span></div>' +
-        (pct > 0 ? ring(pct, 60, 5) : (exMeta ? '<span class="badge-hero">' + exMeta + ' سؤال</span>' : '')) + '</div>' +
-      '<h2 class="sec-t">المهام المطلوبة</h2>' +
+        (pct > 0 ? ring(pct, 60, 5) : chip) + '</div>';
+    if (total) {
+      h += '<h2 class="sec-t">الفيديوهات (' + total + ')</h2>' +
+        '<div class="srcnote">مراجعة الوحدة من قناة إنجلشاوي الرسمية</div><div class="vlist">';
+      parts.forEach(function (p) {
+        h += '<div class="vpart"><span class="vthumb"><img src="https://i.ytimg.com/vi/' + esc(p.vid) + '/mqdefault.jpg" alt="" loading="lazy" width="86" height="52"><span class="vp">' + IC.play + '</span></span>' +
+          '<span class="vinfo"><span class="vname">' + esc(p.t) + '</span><span class="vmeta">' + (p.dur ? '⏱ ' + esc(p.dur) : '') + '</span></span>' +
+          '<button class="btn-blue" data-vid="' + esc(p.vid) + '" data-start="' + (p.start || 0) + '">مشاهدة</button></div>';
+      });
+      h += '</div><div id="vwrap"></div>';
+    }
+    if (c.pdf) {
+      h += '<a class="pdfrow" href="' + esc(c.pdf.url) + '" target="_blank" rel="noopener">' +
+        '<span class="pi">PDF</span><span class="pn">' + esc(c.pdf.t) + '</span><span class="pa">تحميل</span></a>';
+    }
+    h += '<h2 class="sec-t">المهام المطلوبة</h2>' +
       (ex ? '<div class="task"><span class="ti">' + IC.exam + '</span>' +
               '<span class="tname">الامتحان · ' + exMeta + ' سؤال<small>' + (st && st.best != null ? 'أحسن نتيجة ' + st.best + '/' + st.total : 'جاهز للبدء') + '</small></span>' +
               (st && st.best != null ? '<span class="chip done">خلصت</span>' : '<span class="chip ready">جاهز</span>') +
@@ -269,6 +294,13 @@
       '<a class="feedback" href="#/soon/feedback">شاركنا رأيك في هذا الدرس</a>' +
       '</div>';
     app.innerHTML = h;
+    Array.prototype.forEach.call(document.querySelectorAll('.btn-blue'), function (b) {
+      b.addEventListener('click', function () {
+        var vid = b.getAttribute('data-vid'), st0 = parseInt(b.getAttribute('data-start') || '0', 10), w = document.getElementById('vwrap');
+        w.innerHTML = '<div class="player"><iframe src="https://www.youtube.com/embed/' + encodeURIComponent(vid) + '?rel=0&modestbranding=1&playsinline=1&autoplay=1' + (st0 ? '&start=' + st0 : '') + '" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
+        w.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
     window.scrollTo(0, 0);
   }
 

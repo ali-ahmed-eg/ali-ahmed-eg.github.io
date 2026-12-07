@@ -1,5 +1,5 @@
 /* منصة علوه — شبكة الأول: البيلد الجديد مايتخباش ورا كاش قديم */
-var CACHE = 'alowa-v17';
+var CACHE = 'alowa-v18';
 var SHELL = [
   'index.html',
   'app.css?v=15',

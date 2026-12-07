@@ -51,9 +51,23 @@ window.SUBJECTS = [
     id: 'english', code: 'EN', name: 'English',
     teacher: 'مستر محمود رضوان', channel: 'إنجلشاوي', channelUrl: 'https://www.youtube.com/results?search_query=%D8%A7%D9%86%D8%AC%D9%84%D8%B4%D8%A7%D9%88%D9%8A',
     chapters: [
-      { n: 1, name: 'Unit 1', exam: 1, year: '2026' },
-      { n: 2, name: 'Unit 2', exam: 2, year: '2026' },
-      { n: 3, name: 'Unit 3', exam: 3, year: '2026' },
+      { n: 1, name: 'Unit 1', exam: 1, year: '2026',
+        parts: [
+          { t: 'مراجعة الوحدة الأولى كاملة', dur: '2:31:05', vid: 'Rf2J38GSLaI' },
+          { t: 'قواعد الوحدة الأولى', dur: '2:01:19', vid: 'Rf2J38GSLaI', start: 1786 }
+        ],
+        pdf: { t: 'ملزمة الوحدة الأولى', url: 'https://cdn1.mrenglishawy.com/tafwila/TafwilaUnitOne.pdf' } },
+      { n: 2, name: 'Unit 2', exam: 2, year: '2026',
+        parts: [
+          { t: 'مراجعة الوحدة التانية كاملة', dur: '2:58:52', vid: '0AZnGV5nJ6k' },
+          { t: 'قواعد الوحدة التانية', dur: '2:24:06', vid: '0AZnGV5nJ6k', start: 2086 }
+        ],
+        pdf: { t: 'ملزمة الوحدة التانية', url: 'https://cdn1.mrenglishawy.com/tafwila/Unit2-Tafwila-3sec.pdf' } },
+      { n: 3, name: 'Unit 3', exam: 3, year: '2026',
+        parts: [
+          { t: 'مراجعة الوحدة التالتة كاملة', dur: '1:48:09', vid: 'st3Xt7oV5_Q' }
+        ],
+        pdf: { t: 'ملزمة الوحدة التالتة', url: 'https://cdn1.mrenglishawy.com/tafwila/Tafwila-U3.pdf' } },
       { n: 4, name: 'Unit 4: Marine life', exam: 4, year: '2026' },
       { n: 5, name: 'Unit 5: From muscles to mindset', exam: 5, year: '2026' },
       { n: 6, name: 'Unit 6: Let\u2019s hang out', exam: 6, year: '2026' }
