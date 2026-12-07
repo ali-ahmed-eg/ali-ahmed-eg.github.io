@@ -19,7 +19,6 @@
     Object.keys(DB).forEach(function (sid) { Object.keys(DB[sid]).forEach(function (k) { var p = DB[sid][k]; if (p.exam && p.exam.best != null) n += p.exam.best * 10; }); });
     return n;
   }
-
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
   function toast(msg) {
     var el = document.querySelector('.toast');
@@ -37,16 +36,60 @@
   }
   var WA = 'https://wa.me/201226585929';
 
-  document.documentElement.setAttribute('data-build','v12');
+  /* ---------- أدوات العرض ---------- */
+  var IC = {
+    play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
+    video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5" width="14" height="14" rx="3"/><path d="M16.5 10.5 21.5 8v8l-5-2.5z"/></svg>',
+    chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>',
+    medal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 14 7 21l5-2.5L17 21l-1.5-7"/></svg>',
+    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 6.5S10 4 5 4v14c5 0 7 2.5 7 2.5S14 18 19 18V4c-5 0-7 2.5-7 2.5z"/><path d="M12 6.5v14"/></svg>',
+    spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>',
+    user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>',
+    bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9a6 6 0 1 1 12 0c0 4 1.5 5.5 2 6H4c.5-.5 2-2 2-6z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
+    card: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/></svg>',
+    exam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>'
+  };
+  function ring(pct, size, stroke, cls, track) {
+    var r = (size - stroke) / 2, c = 2 * Math.PI * r, off = c * (1 - Math.max(0, Math.min(100, pct)) / 100), m = size / 2;
+    return '<svg class="ring ' + (cls || '') + '" width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '" aria-hidden="true">' +
+      '<circle cx="' + m + '" cy="' + m + '" r="' + r + '" fill="none" stroke="' + (track || 'rgba(255,255,255,.22)') + '" stroke-width="' + stroke + '"/>' +
+      '<circle cx="' + m + '" cy="' + m + '" r="' + r + '" fill="none" stroke="currentColor" stroke-width="' + stroke + '" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" transform="rotate(-90 ' + m + ' ' + m + ')"/>' +
+      '<text class="ring-t" x="' + m + '" y="' + (m + 1) + '" text-anchor="middle" dominant-baseline="middle">' + pct + '%</text></svg>';
+  }
+  function examPct(sid, c) {
+    if (c.exam == null) return 0;
+    var st = P(sid, c.exam).exam;
+    if (!st || st.best == null || !st.total) return 0;
+    return Math.round(st.best / st.total * 100);
+  }
+  function subjStats(s) {
+    var chs = s.chapters || [], done = 0, exams = 0;
+    chs.forEach(function (c) { if (c.exam != null && content(s.id, c.exam)) exams++; if (examPct(s.id, c) > 0 || (c.exam != null && P(s.id, c.exam).exam && P(s.id, c.exam).exam.best != null)) done++; });
+    return { total: chs.length, done: done, exams: exams };
+  }
+  function allStats() {
+    var total = 0, done = 0, exams = 0, videos = 0, best = 0;
+    (window.SUBJECTS || []).forEach(function (s) {
+      var st = subjStats(s); total += st.total; done += st.done; exams += st.exams;
+      (s.chapters || []).forEach(function (c) {
+        videos += (c.parts || []).length;
+        if (c.exam != null) { var e = P(s.id, c.exam).exam; if (e && e.best != null && e.total) best = Math.max(best, Math.round(e.best / e.total * 100)); }
+      });
+    });
+    return { total: total, done: done, exams: exams, videos: videos, best: best, subjects: (window.SUBJECTS || []).length };
+  }
+
+  document.documentElement.setAttribute('data-build', 'v16');
   var app = document.getElementById('app');
   var examTimer = null;
   function go(h) { location.hash = h; }
+  function setTheme(c) { document.body.className = c; document.documentElement.setAttribute('data-theme', c); }
   window.addEventListener('hashchange', route);
 
   function route() {
     if (examTimer) { clearInterval(examTimer); examTimer = null; }
     if (/[?&]k=2027/.test(location.search)) setAuth(true);
-    document.body.className = '';
+    setTheme('');
     var seg = (location.hash || '#/').replace(/^#/, '').split('/').filter(Boolean);
     if (!seg.length) { if (authed()) { go('#/home'); return; } return renderLanding(); }
     if (seg[0] === 'login') return renderLogin();
@@ -64,20 +107,29 @@
 
   /* ---------- ١ الترحيب ---------- */
   function renderLanding() {
-    document.body.className = 'theme-landing';
+    setTheme('theme-landing');
+    var st = allStats();
     app.innerHTML =
       '<div class="land">' +
+        '<div class="glow g1"></div><div class="glow g2"></div>' +
         '<a class="burger" href="#/login" aria-label="القائمة">☰</a>' +
+        '<div class="brand"><span class="mark">ع</span><span>منصة علوه</span></div>' +
         '<div class="land-in">' +
-          '<h1>مرحباً بك في منصة <span>علوه</span></h1>' +
+          '<span class="kicker">تالتة ثانوي · ' + st.subjects + ' مواد · ' + st.total + ' فصل</span>' +
+          '<h1>مرحباً بك في<br>منصة <em>علوه</em></h1>' +
           '<p class="land-sub">منصة تالتة ثانوي: شرح كل فصل، امتحان بعد كل فصل، ودرجتك على طول.</p>' +
           '<div class="feat">' +
-            '<div class="fc"><b>شرح مبسط</b><span>فصل واحد فيديو</span></div>' +
-            '<div class="fc"><b>متابعة مستمرة</b><span>امتحان بعد كل فصل</span></div>' +
-            '<div class="fc"><b>نتائج مميزة</b><span>درجة وكود تسليم</span></div>' +
+            '<div class="fc"><span class="fi">' + IC.video + '</span><span><b>شرح مبسط</b><span>فصل واحد فيديو</span></span></div>' +
+            '<div class="fc"><span class="fi">' + IC.chart + '</span><span><b>متابعة مستمرة</b><span>امتحان بعد كل فصل</span></span></div>' +
+            '<div class="fc"><span class="fi">' + IC.medal + '</span><span><b>نتائج مميزة</b><span>درجة وكود تسليم</span></span></div>' +
           '</div>' +
           '<a class="btn-yellow" href="#/login">سجل دخولك</a>' +
           '<a class="btn-outline" href="#/login">ابدأ الآن</a>' +
+        '</div>' +
+        '<div class="landstats">' +
+          '<div><b>' + st.total + '</b><span>فصل</span></div>' +
+          '<div><b>' + st.exams + '</b><span>امتحان</span></div>' +
+          '<div><b>' + st.videos + '</b><span>فيديو</span></div>' +
         '</div>' +
         '<a class="wa" href="' + WA + '" aria-label="واتساب">✆</a>' +
       '</div>';
@@ -85,9 +137,11 @@
   }
 
   function renderLogin() {
-    document.body.className = 'theme-landing';
+    setTheme('theme-landing');
     app.innerHTML =
-      '<div class="land"><div class="land-in login">' +
+      '<div class="land"><div class="glow g1"></div><div class="glow g2"></div>' +
+        '<div class="brand"><span class="mark">ع</span><span>منصة علوه</span></div>' +
+        '<div class="land-in login">' +
         '<h1>ادخل بالكود</h1>' +
         '<input id="code" class="codein" inputmode="text" autocomplete="off" placeholder="الكود">' +
         '<button class="btn-yellow" id="go">دخول</button>' +
@@ -105,19 +159,24 @@
 
   /* ---------- ٢ لوحة الطالب ---------- */
   function renderDash() {
-    document.body.className = 'theme-dash';
+    setTheme('theme-dash');
+    var st = allStats();
     app.innerHTML = '<div class="dash">' +
-      '<div class="strip"><span class="strip-brand">علوه</span><button class="ic" id="out" aria-label="خروج">⎋</button></div>' +
+      '<div class="strip"><span class="strip-brand"><span class="mark">ع</span>علوه</span><button class="ic" id="out" aria-label="خروج">⎋</button></div>' +
       '<h1 class="dash-h">مرحباً بك من جديد<br><span class="cy">علوه</span></h1>' +
-      '<a class="pill-grey" href="#/subjects">الدخول للمحاضرات الآن</a>' +
+      '<div class="achievements">' +
+        '<div class="ach"><span class="spark">★</span><b>' + points() + '</b><span>نقاطك</span></div>' +
+        '<div class="ach"><b>' + st.done + '/' + st.total + '</b><span>فصول خلصتها</span></div>' +
+        '<div class="ach"><b>' + st.best + '%</b><span>أفضل نتيجة</span></div>' +
+      '</div>' +
+      '<a class="pill-grey" href="#/subjects">' + IC.book + ' الدخول للمحاضرات الآن</a>' +
       '<div class="dcode"><span>كود الطالب داخل المنصة</span><b>' + STUDENT + '</b></div>' +
-      '<div class="dcode"><span>نقاطك</span><b>' + points() + '</b></div>' +
       '<nav class="dmenu">' +
-        '<a class="drow" href="#/subjects">الدروس والمحاضرات</a>' +
-        '<a class="drow" href="#/soon/interactive">المحتوى التفاعلي</a>' +
-        '<a class="drow" href="#/soon/notes">خلي بالك</a>' +
-        '<a class="drow" href="#/soon/me">خاص بي</a>' +
-        '<a class="drow" href="#/soon/subs">اشتراكاتي</a>' +
+        '<a class="drow" href="#/subjects"><span class="di">' + IC.book + '</span>الدروس والمحاضرات<i class="chev">‹</i></a>' +
+        '<a class="drow" href="#/soon/interactive"><span class="di">' + IC.spark + '</span>المحتوى التفاعلي<i class="chev">‹</i></a>' +
+        '<a class="drow" href="#/soon/notes"><span class="di">' + IC.bell + '</span>خلي بالك<i class="chev">‹</i></a>' +
+        '<a class="drow" href="#/soon/me"><span class="di">' + IC.user + '</span>خاص بي<i class="chev">‹</i></a>' +
+        '<a class="drow" href="#/soon/subs"><span class="di">' + IC.card + '</span>اشتراكاتي<i class="chev">‹</i></a>' +
       '</nav>' +
       '<button class="btn-red" id="out2">تسجيل خروج</button>' +
     '</div>';
@@ -128,7 +187,7 @@
   }
 
   function renderSoon(what) {
-    document.body.className = 'theme-dash';
+    setTheme('theme-dash');
     var names = { interactive: 'المحتوى التفاعلي', notes: 'خلي بالك', me: 'خاص بي', subs: 'اشتراكاتي', feedback: 'شاركنا رأيك' };
     app.innerHTML = '<div class="dash"><div class="strip"><a class="ic" href="#/home">‹</a><span class="strip-brand">' + esc(names[what] || '') + '</span></div>' +
       '<div class="soon"><span>قريب</span></div></div>';
@@ -141,11 +200,14 @@
   }
 
   function renderSubjects() {
-    document.body.className = 'theme-light';
+    setTheme('theme-light');
     var h = '<div class="light">' + crumbs('') + '<div class="cards">';
     (window.SUBJECTS || []).forEach(function (s) {
       var vids = 0; (s.chapters || []).forEach(function (c) { vids += (c.parts || []).length; });
-      h += '<a class="subj" href="#/s/' + s.id + '"><b>' + esc(s.name) + '</b><span>' + esc(s.teacher) + ' · ' + vids + ' فيديو</span><i>‹</i></a>';
+      var st = subjStats(s), pct = st.total ? Math.round(st.done / st.total * 100) : 0;
+      h += '<a class="subj" href="#/s/' + s.id + '"><span class="si">' + esc(s.name.slice(0, 2)) + '</span>' +
+        '<span style="flex:1;min-width:0"><b>' + esc(s.name) + '</b><span>' + esc(s.teacher) + ' · ' + vids + ' فيديو · ' + st.total + ' فصل</span></span>' +
+        '<span class="sprog">' + ring(pct, 42, 4, 'light-r', '#efeafb') + '</span><i>‹</i></a>';
     });
     h += '</div></div>';
     app.innerHTML = h;
@@ -155,27 +217,38 @@
   /* ---------- ٤ قايمة الفصول ---------- */
   function renderChapters(sid) {
     var s = subj(sid); if (!s) return renderSubjects();
-    document.body.className = 'theme-light';
-    var h = '<div class="light">' + crumbs(s.name) + '<div class="cards">';
+    setTheme('theme-light');
+    var sst = subjStats(s), spct = sst.total ? Math.round(sst.done / sst.total * 100) : 0;
+    var h = '<div class="light">' + crumbs(s.name) +
+      '<div class="lhead"><div class="lhi"><b>' + esc(s.name) + '</b>' +
+        '<span>' + esc(s.teacher) + ' · ' + sst.total + ' فصل · ' + sst.exams + ' امتحان</span></div>' +
+        (spct > 0 ? ring(spct, 58, 5) : '<span class="badge-hero">' + sst.total + ' فصل</span>') + '</div>' +
+      '<div class="cards">';
     (s.chapters || []).forEach(function (c) {
       var first = (c.parts || [])[0];
       var st = c.exam != null ? P(sid, c.exam).exam : null;
+      var pct = examPct(sid, c);
       if (!first) {
-        h += '<div class="lec empty-ch"><div class="lec-hd"><span class="lec-n">' + c.n + '</span><span class="lec-t">' + esc(c.name) + '</span></div>' +
-          '<div class="lec-meta"><span class="badge grey">لا يوجد فيديو بعد</span>' + (c.unsure ? '<span class="clock">اسم الفصل محتاج تأكيد</span>' : '') + '</div></div>';
+        h += '<div class="lec empty-ch"><div class="lec-body"><div class="lec-meta"><span class="badge grey">لا يوجد فيديو بعد</span>' +
+          (c.unsure ? '<span class="clock">اسم الفصل محتاج تأكيد</span>' : '') + '</div>' +
+          '<div class="chtitle" style="position:static;color:var(--ink);text-shadow:none;margin-top:6px">' + esc(c.name) + '</div></div></div>';
         return;
       }
       h += '<a class="lec" href="#/s/' + sid + '/c/' + c.n + '">' +
-        '<div class="lec-hd"><span class="lec-n">' + c.n + '</span><span class="lec-t">' + esc(c.name) + '</span></div>' +
-        '<div class="lec-meta"><span class="badge">' + (c.parts.length > 1 ? c.parts.length + ' مقاطع' : 'فيديو واحد') + '</span>' +
-          (st && st.best != null ? '<span class="clock ok">درجتك ' + st.best + '/' + st.total + '</span>' : '') +
-          (c.unsure ? '<span class="clock">اسم الفصل محتاج تأكيد</span>' : '') +
-          (c.teacher ? '<span class="clock">' + esc(c.teacher) + (c.year ? ' · ' + esc(c.year) : '') + '</span>' : '') +
+        '<div class="lec-th">' +
+          '<span class="chnum">' + c.n + '</span>' +
+          '<span class="chplay">' + IC.play + '</span>' +
+          '<img src="https://i.ytimg.com/vi/' + esc(first.vid) + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">' +
+          '<div class="chtitle">' + esc(c.name) + '</div>' +
         '</div>' +
-        '<div class="lec-th"><img src="https://i.ytimg.com/vi/' + esc(first.vid) + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">' +
-          '<div class="lec-ov"><b>محتوى الفصل</b><ul>' + c.parts.slice(0, 3).map(function (p) { return '<li>' + esc(p.t) + '</li>'; }).join('') +
-          (c.parts.length > 3 ? '<li>و' + (c.parts.length - 3) + ' كمان</li>' : '') + '</ul></div>' +
-        '</div></a>';
+        '<div class="lec-body"><div class="lec-meta">' +
+          '<span class="badge">' + (c.parts.length > 1 ? c.parts.length + ' مقاطع' : 'فيديو واحد') + '</span>' +
+          (st && st.best != null ? '<span class="clock ok">درجتك ' + st.best + '/' + st.total + '</span>' : '') +
+          (c.teacher ? '<span class="clock">' + esc(c.teacher) + (c.year ? ' · ' + esc(c.year) : '') + '</span>' : '') +
+          (c.unsure ? '<span class="clock">اسم الفصل محتاج تأكيد</span>' : '') +
+        '</div>' +
+        '<div class="lec-row"><span class="prog"><i style="width:' + pct + '%"></i></span>' +
+          '<span class="clock">' + (pct > 0 ? pct + '%' : 'لسه') + '</span></div></div></a>';
     });
     h += '</div></div>';
     app.innerHTML = h;
@@ -186,30 +259,34 @@
   function renderChapter(sid, n) {
     var s = subj(sid), c = chap(sid, n);
     if (!s || !c) return renderChapters(sid);
-    document.body.className = 'theme-light';
+    setTheme('theme-light');
     var ex = c.exam != null ? content(sid, c.exam) : null;
     var exMeta = ex ? ((ex.exam || {}).questions || []).length : 0;
     var st = c.exam != null ? P(sid, c.exam).exam : null;
     var total = c.parts.length;
+    var pct = examPct(sid, c);
     var h = '<div class="light">' + crumbs(s.name) +
-      '<div class="lhead"><b>' + esc(c.name) + '</b><span>' + esc(c.teacher || s.teacher) + (c.year ? ' · ' + esc(c.year) : '') + ' · ' + total + ' فيديو</span></div>' +
+      '<div class="lhead"><div class="lhi"><b>' + esc(c.name) + '</b>' +
+        '<span>' + esc(c.teacher || s.teacher) + (c.year ? ' · ' + esc(c.year) : '') + ' · ' + total + ' فيديو</span></div>' +
+        (pct > 0 ? ring(pct, 60, 5) : '<span class="badge-hero">' + total + ' فيديو</span>') + '</div>' +
       '<h2 class="sec-t">الفيديوهات (' + total + ')</h2>';
     if (!total) {
-      h += '<div class="vpart"><span class="vmeta">لا يوجد فيديو لهذا الفصل بعد</span><span class="chip grey">مقفل</span></div>';
+      h += '<div class="vlist"><div class="vpart"><span class="vmeta">لا يوجد فيديو لهذا الفصل بعد</span><span class="chip grey">مقفل</span></div></div>';
     } else {
-      c.parts.forEach(function (p, i) {
-        h += '<div class="vpart"><span class="play">▶</span><span class="vname">' + esc(p.t) + '</span>' +
-          (p.dur ? '<span class="vmeta">⏱ ' + esc(p.dur) + '</span>' : '') +
-          '<span class="open">مفتوح</span>' +
+      h += '<div class="vlist">';
+      c.parts.forEach(function (p) {
+        h += '<div class="vpart"><span class="vthumb"><img src="https://i.ytimg.com/vi/' + esc(p.vid) + '/mqdefault.jpg" alt="" loading="lazy" width="86" height="52"><span class="vp">' + IC.play + '</span></span>' +
+          '<span class="vinfo"><span class="vname">' + esc(p.t) + '</span><span class="vmeta">' + (p.dur ? '⏱ ' + esc(p.dur) : '') + ' · <span class="open">مفتوح</span></span></span>' +
           '<button class="btn-blue" data-vid="' + esc(p.vid) + '">مشاهدة</button></div>';
       });
-      h += '<div id="vwrap"></div>';
+      h += '</div><div id="vwrap"></div>';
     }
     h += '<h2 class="sec-t">المهام المطلوبة</h2>' +
-      (ex ? '<div class="task"><span class="tname">الامتحان · ' + exMeta + ' سؤال</span>' +
-              (st && st.best != null ? '<span class="chip done">خلصت ' + st.best + '/' + st.total + '</span>' : '<span class="chip ready">جاهز للبدء</span>') +
+      (ex ? '<div class="task"><span class="ti">' + IC.exam + '</span>' +
+              '<span class="tname">الامتحان · ' + exMeta + ' سؤال<small>' + (st && st.best != null ? 'أحسن نتيجة ' + st.best + '/' + st.total : 'جاهز للبدء') + '</small></span>' +
+              (st && st.best != null ? '<span class="chip done">خلصت</span>' : '<span class="chip ready">جاهز</span>') +
               '<a class="btn-green" href="#/s/' + sid + '/p/' + c.exam + '/exam">' + (st && st.best != null ? 'تاني' : 'ابدأ') + '</a></div>'
-           : '<div class="task"><span class="tname">لا يوجد الآن</span><span class="chip grey">مقفل</span></div>') +
+           : '<div class="task"><span class="ti">' + IC.exam + '</span><span class="tname">لا يوجد الآن<small>مقفل</small></span></div>') +
       '<a class="feedback" href="#/soon/feedback">شاركنا رأيك في هذا الدرس</a>' +
       '</div>';
     app.innerHTML = h;
@@ -227,35 +304,47 @@
   function renderExam(sid, n) {
     var s = subj(sid), c = content(sid, n), p = part(sid, n);
     if (!s || !c) return renderChapters(sid);
-    document.body.className = 'theme-light';
+    setTheme('theme-exam');
     var ex = c.exam || {}, qs = ex.questions || [];
     var ch = null; (s.chapters || []).forEach(function (x) { if (x.exam === n) ch = x; });
-    var h = '<div class="light">' + crumbs(s.name) + '<div class="lhead"><b>' + esc(ch ? ch.name : 'امتحان') + '</b><span>' + qs.length + ' سؤال · ' + (ex.minutes || 15) + ' دقيقة</span></div>';
+    var h = '<div class="light">' + crumbs(s.name) + '<div class="lhead"><div class="lhi"><b>' + esc(ch ? ch.name : 'امتحان') + '</b>' +
+      '<span>' + qs.length + ' سؤال · ' + (ex.minutes || 15) + ' دقيقة</span></div>' +
+      (examPct(sid, ch || { exam: n }) > 0 ? ring(examPct(sid, ch || { exam: n }), 60, 5) : '') + '</div>';
     if (!qs.length) { app.innerHTML = h + '<div class="soon"><span>قريب</span></div></div>'; return; }
     var st = P(sid, n).exam;
     h += (st && st.best != null ? '<div class="exbar"><span>أحسن نتيجة</span><b>' + st.best + '/' + st.total + '</b></div>' : '') + '<div id="body"></div></div>';
     app.innerHTML = h;
     window.scrollTo(0, 0);
     var body = document.getElementById('body');
-    body.innerHTML = '<div class="nextbar"><button class="btn" id="start">ابدأ</button></div>';
+    body.innerHTML = '<div class="exintro"><div class="excard"><div class="exstats">' +
+        '<div><b>' + qs.length + '</b><span>سؤال</span></div>' +
+        '<div><b>' + (ex.minutes || 15) + '</b><span>دقيقة</span></div>' +
+        '<div><b>' + (qs.length * 10) + '</b><span>نقطة</span></div>' +
+      '</div></div></div><div class="nextbar"><button class="btn" id="start">ابدأ</button></div>';
     document.getElementById('start').addEventListener('click', function () { runExam(body, sid, n, qs, ex); });
   }
 
   function runExam(body, sid, n, qs, ex) {
     var total = qs.length, mins = ex.minutes || 15, i = 0, ans = new Array(total).fill(-1), left = mins * 60;
-    body.innerHTML = '<div class="exam-hd"><span id="tmr">' + fmtTime(left) + '</span><span id="cnt">1 من ' + total + '</span></div>' +
+    var letters = ['أ', 'ب', 'ج', 'د', 'هـ'];
+    body.innerHTML = '<div class="exam-hd"><span class="timer" id="tmrw"><span class="dot"></span><span id="tmr">' + fmtTime(left) + '</span></span>' +
+      '<span class="qcnt"><b id="cntn">1</b> من ' + total + '</span></div>' +
+      '<div class="qprog"><i id="qp" style="width:' + (100 / total).toFixed(2) + '%"></i></div>' +
       '<p class="qtext" id="qt"></p><div class="opts" id="op"></div>' +
       '<div class="nextbar"><button class="btn" id="nx">التالي</button></div>';
     examTimer = setInterval(function () {
       left--; var t = document.getElementById('tmr'); if (t) t.textContent = fmtTime(left);
+      var w = document.getElementById('tmrw');
+      if (w && left <= 60) w.classList.add('warn');
       if (left <= 0) { clearInterval(examTimer); examTimer = null; finish(); }
     }, 1000);
 
     function draw() {
-      document.getElementById('cnt').textContent = (i + 1) + ' من ' + total;
+      document.getElementById('cntn').textContent = (i + 1);
+      document.getElementById('qp').style.width = Math.round((i + 1) / total * 100) + '%';
       document.getElementById('qt').innerHTML = qs[i].q;
       document.getElementById('op').innerHTML = qs[i].o.map(function (o, k) {
-        return '<button class="opt' + (ans[i] === k ? ' sel' : '') + '" data-k="' + k + '">' + o + '</button>';
+        return '<button class="opt' + (ans[i] === k ? ' sel' : '') + '" data-k="' + k + '"><span class="kbd">' + letters[k] + '</span><span>' + o + '</span></button>';
       }).join('');
       Array.prototype.forEach.call(document.querySelectorAll('.opt'), function (b) {
         b.addEventListener('click', function () { ans[i] = parseInt(b.getAttribute('data-k'), 10); draw(); });
@@ -277,10 +366,20 @@
       if (!p.exam || score > p.exam.best) p.exam = { best: score, total: total, at: new Date().toISOString() };
       else p.exam.at = new Date().toISOString();
       save();
+      var hd = document.querySelector('.lhead'); if (hd) hd.style.display = 'none';
       var pct = Math.round(score / total * 100);
-      var h = '<div class="score"><b>' + score + '/' + total + '</b><span>' + pct + '%</span></div>';
+      var r = 74, c2 = 2 * Math.PI * r, off = c2 * (1 - pct / 100);
+      var h = '<div class="res">' +
+        '<div class="resring"><svg width="172" height="172" viewBox="0 0 172 172" aria-hidden="true">' +
+          '<circle cx="86" cy="86" r="' + r + '" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="12"/>' +
+          '<circle cx="86" cy="86" r="' + r + '" fill="none" stroke="url(#g1)" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + c2.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/>' +
+          '<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#4bf7a1"/></linearGradient></defs>' +
+        '</svg><div class="rt"><b>' + score + '/' + total + '</b><span>' + pct + '%</span></div></div>' +
+        '<div class="resline">' + (pct >= 80 ? 'ممتاز، كمّل كده' : pct >= 50 ? 'كويس، راجع اللي غلط' : 'راجع الفصل تاني') + '</div>' +
+        '<div class="pts">★ +' + (score * 10) + ' نقطة</div>' +
+      '</div>';
       if (wrong.length) {
-        h += wrong.map(function (w, k) {
+        h += '<div class="revhead">راجع الإجابات (' + wrong.length + ')</div>' + wrong.map(function (w, k) {
           return '<div class="rev"><p class="qq">' + (k + 1) + '. ' + w.q.q + '</p>' +
             '<p class="aa">' + w.q.o[w.q.c] + '</p>' + (w.q.e ? '<p class="why">' + w.q.e + '</p>' : '') + '</div>';
         }).join('');
