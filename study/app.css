@@ -137,6 +137,8 @@ body.theme-light{background:var(--page)}
 .lec{display:block;background:var(--card);border-radius:var(--r-lg);box-shadow:var(--sh1);overflow:hidden;border:1px solid rgba(233,230,245,.9);transition:transform .16s ease,box-shadow .16s ease}
 .lec:active{transform:scale(.985);box-shadow:var(--sh2)}
 .lec-th{position:relative;background:#1c1338;aspect-ratio:16/10;overflow:hidden}
+.lec-th.noimg{aspect-ratio:auto;height:114px;background:linear-gradient(135deg,#2a1265 0%,#4b1fa8 55%,#7a3ce0 100%)}
+.lec-th.noimg:before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 100% 0%,rgba(255,210,63,.24),rgba(255,210,63,0) 62%)}
 .lec-th img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.05)}
 .lec-th:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,8,36,.22) 0%,rgba(15,8,36,.5) 42%,rgba(15,8,36,.96) 100%)}
 .chnum{position:absolute;top:11px;inset-inline-start:11px;z-index:2;background:rgba(255,255,255,.94);color:var(--v700);border-radius:10px;padding:3px 10px;font-size:12.5px;font-weight:900;font-variant-numeric:tabular-nums}

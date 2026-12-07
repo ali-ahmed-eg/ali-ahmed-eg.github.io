@@ -79,7 +79,7 @@
     return { total: total, done: done, exams: exams, videos: videos, best: best, subjects: (window.SUBJECTS || []).length };
   }
 
-  document.documentElement.setAttribute('data-build', 'v16');
+  document.documentElement.setAttribute('data-build', 'v17');
   var app = document.getElementById('app');
   var examTimer = null;
   function go(h) { location.hash = h; }
@@ -119,7 +119,7 @@
           '<h1>مرحباً بك في<br>منصة <em>علوه</em></h1>' +
           '<p class="land-sub">منصة تالتة ثانوي: شرح كل فصل، امتحان بعد كل فصل، ودرجتك على طول.</p>' +
           '<div class="feat">' +
-            '<div class="fc"><span class="fi">' + IC.video + '</span><span><b>شرح مبسط</b><span>فصل واحد فيديو</span></span></div>' +
+            '<div class="fc"><span class="fi">' + IC.book + '</span><span><b>المنهج كامل</b><span>' + st.total + ' فصل بالترتيب</span></span></div>' +
             '<div class="fc"><span class="fi">' + IC.chart + '</span><span><b>متابعة مستمرة</b><span>امتحان بعد كل فصل</span></span></div>' +
             '<div class="fc"><span class="fi">' + IC.medal + '</span><span><b>نتائج مميزة</b><span>درجة وكود تسليم</span></span></div>' +
           '</div>' +
@@ -129,7 +129,7 @@
         '<div class="landstats">' +
           '<div><b>' + st.total + '</b><span>فصل</span></div>' +
           '<div><b>' + st.exams + '</b><span>امتحان</span></div>' +
-          '<div><b>' + st.videos + '</b><span>فيديو</span></div>' +
+          '<div><b>' + st.subjects + '</b><span>مواد</span></div>' +
         '</div>' +
         '<a class="wa" href="' + WA + '" aria-label="واتساب">✆</a>' +
       '</div>';
@@ -203,10 +203,9 @@
     setTheme('theme-light');
     var h = '<div class="light">' + crumbs('') + '<div class="cards">';
     (window.SUBJECTS || []).forEach(function (s) {
-      var vids = 0; (s.chapters || []).forEach(function (c) { vids += (c.parts || []).length; });
       var st = subjStats(s), pct = st.total ? Math.round(st.done / st.total * 100) : 0;
       h += '<a class="subj" href="#/s/' + s.id + '"><span class="si">' + esc(s.name.slice(0, 2)) + '</span>' +
-        '<span style="flex:1;min-width:0"><b>' + esc(s.name) + '</b><span>' + esc(s.teacher) + ' · ' + vids + ' فيديو · ' + st.total + ' فصل</span></span>' +
+        '<span style="flex:1;min-width:0"><b>' + esc(s.name) + '</b><span>' + esc(s.teacher) + ' · ' + st.total + ' فصل · ' + st.exams + ' امتحان</span></span>' +
         '<span class="sprog">' + ring(pct, 42, 4, 'light-r', '#efeafb') + '</span><i>‹</i></a>';
     });
     h += '</div></div>';
@@ -225,24 +224,17 @@
         (spct > 0 ? ring(spct, 58, 5) : '<span class="badge-hero">' + sst.total + ' فصل</span>') + '</div>' +
       '<div class="cards">';
     (s.chapters || []).forEach(function (c) {
-      var first = (c.parts || [])[0];
       var st = c.exam != null ? P(sid, c.exam).exam : null;
+      var exm = c.exam != null ? (content(sid, c.exam) || {}).exam : null;
+      var exq = exm ? ((exm.questions) || []).length : 0;
       var pct = examPct(sid, c);
-      if (!first) {
-        h += '<div class="lec empty-ch"><div class="lec-body"><div class="lec-meta"><span class="badge grey">لا يوجد فيديو بعد</span>' +
-          (c.unsure ? '<span class="clock">اسم الفصل محتاج تأكيد</span>' : '') + '</div>' +
-          '<div class="chtitle" style="position:static;color:var(--ink);text-shadow:none;margin-top:6px">' + esc(c.name) + '</div></div></div>';
-        return;
-      }
       h += '<a class="lec" href="#/s/' + sid + '/c/' + c.n + '">' +
-        '<div class="lec-th">' +
+        '<div class="lec-th noimg">' +
           '<span class="chnum">' + c.n + '</span>' +
-          '<span class="chplay">' + IC.play + '</span>' +
-          '<img src="https://i.ytimg.com/vi/' + esc(first.vid) + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">' +
           '<div class="chtitle">' + esc(c.name) + '</div>' +
         '</div>' +
         '<div class="lec-body"><div class="lec-meta">' +
-          '<span class="badge">' + (c.parts.length > 1 ? c.parts.length + ' مقاطع' : 'فيديو واحد') + '</span>' +
+          (exq ? '<span class="badge">امتحان · ' + exq + ' سؤال</span>' : '<span class="badge grey">مقفل</span>') +
           (st && st.best != null ? '<span class="clock ok">درجتك ' + st.best + '/' + st.total + '</span>' : '') +
           (c.teacher ? '<span class="clock">' + esc(c.teacher) + (c.year ? ' · ' + esc(c.year) : '') + '</span>' : '') +
           (c.unsure ? '<span class="clock">اسم الفصل محتاج تأكيد</span>' : '') +
@@ -263,25 +255,12 @@
     var ex = c.exam != null ? content(sid, c.exam) : null;
     var exMeta = ex ? ((ex.exam || {}).questions || []).length : 0;
     var st = c.exam != null ? P(sid, c.exam).exam : null;
-    var total = c.parts.length;
     var pct = examPct(sid, c);
     var h = '<div class="light">' + crumbs(s.name) +
       '<div class="lhead"><div class="lhi"><b>' + esc(c.name) + '</b>' +
-        '<span>' + esc(c.teacher || s.teacher) + (c.year ? ' · ' + esc(c.year) : '') + ' · ' + total + ' فيديو</span></div>' +
-        (pct > 0 ? ring(pct, 60, 5) : '<span class="badge-hero">' + total + ' فيديو</span>') + '</div>' +
-      '<h2 class="sec-t">الفيديوهات (' + total + ')</h2>';
-    if (!total) {
-      h += '<div class="vlist"><div class="vpart"><span class="vmeta">لا يوجد فيديو لهذا الفصل بعد</span><span class="chip grey">مقفل</span></div></div>';
-    } else {
-      h += '<div class="vlist">';
-      c.parts.forEach(function (p) {
-        h += '<div class="vpart"><span class="vthumb"><img src="https://i.ytimg.com/vi/' + esc(p.vid) + '/mqdefault.jpg" alt="" loading="lazy" width="86" height="52"><span class="vp">' + IC.play + '</span></span>' +
-          '<span class="vinfo"><span class="vname">' + esc(p.t) + '</span><span class="vmeta">' + (p.dur ? '⏱ ' + esc(p.dur) : '') + ' · <span class="open">مفتوح</span></span></span>' +
-          '<button class="btn-blue" data-vid="' + esc(p.vid) + '">مشاهدة</button></div>';
-      });
-      h += '</div><div id="vwrap"></div>';
-    }
-    h += '<h2 class="sec-t">المهام المطلوبة</h2>' +
+        '<span>' + esc(c.teacher || s.teacher) + (c.year ? ' · ' + esc(c.year) : '') + (exMeta ? ' · ' + exMeta + ' سؤال' : '') + '</span></div>' +
+        (pct > 0 ? ring(pct, 60, 5) : (exMeta ? '<span class="badge-hero">' + exMeta + ' سؤال</span>' : '')) + '</div>' +
+      '<h2 class="sec-t">المهام المطلوبة</h2>' +
       (ex ? '<div class="task"><span class="ti">' + IC.exam + '</span>' +
               '<span class="tname">الامتحان · ' + exMeta + ' سؤال<small>' + (st && st.best != null ? 'أحسن نتيجة ' + st.best + '/' + st.total : 'جاهز للبدء') + '</small></span>' +
               (st && st.best != null ? '<span class="chip done">خلصت</span>' : '<span class="chip ready">جاهز</span>') +
@@ -290,13 +269,6 @@
       '<a class="feedback" href="#/soon/feedback">شاركنا رأيك في هذا الدرس</a>' +
       '</div>';
     app.innerHTML = h;
-    Array.prototype.forEach.call(document.querySelectorAll('.btn-blue'), function (b) {
-      b.addEventListener('click', function () {
-        var vid = b.getAttribute('data-vid'), w = document.getElementById('vwrap');
-        w.innerHTML = '<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?rel=0&modestbranding=1&playsinline=1&autoplay=1" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
-        w.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      });
-    });
     window.scrollTo(0, 0);
   }
 
