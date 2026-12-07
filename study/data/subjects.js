@@ -13,10 +13,10 @@ window.SUBJECTS = [
       { n: 3, name: 'الأدب', exam: 3, teacher: 'عبدالله الشهاوي', year: '2026', parts: [
         { t: 'مراجعة منهج الأدب بالكامل', dur: '2:50:43', vid: 'UM1HeLStQJw' }
       ] },
-      { n: 4, name: 'النصوص', year: '2026', parts: [
+      { n: 4, name: 'النصوص', exam: 4, year: '2026', parts: [
         { t: 'النصوص من واقع امتحانات الثانوية', dur: '1:45:38', vid: '01zzhF_7xJA' }
       ] },
-      { n: 5, name: 'القراءة', year: '2026', parts: [
+      { n: 5, name: 'القراءة', exam: 5, year: '2026', parts: [
         { t: 'القراءة من واقع امتحانات الثانوية', dur: '1:16:18', vid: '9HTBz7MOvks' }
       ] },
       { n: 6, name: 'القصة: الأيام لطه حسين', exam: 6, teacher: 'اشرحلي يافندم', year: '2026', parts: [
