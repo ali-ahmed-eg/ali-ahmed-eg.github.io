@@ -291,3 +291,7 @@ body.theme-exam .nextbar{position:fixed;inset-inline:0;bottom:0;z-index:6;margin
 .newcode{display:flex;align-items:center;justify-content:space-between;margin:20px 0 18px;background:rgba(255,255,255,.96);border-radius:var(--r-md);padding:18px;box-shadow:var(--sh3)}
 .newcode b{font-size:26px;font-weight:900;color:#2b1450;letter-spacing:2px;font-variant-numeric:tabular-nums}
 .newcode button{background:linear-gradient(160deg,var(--accent2),var(--accent));border:0;border-radius:999px;padding:10px 18px;font-family:inherit;font-size:13.5px;font-weight:900;color:#2b1450}
+/* أسهم الاتجاه */
+.chev svg{width:18px;height:18px;display:block}
+.subj .chev{margin-inline-start:8px;color:#c8c2d8}
+.ic svg{width:20px;height:20px;display:block}
