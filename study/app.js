@@ -1102,21 +1102,6 @@
     }
   }
 
-  /* ---------- عدّاد الزيارات: عدّة واحدة لكل جلسة، ومفيش أي بيانات شخصية ---------- */
-  var CNT = 'https://abacus.jasoncameron.dev';
-  var CNT_NS = 'ali-study-2027';
-  function dayKey() {
-    var d = new Date();
-    return 'd-' + d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-  }
-  function countVisit() {
-    try {
-      if (sessionStorage.getItem('cnt-s')) return;
-      sessionStorage.setItem('cnt-s', '1');
-      fetch(CNT + '/hit/' + CNT_NS + '/visits-total').catch(function () {});
-      fetch(CNT + '/hit/' + CNT_NS + '/' + dayKey()).catch(function () {});
-    } catch (e) {}
-  }
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
@@ -1130,7 +1115,6 @@
       });
     });
   }
-  countVisit();
   Store.ready().then(function () {
     DB = Store.getProgress() || {};
     route();

@@ -4,76 +4,108 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>إحصاء الزيارات — منصة على احمد صلاح</title>
+<title>الطلاب — منصة على احمد صلاح</title>
 <style>
 @font-face{font-family:Cairo;src:url('assets/fonts/cairo-arabic.woff2') format('woff2');font-weight:400 900}
 :root{--purple:#2b1450;--amber:#f3c969;--ink:#1b1230}
 *{box-sizing:border-box}
 body{margin:0;background:linear-gradient(170deg,#2b1450,#3d1d6b 60%,#241040);color:#fff;font-family:Cairo,system-ui,sans-serif;min-height:100vh;padding:22px 16px 40px}
-.wrap{max-width:720px;margin:0 auto}
+.wrap{max-width:760px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:10px;margin-bottom:22px}
 .mark{width:38px;height:38px;border-radius:11px;background:var(--amber);color:var(--purple);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:19px}
 .bname{font-weight:800;font-size:15px}
 .bsub{font-size:11.5px;opacity:.7;margin-top:1px}
-h1{font-size:22px;margin:0 0 4px}
-.hint{font-size:12px;opacity:.7;margin:0 0 18px;line-height:1.7}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
-.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 16px}
-.card b{display:block;font-size:30px;font-weight:900;color:var(--amber);line-height:1.1}
-.card span{font-size:12px;opacity:.85}
+h1{font-size:22px;margin:0 0 6px}
+.hint{font-size:12px;opacity:.72;margin:0 0 18px;line-height:1.8}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px}
+.card b{display:block;font-size:28px;font-weight:900;color:var(--amber);line-height:1.1;font-variant-numeric:tabular-nums}
+.card span{font-size:11.5px;opacity:.85}
 .panel{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 16px}
-.panel h2{font-size:14px;margin:0 0 12px;font-weight:800}
-.row{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:12.5px}
-.day{width:74px;opacity:.8;font-variant-numeric:tabular-nums}
-.bar{flex:1;height:10px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#f3c969,#e0a83f);border-radius:6px}
-.num{width:38px;text-align:left;font-weight:800;color:var(--amber);font-variant-numeric:tabular-nums}
+.panel h2{font-size:14px;margin:0 0 10px;font-weight:800}
+.st{border-top:1px solid rgba(255,255,255,.1);padding:11px 0}
+.st:first-of-type{border-top:0}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nm{font-weight:800;font-size:14.5px}
+.code{font-size:11.5px;opacity:.75;font-variant-numeric:tabular-nums;direction:ltr}
+.chip{font-size:10.5px;font-weight:800;border-radius:20px;padding:2px 9px;background:rgba(243,201,105,.18);color:var(--amber)}
+.chip.test{background:rgba(255,255,255,.14);color:#fff}
+.meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:5px;font-size:11.5px;opacity:.78}
+.meta b{font-weight:800;color:#fff;opacity:.95}
 .err{margin-top:14px;font-size:12px;color:#ffb4b4;display:none}
-.foot{margin-top:20px;font-size:11px;opacity:.55;line-height:1.8}
+.empty{font-size:13px;opacity:.8;padding:8px 0}
+.foot{margin-top:20px;font-size:11px;opacity:.55;line-height:1.9}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="brand"><div class="mark">ع</div><div><div class="bname">منصة على احمد صلاح</div><div class="bsub">إحصاء الزيارات · صفحة خاصة</div></div></div>
-  <h1>الزيارات</h1>
-  <p class="hint">تُحسب الزيارة مرة واحدة لكل جلسة متصفح. الأرقام من عدّاد خارجي، والصفحة دي بتقرأه ومابتزيدش عليه.</p>
+  <div class="brand"><div class="mark">ع</div><div><div class="bname">منصة على احمد صلاح</div><div class="bsub">الطلاب · صفحة خاصة</div></div></div>
+  <h1>مين دخل المنصة</h1>
+  <p class="hint">كل حساب اتعمل على المنصة، بالاسم اللي كتبه صاحبه وقت التسجيل، وآخر مرة دخل فيها. الحسابات اللي مكتوب عليها «تجربة» هي حسابات بنجرب بيها، مش طلبة.</p>
   <div class="cards">
-    <div class="card"><b id="total">—</b><span>إجمالي الزيارات</span></div>
-    <div class="card"><b id="today">—</b><span>زيارات النهاردة</span></div>
+    <div class="card"><b id="nTotal">—</b><span>كل الحسابات</span></div>
+    <div class="card"><b id="nReal">—</b><span>حسابات طلبة</span></div>
+    <div class="card"><b id="nToday">—</b><span>دخلوا النهاردة</span></div>
   </div>
   <div class="panel">
-    <h2>آخر ١٤ يوم</h2>
-    <div id="days"></div>
+    <h2>الحسابات — الأحدث دخولًا الأول</h2>
+    <div id="list"></div>
   </div>
-  <div class="err" id="err">العدّاد مش بيرد دلوقتي، فالأرقام مش متاحة. جرّب تحديث الصفحة بعد شوية.</div>
-  <div class="foot">صفحة غير مفهرسة وغير مربوطة من أي مكان في المنصة. الرابط ده لوحده هو اللي يوصلها.</div>
+  <div class="err" id="err">مش قادر أجيب الأسماء دلوقتي. جرّب تحديث الصفحة بعد شوية.</div>
+  <div class="foot">صفحة غير مفهرسة وغير مربوطة من أي مكان في المنصة، والرابط ده لوحده هو اللي يوصلها.<br>
+  الحساب بيظهر هنا بعد التسجيل بس. اللي بيتفرج على الدروس من غير حساب مبيتسجلش. و«آخر دخول» بيتحرك لما الطالب يدخل بكوده وكلمة السر، فلو سايبه داخل على الموبايل هيفضل عند آخر دخول حقيقي.</div>
 </div>
 <script>
 (function(){
-  var API='https://abacus.jasoncameron.dev/get/ali-study-2027/';
-  function key(d){return 'd-'+d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
-  function get(k){
-    return fetch(API+k,{cache:'no-store'}).then(function(r){return r.json();})
-      .then(function(j){return (j && typeof j.value==='number') ? j.value : 0;})
-      .catch(function(){return null;});
+  var URL_='https://gllzlmqdnemfxkfibstq.supabase.co';
+  var KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdsbHpsbXFkbmVtZnhrZmlic3RxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3Mzk0MTgsImV4cCI6MjExMjMxNTQxOH0.mEMqYyU_Ur4VBTxl55ZdpzOYC2QkGLYj-oz1eG0NSkU';
+  var TOKEN='612eae85eb0986ce22179702dd7a6608';
+  var TESTS={'AH-8083':1,'AH-7059':1,'AH-4922':1};
+  function fmt(iso){
+    if(!iso) return '—';
+    var d=new Date(iso);
+    return d.toLocaleString('ar-EG',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
   }
-  var days=[]; for(var i=13;i>=0;i--){var d=new Date(); d.setDate(d.getDate()-i); days.push(d);}
-  var reqs=[get('visits-total'),get(key(new Date()))].concat(days.map(function(d){return get(key(d));}));
-  Promise.all(reqs).then(function(v){
-    var total=v[0], today=v[1], per=v.slice(2);
-    if(total===null){ document.getElementById('err').style.display='block'; }
-    document.getElementById('total').textContent = total===null?'—':total;
-    document.getElementById('today').textContent = today===null?'—':today;
-    var max=Math.max.apply(null,per.concat([1]));
-    var host=document.getElementById('days'); host.innerHTML='';
-    days.forEach(function(d,i){
-      var n=per[i]; if(n===null){return;}
-      var row=document.createElement('div'); row.className='row';
-      var lab=d.toLocaleDateString('ar-EG',{day:'2-digit',month:'2-digit'});
-      row.innerHTML='<span class="day">'+lab+'</span><span class="bar"><i style="width:'+Math.round(n/max*100)+'%"></i></span><span class="num">'+n+'</span>';
-      host.appendChild(row);
-    });
-  });
+  function ago(iso){
+    if(!iso) return '';
+    var m=Math.round((Date.now()-new Date(iso).getTime())/60000);
+    if(m<2) return 'دلوقتي';
+    if(m<60) return 'من '+m+' دقيقة';
+    var h=Math.round(m/60);
+    if(h<24) return 'من '+h+' ساعة';
+    var dd=Math.round(h/24);
+    return dd===1?'امبارح':'من '+dd+' يوم';
+  }
+  function sameDay(iso){
+    if(!iso) return false;
+    var a=new Date(iso), b=new Date();
+    return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
+  }
+  fetch(URL_+'/rest/v1/rpc/students_roster',{method:'POST',cache:'no-store',
+    headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},
+    body:JSON.stringify({p_token:TOKEN})})
+  .then(function(r){ if(!r.ok) throw new Error('bad'); return r.json(); })
+  .then(function(rows){
+    rows=rows||[];
+    var real=rows.filter(function(s){return !TESTS[s.student_code];});
+    document.getElementById('nTotal').textContent=rows.length;
+    document.getElementById('nReal').textContent=real.length;
+    document.getElementById('nToday').textContent=rows.filter(function(s){return sameDay(s.last_seen);}).length;
+    var host=document.getElementById('list');
+    if(!rows.length){ host.innerHTML='<div class="empty">مفيش حسابات لسه.</div>'; return; }
+    host.innerHTML=rows.map(function(s){
+      var t=!!TESTS[s.student_code];
+      return '<div class="st"><div class="top"><span class="nm">'+(s.display_name||'من غير اسم')+'</span>'+
+        '<span class="code">'+(s.student_code||'')+'</span>'+
+        (t?'<span class="chip test">تجربة</span>':'')+'</div>'+
+        '<div class="meta">'+
+          '<span>المحافظة: <b>'+(s.governorate||'—')+'</b></span>'+
+          '<span>سجّل: <b>'+fmt(s.signed_up)+'</b></span>'+
+          '<span>آخر دخول: <b>'+fmt(s.last_seen)+'</b> '+(s.last_seen?'<span style="opacity:.7">('+ago(s.last_seen)+')</span>':'')+'</span>'+
+        '</div></div>';
+    }).join('');
+  })
+  .catch(function(){ document.getElementById('err').style.display='block'; });
 })();
 </script>
 </body>
