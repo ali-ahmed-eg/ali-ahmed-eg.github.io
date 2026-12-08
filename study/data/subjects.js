@@ -381,8 +381,14 @@ window.SUBJECTS = [
           {
             "t": "قانون أوم للدائرة المغلقة",
             "dur": "14:48",
-            "file": "videos/phys-1-2.mp4",
+            "file": "videos/phys-1-2-v2.mp4",
             "poster": "videos/phys-1-2-shot.jpg"
+          },
+          {
+            "t": "قانونا كيرتشوف",
+            "dur": "11:20",
+            "file": "videos/phys-1-3.mp4",
+            "poster": "videos/phys-1-3-shot.png"
           }
         ]
       },
@@ -430,7 +436,19 @@ window.SUBJECTS = [
           }
         ]
       },
-      { "n": 2, "name": "الباب الثاني: مكونات كوكب الأرض", "exam": 2 },
+      {
+        "n": 2,
+        "name": "الباب الثاني: مكونات كوكب الأرض",
+        "exam": 2,
+        "parts": [
+          {
+            "t": "مكونات كوكب الأرض",
+            "dur": "7:14",
+            "file": "videos/geo-2-1.mp4",
+            "poster": "videos/geo-2-1-shot.png"
+          }
+        ]
+      },
       { "n": 3, "name": "الباب الثالث: التراكيب الجيولوجية", "exam": 3 },
       { "n": 4, "name": "الباب الرابع: المعادن والصخور", "exam": 4 },
       { "n": 5, "name": "الباب الخامس: الصخور الرسوبية", "exam": 5 },
