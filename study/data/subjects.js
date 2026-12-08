@@ -77,11 +77,6 @@ window.SUBJECTS = [
             "t": "الفصل الأول كامل في محاضرة واحدة",
             "dur": "3:25:17",
             "vid": "Nhf0ibXCOic"
-          },
-          {
-            "t": "اختبار تشغيل الفيديو",
-            "dur": "0:06",
-            "file": "videos/test-play.mp4"
           }
         ]
       },
