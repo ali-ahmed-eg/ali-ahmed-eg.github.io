@@ -295,3 +295,7 @@ body.theme-exam .nextbar{position:fixed;inset-inline:0;bottom:0;z-index:6;margin
 .chev svg{width:18px;height:18px;display:block}
 .subj .chev{margin-inline-start:8px;color:#c8c2d8}
 .ic svg{width:20px;height:20px;display:block}
+
+/* تدريب المحتوى التفاعلي: صح/غلط على طول */
+.opt.right{border-color:#0f9d58!important;background:rgba(15,157,88,.12)!important}
+.opt.wrong{border-color:#d93025!important;background:rgba(217,48,37,.12)!important}

@@ -106,6 +106,7 @@
     if (seg[0] === 'me') return renderMe();
     if (seg[0] === 'schedule') return renderSchedule();
     if (seg[0] === 'notes') return renderNotes();
+    if (seg[0] === 'interactive') return renderInteractive(seg[1] || '', parseInt(seg[2] || '', 10));
     if (seg[0] === 's' && seg[1]) {
       if (seg[2] === 'c' && seg[3]) return renderChapter(seg[1], parseInt(seg[3], 10));
       if (seg[2] === 'p' && seg[3] && seg[4] === 'exam') return renderExam(seg[1], parseInt(seg[3], 10));
@@ -349,7 +350,7 @@
       '<a class="pill-grey" href="#/subjects">' + IC.book + ' الدخول للمحاضرات الآن</a>' +
       '<nav class="dmenu">' +
         '<a class="drow" href="#/subjects"><span class="di">' + IC.book + '</span>الدروس والمحاضرات<i class="chev">' + IC.next + '</i></a>' +
-        '<a class="drow" href="#/soon/interactive"><span class="di">' + IC.spark + '</span>المحتوى التفاعلي<i class="chev">' + IC.next + '</i></a>' +
+        '<a class="drow" href="#/interactive"><span class="di">' + IC.spark + '</span>المحتوى التفاعلي<i class="chev">' + IC.next + '</i></a>' +
         '<a class="drow" href="#/notes"><span class="di">' + IC.bell + '</span>خلي بالك<i class="chev">' + IC.next + '</i></a>' +
         '<a class="drow" href="#/schedule"><span class="di">' + IC.bell + '</span>جدول المحاضرات<i class="chev">' + IC.next + '</i></a>' +
         '<a class="drow" href="#/me"><span class="di">' + IC.user + '</span>خاص بي<i class="chev">' + IC.next + '</i></a>' +
@@ -386,6 +387,7 @@
         if (!e || e.best == null) return;
         var n = parseInt(String(k).replace(/^p/, ''), 10);
         var kind = 'امتحان', nm = '';
+        if (String(k) === 'practice') { kind = 'تدريب'; nm = 'المحتوى التفاعلي'; }
         (s.chapters || []).forEach(function (c) {
           if (c.exam === n) { kind = 'امتحان الفصل'; nm = c.name; }
         });
@@ -483,6 +485,127 @@
   }
 
 
+
+
+  /* ---------- ٢هـ المحتوى التفاعلي: تدريب ---------- */
+  function poolFor(sid, n) {
+    var c = chap(sid, n), out = [];
+    if (!c) return out;
+    function add(k) {
+      var ex = (((content(sid, k) || {}).exam) || {});
+      (ex.questions || []).forEach(function (q) { out.push(q); });
+    }
+    if (c.exam != null) add(c.exam);
+    (c.parts || []).forEach(function (p) { if (p.exam != null) add(p.exam); });
+    return out;
+  }
+  function renderInteractive(sid, n) {
+    setTheme('theme-dash');
+    var head = '<div class="strip"><a class="ic" href="' + (sid ? '#/interactive' : '#/home') + '">' + IC.back + '</a><span class="strip-brand">المحتوى التفاعلي</span></div>';
+    if (sid && n) return runPractice(sid, n, head);
+    if (sid) {
+      var s = subj(sid);
+      if (!s) return renderInteractive('', 0);
+      var h = '<div class="dash">' + head +
+        '<p style="color:rgba(255,255,255,.72);margin:6px 4px 12px;font-size:13.5px">اختار الفصل اللي عايز تتدرب عليه.</p>' +
+        '<div style="background:#fff;border-radius:18px;padding:6px 14px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030">';
+      var any = false;
+      shownChapters(s).forEach(function (c) {
+        var q = poolFor(sid, c.n);
+        if (!q.length) return;
+        any = true;
+        h += '<a href="#/interactive/' + sid + '/' + c.n + '" style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #f1edf8;text-decoration:none;color:inherit">' +
+          '<span style="flex:1;min-width:0"><b style="display:block;font-size:14px">' + esc(c.name) + '</b>' +
+          '<span style="font-size:12px;color:#6b6480">' + (q.length >= 10 ? '١٠ أسئلة عشوائية' : q.length + ' سؤال') + '</span></span>' +
+          '<i class="chev">' + IC.next + '</i></a>';
+      });
+      if (!any) h += '<div style="padding:16px 0;color:#6b6480;text-align:center">مفيش أسئلة في المادة دي لسه.</div>';
+      h += '</div></div>';
+      app.innerHTML = h; window.scrollTo(0, 0); return;
+    }
+    var h2 = '<div class="dash">' + head +
+      '<p style="color:rgba(255,255,255,.72);margin:6px 4px 12px;font-size:13.5px">تدريب سريع: ١٠ أسئلة عشوائية من الفصل، وكل سؤال بيقولك صح ولا غلط على طول.</p>' +
+      '<div style="background:#fff;border-radius:18px;padding:6px 14px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030">';
+    shownSubjects().forEach(function (s) {
+      var q = 0;
+      shownChapters(s).forEach(function (c) { q += poolFor(s.id, c.n).length; });
+      if (!q) return;
+      h2 += '<a href="#/interactive/' + s.id + '" style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #f1edf8;text-decoration:none;color:inherit">' +
+        '<span style="flex:1;min-width:0"><b style="display:block;font-size:14px">' + esc(s.name) + '</b>' +
+        '<span style="font-size:12px;color:#6b6480">' + q + ' سؤال متاح</span></span><i class="chev">' + IC.next + '</i></a>';
+    });
+    h2 += '</div></div>';
+    app.innerHTML = h2; window.scrollTo(0, 0);
+  }
+
+  function runPractice(sid, n, head) {
+    var s = subj(sid), c = chap(sid, n);
+    if (!s || !c) return renderInteractive(sid, 0);
+    var pool = poolFor(sid, n);
+    var qs = shuffleArr(pool).slice(0, 10);
+    var total = qs.length, i = 0, score = 0, ans = new Array(total).fill(-1);
+    var letters = ['أ', 'ب', 'ج', 'د', 'هـ'];
+    var h = '<div class="dash">' + head +
+      '<p style="color:rgba(255,255,255,.72);margin:6px 4px 10px;font-size:13px">' + esc(s.name) + ' · ' + esc(c.name) + '</p>' +
+      (pool.length < 10 ? '<p style="color:#ffd23f;margin:0 4px 10px;font-size:13px">الفصل ده فيه ' + pool.length + ' سؤال بس، فالتدريب هيكون ' + pool.length + ' أسئلة.</p>' : '') +
+      '<div style="background:#fff;border-radius:18px;padding:16px 14px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030" id="pwrap"></div></div>';
+    app.innerHTML = h;
+    var wrap = document.getElementById('pwrap');
+
+    function draw() {
+      var q = qs[i];
+      var opts = q.o.map(function (o, k) {
+        var cls = 'opt';
+        if (ans[i] >= 0) {
+          if (k === q.c) cls += ' right';
+          else if (k === ans[i]) cls += ' wrong';
+        }
+        return '<button class="' + cls + '" data-k="' + k + '"><span class="kbd">' + letters[k] + '</span><span>' + o + '</span></button>';
+      }).join('');
+      wrap.innerHTML = '<div style="display:flex;justify-content:space-between;font-size:12.5px;color:#6b6480;margin-bottom:8px">' +
+          '<span>سؤال ' + (i + 1) + ' من ' + total + '</span><span>صح: ' + score + '</span></div>' +
+        '<p style="font-size:16px;font-weight:800;margin:6px 0 12px">' + q.q + '</p>' +
+        '<div class="opts">' + opts + '</div>' +
+        '<div id="fb" style="min-height:26px;font-size:13px;font-weight:800;margin:10px 2px"></div>' +
+        '<div class="nextbar"><button class="btn" id="pnx">' + (i === total - 1 ? 'خلص' : 'التالي') + '</button></div>';
+      Array.prototype.forEach.call(wrap.querySelectorAll('.opt'), function (b) {
+        b.addEventListener('click', function () {
+          if (ans[i] >= 0) return;
+          ans[i] = parseInt(b.getAttribute('data-k'), 10);
+          var ok = ans[i] === q.c;
+          if (ok) score++;
+          draw();
+          var fb = document.getElementById('fb');
+          if (fb) { fb.textContent = ok ? 'صح' : 'غلط · الصح: ' + q.o[q.c]; fb.style.color = ok ? '#0f9d58' : '#d93025'; }
+        });
+      });
+      document.getElementById('pnx').addEventListener('click', function () {
+        if (ans[i] < 0) { toast('اختار إجابة الأول'); return; }
+        if (i < total - 1) { i++; draw(); return; }
+        finishP();
+      });
+    }
+    function finishP() {
+      var p = P(sid, 'practice');
+      if (!p.exam || score > p.exam.best) p.exam = { best: score, total: total, at: new Date().toISOString() };
+      else p.exam.at = new Date().toISOString();
+      save();
+      var pct = Math.round(score / total * 100);
+      wrap.innerHTML = '<div style="text-align:center;padding:6px 0 4px">' +
+          '<b style="font-size:34px;color:#5b21b6">' + score + '/' + total + '</b>' +
+          '<div style="color:#6b6480;font-size:13px;margin-top:4px">' + pct + '% صح</div></div>' +
+        '<div style="margin-top:14px">' + qs.map(function (q, k) {
+          var ok = ans[k] === q.c;
+          return '<div style="padding:8px 0;border-bottom:1px solid #f1edf8;font-size:13px">' +
+            '<b>' + (k + 1) + '. ' + q.q + '</b>' +
+            '<div style="color:' + (ok ? '#0f9d58' : '#d93025') + ';margin-top:2px">' + (ok ? 'صح' : 'غلط · اخترت: ' + q.o[ans[k]] + ' · الصح: ' + q.o[q.c]) + '</div></div>';
+        }).join('') + '</div>' +
+        '<div class="nextbar"><button class="btn" id="pagain">تاني</button></div>';
+      document.getElementById('pagain').addEventListener('click', function () { renderInteractive(sid, n); });
+      window.scrollTo(0, 0);
+    }
+    draw();
+  }
 
   /* ---------- ٢د خلي بالك ---------- */
   function pendingGroups() {
