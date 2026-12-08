@@ -314,3 +314,9 @@ body.theme-exam .nextbar{position:fixed;inset-inline:0;bottom:0;z-index:6;margin
 .fbmsg.bad{color:#c0392b}
 .fbsave{background:#4a2e8f;color:#fff;border:0;border-radius:12px;padding:11px 26px;font-weight:800;font-family:inherit;font-size:14px;margin:0 6px}
 .fbsave:disabled{opacity:.6}
+
+/* زرار المساعدة على واتساب */
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;margin:12px 0 4px;padding:13px 16px;background:#25d366;color:#fff;font-family:inherit;font-weight:800;font-size:15px;line-height:1.2;text-decoration:none;border-radius:14px;box-shadow:0 6px 18px rgba(37,211,102,.28);-webkit-tap-highlight-color:transparent}
+.wa-btn:active{transform:translateY(1px);box-shadow:0 3px 10px rgba(37,211,102,.28)}
+.wa-btn .wa-ic{font-size:17px;line-height:1}
+.land-in.login .wa-btn{max-width:340px;margin-left:auto;margin-right:auto}

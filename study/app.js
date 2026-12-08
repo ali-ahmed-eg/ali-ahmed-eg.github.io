@@ -25,6 +25,16 @@
     return n;
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  /* زرار المساعدة على واتساب — رقم مستر علي */
+  var WA_NUM = '201226585929';
+  function waLink(text) { return 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(text); }
+  function waHelp() {
+    var u = (window.Store && Store.currentUser && Store.currentUser()) || {};
+    var t = 'نسيت باسورد حسابي على المنصة';
+    if (u.name) t += ' — الاسم: ' + u.name;
+    if (u.code) t += ' والكود: ' + u.code;
+    return waLink(t);
+  }
   function toast(msg) {
     var el = document.querySelector('.toast');
     if (!el) { el = document.createElement('div'); el.className = 'toast'; document.body.appendChild(el); }
@@ -311,7 +321,8 @@
           '<em class="fmsg" id="e_pw"></em></div>' +
         '<button class="btn-yellow" id="go">دخول</button>' +
         '<p class="hint">عندك كود من الأول؟ اكتبه مكان الرقم.</p>' +
-        '<p class="hint">نسيت الباسورد؟ كلم مستر علي.</p>' +
+        '<a class="wa-btn" href="' + waLink('نسيت باسورد حسابي على المنصة') + '" target="_blank" rel="noopener">' +
+          '<span class="wa-ic">✆</span> نسيت الباسورد؟ كلم مستر علي على واتساب</a>' +
         '<a class="alt" href="#/signup">معندكش حساب؟ <b>اعمل حساب</b></a>' +
       '</div></div>';
     eyeToggle();
@@ -442,6 +453,8 @@
         '<div class="fld"><span style="color:#6b6480">الجديدة تاني</span><input id="npw2" class="codein txt" style="border:1.5px solid #ddd6ee;background:#faf8ff" type="password" autocomplete="new-password"><em class="fmsg" id="e_npw2"></em></div>' +
         '<button class="btn-yellow" id="pwgo" style="width:100%">احفظ كلمة السر</button>' +
       '</div>' +
+      '<a class="wa-btn" id="wahelp" href="' + esc(waHelp()) + '" target="_blank" rel="noopener">' +
+        '<span class="wa-ic">✆</span> نسيت الباسورد؟ كلم مستر علي على واتساب</a>' +
     '</div>';
     app.innerHTML = h;
     window.scrollTo(0, 0);
