@@ -244,6 +244,13 @@ window.SUBJECTS = [
             "file": "videos/chem-2-2.mp4",
             "poster": "videos/chem-2-2-shot.jpg",
             "exam": 14
+          },
+          {
+            "t": "المجموعتان التانية والتالتة من الأنيونات",
+            "dur": "12:55",
+            "file": "videos/chem-2-3.mp4",
+            "poster": "videos/chem-2-3-shot.jpg",
+            "exam": 15
           }
         ]
       },
