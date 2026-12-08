@@ -36,7 +36,7 @@ window.SUBJECTS = [
           },
           {
             "t": "إنّ وأخواتها ومواضع همزتها ولا النافية للجنس",
-            "dur": "8:52",
+            "dur": "8:51",
             "file": "videos/ar-1-5.mp4",
             "poster": "videos/ar-1-5-shot.png"
           }
