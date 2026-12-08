@@ -14,7 +14,8 @@
   /* مبدأ المنصة: ماينفعش يظهر صف مفيش وراه حاجة شغالة */
   function hasFilm(p) { return !!(p && (p.file || p.vid || (p.files && p.files.length))); }
   function chQ(sid, c) { return c.exam != null ? ((((content(sid, c.exam) || {}).exam) || {}).questions || []).length : 0; }
-  function chapShown(sid, c) { return chQ(sid, c) > 0 || (c.parts || []).some(hasFilm) || hasFilm(c.review); }
+  function anyFilm(x) { return Array.isArray(x) ? x.some(hasFilm) : hasFilm(x); }
+  function chapShown(sid, c) { return chQ(sid, c) > 0 || (c.parts || []).some(hasFilm) || anyFilm(c.review); }
   function shownChapters(s) { return (s.chapters || []).filter(function (c) { return !c.hidden && chapShown(s.id, c); }); }
   function subjShown(s) { return shownChapters(s).length > 0; }
   function shownSubjects() { return (window.SUBJECTS || []).filter(subjShown); }
@@ -955,13 +956,16 @@
         ((c.teacher || s.teacher) ? '<span>' + esc(c.teacher || s.teacher) + (c.year ? ' · ' + esc(c.year) : '') + '</span>' : '') + '</div>' +
         (pct > 0 ? ring(pct, 60, 5) : chip) + '</div>';
     if (c.review) {
-      h += '<h2 class="sec-t">' + esc(c.review.label || 'مراجعة الباب') + '</h2>' +
-        (c.review.label ? '' : '<div class="srcnote">المراجعة ' + plist(c.review).length + ' أجزاء بتشتغل ورا بعض · ' + esc(c.review.dur || '') + '</div>') +
-        vlistHTML([c.review], sid) + '<div class="vwrap"></div>';
-      if (c.review.pdf) {
-        h += '<a class="pdfrow" href="' + esc(c.review.pdf.url) + '" target="_blank" rel="noopener">' +
-          '<span class="pi">PDF</span><span class="pn">' + esc(c.review.pdf.t) + '</span><span class="pa">تحميل</span></a>';
-      }
+      var rvs = Array.isArray(c.review) ? c.review : [c.review];
+      rvs.forEach(function (rv) {
+        h += '<h2 class="sec-t">' + esc(rv.label || 'مراجعة الباب') + '</h2>' +
+          (rv.label ? '' : '<div class="srcnote">المراجعة ' + plist(rv).length + ' أجزاء بتشتغل ورا بعض · ' + esc(rv.dur || '') + '</div>') +
+          vlistHTML([rv], sid) + '<div class="vwrap"></div>';
+        if (rv.pdf) {
+          h += '<a class="pdfrow" href="' + esc(rv.pdf.url) + '" target="_blank" rel="noopener">' +
+            '<span class="pi">PDF</span><span class="pn">' + esc(rv.pdf.t) + '</span><span class="pa">تحميل</span></a>';
+        }
+      });
     }
     if (total) {
       h += '<h2 class="sec-t">الفيديوهات (' + total + ')</h2>' +
