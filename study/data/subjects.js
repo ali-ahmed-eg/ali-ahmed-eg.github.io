@@ -101,7 +101,16 @@ window.SUBJECTS = [
       {
         "n": 3,
         "name": "الفصل الثالث: التكاثر",
-        "exam": 4
+        "exam": 4,
+        "parts": [
+          {
+            "t": "أهمية التكاثر والتكاثر اللاجنسي",
+            "dur": "12:53",
+            "file": "videos/bio-3-1.mp4",
+            "poster": "videos/bio-3-1-shot.jpg",
+            "exam": 15
+          }
+        ]
       },
       {
         "n": 4,
