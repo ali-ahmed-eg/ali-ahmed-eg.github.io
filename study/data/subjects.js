@@ -296,7 +296,15 @@ window.SUBJECTS = [
       {
         "n": 3,
         "name": "الفصل الثالث: الاتزان الكيميائي",
-        "exam": 3
+        "exam": 3,
+        "parts": [
+          {
+            "t": "النظام المتزن ومعدل التفاعل",
+            "dur": "9:32",
+            "file": "videos/chem-3-1.mp4",
+            "poster": "videos/chem-3-1-shot.jpg"
+          }
+        ]
       },
       {
         "n": 4,
