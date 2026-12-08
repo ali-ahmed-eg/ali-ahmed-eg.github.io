@@ -45,7 +45,7 @@ h1{font-size:22px;margin:0 0 6px}
   <div class="cards">
     <div class="card"><b id="nTotal">—</b><span>كل الحسابات</span></div>
     <div class="card"><b id="nReal">—</b><span>حسابات طلبة</span></div>
-    <div class="card"><b id="nToday">—</b><span>دخلوا النهاردة</span></div>
+    <div class="card"><b id="nToday">—</b><span>طلبة دخلوا النهاردة</span></div>
   </div>
   <div class="panel">
     <h2>الحسابات — الأحدث دخولًا الأول</h2>
@@ -90,7 +90,7 @@ h1{font-size:22px;margin:0 0 6px}
     var real=rows.filter(function(s){return !TESTS[s.student_code];});
     document.getElementById('nTotal').textContent=rows.length;
     document.getElementById('nReal').textContent=real.length;
-    document.getElementById('nToday').textContent=rows.filter(function(s){return sameDay(s.last_seen);}).length;
+    document.getElementById('nToday').textContent=real.filter(function(s){return sameDay(s.last_seen);}).length;
     var host=document.getElementById('list');
     if(!rows.length){ host.innerHTML='<div class="empty">مفيش حسابات لسه.</div>'; return; }
     host.innerHTML=rows.map(function(s){
