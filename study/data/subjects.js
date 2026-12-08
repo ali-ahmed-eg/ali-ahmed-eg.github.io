@@ -199,7 +199,7 @@ window.SUBJECTS = [
           {
             "t": "الحديد: من الخام للملب",
             "dur": "13:13",
-            "file": "videos/chem-1-4.mp4",
+            "file": "videos/chem-1-4-v2.mp4",
             "poster": "videos/chem-1-4-shot.jpg",
             "exam": 9
           }
