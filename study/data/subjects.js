@@ -50,9 +50,16 @@ window.SUBJECTS = [
       },
       {
         "n": 3,
-        "hidden": true,
         "name": "الأدب",
-        "exam": 3
+        "exam": 3,
+        "parts": [
+          {
+            "t": "مدرسة الإحياء والبعث — جيل التطوير ونص غربة وحنين",
+            "dur": "12:09",
+            "file": "videos/ar-3-1.mp4",
+            "poster": "videos/ar-3-1-shot.png"
+          }
+        ]
       },
       {
         "n": 4,
