@@ -202,6 +202,13 @@ window.SUBJECTS = [
             "file": "videos/chem-1-4-v2.mp4",
             "poster": "videos/chem-1-4-shot.jpg",
             "exam": 9
+          },
+          {
+            "t": "السبائك",
+            "dur": "11:49",
+            "file": "videos/chem-1-5.mp4",
+            "poster": "videos/chem-1-5-shot.jpg",
+            "exam": 10
           }
         ]
       },
