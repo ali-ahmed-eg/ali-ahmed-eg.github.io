@@ -1,5 +1,5 @@
-/* منصة على احمد صلاح — حساب الطالب وتقدمه في واجهة واحدة.
-   كل المنصة بتكلم الـ Store بس، فلو غيرنا المخزن لسيرفر (Supabase) بيتغير الملف ده لوحده.
+/* منصة على احمد صلاح — حساب الطالب وتقدمه على سيرفر Supabase.
+   كل المنصة بتكلم الـ Store بس، والمخزن بقى السيرفر: الحساب يفتح من أى جهاز والتقدم معاه.
 
    الواجهة:
      Store.ready()                       -> Promise  (تحمّل الجلسة والتقدم قبل أول رسم)
@@ -12,84 +12,103 @@
      Store.setProgress(db)               -> Promise
 
    الدخول بكود الطالب + كلمة السر، لأن الأسماء بتتكرر.
-   المخزن الحالي: الجهاز نفسه (localStorage). كلمات السر PBKDF2 مش نص صريح.
+   السيرفر بيدخل بالإيميل، فالطالب مش بيدخل إيميل: الكود بيتحول لإيميل داخلي مش ظاهر لحد.
+   كلمة السر بتتشفر عند السيرفر (Supabase Auth)، والصفوف محمية بقواعد إن كل طالب يشوف صفوفه بس.
 */
 (function () {
   'use strict';
 
-  var ACCOUNTS = 'alowa.accounts.v2';   /* الحسابات على الجهاز، مفهرسة بكود الطالب */
-  var SESSION  = 'alowa.session.v2';    /* مين داخل دلوقتي */
-  var PROG     = 'alowa.progress.v1.';  /* تقدم كل حساب لوحده، بمفتاح رقم الحساب */
-  var LEGACY   = 'alowa.study.v6';      /* تقدم النسخة القديمة (من غير حساب) */
-  var MIGRATED = 'alowa.migrated.v1';   /* اتنقل مرة واحدة بس لأول حساب على الجهاز */
-  var ITER = 120000;
+  var URL_ = window.SUPABASE_URL;
+  var KEY  = window.SUPABASE_ANON_KEY;
+  var DOMAIN = '@students.alowa.local';   /* إيميل داخلي مش حقيقي، بيتعمل من الكود */
 
-  var session = null;    /* {id, name, code} */
-  var progress = null;   /* كائن التقدم للحساب اللي داخل */
-
-  function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function del(k) { try { localStorage.removeItem(k); } catch (e) {} }
-  function jget(k, d) { try { return JSON.parse(ls(k) || 'null') || d; } catch (e) { return d; } }
+  var client = null;
+  var session = null;     /* {id, name, code} */
+  var progress = null;    /* كائن التقدم للحساب اللي داخل */
 
   function norm(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
   function codeKey(s) { return norm(s).toUpperCase().replace(/\s+/g, ''); }
-  function uid() { return 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function mail(code) { return codeKey(code).toLowerCase() + DOMAIN; }
   function fail(msg) { return Promise.reject(new Error(msg)); }
+  function isAuthErr(m) { return /invalid login|invalid credentials|invalid email or password/i.test(String(m || '')); }
 
-  function b64(buf) {
-    var b = new Uint8Array(buf), s = '';
-    for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
-    return btoa(s);
-  }
-  function unb64(s) {
-    var raw = atob(s), b = new Uint8Array(raw.length);
-    for (var i = 0; i < raw.length; i++) b[i] = raw.charCodeAt(i);
-    return b;
-  }
-  function salt() {
-    var b = new Uint8Array(16);
-    (window.crypto || {}).getRandomValues(b);
-    return b64(b);
-  }
-  function hash(pw, s) {
-    if (!(window.crypto && window.crypto.subtle)) return fail('المتصفح ده مش بيدعم تشفير كلمة السر');
-    var enc = new TextEncoder();
-    return window.crypto.subtle.importKey('raw', enc.encode(pw), { name: 'PBKDF2' }, false, ['deriveBits'])
-      .then(function (k) {
-        return window.crypto.subtle.deriveBits({ name: 'PBKDF2', salt: unb64(s), iterations: ITER, hash: 'SHA-256' }, k, 256);
-      })
-      .then(b64);
-  }
+  function newCode() { return 'AH-' + String(Math.floor(Math.random() * 9000) + 1000); }
 
-  function accounts() { return jget(ACCOUNTS, {}); }
-  function saveAccounts(a) { set(ACCOUNTS, JSON.stringify(a)); }
-
-  function newCode(a) {
-    for (var i = 0; i < 40; i++) {
-      var c = 'AH-' + String(Math.floor(Math.random() * 9000) + 1000);
-      if (!a[c]) return c;
+  function sb() {
+    if (!client) {
+      if (!window.supabase || !URL_ || !KEY) throw new Error('مش قادر أوصل للسيرفر، اتأكد من النت وجرب تاني');
+      client = window.supabase.createClient(URL_, KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+      });
     }
-    return 'AH-' + Date.now().toString(36).toUpperCase();
+    return client;
+  }
+
+  function profile(uid, fallbackName) {
+    return sb().from('students').select('display_name, student_code').eq('id', uid).maybeSingle().then(function (r) {
+      if (r.error) throw new Error('مش قادر أقرا بيانات الحساب، جرب تاني');
+      if (r.data) return { id: uid, name: norm(r.data.display_name), code: r.data.student_code || '' };
+      return { id: uid, name: norm(fallbackName), code: '' };
+    });
   }
 
   function loadProgress() {
-    if (!session) { progress = null; return; }
-    progress = jget(PROG + session.id, {});
+    if (!session) { progress = null; return Promise.resolve({}); }
+    return sb().from('progress')
+      .select('kind,item_key,score,total,best_score,completed_at,updated_at')
+      .eq('student_id', session.id)
+      .then(function (r) {
+        if (r.error) throw new Error('مش قادر أجيب تقدمك، جرب تاني');
+        var db = {};
+        (r.data || []).forEach(function (row) {
+          if (row.kind !== 'exam') return;
+          var parts = String(row.item_key || '').split('/');
+          var sid = parts.shift();
+          var k = parts.join('/');
+          if (!sid || !k) return;
+          if (!db[sid]) db[sid] = {};
+          var best = row.best_score != null ? row.best_score : row.score;
+          db[sid][k] = { exam: { best: best, total: row.total, at: row.completed_at || row.updated_at } };
+        });
+        progress = db;
+        return db;
+      });
   }
 
-  function setSession(acc) {
-    session = { id: acc.id, name: norm(acc.name), code: acc.code };
-    set(SESSION, JSON.stringify(session));
-    loadProgress();
-    return session;
+  function rowsFrom(db) {
+    var rows = [];
+    Object.keys(db || {}).forEach(function (sid) {
+      var s = db[sid] || {};
+      Object.keys(s).forEach(function (k) {
+        var e = s[k] && s[k].exam;
+        if (!e || e.best == null) return;
+        rows.push({
+          student_id: session.id,
+          kind: 'exam',
+          item_key: sid + '/' + k,
+          score: e.best,
+          total: e.total == null ? null : e.total,
+          best_score: e.best,
+          completed_at: e.at || new Date().toISOString()
+        });
+      });
+    });
+    return rows;
   }
 
   var Store = {
     ready: function () {
-      var s = jget(SESSION, null);
-      if (s && s.id) { session = { id: s.id, name: norm(s.name), code: s.code }; loadProgress(); }
-      return Promise.resolve(Store.currentUser());
+      var p;
+      try { p = sb().auth.getSession(); } catch (e) { return Promise.resolve(null); }
+      return p.then(function (r) {
+        var s = r && r.data && r.data.session;
+        if (!s) { session = null; progress = null; return null; }
+        var meta = (s.user && s.user.user_metadata) || {};
+        return profile(s.user.id, meta.name).then(function (pr) {
+          session = pr;
+          return loadProgress();
+        }).then(function () { return session; });
+      }).catch(function () { return null; });
     },
 
     createAccount: function (data) {
@@ -97,48 +116,52 @@
       var nm = norm(data.name), pw = String(data.password == null ? '' : data.password);
       if (!nm) return fail('اكتب اسمك');
       if (pw.length < 8) return fail('كلمة السر ٨ حروف على الأقل');
-      var a = accounts(), c = newCode(a), s = salt();
-      return hash(pw, s).then(function (h) {
-        var acc = {
-          id: uid(),
-          name: nm,
-          governorate: norm(data.governorate),
-          gender: norm(data.gender),
-          birthdate: norm(data.birthdate),
-          code: c,
-          salt: s,
-          hash: h,
-          at: new Date().toISOString()
-        };
-        a[c] = acc; saveAccounts(a);
-        setSession(acc);
-        /* أول حساب على الجهاز بياخد تقدم النسخة القديمة مرة واحدة */
-        if (!ls(MIGRATED)) {
-          var old = jget(LEGACY, null);
-          if (old && typeof old === 'object' && Object.keys(old).length) {
-            progress = old;
-            set(PROG + acc.id, JSON.stringify(old));
-          }
-          set(MIGRATED, '1');
+      var code = newCode();
+      var c = sb();
+      return c.auth.signUp({ email: mail(code), password: pw, options: { data: { name: nm } } }).then(function (r) {
+        if (r.error) {
+          if (isAuthErr(r.error.message)) return fail('الكود ده مستخدم، جرب تاني');
+          return fail('مش قادر أعمل الحساب: ' + r.error.message);
         }
-        return Store.currentUser();
+        if (!r.data || !r.data.session) return fail('الحساب اتعمل بس محتاج تأكيد من السيرفر، كلم الأستاذ');
+        var u = r.data.user;
+        var row = {
+          id: u.id,
+          display_name: nm,
+          student_code: code,
+          governorate: norm(data.governorate) || null,
+          gender: norm(data.gender) || null,
+          birthdate: data.birthdate ? String(data.birthdate) : null
+        };
+        return c.from('students').insert(row).then(function (ins) {
+          if (ins.error) return fail('الحساب اتعمل بس بياناته ما اتحفظتش، جرب تدخل تاني');
+          session = { id: u.id, name: nm, code: code };
+          progress = {};
+          return session;
+        });
       });
     },
 
     signIn: function (code, password) {
-      var pw = String(password == null ? '' : password);
-      var acc = accounts()[codeKey(code)];
-      if (!acc) return fail('الكود أو كلمة السر غلط');
-      return hash(pw, acc.salt).then(function (h) {
-        if (h !== acc.hash) return fail('الكود أو كلمة السر غلط');
-        return setSession(acc);
-      });
+      var c = sb();
+      var ck = codeKey(code);
+      if (!ck) return fail('اكتب كود الطالب');
+      return c.auth.signInWithPassword({ email: mail(ck), password: String(password == null ? '' : password) }).then(function (r) {
+        if (r.error) {
+          if (isAuthErr(r.error.message)) return fail('الكود أو كلمة السر غلط');
+          return fail('مش قادر تدخل دلوقتي، جرب تاني');
+        }
+        var meta = (r.data.user && r.data.user.user_metadata) || {};
+        return profile(r.data.user.id, meta.name);
+      }).then(function (pr) {
+        session = pr;
+        return loadProgress();
+      }).then(function () { return session; });
     },
 
     signOut: function () {
       session = null; progress = null;
-      del(SESSION);
-      return Promise.resolve();
+      try { return sb().auth.signOut().catch(function () {}); } catch (e) { return Promise.resolve(); }
     },
 
     currentUser: function () {
@@ -150,8 +173,12 @@
     setProgress: function (db) {
       if (!session) return Promise.resolve();
       progress = db || {};
-      set(PROG + session.id, JSON.stringify(progress));
-      return Promise.resolve();
+      var rows = rowsFrom(progress);
+      if (!rows.length) return Promise.resolve();
+      return sb().from('progress')
+        .upsert(rows, { onConflict: 'student_id,kind,item_key' })
+        .then(function (r) { if (r.error) throw r.error; })
+        .catch(function () { /* التقدم محفوظ في الذاكرة، ونحاول تاني مع الحفظ اللي بعده */ });
     }
   };
 
