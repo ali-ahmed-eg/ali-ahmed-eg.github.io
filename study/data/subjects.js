@@ -251,6 +251,20 @@ window.SUBJECTS = [
             "file": "videos/chem-2-3.mp4",
             "poster": "videos/chem-2-3-shot.jpg",
             "exam": 15
+          },
+          {
+            "t": "الشق القاعدي · الكاتيونات",
+            "dur": "12:50",
+            "file": "videos/chem-2-4.mp4",
+            "poster": "videos/chem-2-4-shot.jpg",
+            "exam": 16
+          },
+          {
+            "t": "المعايرة",
+            "dur": "13:16",
+            "file": "videos/chem-2-5.mp4",
+            "poster": "videos/chem-2-5-shot.jpg",
+            "exam": 17
           }
         ]
       },
