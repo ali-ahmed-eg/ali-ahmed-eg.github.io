@@ -21,6 +21,12 @@ window.SUBJECTS = [
             "dur": "12:08",
             "file": "videos/ar-1-2.mp4",
             "poster": "videos/ar-1-2-shot.jpg"
+          },
+          {
+            "t": "اسم المرّة والهيئة والمقصور والممدود والمنقوص",
+            "dur": "15:47",
+            "file": "videos/ar-1-3.mp4",
+            "poster": "videos/ar-1-3-shot.png"
           }
         ]
       },
@@ -108,6 +114,18 @@ window.SUBJECTS = [
             "dur": "13:23",
             "file": "videos/bio-1-5.mp4",
             "poster": "videos/bio-1-5-shot.jpg"
+          },
+          {
+            "t": "الجهاز العضلي وتركيب العضلة الهيكلية",
+            "dur": "13:28",
+            "file": "videos/bio-1-6.mp4",
+            "poster": "videos/bio-1-6-shot.jpg"
+          },
+          {
+            "t": "السيال العصبي وآلية انقباض العضلة وإجهادها",
+            "dur": "13:24",
+            "file": "videos/bio-1-7.mp4",
+            "poster": "videos/bio-1-7-shot.jpg"
           }
         ]
       },
