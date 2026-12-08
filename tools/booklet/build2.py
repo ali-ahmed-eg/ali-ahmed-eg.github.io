@@ -91,8 +91,7 @@ def fig_oxides():
 
 def fig_map():
     hub = ('<circle cx="150" cy="62" r="42" fill="%s"/>'
-           '<text x="150" y="61" text-anchor="middle" font-size="6.5" fill="#fff">العناصر</text>'
-           '<text x="150" y="72" text-anchor="middle" font-size="6.5" fill="#fff">الانتقالية</text>' % PURPLE)
+           '<text x="150" y="65" text-anchor="middle" font-size="6" fill="#fff">العناصر الانتقالية</text>' % PURPLE)
     nodes = [('التوزيع والتأكسد', 20, 14), ('الخواص والمغناطيسية', 210, 14), ('الحديد والسبائك', 20, 96), ('الأكاسيد والتفاعلات', 210, 96)]
     out = []
     for t, x, y in nodes:
