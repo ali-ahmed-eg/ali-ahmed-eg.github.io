@@ -107,6 +107,7 @@
     if (seg[0] === 'schedule') return renderSchedule();
     if (seg[0] === 'notes') return renderNotes();
     if (seg[0] === 'interactive') return renderInteractive(seg[1] || '', parseInt(seg[2] || '', 10));
+    if (seg[0] === 'subs') return renderSubs();
     if (seg[0] === 's' && seg[1]) {
       if (seg[2] === 'c' && seg[3]) return renderChapter(seg[1], parseInt(seg[3], 10));
       if (seg[2] === 'p' && seg[3] && seg[4] === 'exam') return renderExam(seg[1], parseInt(seg[3], 10));
@@ -354,7 +355,7 @@
         '<a class="drow" href="#/notes"><span class="di">' + IC.bell + '</span>خلي بالك<i class="chev">' + IC.next + '</i></a>' +
         '<a class="drow" href="#/schedule"><span class="di">' + IC.bell + '</span>جدول المحاضرات<i class="chev">' + IC.next + '</i></a>' +
         '<a class="drow" href="#/me"><span class="di">' + IC.user + '</span>خاص بي<i class="chev">' + IC.next + '</i></a>' +
-        '<a class="drow" href="#/soon/subs"><span class="di">' + IC.card + '</span>اشتراكاتي<i class="chev">' + IC.next + '</i></a>' +
+        '<a class="drow" href="#/subs"><span class="di">' + IC.card + '</span>اشتراكاتي<i class="chev">' + IC.next + '</i></a>' +
       '</nav>' +
       '<button class="btn-red" id="out2">تسجيل خروج</button>' +
     '</div>';
@@ -486,6 +487,26 @@
 
 
 
+
+
+  /* ---------- ٢و اشتراكاتي ---------- */
+  function renderSubs() {
+    setTheme('theme-dash');
+    var h = '<div class="dash">' +
+      '<div class="strip"><a class="ic" href="#/home">' + IC.back + '</a><span class="strip-brand">اشتراكاتي</span></div>' +
+      '<p style="color:rgba(255,255,255,.78);margin:6px 4px 12px;font-size:13.5px;line-height:1.7">كل حاجة على المنصة مفتوحة ومجانية دلوقتي. مفيش اشتراك ولا فلوس ولا حاجة مقفولة.</p>' +
+      '<div style="background:#fff;border-radius:18px;padding:6px 14px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030">';
+    shownSubjects().forEach(function (s) {
+      var st = subjStats(s), pct = st.total ? Math.round(st.done / st.total * 100) : 0;
+      h += '<a href="#/s/' + s.id + '" style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f1edf8;text-decoration:none;color:inherit">' +
+        '<span style="flex:1;min-width:0"><b style="display:block;font-size:14px">' + esc(s.name) + '</b>' +
+        '<span style="font-size:12px;color:#6b6480">خلّصت ' + st.done + ' من ' + st.total + ' فصل</span></span>' +
+        '<span style="font-size:14px;font-weight:900;color:#5b21b6">' + pct + '%</span></a>';
+    });
+    h += '</div></div>';
+    app.innerHTML = h;
+    window.scrollTo(0, 0);
+  }
 
   /* ---------- ٢هـ المحتوى التفاعلي: تدريب ---------- */
   function poolFor(sid, n) {
