@@ -205,7 +205,7 @@
     (window.SUBJECTS || []).forEach(function (s) {
       var st = subjStats(s), pct = st.total ? Math.round(st.done / st.total * 100) : 0;
       h += '<a class="subj" href="#/s/' + s.id + '"><span class="si">' + esc(s.name.slice(0, 2)) + '</span>' +
-        '<span style="flex:1;min-width:0"><b>' + esc(s.name) + '</b><span>' + esc(s.teacher) + ' · ' + st.total + ' فصل · ' + st.exams + ' امتحان</span></span>' +
+        '<span style="flex:1;min-width:0"><b>' + esc(s.name) + '</b><span>' + (s.teacher ? esc(s.teacher) + ' · ' : '') + st.total + ' فصل · ' + st.exams + ' امتحان</span></span>' +
         '<span class="sprog">' + ring(pct, 42, 4, 'light-r', '#efeafb') + '</span><i>‹</i></a>';
     });
     h += '</div></div>';
@@ -254,7 +254,7 @@
     var sst = subjStats(s), spct = sst.total ? Math.round(sst.done / sst.total * 100) : 0;
     var h = '<div class="light">' + crumbs(s.name) +
       '<div class="lhead"><div class="lhi"><b>' + esc(s.name) + '</b>' +
-        '<span>' + esc(s.teacher) + ' · ' + sst.total + ' فصل · ' + sst.exams + ' امتحان</span></div>' +
+        '<span>' + (s.teacher ? esc(s.teacher) + ' · ' : '') + sst.total + ' فصل · ' + sst.exams + ' امتحان</span></div>' +
         (spct > 0 ? ring(spct, 58, 5) : '<span class="badge-hero">' + sst.total + ' فصل</span>') + '</div>' +
       '<div class="cards">';
     (s.chapters || []).forEach(function (c) {
@@ -311,11 +311,11 @@
     var chip = total ? '<span class="badge-hero">' + total + ' فيديو</span>' : (exMeta ? '<span class="badge-hero">' + exMeta + ' سؤال</span>' : '');
     var h = '<div class="light">' + crumbs(s.name) +
       '<div class="lhead"><div class="lhi"><b>' + esc(c.name) + '</b>' +
-        '<span>' + esc(c.teacher || s.teacher) + (c.year ? ' · ' + esc(c.year) : '') + '</span></div>' +
+        ((c.teacher || s.teacher) ? '<span>' + esc(c.teacher || s.teacher) + (c.year ? ' · ' + esc(c.year) : '') + '</span>' : '') + '</div>' +
         (pct > 0 ? ring(pct, 60, 5) : chip) + '</div>';
     if (total) {
       h += '<h2 class="sec-t">الفيديوهات (' + total + ')</h2>' +
-        '<div class="srcnote">' + esc(c.vsrc || ('من قناة ' + (s.channel || s.teacher) + ' الرسمية')) + '</div>' +
+        (c.vsrc ? '<div class="srcnote">' + esc(c.vsrc) + '</div>' : '') +
         vlistHTML(parts) + '<div class="vwrap"></div>';
     }
     if (!total) {
