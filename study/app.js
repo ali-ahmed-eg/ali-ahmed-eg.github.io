@@ -520,10 +520,6 @@
             '<span class="ti">' + IC.exam + '</span>' +
             '<span class="tname">\u0627\u0645\u062a\u062d\u0627\u0646 \u0627\u0644\u062f\u0631\u0633<small>' + pq + ' \u0633\u0624\u0627\u0644' + (pst && pst.best != null ? ' \u00b7 \u062f\u0631\u062c\u062a\u0643 ' + pst.best + '/' + pst.total : '') + '</small></span>' +
             '<span class="chip ready">\u0627\u0628\u062f\u0623</span></a>';
-        } else {
-          h += '<div class="task soon-task"><span class="ti">' + IC.exam + '</span>' +
-            '<span class="tname">\u0627\u0645\u062a\u062d\u0627\u0646 \u0627\u0644\u062f\u0631\u0633<small>\u0627\u0645\u062a\u062d\u0627\u0646 \u0642\u0631\u064a\u0628\u064b\u0627</small></span>' +
-            '<span class="chip grey">\u0642\u0631\u064a\u0628\u064b\u0627</span></div>';
         }
       }
     });

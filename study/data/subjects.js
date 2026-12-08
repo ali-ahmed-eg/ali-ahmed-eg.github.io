@@ -265,6 +265,12 @@ window.SUBJECTS = [
             "file": "videos/chem-2-5.mp4",
             "poster": "videos/chem-2-5-shot.jpg",
             "exam": 17
+          },
+          {
+            "t": "الحسابات الكيميائية",
+            "dur": "11:15",
+            "file": "videos/chem-2-6.mp4",
+            "poster": "videos/chem-2-6-shot.jpg"
           }
         ]
       },

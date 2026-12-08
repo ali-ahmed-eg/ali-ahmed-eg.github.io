@@ -1,14 +1,14 @@
 /* منصة على احمد صلاح — شبكة الأول: البيلد الجديد مايتخباش ورا كاش قديم */
-var CACHE = 'alowa-v79';
+var CACHE = 'alowa-v80';
 var SHELL = [
   'index.html',
-  'app.css?v=79',
-  'app.js?v=79',
-  'store.js?v=79',
-  'data/subjects.js?v=79',
-  'data/content-ar.js?v=79',
-  'data/content-bio.js?v=79',
-  'data/content-exams.js?v=79',
+  'app.css?v=80',
+  'app.js?v=80',
+  'store.js?v=80',
+  'data/subjects.js?v=80',
+  'data/content-ar.js?v=80',
+  'data/content-bio.js?v=80',
+  'data/content-exams.js?v=80',
   'assets/fonts/cairo-arabic.woff2',
   'assets/fonts/cairo-latin.woff2'
 ];
