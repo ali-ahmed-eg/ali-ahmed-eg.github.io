@@ -86,7 +86,7 @@ window.SUBJECTS = [
           {
             "t": "الهيكل المحوري",
             "dur": "14:02",
-            "file": "videos/bio-1-2-v4.mp4",
+            "file": "videos/bio-1-2-v5.mp4",
             "poster": "videos/bio-1-2-v3-shot2.jpg",
             "exam": 10
           },
