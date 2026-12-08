@@ -62,10 +62,10 @@ window.SUBJECTS = [
             "exam": 10
           },
           {
-            "t": "الغضاريف والمفاصل والأربطة والأوتار",
-            "dur": "1:43",
-            "file": "videos/bio-1-3.mp4",
-            "poster": "videos/bio-1-3.jpg",
+            "t": "الهيكل الطرفي",
+            "dur": "14:07",
+            "file": "videos/bio-1-3-v2.mp4",
+            "poster": "videos/bio-1-3-v2-shot.jpg",
             "exam": 11
           }
         ]
