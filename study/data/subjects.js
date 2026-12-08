@@ -58,6 +58,12 @@ window.SUBJECTS = [
             "dur": "3:30",
             "file": "videos/bio-1-2.mp4",
             "exam": 10
+          },
+          {
+            "t": "الغضاريف والمفاصل والأربطة والأوتار",
+            "dur": "1:43",
+            "file": "videos/bio-1-3.mp4",
+            "exam": 11
           }
         ]
       },
