@@ -404,18 +404,18 @@
         '<div class="ach"><b>' + st.done + '/' + st.total + '</b><span>فصول خلصتها</span></div>' +
         '<div class="ach"><b>' + st.best + '%</b><span>أفضل نتيجة</span></div>' +
       '</div>' +
-      '<div id="medet" style="background:#fff;border-radius:18px;padding:14px 16px;margin:12px 0;box-shadow:0 6px 20px rgba(60,20,120,.08)">' +
-        '<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f1edf8"><span style="color:#6b6480">المحافظة</span><b id="megov">…</b></div>' +
-        '<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f1edf8"><span style="color:#6b6480">النوع</span><b id="megnd">…</b></div>' +
-        '<div style="display:flex;justify-content:space-between;padding:7px 0"><span style="color:#6b6480">تاريخ الميلاد</span><b id="mebd">…</b></div>' +
+      '<div id="medet" style="background:#fff;border-radius:18px;padding:14px 16px;margin:12px 0;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030">' +
+        '<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f1edf8"><span style="color:#6b6480">المحافظة</span><b id="megov" style="color:#1a1030">…</b></div>' +
+        '<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f1edf8"><span style="color:#6b6480">النوع</span><b id="megnd" style="color:#1a1030">…</b></div>' +
+        '<div style="display:flex;justify-content:space-between;padding:7px 0"><span style="color:#6b6480">تاريخ الميلاد</span><b id="mebd" style="color:#1a1030">…</b></div>' +
       '</div>' +
-      '<h2 style="font-size:17px;margin:18px 4px 8px">امتحاناتك</h2>' +
-      '<div id="meex" style="background:#fff;border-radius:18px;padding:6px 14px;box-shadow:0 6px 20px rgba(60,20,120,.08)"></div>' +
-      '<h2 style="font-size:17px;margin:20px 4px 8px">تغيير كلمة السر</h2>' +
-      '<div style="background:#fff;border-radius:18px;padding:14px 16px 18px;box-shadow:0 6px 20px rgba(60,20,120,.08)">' +
-        '<div class="fld"><span>كلمة السر الحالية</span><input id="opw" class="codein txt" type="password" autocomplete="current-password"><em class="fmsg" id="e_opw"></em></div>' +
-        '<div class="fld"><span>كلمة السر الجديدة</span><input id="npw" class="codein txt" type="password" autocomplete="new-password" placeholder="٨ حروف على الأقل"><em class="fmsg" id="e_npw"></em></div>' +
-        '<div class="fld"><span>الجديدة تاني</span><input id="npw2" class="codein txt" type="password" autocomplete="new-password"><em class="fmsg" id="e_npw2"></em></div>' +
+      '<h2 style="font-size:17px;margin:18px 4px 8px;color:#fff">امتحاناتك</h2>' +
+      '<div id="meex" style="background:#fff;border-radius:18px;padding:6px 14px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030"></div>' +
+      '<h2 style="font-size:17px;margin:20px 4px 8px;color:#fff">تغيير كلمة السر</h2>' +
+      '<div style="background:#fff;border-radius:18px;padding:14px 16px 18px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030">' +
+        '<div class="fld"><span style="color:#6b6480">كلمة السر الحالية</span><input id="opw" class="codein txt" style="border:1.5px solid #ddd6ee;background:#faf8ff" type="password" autocomplete="current-password"><em class="fmsg" id="e_opw"></em></div>' +
+        '<div class="fld"><span style="color:#6b6480">كلمة السر الجديدة</span><input id="npw" class="codein txt" style="border:1.5px solid #ddd6ee;background:#faf8ff" type="password" autocomplete="new-password" placeholder="٨ حروف على الأقل"><em class="fmsg" id="e_npw"></em></div>' +
+        '<div class="fld"><span style="color:#6b6480">الجديدة تاني</span><input id="npw2" class="codein txt" style="border:1.5px solid #ddd6ee;background:#faf8ff" type="password" autocomplete="new-password"><em class="fmsg" id="e_npw2"></em></div>' +
         '<button class="btn-yellow" id="pwgo" style="width:100%">احفظ كلمة السر</button>' +
       '</div>' +
     '</div>';
