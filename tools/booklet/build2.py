@@ -249,7 +249,7 @@ body{margin:0;font-family:'Noto Kufi Arabic',CairoX,sans-serif;color:%(ink)s;bac
 table{width:100%%;border-collapse:collapse;font-size:3.4mm}
 td{padding:2mm 3mm;border-bottom:.3mm solid #efe9f7;vertical-align:top;line-height:1.9}
 td.t{font-weight:800;color:%(purple)s;width:34%%}
-.foot{position:absolute;inset-inline:18mm;bottom:8mm;display:flex;justify-content:space-between;font-size:2.6mm;color:#9a92ad;border-top:.3mm solid #efe9f7;padding-top:2mm}
+.foot{position:absolute;inset-inline:18mm;bottom:8mm;display:flex;justify-content:space-between;font-size:2.6mm;color:#6f6785;border-top:.3mm solid #efe9f7;padding-top:2mm}
 .pg{font-weight:800;color:%(purple)s}
 .qgrid{display:grid;grid-template-columns:1fr;gap:2.5mm}
 .quiz{border:.5mm solid #efe9f7;border-radius:3mm;padding:2.5mm 4mm}
