@@ -208,6 +208,7 @@ body.theme-light{background:var(--page)}
 .tname small{display:block;font-size:11px;color:var(--muted);font-weight:600}
 .chip{font-size:11px;font-weight:800;border-radius:999px;padding:4px 10px;white-space:nowrap}
 .chip.ready{background:#eaf9ef;color:#0f9d58}
+.soon-task{opacity:.62;cursor:default}
 .chip.done{background:#f1ecfe;color:var(--v600)}
 .chip.grey{background:#f1f0f7;color:#8b93ab}
 .btn-green{background:linear-gradient(150deg,#19b45f,#0f9d58);color:#fff;border-radius:12px;padding:11px 18px;font-size:13.5px;font-weight:900;box-shadow:0 12px 22px -12px rgba(15,157,88,.9);flex:0 0 auto}

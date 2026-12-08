@@ -163,7 +163,16 @@ window.SUBJECTS = [
       {
         "n": 1,
         "name": "الفصل الأول: العناصر الانتقالية",
-        "exam": 1
+        "exam": 1,
+        "parts": [
+          {
+            "t": "العناصر الانتقالية",
+            "dur": "12:55",
+            "file": "videos/chem-1-1.mp4",
+            "poster": "videos/chem-1-1-shot.jpg",
+            "exam": 6
+          }
+        ]
       },
       {
         "n": 2,

@@ -236,13 +236,17 @@
       h += '<div class="vpart">' + th +
         '<span class="vinfo"><span class="vname">' + esc(p.t) + '</span><span class="vmeta">' + (p.dur ? '\u23f1 ' + esc(p.dur) : '') + '</span></span>' +
         btn + '</div>';
-      if (p.exam != null && sid && content(sid, p.exam)) {
-        var pc = content(sid, p.exam).exam || {}, pq = (pc.questions || []).length, pst = P(sid, p.exam).exam;
+      if (p.exam != null && sid) {
+        var pc = (content(sid, p.exam) || {}).exam || {}, pq = (pc.questions || []).length, pst = P(sid, p.exam).exam;
         if (pq) {
           h += '<a class="task" href="#/s/' + sid + '/p/' + p.exam + '/exam">' +
             '<span class="ti">' + IC.exam + '</span>' +
             '<span class="tname">\u0627\u0645\u062a\u062d\u0627\u0646 \u0627\u0644\u062f\u0631\u0633<small>' + pq + ' \u0633\u0624\u0627\u0644' + (pst && pst.best != null ? ' \u00b7 \u062f\u0631\u062c\u062a\u0643 ' + pst.best + '/' + pst.total : '') + '</small></span>' +
             '<span class="chip ready">\u0627\u0628\u062f\u0623</span></a>';
+        } else {
+          h += '<div class="task soon-task"><span class="ti">' + IC.exam + '</span>' +
+            '<span class="tname">\u0627\u0645\u062a\u062d\u0627\u0646 \u0627\u0644\u062f\u0631\u0633<small>\u0627\u0645\u062a\u062d\u0627\u0646 \u0642\u0631\u064a\u0628\u064b\u0627</small></span>' +
+            '<span class="chip grey">\u0642\u0631\u064a\u0628\u064b\u0627</span></div>';
         }
       }
     });
