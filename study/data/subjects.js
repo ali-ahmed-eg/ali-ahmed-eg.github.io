@@ -470,6 +470,12 @@ window.SUBJECTS = [
             "dur": "11:31",
             "file": "videos/en-1-3.mp4",
             "poster": "videos/en-1-3-shot.jpg"
+          },
+          {
+            "t": "Beyond the White Coat",
+            "dur": "14:38",
+            "file": "videos/en-1-4.mp4",
+            "poster": "videos/en-1-4-shot.jpg"
           }
         ]
       },
