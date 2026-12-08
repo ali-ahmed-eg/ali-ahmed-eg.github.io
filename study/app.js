@@ -224,10 +224,12 @@
         return;
       }
       var th = p.file
-        ? '<span class="vthumb vfile"><span class="vp">' + IC.play + '</span></span>'
+        ? (p.poster
+            ? '<span class="vthumb"><img src="' + esc(p.poster) + '" alt="" loading="lazy" width="86" height="52"><span class="vp">' + IC.play + '</span></span>'
+            : '<span class="vthumb vfile"><span class="vp">' + IC.play + '</span></span>')
         : '<span class="vthumb"><img src="https://i.ytimg.com/vi/' + esc(p.vid) + '/mqdefault.jpg" alt="" loading="lazy" width="86" height="52"><span class="vp">' + IC.play + '</span></span>';
       var btn = p.file
-        ? '<button class="btn-blue" data-file="' + esc(p.file) + '" data-start="' + (p.start || 0) + '">\u0645\u0634\u0627\u0647\u062f\u0629</button>'
+        ? '<button class="btn-blue" data-file="' + esc(p.file) + '" data-poster="' + esc(p.poster || '') + '" data-start="' + (p.start || 0) + '">\u0645\u0634\u0627\u0647\u062f\u0629</button>'
         : '<button class="btn-blue" data-vid="' + esc(p.vid) + '" data-start="' + (p.start || 0) + '">\u0645\u0634\u0627\u0647\u062f\u0629</button>';
       h += '<div class="vpart">' + th +
         '<span class="vinfo"><span class="vname">' + esc(p.t) + '</span><span class="vmeta">' + (p.dur ? '\u23f1 ' + esc(p.dur) : '') + '</span></span>' +
@@ -247,13 +249,13 @@
   function wirePlayers() {
     Array.prototype.forEach.call(document.querySelectorAll('.btn-blue[data-vid],.btn-blue[data-file]'), function (b) {
       b.addEventListener('click', function () {
-        var vid = b.getAttribute('data-vid'), file = b.getAttribute('data-file'), st0 = parseInt(b.getAttribute('data-start') || '0', 10);
+        var vid = b.getAttribute('data-vid'), file = b.getAttribute('data-file'), poster = b.getAttribute('data-poster') || '', st0 = parseInt(b.getAttribute('data-start') || '0', 10);
         var list = b.parentNode && b.parentNode.parentNode;
         if (!list) return;
         var w = list.nextElementSibling;
         if (!w || String(w.className).indexOf('vwrap') < 0) { w = document.createElement('div'); w.className = 'vwrap'; list.parentNode.insertBefore(w, list.nextSibling); }
         if (file) {
-          w.innerHTML = '<div class="player"><video controls playsinline preload="metadata" autoplay src="' + esc(file) + (st0 ? '#t=' + st0 : '') + '"></video></div>';
+          w.innerHTML = '<div class="player"><video controls playsinline preload="metadata" autoplay' + (poster ? ' poster="' + esc(poster) + '"' : '') + ' src="' + esc(file) + (st0 ? '#t=' + st0 : '') + '"></video></div>';
         } else {
           w.innerHTML = '<div class="player"><iframe src="https://www.youtube.com/embed/' + encodeURIComponent(vid) + '?rel=0&modestbranding=1&playsinline=1&autoplay=1' + (st0 ? '&start=' + st0 : '') + '" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
         }
@@ -282,7 +284,7 @@
         ? '<div class="lec-th">' +
             '<span class="chnum">' + c.n + '</span>' +
             '<span class="chplay">' + IC.play + '</span>' +
-            (first.file ? '' : '<img src="https://i.ytimg.com/vi/' + esc(first.vid) + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">') +
+            (first.poster ? '<img src="' + esc(first.poster) + '" alt="" loading="lazy" width="320" height="180">' : first.file ? '' : '<img src="https://i.ytimg.com/vi/' + esc(first.vid) + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">') +
             '<div class="chtitle">' + esc(c.name) + '</div>' +
           '</div>'
         : '<div class="lec-th noimg">' +

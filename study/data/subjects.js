@@ -49,20 +49,23 @@ window.SUBJECTS = [
         "parts": [
           {
             "t": "الدعامة في النبات",
-            "dur": "",
-            "soon": true,
+            "dur": "5:39",
+            "file": "videos/bio-1-1.mp4",
+            "poster": "videos/bio-1-1.jpg",
             "exam": 9
           },
           {
             "t": "الدعامة والحركة: الهيكل والغضاريف والمفاصل",
             "dur": "3:30",
             "file": "videos/bio-1-2-v2.mp4",
+            "poster": "videos/bio-1-2-v2.jpg",
             "exam": 10
           },
           {
             "t": "الغضاريف والمفاصل والأربطة والأوتار",
             "dur": "1:43",
             "file": "videos/bio-1-3.mp4",
+            "poster": "videos/bio-1-3.jpg",
             "exam": 11
           }
         ]
