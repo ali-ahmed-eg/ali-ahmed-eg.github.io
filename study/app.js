@@ -113,11 +113,12 @@
       '<div class="land">' +
         '<div class="glow g1"></div><div class="glow g2"></div>' +
         '<a class="burger" href="#/login" aria-label="القائمة">☰</a>' +
-        '<div class="brand"><span class="mark">ع</span><span>منصة علوه</span></div>' +
+        '<div class="brand"><span class="mark">ع</span><span>منصة على احمد صلاح</span></div>' +
         '<div class="land-in">' +
           '<span class="kicker">تالتة ثانوي · ' + st.subjects + ' مواد · ' + st.total + ' فصل</span>' +
-          '<h1>مرحباً بك في<br>منصة <em>علوه</em></h1>' +
-          '<p class="land-sub">منصة تالتة ثانوي: امتحان بعد كل فصل، ودرجتك على طول.</p>' +
+          '<img class="land-photo" src="img/ali.jpg" alt="على احمد صلاح" width="630" height="786">' +
+          '<h1>منصة <em>على احمد صلاح</em></h1>' +
+          '<p class="land-sub">مرحباً بك. تالتة ثانوي: امتحان بعد كل فصل، ودرجتك على طول.</p>' +
           '<div class="feat">' +
             '<div class="fc"><span class="fi">' + IC.book + '</span><span><b>المنهج كامل</b><span>' + st.total + ' فصل بالترتيب</span></span></div>' +
             '<div class="fc"><span class="fi">' + IC.chart + '</span><span><b>متابعة مستمرة</b><span>امتحان بعد كل فصل</span></span></div>' +
@@ -140,7 +141,7 @@
     setTheme('theme-landing');
     app.innerHTML =
       '<div class="land"><div class="glow g1"></div><div class="glow g2"></div>' +
-        '<div class="brand"><span class="mark">ع</span><span>منصة علوه</span></div>' +
+        '<div class="brand"><span class="mark">ع</span><span>منصة على احمد صلاح</span></div>' +
         '<div class="land-in login">' +
         '<h1>ادخل بالكود</h1>' +
         '<input id="code" class="codein" inputmode="text" autocomplete="off" placeholder="الكود">' +
