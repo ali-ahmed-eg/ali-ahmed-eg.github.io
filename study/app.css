@@ -277,3 +277,17 @@ body.theme-exam .nextbar{position:fixed;inset-inline:0;bottom:0;z-index:6;margin
 .codein.txt.first{margin-top:24px}
 .alt{display:block;text-align:center;margin-top:18px;color:rgba(255,255,255,.82);font-size:13.5px;font-weight:800}
 .alt b{color:var(--accent)}
+/* فورم الحساب */
+.fld{display:block;margin:0 0 10px}
+.fld>span{display:block;font-size:12.5px;font-weight:800;color:rgba(255,255,255,.85);margin:0 8px 6px}
+.fld .codein{margin:0;width:100%}
+.fld select.codein{appearance:none;-webkit-appearance:none}
+.fld input[type=date].codein{font-size:15.5px;padding:14px 17px}
+.fmsg{display:block;font-style:normal;font-size:12px;font-weight:800;color:#ff9ea1;margin:6px 8px 0}
+.fmsg:empty{display:none}
+.pwrow{position:relative}
+.pwrow .codein{padding-left:66px}
+.eye{position:absolute;left:8px;top:50%;transform:translateY(-50%);background:rgba(43,20,80,.08);border:0;border-radius:999px;padding:9px 13px;font-family:inherit;font-size:12.5px;font-weight:900;color:#2b1450}
+.newcode{display:flex;align-items:center;justify-content:space-between;margin:20px 0 18px;background:rgba(255,255,255,.96);border-radius:var(--r-md);padding:18px;box-shadow:var(--sh3)}
+.newcode b{font-size:26px;font-weight:900;color:#2b1450;letter-spacing:2px;font-variant-numeric:tabular-nums}
+.newcode button{background:linear-gradient(160deg,var(--accent2),var(--accent));border:0;border-radius:999px;padding:10px 18px;font-family:inherit;font-size:13.5px;font-weight:900;color:#2b1450}

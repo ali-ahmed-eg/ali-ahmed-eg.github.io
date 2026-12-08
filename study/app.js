@@ -132,42 +132,187 @@
     window.scrollTo(0, 0);
   }
 
-  function authScreen(up) {
+  var GOVS = ['القاهرة','الجيزة','الإسكندرية','القليوبية','الشرقية','الدقهلية','الغربية','المنوفية','البحيرة','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء','البحر الأحمر','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','الوادي الجديد','مطروح'];
+
+  function ageOf(bd) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(bd || '')) return null;
+    var p = bd.split('-'), y = +p[0], m = +p[1], d = +p[2];
+    if (m < 1 || m > 12 || d < 1 || d > 31) return null;
+    var t = new Date();
+    var age = t.getFullYear() - y;
+    var mm = (t.getMonth() + 1) - m;
+    if (mm < 0 || (mm === 0 && t.getDate() < d)) age--;
+    if (age < 0 || age > 120) return null;
+    return age;
+  }
+  function ymd(d) {
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function fieldErr(id, msg) {
+    var el = document.getElementById('e_' + id);
+    if (el) el.textContent = msg || '';
+  }
+  function eyeToggle() {
+    var b = document.getElementById('eye');
+    if (!b) return;
+    b.addEventListener('click', function () {
+      var show = b.getAttribute('data-on') !== '1';
+      b.setAttribute('data-on', show ? '1' : '0');
+      b.textContent = show ? 'خبّي' : 'ورّي';
+      ['pw', 'pw2'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.type = show ? 'text' : 'password';
+      });
+    });
+  }
+
+  function signupScreen() {
+    setTheme('theme-landing');
+    var govs = GOVS.map(function (g) { return '<option value="' + g + '">' + g + '</option>'; }).join('');
+    app.innerHTML =
+      '<div class="land"><div class="glow g1"></div><div class="glow g2"></div>' +
+        '<div class="brand"><span class="mark">ع</span><span>منصة على احمد صلاح</span></div>' +
+        '<div class="land-in login">' +
+        '<h1>اعمل حسابك</h1>' +
+        '<div class="fld"><span>الاسم</span>' +
+          '<input id="nm" class="codein txt" type="text" autocomplete="name" placeholder="اسمك">' +
+          '<em class="fmsg" id="e_nm"></em></div>' +
+        '<div class="fld"><span>المحافظة</span>' +
+          '<select id="gov" class="codein txt"><option value="">اختار المحافظة</option>' + govs + '</select>' +
+          '<em class="fmsg" id="e_gov"></em></div>' +
+        '<div class="fld"><span>النوع</span>' +
+          '<select id="gnd" class="codein txt"><option value="">اختار</option><option value="male">ذكر</option><option value="female">أنثى</option></select>' +
+          '<em class="fmsg" id="e_gnd"></em></div>' +
+        '<div class="fld"><span>تاريخ الميلاد</span>' +
+          '<input id="bd" class="codein txt" type="date">' +
+          '<em class="fmsg" id="e_bd"></em></div>' +
+        '<div class="fld"><span>الباسورد</span>' +
+          '<div class="pwrow"><input id="pw" class="codein txt" type="password" autocomplete="new-password" placeholder="٨ حروف على الأقل">' +
+          '<button class="eye" id="eye" type="button">ورّي</button></div>' +
+          '<em class="fmsg" id="e_pw"></em></div>' +
+        '<div class="fld"><span>تأكيد الباسورد</span>' +
+          '<input id="pw2" class="codein txt" type="password" autocomplete="new-password" placeholder="اكتبه تاني">' +
+          '<em class="fmsg" id="e_pw2"></em></div>' +
+        '<button class="btn-yellow" id="go">اعمل الحساب</button>' +
+        '<a class="alt" href="#/login">عندك حساب؟ <b>ادخل</b></a>' +
+      '</div></div>';
+
+    var bd = document.getElementById('bd');
+    var now = new Date();
+    bd.min = ymd(new Date(now.getFullYear() - 60, now.getMonth(), now.getDate()));
+    bd.max = ymd(new Date(now.getFullYear() - 10, now.getMonth(), now.getDate()));
+    eyeToggle();
+
+    var btn = document.getElementById('go');
+    btn.addEventListener('click', function () {
+      var v = {
+        name: document.getElementById('nm').value,
+        governorate: document.getElementById('gov').value,
+        gender: document.getElementById('gnd').value,
+        birthdate: bd.value,
+        password: document.getElementById('pw').value,
+        password2: document.getElementById('pw2').value
+      };
+      var e = {};
+      var nm = (v.name || '').replace(/\s+/g, ' ').trim();
+      if (!nm) e.nm = 'اكتب اسمك';
+      else if (nm.length < 3) e.nm = 'الاسم ٣ حروف على الأقل';
+      if (!v.governorate) e.gov = 'اختار المحافظة';
+      if (!v.gender) e.gnd = 'اختار النوع';
+      if (!v.birthdate) e.bd = 'اختار تاريخ الميلاد';
+      else {
+        var age = ageOf(v.birthdate);
+        if (age == null) e.bd = 'التاريخ مش صح';
+        else if (age < 10) e.bd = 'السن لازم ١٠ سنين على الأقل';
+        else if (age > 60) e.bd = 'التاريخ ده قديم أوي، راجعه';
+      }
+      if (!v.password) e.pw = 'اكتب كلمة السر';
+      else if (v.password.length < 8) e.pw = 'كلمة السر ٨ حروف على الأقل';
+      if (!v.password2) e.pw2 = 'أكد كلمة السر';
+      else if (v.password2 !== v.password) e.pw2 = 'كلمتين السر مش زي بعض';
+
+      var ids = ['nm', 'gov', 'gnd', 'bd', 'pw', 'pw2'];
+      var bad = ids.filter(function (k) { return e[k]; })[0];
+      ids.forEach(function (k) { fieldErr(k, e[k]); });
+      if (bad) { var f = document.getElementById(bad); if (f && f.focus) f.focus(); return; }
+
+      btn.disabled = true; btn.textContent = 'بنجهّز حسابك…';
+      Store.createAccount({
+        name: nm, governorate: v.governorate, gender: v.gender,
+        birthdate: v.birthdate, password: v.password
+      }).then(function (u) {
+        DB = Store.getProgress() || {};
+        codeScreen(u);
+      }, function (err) {
+        btn.disabled = false; btn.textContent = 'اعمل الحساب';
+        fieldErr('pw', (err && err.message) || 'حصلت مشكلة، جرب تاني');
+      });
+    });
+    document.getElementById('pw2').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') btn.click(); });
+    window.scrollTo(0, 0);
+  }
+
+  function codeScreen(u) {
     setTheme('theme-landing');
     app.innerHTML =
       '<div class="land"><div class="glow g1"></div><div class="glow g2"></div>' +
         '<div class="brand"><span class="mark">ع</span><span>منصة على احمد صلاح</span></div>' +
         '<div class="land-in login">' +
-        '<h1>' + (up ? 'اعمل حسابك' : 'ادخل بحسابك') + '</h1>' +
-        '<input id="nm" class="codein txt first" type="text" autocomplete="' + (up ? 'nickname' : 'username') + '" placeholder="اسمك">' +
-        '<input id="pw" class="codein txt" type="password" autocomplete="' + (up ? 'new-password' : 'current-password') + '" placeholder="كلمة السر">' +
-        '<button class="btn-yellow" id="go">' + (up ? 'اعمل الحساب' : 'دخول') + '</button>' +
-        '<a class="alt" href="#/' + (up ? 'login' : 'signup') + '">' +
-          (up ? 'عندك حساب؟ <b>ادخل</b>' : 'معندكش حساب؟ <b>اعمل حساب</b>') + '</a>' +
-        (up ? '<p class="hint">احفظ كلمة السر، مفيش استرجاع دلوقتي.</p>' : '') +
+        '<h1>حسابك جاهز يا ' + esc(u.name) + '</h1>' +
+        '<p class="hint">ده كودك، بيه بتدخل المنصة تاني. صوّره أو احفظه.</p>' +
+        '<div class="newcode"><b>' + esc(u.code) + '</b><button id="cp" type="button">انسخ</button></div>' +
+        '<button class="btn-yellow" id="go">يلا ندخل</button>' +
       '</div></div>';
+    document.getElementById('cp').addEventListener('click', function () {
+      var c = u.code;
+      if (navigator.clipboard) navigator.clipboard.writeText(c).then(function () { toast('اتنسخ'); }, function () { toast(c); });
+      else toast(c);
+    });
+    document.getElementById('go').addEventListener('click', function () { go('#/home'); });
+    window.scrollTo(0, 0);
+  }
+
+  function loginScreen() {
+    setTheme('theme-landing');
+    app.innerHTML =
+      '<div class="land"><div class="glow g1"></div><div class="glow g2"></div>' +
+        '<div class="brand"><span class="mark">ع</span><span>منصة على احمد صلاح</span></div>' +
+        '<div class="land-in login">' +
+        '<h1>ادخل بحسابك</h1>' +
+        '<div class="fld"><span>كود الطالب</span>' +
+          '<input id="cd" class="codein txt" type="text" autocapitalize="characters" autocomplete="username" placeholder="AH-0000">' +
+          '<em class="fmsg" id="e_cd"></em></div>' +
+        '<div class="fld"><span>الباسورد</span>' +
+          '<div class="pwrow"><input id="pw" class="codein txt" type="password" autocomplete="current-password" placeholder="كلمة السر">' +
+          '<button class="eye" id="eye" type="button">ورّي</button></div>' +
+          '<em class="fmsg" id="e_pw"></em></div>' +
+        '<button class="btn-yellow" id="go">دخول</button>' +
+        '<a class="alt" href="#/signup">معندكش حساب؟ <b>اعمل حساب</b></a>' +
+      '</div></div>';
+    eyeToggle();
     var btn = document.getElementById('go');
-    var label = up ? 'اعمل الحساب' : 'دخول';
     var send = function () {
-      var nm = document.getElementById('nm').value;
+      var cd = document.getElementById('cd').value;
       var pw = document.getElementById('pw').value;
-      btn.disabled = true;
-      btn.textContent = up ? 'بنجهّز حسابك…' : 'بندخل…';
-      (up ? Store.createAccount(nm, pw) : Store.signIn(nm, pw)).then(function () {
+      fieldErr('cd', ''); fieldErr('pw', '');
+      if (!cd.trim()) { fieldErr('cd', 'اكتب كودك'); return; }
+      if (!pw) { fieldErr('pw', 'اكتب كلمة السر'); return; }
+      btn.disabled = true; btn.textContent = 'بندخل…';
+      Store.signIn(cd, pw).then(function () {
         DB = Store.getProgress() || {};
         go('#/home');
-      }, function (e) {
-        btn.disabled = false;
-        btn.textContent = label;
-        toast((e && e.message) || 'حصلت مشكلة، جرب تاني');
+      }, function (err) {
+        btn.disabled = false; btn.textContent = 'دخول';
+        fieldErr('pw', (err && err.message) || 'حصلت مشكلة، جرب تاني');
       });
     };
     btn.addEventListener('click', send);
     document.getElementById('pw').addEventListener('keydown', function (e) { if (e.key === 'Enter') send(); });
     window.scrollTo(0, 0);
   }
-  function renderLogin() { authScreen(false); }
-  function renderSignup() { authScreen(true); }
+
+  function renderLogin() { loginScreen(); }
+  function renderSignup() { signupScreen(); }
 
   /* ---------- ٢ لوحة الطالب ---------- */
   function hello() {
@@ -182,6 +327,7 @@
     app.innerHTML = '<div class="dash">' +
       '<div class="strip"><span class="strip-brand"><span class="mark">ع</span>لوحة الطالب</span><button class="ic" id="out" aria-label="خروج">⎋</button></div>' +
       '<h1 class="dash-h">' + hello() + '</h1>' +
+      '<div class="dcode"><span>كودك في المنصة</span><b>' + esc(((window.Store && Store.currentUser()) || {}).code || '') + '</b></div>' +
       '<div class="achievements">' +
         '<div class="ach"><span class="spark">★</span><b>' + points() + '</b><span>نقاطك</span></div>' +
         '<div class="ach"><b>' + st.done + '/' + st.total + '</b><span>فصول خلصتها</span></div>' +
