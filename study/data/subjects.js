@@ -326,25 +326,37 @@ window.SUBJECTS = [
       {
         "n": 1,
         "name": "الفصل الأول: التيار الكهربي وقانون أوم",
-        "exam": 1
+        "exam": 1,
+        "parts": [
+          {
+            "t": "التيار الكهربي وقانون أوم",
+            "dur": "13:22",
+            "file": "videos/phys-1-1.mp4",
+            "poster": "videos/phys-1-1-shot.jpg"
+          }
+        ]
       },
       {
         "n": 2,
+        "hidden": true,
         "name": "الفصل الثاني: التأثير المغناطيسي للتيار الكهربي",
         "exam": 2
       },
       {
         "n": 3,
+        "hidden": true,
         "name": "الفصل الثالث: الحث الكهرومغناطيسي",
         "exam": 3
       },
       {
         "n": 4,
+        "hidden": true,
         "name": "الفصل الرابع: دوائر التيار المتردد",
         "exam": 4
       },
       {
         "n": 5,
+        "hidden": true,
         "name": "الوحدة الثانية: الفيزياء الحديثة",
         "exam": 5
       }
@@ -396,6 +408,12 @@ window.SUBJECTS = [
             "file": "videos/en-1-1.mp4",
             "poster": "videos/en-1-1-shot.jpg",
             "exam": 20
+          },
+          {
+            "t": "Emergency Call",
+            "dur": "10:03",
+            "file": "videos/en-1-2.mp4",
+            "poster": "videos/en-1-2-shot.jpg"
           }
         ]
       },
