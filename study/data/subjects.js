@@ -27,6 +27,12 @@ window.SUBJECTS = [
             "dur": "15:47",
             "file": "videos/ar-1-3.mp4",
             "poster": "videos/ar-1-3-shot.png"
+          },
+          {
+            "t": "كان وأخواتها والمقاربة والرجاء والشرط",
+            "dur": "10:00",
+            "file": "videos/ar-1-4.mp4",
+            "poster": "videos/ar-1-4-shot.png"
           }
         ]
       },

@@ -50,5 +50,6 @@ window.PUBLISH_DATES = {
   "phys-1-2-v2.mp4": "2026-12-08",
   "phys-1-3.mp4": "2026-12-08",
   "phys-1-review1.mp4": "2026-12-08",
-  "phys-1-review2.mp4": "2026-12-08"
+  "phys-1-review2.mp4": "2026-12-08",
+  "ar-1-4.mp4": "2026-12-09"
 };
