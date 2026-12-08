@@ -216,6 +216,13 @@ window.SUBJECTS = [
             "file": "videos/chem-1-6.mp4",
             "poster": "videos/chem-1-6-shot.jpg",
             "exam": 11
+          },
+          {
+            "t": "أسئلة الباب الأول محلولة",
+            "dur": "15:15",
+            "file": "videos/chem-1-7.mp4",
+            "poster": "videos/chem-1-7-shot.jpg",
+            "exam": 12
           }
         ]
       },
