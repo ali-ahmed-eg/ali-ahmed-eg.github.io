@@ -214,7 +214,7 @@
   }
 
   /* ---------- أدوات الفيديوهات ---------- */
-  function vlistHTML(parts) {
+  function vlistHTML(parts, sid) {
     var h = '<div class="vlist">';
     (parts || []).forEach(function (p) {
       if (!p.file && !p.vid) {
@@ -232,6 +232,15 @@
       h += '<div class="vpart">' + th +
         '<span class="vinfo"><span class="vname">' + esc(p.t) + '</span><span class="vmeta">' + (p.dur ? '\u23f1 ' + esc(p.dur) : '') + '</span></span>' +
         btn + '</div>';
+      if (p.exam != null && sid && content(sid, p.exam)) {
+        var pc = content(sid, p.exam).exam || {}, pq = (pc.questions || []).length, pst = P(sid, p.exam).exam;
+        if (pq) {
+          h += '<a class="task" href="#/s/' + sid + '/p/' + p.exam + '/exam">' +
+            '<span class="ti">' + IC.exam + '</span>' +
+            '<span class="tname">\u0627\u0645\u062a\u062d\u0627\u0646 \u0627\u0644\u062f\u0631\u0633<small>' + pq + ' \u0633\u0624\u0627\u0644' + (pst && pst.best != null ? ' \u00b7 \u062f\u0631\u062c\u062a\u0643 ' + pst.best + '/' + pst.total : '') + '</small></span>' +
+            '<span class="chip ready">\u0627\u0628\u062f\u0623</span></a>';
+        }
+      }
     });
     return h + '</div>';
   }
@@ -296,7 +305,7 @@
       if (!g.parts || !g.parts.length) return;
       h += '<h2 class="sec-t">' + esc(g.t) + '</h2>' +
         (g.src ? '<div class="srcnote">' + esc(g.src) + '</div>' : '') +
-        vlistHTML(g.parts) + '<div class="vwrap"></div>';
+        vlistHTML(g.parts, sid) + '<div class="vwrap"></div>';
     });
     h += '</div>';
     app.innerHTML = h;
@@ -322,7 +331,7 @@
     if (total) {
       h += '<h2 class="sec-t">الفيديوهات (' + total + ')</h2>' +
         (c.vsrc ? '<div class="srcnote">' + esc(c.vsrc) + '</div>' : '') +
-        vlistHTML(parts) + '<div class="vwrap"></div>';
+        vlistHTML(parts, sid) + '<div class="vwrap"></div>';
     }
     if (!total) {
       h += '<div class="task"><span class="ti">' + IC.video + '</span><span class="tname">\u0627\u0644\u0641\u064a\u062f\u064a\u0648 \u0644\u0633\u0647 \u0645\u0634 \u0645\u062a\u0627\u062d<small>\u0628\u064a\u062a\u062c\u0647\u0632 \u0648\u0647\u064a\u0646\u0632\u0644 \u0647\u0646\u0627 \u0623\u0648\u0644 \u0645\u0627 \u064a\u062e\u0644\u0635</small></span></div>';
@@ -351,7 +360,9 @@
     setTheme('theme-exam');
     var ex = c.exam || {}, qs = ex.questions || [];
     var ch = null; (s.chapters || []).forEach(function (x) { if (x.exam === n) ch = x; });
-    var h = '<div class="light">' + crumbs(s.name) + '<div class="lhead"><div class="lhi"><b>' + esc(ch ? ch.name : 'امتحان') + '</b>' +
+    var lesson = null;
+    if (!ch) { (s.chapters || []).forEach(function (x) { (x.parts || []).forEach(function (pt) { if (pt.exam === n) lesson = { title: pt.t, chapter: x.name }; }); }); }
+    var h = '<div class="light">' + crumbs(s.name) + '<div class="lhead"><div class="lhi"><b>' + esc(ch ? ch.name : (lesson ? lesson.title : 'امتحان')) + '</b>' +
       '<span>' + qs.length + ' سؤال · ' + (ex.minutes || 15) + ' دقيقة</span></div>' +
       (examPct(sid, ch || { exam: n }) > 0 ? ring(examPct(sid, ch || { exam: n }), 60, 5) : '') + '</div>';
     if (!qs.length) { app.innerHTML = h + '<div class="soon"><span>قريب</span></div></div>'; return; }
