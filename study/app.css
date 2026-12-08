@@ -195,6 +195,8 @@ body.theme-light{background:var(--page)}
 .vwrap:not(:empty){padding-bottom:2px}
 .player{position:relative;width:calc(100% - 28px);margin:12px 14px 0;aspect-ratio:16/9;background:#000;border-radius:var(--r-md);overflow:hidden;box-shadow:var(--sh3);animation:pop .3s ease both}
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player video{position:absolute;inset:0;width:100%;height:100%;background:#000;object-fit:contain}
+.vthumb.vfile{background:linear-gradient(150deg,#1b2a44,#0e1729)}
 .task{display:flex;align-items:center;gap:12px;margin:0 14px;background:var(--card);border-radius:var(--r-lg);box-shadow:var(--sh2);padding:14px 15px;border:1px solid rgba(233,230,245,.9)}
 .task .ti{width:40px;height:40px;border-radius:13px;background:#f1ecfe;color:var(--v600);display:grid;place-items:center;flex:0 0 auto}
 .task .ti svg{width:18px;height:18px}

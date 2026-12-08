@@ -1,9 +1,9 @@
 /* منصة علوه — شبكة الأول: البيلد الجديد مايتخباش ورا كاش قديم */
-var CACHE = 'alowa-v21';
+var CACHE = 'alowa-v22';
 var SHELL = [
   'index.html',
-  'app.css?v=21',
-  'app.js?v=21',
+  'app.css?v=22',
+  'app.js?v=22',
   'data/subjects.js',
   'data/content-ar.js',
   'data/content-bio.js',
@@ -57,6 +57,8 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
 
   if (req.mode === 'navigate') { e.respondWith(networkFirst(req, 'index.html')); return; }
+  /* فيديوهات المنصة: سيبها للمتصفح — الكاش بيكسر التقديم والتقطيع */
+  if (req.destination === 'video' || /\.(mp4|webm|m4v|mov)$/i.test(url.pathname) || req.headers.get('range')) return;
   if (url.origin !== location.origin) { e.respondWith(cacheFirst(req)); return; }
 
   if (/\.(js|css|html)$/.test(url.pathname)) { e.respondWith(networkFirst(req)); return; }
