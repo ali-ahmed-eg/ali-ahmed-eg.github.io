@@ -777,11 +777,14 @@
             ? '<span class="vthumb"><img src="' + esc(p.poster) + '" alt="" loading="lazy" width="86" height="52"><span class="vp">' + IC.play + '</span></span>'
             : '<span class="vthumb vfile"><span class="vp">' + IC.play + '</span></span>')
         : '<span class="vthumb"><img src="https://i.ytimg.com/vi/' + esc(p.vid) + '/mqdefault.jpg" alt="" loading="lazy" width="86" height="52"><span class="vp">' + IC.play + '</span></span>';
+      var vkey = sid ? (sid + '/' + (p.file || p.vid || '')) : '';
+      var seen = vkey && window.Store && Store.getOpened && Store.getOpened()[vkey];
+      var dattr = ' data-key="' + esc(vkey) + '" data-title="' + esc(p.t || '') + '"';
       var btn = (p.file || plist(p).length)
-        ? '<button class="btn-blue" data-files="' + esc(plist(p).join('|')) + '" data-poster="' + esc(p.poster || '') + '" data-start="' + (p.start || 0) + '">\u0645\u0634\u0627\u0647\u062f\u0629</button>'
-        : '<button class="btn-blue" data-vid="' + esc(p.vid) + '" data-start="' + (p.start || 0) + '">\u0645\u0634\u0627\u0647\u062f\u0629</button>';
+        ? '<button class="btn-blue" data-files="' + esc(plist(p).join('|')) + '" data-poster="' + esc(p.poster || '') + '" data-start="' + (p.start || 0) + '"' + dattr + '>\u0645\u0634\u0627\u0647\u062f\u0629</button>'
+        : '<button class="btn-blue" data-vid="' + esc(p.vid) + '" data-start="' + (p.start || 0) + '"' + dattr + '>\u0645\u0634\u0627\u0647\u062f\u0629</button>';
       h += '<div class="vpart">' + th +
-        '<span class="vinfo"><span class="vname">' + esc(p.t) + '</span><span class="vmeta">' + (p.dur ? '\u23f1 ' + esc(p.dur) : '') + '</span></span>' +
+        '<span class="vinfo"><span class="vname">' + esc(p.t) + '</span><span class="vmeta">' + (seen ? '\u0634\u0648\u0641\u062a \u00b7 ' : '') + (p.dur ? '\u23f1 ' + esc(p.dur) : '') + '</span></span>' +
         btn + '</div>';
       if (p.exam != null && sid) {
         var pc = (content(sid, p.exam) || {}).exam || {}, pq = (pc.questions || []).length, pst = P(sid, p.exam).exam;
@@ -811,6 +814,14 @@
           }
         } else {
           w.innerHTML = '<div class="player"><iframe src="https://www.youtube.com/embed/' + encodeURIComponent(vid) + '?rel=0&modestbranding=1&playsinline=1&autoplay=1' + (st0 ? '&start=' + st0 : '') + '" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
+        }
+        var vkey = b.getAttribute('data-key') || '';
+        if (vkey && window.Store && Store.markOpened) {
+          Store.markOpened(vkey, b.getAttribute('data-title') || '');
+          var vm = b.parentNode && b.parentNode.querySelector('.vmeta');
+          if (vm && vm.textContent.indexOf('\u0634\u0648\u0641\u062a') < 0) {
+            vm.textContent = '\u0634\u0648\u0641\u062a \u00b7 ' + vm.textContent;
+          }
         }
         w.scrollIntoView({ behavior: 'smooth', block: 'center' });
       });

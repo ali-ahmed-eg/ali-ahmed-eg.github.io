@@ -41,7 +41,7 @@ h1{font-size:22px;margin:0 0 6px}
 <div class="wrap">
   <div class="brand"><div class="mark">ع</div><div><div class="bname">منصة على احمد صلاح</div><div class="bsub">الطلاب · صفحة خاصة</div></div></div>
   <h1>مين دخل المنصة</h1>
-  <p class="hint">كل حساب اتعمل على المنصة، بالاسم اللي كتبه صاحبه وقت التسجيل، وآخر مرة دخل فيها. الحسابات اللي مكتوب عليها «تجربة» هي حسابات بنجرب بيها، مش طلبة.</p>
+  <p class="hint">كل حساب اتعمل على المنصة، بالاسم اللي كتبه صاحبه وقت التسجيل، وآخر مرة دخل فيها. الحسابات اللي مكتوب عليها «تجربة» هي حسابات بنجرب بيها، مش طلبة. «دروس اتفتحت» بتتسجل لما الطالب يبدأ يشوف الفيلم.</p>
   <div class="cards">
     <div class="card"><b id="nTotal">—</b><span>كل الحسابات</span></div>
     <div class="card"><b id="nReal">—</b><span>حسابات طلبة</span></div>
@@ -102,6 +102,10 @@ h1{font-size:22px;margin:0 0 6px}
           '<span>المحافظة: <b>'+(s.governorate||'—')+'</b></span>'+
           '<span>سجّل: <b>'+fmt(s.signed_up)+'</b></span>'+
           '<span>آخر دخول: <b>'+fmt(s.last_seen)+'</b> '+(s.last_seen?'<span style="opacity:.7">('+ago(s.last_seen)+')</span>':'')+'</span>'+
+        '</div>'+
+        '<div class="meta">'+
+          '<span>دروس اتفتحت: <b>'+(s.lessons_opened||0)+'</b></span>'+
+          (s.last_lesson?'<span>آخر درس: <b>'+s.last_lesson+'</b> '+(s.last_lesson_at?'<span style="opacity:.7">('+fmt(s.last_lesson_at)+')</span>':'')+'</span>':'<span style="opacity:.7">مفتحش أي درس لسه</span>')+
         '</div></div>';
     }).join('');
   })

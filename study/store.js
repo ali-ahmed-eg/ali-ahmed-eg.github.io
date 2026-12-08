@@ -27,6 +27,7 @@
   var progress = null;    /* كائن التقدم للحساب اللي داخل */
   var feedback = {};      /* تقييمات الدروس: sid/key -> نجوم */
   var notes = {};         /* ملاحظات الطالب على الدروس: sid/key -> نص */
+  var opened = {};        /* الدروس اللي فتحها الطالب: key -> {title,first,last} */
 
   function norm(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
   function codeKey(s) { return norm(s).toUpperCase().replace(/\s+/g, ''); }
@@ -75,7 +76,7 @@
           db[sid][k] = { exam: { best: best, total: row.total, at: row.completed_at || row.updated_at } };
         });
         progress = db;
-        return loadFeedback().then(function () { return db; });
+        return loadFeedback().then(function () { return loadOpened(); }).then(function () { return db; });
       });
   }
 
@@ -116,6 +117,22 @@
       });
     });
     return rows;
+  }
+
+  /* الدروس اللي اتفتحت من جدول lesson_views: صف واحد لكل طالب لكل درس */
+  function loadOpened() {
+    if (!session) return Promise.resolve({});
+    return sb().from('lesson_views')
+      .select('lesson_key,title,first_opened_at,last_opened_at')
+      .eq('student_id', session.id)
+      .then(function (r) {
+        if (r.error) return {};
+        opened = {};
+        (r.data || []).forEach(function (row) {
+          opened[row.lesson_key] = { title: row.title || '', first: row.first_opened_at, last: row.last_opened_at };
+        });
+        return opened;
+      });
   }
 
   var Store = {
@@ -228,6 +245,20 @@
     getFeedback: function () { return feedback || {}; },
 
     getNote: function (sid, key) { return (notes || {})[sid + '/' + key] || ''; },
+
+    getOpened: function () { return opened || {}; },
+
+    /* بيتسجل لما الطالب يبدأ يشوف الفيلم، مش لما الصفحة تفتح */
+    markOpened: function (key, title) {
+      if (!session || !key) return Promise.resolve(false);
+      var now = new Date().toISOString();
+      var prev = opened[key];
+      opened[key] = { title: title || (prev && prev.title) || '', first: (prev && prev.first) || now, last: now };
+      return sb().from('lesson_views')
+        .upsert([{ student_id: session.id, lesson_key: key, title: title || null, last_opened_at: now }], { onConflict: 'student_id,lesson_key' })
+        .then(function (r) { if (r.error) throw r.error; return true; })
+        .catch(function () { return false; });
+    },
 
     saveFeedback: function (sid, key, stars, note) {
       if (!session) return fail('ادخل بحسابك الأول عشان تقييمك يتحفظ');
