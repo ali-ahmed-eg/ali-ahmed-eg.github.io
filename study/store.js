@@ -76,7 +76,7 @@
           db[sid][k] = { exam: { best: best, total: row.total, at: row.completed_at || row.updated_at } };
         });
         progress = db;
-        return loadFeedback().then(function () { return loadOpened(); }).then(function () { return db; });
+        return Promise.all([loadFeedback(), loadOpened()]).then(function () { return db; });
       });
   }
 
@@ -95,7 +95,7 @@
           notes[row.lesson_key] = row.note || '';
         });
         return feedback;
-      });
+      }).catch(function () { return {}; });
   }
 
   function rowsFrom(db) {
@@ -132,7 +132,7 @@
           opened[row.lesson_key] = { title: row.title || '', first: row.first_opened_at, last: row.last_opened_at };
         });
         return opened;
-      });
+      }).catch(function () { return {}; });
   }
 
   var Store = {
