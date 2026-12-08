@@ -25,6 +25,7 @@
   var client = null;
   var session = null;     /* {id, name, code} */
   var progress = null;    /* كائن التقدم للحساب اللي داخل */
+  var feedback = {};      /* تقييمات الدروس: sid/key -> نجوم */
 
   function norm(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
   function codeKey(s) { return norm(s).toUpperCase().replace(/\s+/g, ''); }
@@ -60,7 +61,12 @@
       .then(function (r) {
         if (r.error) throw new Error('مش قادر أجيب تقدمك، جرب تاني');
         var db = {};
+        feedback = {};
         (r.data || []).forEach(function (row) {
+          if (row.kind === 'feedback') {
+            feedback[row.item_key] = row.score;
+            return;
+          }
           if (row.kind !== 'exam') return;
           var parts = String(row.item_key || '').split('/');
           var sid = parts.shift();
@@ -202,6 +208,18 @@
     },
 
     getProgress: function () { return progress || {}; },
+
+    getFeedback: function () { return feedback || {}; },
+
+    saveFeedback: function (sid, key, stars) {
+      if (!session) return Promise.resolve();
+      var k = sid + '/' + key;
+      feedback[k] = stars;
+      return sb().from('progress')
+        .upsert([{ student_id: session.id, kind: 'feedback', item_key: k, score: stars, total: 5, completed_at: new Date().toISOString() }], { onConflict: 'student_id,kind,item_key' })
+        .then(function (r) { if (r.error) throw r.error; return true; })
+        .catch(function () { throw new Error('مش قادر أحفظ تقييمك، جرب تاني'); });
+    },
 
     setProgress: function (db) {
       if (!session) return Promise.resolve();

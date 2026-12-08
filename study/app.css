@@ -299,3 +299,13 @@ body.theme-exam .nextbar{position:fixed;inset-inline:0;bottom:0;z-index:6;margin
 /* تدريب المحتوى التفاعلي: صح/غلط على طول */
 .opt.right{border-color:#0f9d58!important;background:rgba(15,157,88,.12)!important}
 .opt.wrong{border-color:#d93025!important;background:rgba(217,48,37,.12)!important}
+
+/* تقييم الدرس */
+.fbsheet{position:fixed;inset:0;background:rgba(18,10,43,.55);display:flex;align-items:flex-end;justify-content:center;z-index:60}
+.fbbox{background:#fff;color:#1a1030;border-radius:20px 20px 0 0;padding:20px 18px 26px;width:100%;max-width:520px;text-align:center}
+.fbbox>b{font-size:16px}
+.fbstars{display:flex;justify-content:center;gap:8px;margin:14px 0 6px}
+.fbstars button{font-size:30px;line-height:1;background:none;border:0;color:#d9d2ea;cursor:pointer}
+.fbstars button.on{color:#ffb400}
+.fbmsg{display:block;min-height:20px;font-size:13px;color:#0f9d58;font-weight:800;margin:4px 0 10px}
+.fbcancel{background:#f1edf8;border:0;border-radius:12px;padding:11px 22px;font-weight:800;font-family:inherit;font-size:14px;color:#4a3b6b}
