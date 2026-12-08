@@ -196,6 +196,15 @@
         '<div class="fld"><span>رقم التليفون</span>' +
           '<input id="ph" class="codein txt" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx">' +
           '<em class="fmsg" id="e_ph"></em></div>' +
+        '<div class="fld"><span>المحافظة</span>' +
+          '<select id="gov" class="codein txt"><option value="">اختار المحافظة</option>' + govs + '</select>' +
+          '<em class="fmsg" id="e_gov"></em></div>' +
+        '<div class="fld"><span>النوع</span>' +
+          '<select id="gnd" class="codein txt"><option value="">اختار</option><option value="male">ذكر</option><option value="female">أنثى</option></select>' +
+          '<em class="fmsg" id="e_gnd"></em></div>' +
+        '<div class="fld"><span>تاريخ الميلاد</span>' +
+          '<input id="bd" class="codein txt" type="date">' +
+          '<em class="fmsg" id="e_bd"></em></div>' +
         '<div class="fld"><span>الباسورد</span>' +
           '<div class="pwrow"><input id="pw" class="codein txt" type="password" autocomplete="new-password" placeholder="٨ حروف على الأقل">' +
           '<button class="eye" id="eye" type="button">ورّي</button></div>' +
@@ -218,6 +227,9 @@
       var v = {
         name: document.getElementById('nm').value,
         phone: document.getElementById('ph').value,
+        governorate: document.getElementById('gov').value,
+        gender: document.getElementById('gnd').value,
+        birthdate: bd.value,
         password: document.getElementById('pw').value,
         password2: document.getElementById('pw2').value
       };
@@ -228,19 +240,29 @@
       var phd = String(v.phone || '').replace(/[^0-9]/g, '');
       if (!phd) e.ph = 'اكتب رقم تليفونك';
       else if (!/^(01[0125][0-9]{8}|1[0125][0-9]{8}|201[0125][0-9]{8})$/.test(phd)) e.ph = 'اكتب رقم مصري صح، زي 01xxxxxxxxx';
+      if (!v.governorate) e.gov = 'اختار المحافظة';
+      if (!v.gender) e.gnd = 'اختار النوع';
+      if (!v.birthdate) e.bd = 'اختار تاريخ الميلاد';
+      else {
+        var age = ageOf(v.birthdate);
+        if (age == null) e.bd = 'التاريخ مش صح';
+        else if (age < 10) e.bd = 'السن لازم ١٠ سنين على الأقل';
+        else if (age > 60) e.bd = 'التاريخ ده قديم أوي، راجعه';
+      }
       if (!v.password) e.pw = 'اكتب كلمة السر';
       else if (v.password.length < 8) e.pw = 'كلمة السر ٨ حروف على الأقل';
       if (!v.password2) e.pw2 = 'أكد كلمة السر';
       else if (v.password2 !== v.password) e.pw2 = 'كلمتين السر مش زي بعض';
 
-      var ids = ['nm', 'ph', 'pw', 'pw2'];
+      var ids = ['nm', 'ph', 'gov', 'gnd', 'bd', 'pw', 'pw2'];
       var bad = ids.filter(function (k) { return e[k]; })[0];
       ids.forEach(function (k) { fieldErr(k, e[k]); });
       if (bad) { var f = document.getElementById(bad); if (f && f.focus) f.focus(); return; }
 
       btn.disabled = true; btn.textContent = 'بنجهّز حسابك…';
       Store.createAccount({
-        name: nm, phone: v.phone, password: v.password
+        name: nm, phone: v.phone, governorate: v.governorate, gender: v.gender,
+        birthdate: v.birthdate, password: v.password
       }).then(function (u) {
         DB = Store.getProgress() || {};
         codeScreen(u);
@@ -400,7 +422,7 @@
       '<div class="strip"><a class="ic" href="#/home">' + IC.back + '</a><span class="strip-brand">خاص بي</span></div>' +
       '<div class="dcode" style="margin-top:6px"><span>اسمك في المنصة</span><b id="menm">' + esc(u.name || '') + '</b></div>' +
       '<div class="dcode"><span>كودك في المنصة</span><b>' + esc(u.code || '') + '</b></div>' +
-      '<div class="dcode"><span>رقم الدخول</span><b dir="ltr" id="meph">' + (u.phone ? '01•••••' + String(u.phone).slice(-4) : '—') + '</b></div>' +
+      '<div class="dcode"><span>رقم الدخول</span><b dir="ltr">' + (u.phone ? '01•••••' + String(u.phone).slice(-4) : '—') + '</b></div>' +
       '<div class="achievements">' +
         '<div class="ach"><span class="spark">★</span><b>' + points() + '</b><span>نقاطك</span></div>' +
         '<div class="ach"><b>' + st.done + '/' + st.total + '</b><span>فصول خلصتها</span></div>' +

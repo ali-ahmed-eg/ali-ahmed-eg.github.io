@@ -33,7 +33,7 @@
   function codeKey(s) { return norm(s).toUpperCase().replace(/\s+/g, ''); }
   function mail(code) { return codeKey(code).toLowerCase() + DOMAIN; }
   function digits(s) { return String(s == null ? '' : s).replace(/[^0-9]/g, ''); }
-  /* رقم مصري -> 20 + الرقم القومي (01xxxxxxxxx / 1xxxxxxxxx / 201xxxxxxxxx كلهم بيبقوا واحد) */
+  /* رقم مصري: 01xxxxxxxxx / 1xxxxxxxxx / 201xxxxxxxxx كلهم بيبقوا نفس الرقم */
   function normPhone(s) {
     var d = digits(s);
     if (/^01[0125][0-9]{8}$/.test(d)) return '2' + d;
@@ -182,7 +182,10 @@
         var row = {
           id: u.id,
           display_name: nm,
-          student_code: code
+          student_code: code,
+          governorate: norm(data.governorate) || null,
+          gender: norm(data.gender) || null,
+          birthdate: data.birthdate ? String(data.birthdate) : null
         };
         return c.from('students').insert(row).then(function (ins) {
           if (ins.error) return fail('الحساب اتعمل بس بياناته ما اتحفظتش، جرب تدخل تاني');
