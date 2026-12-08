@@ -8,30 +8,43 @@ window.SUBJECTS = [
       {
         "n": 1,
         "name": "النحو",
-        "exam": 1
+        "exam": 1,
+        "parts": [
+          {
+            "t": "همزة الوصل وهمزة القطع",
+            "dur": "12:16",
+            "file": "videos/ar-1-1.mp4",
+            "poster": "videos/ar-1-1-shot.jpg"
+          }
+        ]
       },
       {
         "n": 2,
+        "hidden": true,
         "name": "البلاغة",
         "exam": 2
       },
       {
         "n": 3,
+        "hidden": true,
         "name": "الأدب",
         "exam": 3
       },
       {
         "n": 4,
+        "hidden": true,
         "name": "النصوص",
         "exam": 4
       },
       {
         "n": 5,
+        "hidden": true,
         "name": "القراءة",
         "exam": 5
       },
       {
         "n": 6,
+        "hidden": true,
         "name": "القصة: الأيام لطه حسين",
         "exam": 6
       }

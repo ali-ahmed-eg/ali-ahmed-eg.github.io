@@ -1007,7 +1007,7 @@
         '<div class="pts">★ +' + (score * 10) + ' نقطة</div>' +
       '</div>';
       if (wrong.length) {
-        h += '<div class="revhead">راجع الإجابات (' + wrong.length + ')</div>' + wrong.map(function (w, k) {
+        h += '<div class="revhead">راجع اللي غلط (' + wrong.length + ')</div>' + wrong.map(function (w, k) {
           return '<div class="rev"><p class="qq">' + (k + 1) + '. ' + w.q.q + '</p>' +
             (w.a != null && w.a >= 0 ? '<p class="why">اخترت: ' + w.q.o[w.a] + '</p>' : '<p class="why">سيبتها فاضية</p>') +
             '<p class="aa">الصح: ' + w.q.o[w.q.c] + '</p>' + (w.q.e ? '<p class="why">' + w.q.e + '</p>' : '') + '</div>';
