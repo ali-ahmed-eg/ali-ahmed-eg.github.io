@@ -655,4 +655,198 @@ window.CONTENT = window.CONTENT || {};
         "c": 0
     }
 ] } };
+  C.english[21] = { exam: { label: 'امتحان الدرس', minutes: 12, shuffle: true, questions: [
+    {
+        "q": "The doctor needed four stitches to .............. the deep cut on his hand.",
+        "o": [
+            "stitch",
+            "forehead",
+            "groaning",
+            "moaned",
+            "clutched",
+            "swallow",
+            "scope",
+            "urgency"
+        ],
+        "c": 0
+    },
+    {
+        "q": "She touched his .............. to see if he had a fever.",
+        "o": [
+            "stitch",
+            "forehead",
+            "groaning",
+            "moaned",
+            "clutched",
+            "swallow",
+            "scope",
+            "urgency"
+        ],
+        "c": 1
+    },
+    {
+        "q": "The patients in the corridor were .............. in pain.",
+        "o": [
+            "stitch",
+            "forehead",
+            "groaning",
+            "moaned",
+            "clutched",
+            "swallow",
+            "scope",
+            "urgency"
+        ],
+        "c": 2
+    },
+    {
+        "q": "He .............. quietly when the nurse cleaned the wound.",
+        "o": [
+            "stitch",
+            "forehead",
+            "groaning",
+            "moaned",
+            "clutched",
+            "swallow",
+            "scope",
+            "urgency"
+        ],
+        "c": 3
+    },
+    {
+        "q": "The little girl .............. her father's hand in the crowded street.",
+        "o": [
+            "stitch",
+            "forehead",
+            "groaning",
+            "moaned",
+            "clutched",
+            "swallow",
+            "scope",
+            "urgency"
+        ],
+        "c": 4
+    },
+    {
+        "q": "You should .............. the tablet with a glass of water.",
+        "o": [
+            "stitch",
+            "forehead",
+            "groaning",
+            "moaned",
+            "clutched",
+            "swallow",
+            "scope",
+            "urgency"
+        ],
+        "c": 5
+    },
+    {
+        "q": "The doctor used a small .............. to look inside the boy's ear.",
+        "o": [
+            "stitch",
+            "forehead",
+            "groaning",
+            "moaned",
+            "clutched",
+            "swallow",
+            "scope",
+            "urgency"
+        ],
+        "c": 6
+    },
+    {
+        "q": "Everyone was moving fast; there was a clear sense of .............. in the room.",
+        "o": [
+            "stitch",
+            "forehead",
+            "groaning",
+            "moaned",
+            "clutched",
+            "swallow",
+            "scope",
+            "urgency"
+        ],
+        "c": 7
+    },
+    {
+        "q": "We stayed at home because it .............. all day.",
+        "o": [
+            "jumped into action",
+            "rained cats and dogs",
+            "was pale as a ghost",
+            "soaked to the skin"
+        ],
+        "c": 1
+    },
+    {
+        "q": "He came home .............. after walking in the heavy rain.",
+        "o": [
+            "soaked to the skin",
+            "pale as a ghost",
+            "jumping into action",
+            "groaning"
+        ],
+        "c": 0
+    },
+    {
+        "q": "As soon as the alarm rang, the nurses .............. .",
+        "o": [
+            "rained cats and dogs",
+            "were soaked to the skin",
+            "jumped into action",
+            "clutched the door"
+        ],
+        "c": 2
+    },
+    {
+        "q": "Her face went .............. when she saw the blood.",
+        "o": [
+            "soaked to the skin",
+            "pale as a ghost",
+            "jumping into action",
+            "cats and dogs"
+        ],
+        "c": 1
+    },
+    {
+        "q": "يعني إيه: <b>It rained cats and dogs</b> ؟",
+        "o": [
+            "It rained very heavily",
+            "Completely wet from head to toe",
+            "Start doing something quickly and with energy",
+            "Extremely pale, usually because of fear, shock, or illness"
+        ],
+        "c": 0
+    },
+    {
+        "q": "يعني إيه: <b>Soaked to the skin</b> ؟",
+        "o": [
+            "It rained very heavily",
+            "Completely wet from head to toe",
+            "Start doing something quickly and with energy",
+            "Extremely pale, usually because of fear, shock, or illness"
+        ],
+        "c": 1
+    },
+    {
+        "q": "يعني إيه: <b>Jump into action</b> ؟",
+        "o": [
+            "It rained very heavily",
+            "Completely wet from head to toe",
+            "Start doing something quickly and with energy",
+            "Extremely pale, usually because of fear, shock, or illness"
+        ],
+        "c": 2
+    },
+    {
+        "q": "يعني إيه: <b>Pale as a ghost</b> ؟",
+        "o": [
+            "It rained very heavily",
+            "Completely wet from head to toe",
+            "Start doing something quickly and with energy",
+            "Extremely pale, usually because of fear, shock, or illness"
+        ],
+        "c": 3
+    }
+] } };
 })();

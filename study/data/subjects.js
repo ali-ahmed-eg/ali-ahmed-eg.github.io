@@ -475,7 +475,8 @@ window.SUBJECTS = [
             "t": "Beyond the White Coat",
             "dur": "14:38",
             "file": "videos/en-1-4.mp4",
-            "poster": "videos/en-1-4-shot.jpg"
+            "poster": "videos/en-1-4-shot.jpg",
+            "exam": 21
           }
         ]
       },
