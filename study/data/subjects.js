@@ -178,23 +178,30 @@ window.SUBJECTS = [
           {
             "t": "العناصر الانتقالية",
             "dur": "12:55",
-            "file": "videos/chem-1-1.mp4",
+            "file": "videos/chem-1-1-v2.mp4",
             "poster": "videos/chem-1-1-shot.jpg",
             "exam": 6
           },
           {
             "t": "التوزيع الإلكتروني وحالات التأكسد",
             "dur": "13:25",
-            "file": "videos/chem-1-2.mp4",
+            "file": "videos/chem-1-2-v2.mp4",
             "poster": "videos/chem-1-2-shot.jpg",
             "exam": 7
           },
           {
             "t": "الخواص العامة والمغناطيسية",
             "dur": "13:08",
-            "file": "videos/chem-1-3.mp4",
+            "file": "videos/chem-1-3-v2.mp4",
             "poster": "videos/chem-1-3-shot.jpg",
             "exam": 8
+          },
+          {
+            "t": "الحديد: من الخام للملب",
+            "dur": "13:13",
+            "file": "videos/chem-1-4.mp4",
+            "poster": "videos/chem-1-4-shot.jpg",
+            "exam": 9
           }
         ]
       },
