@@ -237,6 +237,13 @@ window.SUBJECTS = [
             "file": "videos/chem-2-1.mp4",
             "poster": "videos/chem-2-1-shot.jpg",
             "exam": 13
+          },
+          {
+            "t": "كشف الأنيونات، المجموعة الأولى",
+            "dur": "13:00",
+            "file": "videos/chem-2-2.mp4",
+            "poster": "videos/chem-2-2-shot.jpg",
+            "exam": 14
           }
         ]
       },
