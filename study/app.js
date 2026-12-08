@@ -563,7 +563,7 @@
     var s = subj(sid), c = chap(sid, n);
     if (!s || !c) return renderInteractive(sid, 0);
     var pool = poolFor(sid, n);
-    var qs = shuffleArr(pool).slice(0, 10);
+    var qs = prepQuestions(shuffleArr(pool).slice(0, 10), { shuffle: true });
     var total = qs.length, i = 0, score = 0, ans = new Array(total).fill(-1);
     var letters = ['أ', 'ب', 'ج', 'د', 'هـ'];
     var h = '<div class="dash">' + head +
