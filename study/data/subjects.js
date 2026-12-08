@@ -81,7 +81,7 @@ window.SUBJECTS = [
           {
             "t": "اختبار تشغيل الفيديو",
             "dur": "0:06",
-            "file": "videos/_test.mp4"
+            "file": "videos/test-play.mp4"
           }
         ]
       },
