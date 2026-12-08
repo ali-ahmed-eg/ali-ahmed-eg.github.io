@@ -181,6 +181,13 @@ window.SUBJECTS = [
             "file": "videos/chem-1-1.mp4",
             "poster": "videos/chem-1-1-shot.jpg",
             "exam": 6
+          },
+          {
+            "t": "التوزيع الإلكتروني وحالات التأكسد",
+            "dur": "13:25",
+            "file": "videos/chem-1-2.mp4",
+            "poster": "videos/chem-1-2-shot.jpg",
+            "exam": 7
           }
         ]
       },

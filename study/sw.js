@@ -1,13 +1,13 @@
 /* منصة علوه — شبكة الأول: البيلد الجديد مايتخباش ورا كاش قديم */
-var CACHE = 'alowa-v60';
+var CACHE = 'alowa-v61';
 var SHELL = [
   'index.html',
-  'app.css?v=60',
-  'app.js?v=60',
-  'data/subjects.js?v=60',
-  'data/content-ar.js?v=60',
-  'data/content-bio.js?v=60',
-  'data/content-exams.js?v=60',
+  'app.css?v=61',
+  'app.js?v=61',
+  'data/subjects.js?v=61',
+  'data/content-ar.js?v=61',
+  'data/content-bio.js?v=61',
+  'data/content-exams.js?v=61',
   'assets/fonts/cairo-arabic.woff2',
   'assets/fonts/cairo-latin.woff2'
 ];
