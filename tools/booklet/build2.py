@@ -109,6 +109,91 @@ CAPS = {0: 'موضع العناصر الانتقالية في الجدول ال�
         5: 'أكاسيد الحديد التلاتة من تفاعل الحديد مع الأكسجين، كما يرسمه الفيلم',
         6: 'خريطة الباب الأول، كما يجمعها فيلم الأسئلة'}
 
+
+
+# ---------- رسومات الفصل الثاني ----------
+def _chips(items, cols=4, w=300, h=26):
+    out = []
+    for k, (txt, sub) in enumerate(items):
+        r, c = divmod(k, cols)
+        x = 6 + c * (w // cols)
+        y = 8 + r * 30
+        out.append('<rect x="%d" y="%d" width="%d" height="24" rx="6" fill="#fffdf6" stroke="%s"/>' % (x, y, w // cols - 8, AMBER))
+        out.append('<text x="%d" y="%d" text-anchor="middle" font-size="6.5" fill="%s">%s</text>' % (x + (w // cols - 8) / 2, y + 10, INK, txt))
+        if sub:
+            out.append('<text x="%d" y="%d" text-anchor="middle" font-size="5.5" fill="#6b6280">%s</text>' % (x + (w // cols - 8) / 2, y + 19, sub))
+    rows = (len(items) + cols - 1) // cols
+    return '<svg viewBox="0 0 %d %d" width="100%%" height="%d">%s</svg>' % (w, 8 + rows * 30, 8 + rows * 30, ''.join(out))
+
+def fig_laws():
+    return _chips([('المول','عدد أفوجادرو'), ('الكتلة المولية','جرام'), ('عدد المولات','كتلة ÷ مولية'), ('عدد الجزيئات','مولات × أفوجادرو'),
+                   ('حجم الغاز','مولات × 22.4'), ('الكثافة','كتلة ÷ حجم'), ('التركيز المولاري','مولات ÷ لتر'), ('النسبة الكتلية','× 100')], 4, 300)
+
+def fig_anions():
+    return _chips([('الكربونات','يعكّر ماء الجير'), ('البيكربونات','نفس الغاز'), ('الكبريتيت','رائحة نفاذة'), ('الكبريتيد','يسوّد أسيتات الرصاص'),
+                   ('الثيوكبريتات','راسب كبريت أصفر'), ('النيتريت','أبخرة بني محمر'), ('الكاشف','حمض هيدروكلوريك مخفف'), ('المجموعة','الأولى')], 4, 300)
+
+def fig_twoGroups():
+    out = ['<text x="6" y="12" font-size="7" fill="%s">المجموعة التانية · حمض كبريتيك مركز + تسخين</text>' % INK]
+    for k, t in enumerate(['الكلوريد: سحب بيضاء', 'البروميد: أبخرة برتقالية', 'اليوديد: أبخرة بنفسجية', 'النترات: أبخرة بني محمر']):
+        x = 6 + k * 74
+        out.append('<rect x="%d" y="18" width="68" height="18" rx="5" fill="#fffdf6" stroke="%s"/>' % (x, AMBER))
+        out.append('<text x="%d" y="30" text-anchor="middle" font-size="5.5" fill="%s">%s</text>' % (x + 34, INK, t))
+    out.append('<text x="6" y="54" font-size="7" fill="%s">المجموعة التالتة · كلوريد الباريوم</text>' % INK)
+    for k, t in enumerate(['الفوسفات: راسب يذوب في الحمض', 'الكبريتات: راسب ما بيذوبش']):
+        x = 6 + k * 148
+        out.append('<rect x="%d" y="60" width="142" height="18" rx="5" fill="#fffdf6" stroke="%s"/>' % (x, AMBER))
+        out.append('<text x="%d" y="72" text-anchor="middle" font-size="6" fill="%s">%s</text>' % (x + 71, INK, t))
+    return '<svg viewBox="0 0 300 84" width="100%%" height="84">%s</svg>' % ''.join(out)
+
+def fig_cations():
+    out = []
+    for k, (name, col, txt) in enumerate([('الألومنيوم', '#f2f2f2', 'أبيض جيلاتيني'), ('الحديد الثنائي', '#d9e8d2', 'أبيض مخضر'), ('الحديد الثلاثي', '#a8412c', 'بني محمر')]):
+        x = 20 + k * 95
+        out.append('<circle cx="%d" cy="34" r="16" fill="%s" stroke="%s" stroke-width="1"/>' % (x, col, PURPLE))
+        out.append('<text x="%d" y="62" text-anchor="middle" font-size="6.5" fill="%s">%s</text>' % (x, INK, name))
+        out.append('<text x="%d" y="72" text-anchor="middle" font-size="5.5" fill="#6b6280">%s</text>' % (x, txt))
+    out.append('<text x="150" y="12" text-anchor="middle" font-size="7" fill="#6b6280">الكاشف: هيدروكسيد الأمونيوم — والفرق في اللون</text>')
+    return '<svg viewBox="0 0 300 80" width="100%%" height="80">%s</svg>' % ''.join(out)
+
+def fig_titration():
+    return _chips([('السحاحة','المحلول القياسي'), ('الدورق المخروطي','فيه الدليل'), ('نقطة التكافؤ','تغيّر لون الدليل'),
+                   ('قانون المعايرة','يوازن المولات'), ('الغسل','بالمحلول مش بالماية'), ('الهوا','اطرده من الصنبور')], 3, 300)
+
+def fig_steps():
+    out = []
+    for k, t in enumerate(['المعادلة الموزونة', 'حوّل لمولات', 'نسبة المعادلة', 'الوحدة المطلوبة']):
+        x = 4 + k * 74
+        out.append('<rect x="%d" y="18" width="66" height="26" rx="6" fill="#fffdf6" stroke="%s"/>' % (x, AMBER))
+        out.append('<text x="%d" y="34" text-anchor="middle" font-size="6" fill="%s">%d. %s</text>' % (x + 33, INK, k + 1, t))
+        if k < 3:
+            out.append('<path d="M%d 31 h6" stroke="%s" stroke-width="1.4" marker-end="url(#ar)"/>' % (x + 66, PURPLE))
+    out.append('<defs><marker id="ar" markerWidth="4" markerHeight="4" refX="3" refY="2" orient="auto"><path d="M0 0 L4 2 L0 4 z" fill="%s"/></marker></defs>' % PURPLE)
+    out.append('<text x="150" y="10" text-anchor="middle" font-size="6.5" fill="#6b6280">خطوات أي مسألة حسابات</text>')
+    out.append('<text x="150" y="58" text-anchor="middle" font-size="6.5" fill="%s">والمول هو الجسر: كتلة ← مولات ← جزيئات أو حجم أو تركيز</text>' % INK)
+    return '<svg viewBox="0 0 300 66" width="100%%" height="66">%s</svg>' % ''.join(out)
+
+def fig_gravimetric():
+    out = ['<path d="M40 20 h40 l-18 26 h-4 z" fill="#fffdf6" stroke="%s"/>' % PURPLE,
+           '<path d="M58 46 v10" stroke="%s" stroke-width="2"/>' % PURPLE,
+           '<rect x="44" y="58" width="32" height="20" rx="4" fill="#efeaf7" stroke="%s"/>' % PURPLE,
+           '<text x="96" y="26" font-size="6.5" fill="%s">إذابة العينة</text>' % INK,
+           '<text x="96" y="40" font-size="6.5" fill="%s">إضافة الكاشف</text>' % INK,
+           '<text x="96" y="54" font-size="6.5" fill="%s">الهضم: تكبير البلورات</text>' % INK,
+           '<text x="96" y="68" font-size="6.5" fill="%s">الترشيح والغسل بمية مقطرة</text>' % INK,
+           '<text x="96" y="82" font-size="6.5" fill="%s">التجفيف والوزن بميزان دقيق</text>' % INK]
+    return '<svg viewBox="0 0 300 90" width="100%%" height="90">%s</svg>' % ''.join(out)
+
+FIGS2 = {'laws': fig_laws, 'anions': fig_anions, 'twoGroups': fig_twoGroups,
+         'cations': fig_cations, 'titration': fig_titration, 'steps': fig_steps, 'gravimetric': fig_gravimetric}
+CAPS2 = {'laws': 'قوانين الباب اللي الحسابات كلها مبنية عليها، كما يجمعها الفيلم',
+         'anions': 'المجموعة الأولى: ست أنيونات بكاشف واحد، كما يرسمها الفيلم',
+         'twoGroups': 'المجموعتان التانية والتالتة وكاشف كل واحدة، كما يرسمهما الفيلم',
+         'cations': 'الكاتيونات التلاتة بكاشف واحد والفرق في اللون، كما يرسمه الفيلم',
+         'titration': 'أدوات المعايرة وخطواتها، كما يرسمها الفيلم',
+         'steps': 'خطوات حل أي مسألة حسابات، كما يرسمها الفيلم',
+         'gravimetric': 'خطوات التحليل الوزني من الإذابة للوزن، كما يرسمها الفيلم'}
+
 # ---------- صفحات ----------
 def header(chap):
     return ('<div class="hband"><div class="mark">ع</div><div class="hchap">%s</div></div>' % esc(chap))
@@ -130,7 +215,7 @@ def cover(d):
             '</div>' % (BRAND, esc(d['subject']), esc(d['chapter']), badges, lis))
 
 def _h_rule(t):
-    return 12 + 5 * (len(t) // 70)
+    return 11 + 4 * (len(t) // 78)
 
 def _h_ex(e):
     h = 16 + 8 * len(e.get('steps', [])) + 6 * (len(e['q']) // 62)
@@ -142,13 +227,16 @@ def lesson_page(i, l, chap, n):
     # كتل المحتوى مع تقدير ارتفاع كل كتلة بالمليمتر
     blocks = []
     if l.get('summary'):
-        h = 6 + sum(15 if len(t) > 70 else 11 for t in l['summary'])
+        h = 6 + sum(11 if len(t) > 70 else 8 for t in l['summary'])
         blocks.append((h, '<div class="sum">%s</div>' % ''.join('<p>%s</p>' % esc(t) for t in l['summary'])))
-    if i in FIGS:
-        blocks.append((64, '<div class="fig">%s<div class="cap">%s</div></div>' % (FIGS[i](), CAPS[i])))
+    fkey = l.get('fig')
+    if fkey and fkey in FIGS2:
+        blocks.append((48, '<div class="fig">%s<div class="cap">%s</div></div>' % (FIGS2[fkey](), CAPS2[fkey])))
+    elif i in FIGS and not fkey:
+        blocks.append((48, '<div class="fig">%s<div class="cap">%s</div></div>' % (FIGS[i](), CAPS[i])))
     if l.get('terms'):
         rows = ''.join('<tr><td class="t">%s</td><td>%s</td></tr>' % (esc(a), esc(b)) for a, b in l['terms'])
-        blocks.append((10 + 11 * len(l['terms']),
+        blocks.append((9 + 9 * len(l['terms']),
                        '<div class="sec"><div class="sec-h">مصطلحات الدرس</div><table>%s</table></div>' % rows))
     if l.get('rules'):
         blocks.append((9, '<div class="sec-h solo">قواعد وصيغ</div>'))
@@ -162,7 +250,7 @@ def lesson_page(i, l, chap, n):
                            '<div class="card ex"><span class="chip amber">مثال محلول</span><div class="q">%s</div>%s%s</div>'
                            % (esc(e['q']), ('<ol>%s</ol>' % steps) if steps else '',
                               ('<div class="ans">الإجابة: %s</div>' % esc(e['a'])) if e.get('a') else '')))
-    CAP = 198  # ارتفاع المحتوى المتاح بالمليمتر
+    CAP = 178  # ارتفاع المحتوى المتاح بالمليمتر
     total_h = sum(h for h, _ in blocks)
     n_pages = max(1, -(-int(total_h) // CAP))
     target = CAP
