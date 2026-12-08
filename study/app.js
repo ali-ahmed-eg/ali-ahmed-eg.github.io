@@ -96,6 +96,7 @@
     if (seg[0] === 'home') return renderDash();
     if (seg[0] === 'subjects') return renderSubjects();
     if (seg[0] === 'soon') return renderSoon(seg[1] || '');
+    if (seg[0] === 'me') return renderMe();
     if (seg[0] === 's' && seg[1]) {
       if (seg[2] === 'c' && seg[3]) return renderChapter(seg[1], parseInt(seg[3], 10));
       if (seg[2] === 'p' && seg[3] && seg[4] === 'exam') return renderExam(seg[1], parseInt(seg[3], 10));
@@ -341,7 +342,7 @@
         '<a class="drow" href="#/subjects"><span class="di">' + IC.book + '</span>الدروس والمحاضرات<i class="chev">' + IC.next + '</i></a>' +
         '<a class="drow" href="#/soon/interactive"><span class="di">' + IC.spark + '</span>المحتوى التفاعلي<i class="chev">' + IC.next + '</i></a>' +
         '<a class="drow" href="#/soon/notes"><span class="di">' + IC.bell + '</span>خلي بالك<i class="chev">' + IC.next + '</i></a>' +
-        '<a class="drow" href="#/soon/me"><span class="di">' + IC.user + '</span>خاص بي<i class="chev">' + IC.next + '</i></a>' +
+        '<a class="drow" href="#/me"><span class="di">' + IC.user + '</span>خاص بي<i class="chev">' + IC.next + '</i></a>' +
         '<a class="drow" href="#/soon/subs"><span class="di">' + IC.card + '</span>اشتراكاتي<i class="chev">' + IC.next + '</i></a>' +
       '</nav>' +
       '<button class="btn-red" id="out2">تسجيل خروج</button>' +
@@ -358,6 +359,117 @@
     app.innerHTML = '<div class="dash"><div class="strip"><a class="ic" href="#/home">' + IC.back + '</a><span class="strip-brand">' + esc(names[what] || '') + '</span></div>' +
       '<div class="soon"><span>قريب</span></div></div>';
     window.scrollTo(0, 0);
+  }
+
+  /* ---------- ٢ب خاص بي ---------- */
+  function fmtDate(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear();
+  }
+  function examRows() {
+    var out = [];
+    (window.SUBJECTS || []).forEach(function (s) {
+      Object.keys(DB[s.id] || {}).forEach(function (k) {
+        var e = DB[s.id][k] && DB[s.id][k].exam;
+        if (!e || e.best == null) return;
+        var n = parseInt(String(k).replace(/^p/, ''), 10);
+        var kind = 'امتحان', nm = '';
+        (s.chapters || []).forEach(function (c) {
+          if (c.exam === n) { kind = 'امتحان الفصل'; nm = c.name; }
+        });
+        if (!nm) {
+          (s.chapters || []).forEach(function (c) {
+            (c.parts || []).forEach(function (p) { if (p.exam === n && !nm) { kind = 'امتحان الدرس'; nm = p.t; } });
+          });
+        }
+        out.push({ subj: s.name, kind: kind, name: nm || 'امتحان', best: e.best, total: e.total, at: e.at || '' });
+      });
+    });
+    out.sort(function (a, b) { return (Date.parse(b.at) || 0) - (Date.parse(a.at) || 0); });
+    return out;
+  }
+
+  function renderMe() {
+    setTheme('theme-dash');
+    var u = (window.Store && Store.currentUser()) || {};
+    var st = allStats();
+    var h = '<div class="dash">' +
+      '<div class="strip"><a class="ic" href="#/home">' + IC.back + '</a><span class="strip-brand">خاص بي</span></div>' +
+      '<div class="dcode" style="margin-top:6px"><span>اسمك في المنصة</span><b id="menm">' + esc(u.name || '') + '</b></div>' +
+      '<div class="dcode"><span>كودك في المنصة</span><b>' + esc(u.code || '') + '</b></div>' +
+      '<div class="achievements">' +
+        '<div class="ach"><span class="spark">★</span><b>' + points() + '</b><span>نقاطك</span></div>' +
+        '<div class="ach"><b>' + st.done + '/' + st.total + '</b><span>فصول خلصتها</span></div>' +
+        '<div class="ach"><b>' + st.best + '%</b><span>أفضل نتيجة</span></div>' +
+      '</div>' +
+      '<div id="medet" style="background:#fff;border-radius:18px;padding:14px 16px;margin:12px 0;box-shadow:0 6px 20px rgba(60,20,120,.08)">' +
+        '<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f1edf8"><span style="color:#6b6480">المحافظة</span><b id="megov">…</b></div>' +
+        '<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f1edf8"><span style="color:#6b6480">النوع</span><b id="megnd">…</b></div>' +
+        '<div style="display:flex;justify-content:space-between;padding:7px 0"><span style="color:#6b6480">تاريخ الميلاد</span><b id="mebd">…</b></div>' +
+      '</div>' +
+      '<h2 style="font-size:17px;margin:18px 4px 8px">امتحاناتك</h2>' +
+      '<div id="meex" style="background:#fff;border-radius:18px;padding:6px 14px;box-shadow:0 6px 20px rgba(60,20,120,.08)"></div>' +
+      '<h2 style="font-size:17px;margin:20px 4px 8px">تغيير كلمة السر</h2>' +
+      '<div style="background:#fff;border-radius:18px;padding:14px 16px 18px;box-shadow:0 6px 20px rgba(60,20,120,.08)">' +
+        '<div class="fld"><span>كلمة السر الحالية</span><input id="opw" class="codein txt" type="password" autocomplete="current-password"><em class="fmsg" id="e_opw"></em></div>' +
+        '<div class="fld"><span>كلمة السر الجديدة</span><input id="npw" class="codein txt" type="password" autocomplete="new-password" placeholder="٨ حروف على الأقل"><em class="fmsg" id="e_npw"></em></div>' +
+        '<div class="fld"><span>الجديدة تاني</span><input id="npw2" class="codein txt" type="password" autocomplete="new-password"><em class="fmsg" id="e_npw2"></em></div>' +
+        '<button class="btn-yellow" id="pwgo" style="width:100%">احفظ كلمة السر</button>' +
+      '</div>' +
+    '</div>';
+    app.innerHTML = h;
+    window.scrollTo(0, 0);
+
+    /* بيانات الحساب من صفه في السيرفر */
+    if (window.Store && Store.fullProfile) {
+      Store.fullProfile().then(function (p) {
+        if (!p) return;
+        var g = document.getElementById('megov'), gd = document.getElementById('megnd'), bd = document.getElementById('mebd'), nm = document.getElementById('menm');
+        if (g) g.textContent = p.governorate || '—';
+        if (gd) gd.textContent = p.gender === 'male' ? 'ذكر' : p.gender === 'female' ? 'أنثى' : '—';
+        if (bd) bd.textContent = p.birthdate ? fmtDate(p.birthdate) : '—';
+        if (nm && p.name) nm.textContent = p.name;
+      }).catch(function () {
+        ['megov', 'megnd', 'mebd'].forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = '—'; });
+      });
+    }
+
+    /* كل امتحان بدرجته وتاريخه */
+    var ex = document.getElementById('meex'), rows = examRows();
+    if (!rows.length) {
+      ex.innerHTML = '<div style="padding:16px 0;color:#6b6480;text-align:center">لسه ما عملتش أي امتحان. أول ما تخلّص امتحان، درجتك وتاريخها هيظهروا هنا.</div>';
+    } else {
+      ex.innerHTML = rows.map(function (r) {
+        var pct = r.total ? Math.round(r.best / r.total * 100) : 0;
+        return '<div style="display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f1edf8">' +
+          '<span style="flex:1;min-width:0"><b style="display:block;font-size:14px">' + esc(r.name) + '</b>' +
+          '<span style="font-size:12px;color:#6b6480">' + esc(r.subj) + ' · ' + esc(r.kind) + (r.at ? ' · ' + fmtDate(r.at) : '') + '</span></span>' +
+          '<b style="font-size:15px;color:#5b21b6">' + r.best + '/' + (r.total == null ? '—' : r.total) + '</b>' +
+          '<span style="font-size:12px;color:#6b6480;min-width:34px;text-align:left">' + pct + '%</span></div>';
+      }).join('');
+    }
+
+    /* تغيير كلمة السر */
+    document.getElementById('pwgo').addEventListener('click', function () {
+      var o = document.getElementById('opw').value, n1 = document.getElementById('npw').value, n2 = document.getElementById('npw2').value;
+      fieldErr('opw', ''); fieldErr('npw', ''); fieldErr('npw2', '');
+      if (!o) return fieldErr('opw', 'اكتب كلمة السر الحالية');
+      if (String(n1).length < 8) return fieldErr('npw', 'كلمة السر الجديدة ٨ حروف على الأقل');
+      if (n1 !== n2) return fieldErr('npw2', 'الكلمتين مش زي بعض');
+      var btn = document.getElementById('pwgo');
+      btn.disabled = true; btn.textContent = 'بيتحفظ…';
+      Store.changePassword(o, n1).then(function () {
+        btn.disabled = false; btn.textContent = 'احفظ كلمة السر';
+        document.getElementById('opw').value = ''; document.getElementById('npw').value = ''; document.getElementById('npw2').value = '';
+        toast('كلمة السر اتغيرت');
+      }).catch(function (e) {
+        btn.disabled = false; btn.textContent = 'احفظ كلمة السر';
+        var m = String((e && e.message) || 'مش قادر أغيّر كلمة السر، جرب تاني');
+        if (/الحالية/.test(m)) fieldErr('opw', m); else toast(m);
+      });
+    });
   }
 
   /* ---------- ٣ المواد ---------- */

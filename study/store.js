@@ -159,6 +159,39 @@
       }).then(function () { return session; });
     },
 
+    fullProfile: function () {
+      if (!session) return Promise.resolve(null);
+      return sb().from('students')
+        .select('display_name,student_code,governorate,gender,birthdate')
+        .eq('id', session.id).maybeSingle()
+        .then(function (r) {
+          if (r.error) throw new Error('مش قادر أقرا بيانات حسابك، جرب تاني');
+          var d = r.data || {};
+          return {
+            id: session.id,
+            name: norm(d.display_name) || session.name,
+            code: d.student_code || session.code,
+            governorate: d.governorate || '',
+            gender: d.gender || '',
+            birthdate: d.birthdate || ''
+          };
+        });
+    },
+
+    changePassword: function (oldPw, newPw) {
+      if (!session) return fail('ادخل الأول');
+      var np = String(newPw == null ? '' : newPw);
+      if (np.length < 8) return fail('كلمة السر الجديدة ٨ حروف على الأقل');
+      var c = sb();
+      return c.auth.signInWithPassword({ email: mail(session.code), password: String(oldPw == null ? '' : oldPw) }).then(function (r) {
+        if (r.error) return fail('كلمة السر الحالية غلط');
+        return c.auth.updateUser({ password: np }).then(function (u) {
+          if (u.error) return fail('مش قادر أغيّر كلمة السر، جرب تاني');
+          return true;
+        });
+      });
+    },
+
     signOut: function () {
       session = null; progress = null;
       try { return sb().auth.signOut().catch(function () {}); } catch (e) { return Promise.resolve(); }
