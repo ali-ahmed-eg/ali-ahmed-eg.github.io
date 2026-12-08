@@ -88,6 +88,13 @@ window.SUBJECTS = [
             "file": "videos/bio-2-2-v2.mp4",
             "poster": "videos/bio-2-2-shot.jpg",
             "exam": 13
+          },
+          {
+            "t": "البنكرياس والمناسل وهرمونات القناة الهضمية",
+            "dur": "11:40",
+            "file": "videos/bio-2-3.mp4",
+            "poster": "videos/bio-2-3-shot.jpg",
+            "exam": 14
           }
         ]
       },
