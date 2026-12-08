@@ -8,6 +8,7 @@ window.CONTENT = window.CONTENT || {};
   C.chemistry = C.chemistry || {};
   C.physics = C.physics || {};
   C.english = C.english || {};
+  C.geo = C.geology = C.geo || {};
 
   /* ---------- أحياء: الفصل الثاني الهرمونات ---------- */
   C.bio[3] = { exam: { minutes: 12, questions: [
