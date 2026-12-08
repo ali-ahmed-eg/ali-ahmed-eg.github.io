@@ -93,12 +93,12 @@ ul{list-style:none;padding:0;margin:0}
 table{width:100%%;border-collapse:collapse;font-size:13.5px}
 td{padding:8px 10px;border-bottom:1px solid #eee9f7;vertical-align:top;line-height:1.7}
 td.t{font-weight:900;color:#5b21b6;width:32%%}
-.rules li{font-size:13.5px;line-height:1.9;padding:6px 0 6px 14px;position:relative}
+.rules li{font-size:13.5px;line-height:1.9;padding:6px 0;padding-inline-start:20px;position:relative}
 .rules li:before{content:"◆";color:#ffd23f;position:absolute;inset-inline-start:0}
 .ex{background:#faf8ff;border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:13.5px;line-height:1.9}
 .ex b{color:#5b21b6}
-.q{font-size:13.5px;line-height:1.8;padding:8px 0;border-bottom:1px solid #eee9f7}
-.q ol{margin:4px 0 0;padding-inline-start:20px;list-style:arabic-indic}
+.q{font-size:12.5px;line-height:1.6;padding:5px 0;border-bottom:1px solid #eee9f7}
+.q ol{margin:2px 0 0;padding-inline-start:18px;list-style:arabic-indic;columns:2;column-gap:14px}
 .answers{margin-top:auto;background:#f1edf8;border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.9}
 .foot{margin-top:auto;font-size:11px;color:#8a83a0;border-top:1px solid #eee9f7;padding-top:8px}
 </style></head><body>%s</body></html>''' % (font, ''.join(pages))
