@@ -34,7 +34,6 @@
     var sum = 0; for (var i = 0; i < body.length; i++) sum = (sum * 31 + body.charCodeAt(i)) % 1296;
     return body + '-' + ('0' + sum.toString(36).toUpperCase()).slice(-2);
   }
-  var WA = 'https://wa.me/201226585929';
 
   /* ---------- أدوات العرض ---------- */
   var IC = {
@@ -132,7 +131,6 @@
           '<div><b>' + st.exams + '</b><span>امتحان</span></div>' +
           '<div><b>' + st.subjects + '</b><span>مواد</span></div>' +
         '</div>' +
-        '<a class="wa" href="' + WA + '" aria-label="واتساب">✆</a>' +
       '</div>';
     window.scrollTo(0, 0);
   }
@@ -339,6 +337,11 @@
       '<div class="lhead"><div class="lhi"><b>' + esc(c.name) + '</b>' +
         ((c.teacher || s.teacher) ? '<span>' + esc(c.teacher || s.teacher) + (c.year ? ' · ' + esc(c.year) : '') + '</span>' : '') + '</div>' +
         (pct > 0 ? ring(pct, 60, 5) : chip) + '</div>';
+    if (c.review) {
+      h += '<h2 class="sec-t">مراجعة الباب</h2>' +
+        '<div class="srcnote">المراجعة ' + plist(c.review).length + ' أجزاء بتشتغل ورا بعض · ' + esc(c.review.dur || '') + '</div>' +
+        vlistHTML([c.review], sid) + '<div class="vwrap"></div>';
+    }
     if (total) {
       h += '<h2 class="sec-t">الفيديوهات (' + total + ')</h2>' +
         (c.vsrc ? '<div class="srcnote">' + esc(c.vsrc) + '</div>' : '') +

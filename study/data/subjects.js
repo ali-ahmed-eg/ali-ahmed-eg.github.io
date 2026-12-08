@@ -45,6 +45,16 @@ window.SUBJECTS = [
       {
         "n": 1,
         "name": "الفصل الأول: الدعامة والحركة",
+        "review": {
+          "t": "مراجعة الباب الأول",
+          "dur": "35:20",
+          "files": [
+            "videos/bio-1-review-1.mp4",
+            "videos/bio-1-review-2.mp4",
+            "videos/bio-1-review-3.mp4"
+          ],
+          "poster": "videos/bio-1-review-shot.jpg"
+        },
         "exam": 2,
         "parts": [
           {
