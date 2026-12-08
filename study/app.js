@@ -286,7 +286,7 @@
       var pct = examPct(sid, c);
       var first = (c.parts || []).filter(function (p) { return p.file || p.vid || plist(p).length; })[0];
       var th = first
-        ? '<div class="lec-th">' +
+        ? '<div class="lec-th' + (first.poster ? ' has-shot' : '') + '">' +
             '<span class="chnum">' + c.n + '</span>' +
             '<span class="chplay">' + IC.play + '</span>' +
             (first.poster ? '<img src="' + esc(first.poster) + '" alt="" loading="lazy" width="320" height="180">' : (first.file || plist(first).length) ? '' : '<img src="https://i.ytimg.com/vi/' + esc(first.vid) + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">') +
