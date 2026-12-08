@@ -438,7 +438,8 @@ window.SUBJECTS = [
           {
             "t": "المجال المغناطيسي لتيار كهربي",
             "dur": "12:50",
-            "file": "videos/phys-2-1.mp4"
+            "file": "videos/phys-2-1.mp4",
+            "poster": "videos/phys-2-1-shot.png"
           }
         ]
       },
