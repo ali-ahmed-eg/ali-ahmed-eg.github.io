@@ -289,7 +289,7 @@
     (s.extras || []).forEach(function (g) {
       if (!g.parts || !g.parts.length) return;
       h += '<h2 class="sec-t">' + esc(g.t) + '</h2>' +
-        '<div class="srcnote">' + esc(g.src || ('من قناة ' + (s.channel || s.teacher) + ' الرسمية')) + '</div>' +
+        (g.src ? '<div class="srcnote">' + esc(g.src) + '</div>' : '') +
         vlistHTML(g.parts) + '<div class="vwrap"></div>';
     });
     h += '</div>';
