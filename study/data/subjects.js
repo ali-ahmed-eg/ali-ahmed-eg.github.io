@@ -15,6 +15,12 @@ window.SUBJECTS = [
             "dur": "12:16",
             "file": "videos/ar-1-1.mp4",
             "poster": "videos/ar-1-1-shot.jpg"
+          },
+          {
+            "t": "الأبنية",
+            "dur": "12:08",
+            "file": "videos/ar-1-2.mp4",
+            "poster": "videos/ar-1-2-shot.jpg"
           }
         ]
       },
