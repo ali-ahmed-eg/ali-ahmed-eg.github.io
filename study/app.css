@@ -48,7 +48,7 @@ html[data-theme="theme-light"]{background:#f4f2fb}
 .burger{position:absolute;inset-inline-start:18px;top:16px;width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:16px;display:grid;place-items:center;backdrop-filter:blur(6px)}
 .brand{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:800;color:rgba(255,255,255,.9);position:absolute;top:20px;inset-inline-end:22px;z-index:3}
 .mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:19px;font-weight:900;color:#2b1450;background:linear-gradient(160deg,var(--accent2),var(--accent));box-shadow:0 8px 18px -8px rgba(255,210,63,.9)}
-.land-in{padding-top:34px;text-align:center;position:relative;animation:rise .5s ease both}
+.land-in{padding-top:70px;text-align:center;position:relative;animation:rise .5s ease both}
 .kicker{display:inline-block;font-size:11.5px;font-weight:800;color:rgba(255,255,255,.82);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:5px 14px;margin-bottom:16px}
 .land-photo{display:block;width:min(46vw,190px);height:auto;aspect-ratio:630/786;object-fit:cover;border-radius:20px;margin:0 auto 16px;border:1px solid rgba(255,255,255,.2);box-shadow:0 18px 38px -20px rgba(0,0,0,.85);background:#241650}
 @media(min-width:560px){.land-photo{width:210px;margin-bottom:20px}}
