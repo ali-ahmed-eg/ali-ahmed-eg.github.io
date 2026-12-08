@@ -347,6 +347,12 @@ window.SUBJECTS = [
             "dur": "13:22",
             "file": "videos/phys-1-1.mp4",
             "poster": "videos/phys-1-1-shot.jpg"
+          },
+          {
+            "t": "قانون أوم للدائرة المغلقة",
+            "dur": "14:48",
+            "file": "videos/phys-1-2.mp4",
+            "poster": "videos/phys-1-2-shot.jpg"
           }
         ]
       },
