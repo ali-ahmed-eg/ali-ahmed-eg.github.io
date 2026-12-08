@@ -565,7 +565,7 @@
     var pool = poolFor(sid, n);
     var qs = prepQuestions(shuffleArr(pool).slice(0, 10), { shuffle: true });
     var total = qs.length, i = 0, score = 0, ans = new Array(total).fill(-1);
-    var letters = ['أ', 'ب', 'ج', 'د', 'هـ'];
+    var letters = ['أ', 'ب', 'ج', 'د', 'هـ', 'و', 'ز', 'ح', 'ط', 'ي'];
     var h = '<div class="dash">' + head +
       '<p style="color:rgba(255,255,255,.72);margin:6px 4px 10px;font-size:13px">' + esc(s.name) + ' · ' + esc(c.name) + '</p>' +
       (pool.length < 10 ? '<p style="color:#ffd23f;margin:0 4px 10px;font-size:13px">الباب ده فيه ' + pool.length + ' سؤال بس، فالتدريب هيكون ' + pool.length + ' أسئلة.</p>' : '') +
@@ -998,7 +998,7 @@
 
   function runExam(body, sid, n, qs, ex) {
     var total = qs.length, mins = ex.minutes || 15, i = 0, ans = new Array(total).fill(-1), left = mins * 60;
-    var letters = ['أ', 'ب', 'ج', 'د', 'هـ'];
+    var letters = ['أ', 'ب', 'ج', 'د', 'هـ', 'و', 'ز', 'ح', 'ط', 'ي'];
     body.innerHTML = '<div class="exam-hd"><span class="timer" id="tmrw"><span class="dot"></span><span id="tmr">' + fmtTime(left) + '</span></span>' +
       '<span class="qcnt"><b id="cntn">1</b> من ' + total + '</span></div>' +
       '<div class="qprog"><i id="qp" style="width:' + (100 / total).toFixed(2) + '%"></i></div>' +
