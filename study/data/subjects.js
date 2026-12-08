@@ -371,6 +371,17 @@ window.SUBJECTS = [
         "n": 1,
         "name": "الباب الأول: التيار الكهربي وقانون أوم",
         "exam": 1,
+        "review": {
+          "t": "ورشة الفصل الأول — مسائل محلولة",
+          "label": "ورشة الفصل الأول — مسائل محلولة",
+          "dur": "10:55",
+          "file": "videos/phys-1-review1.mp4",
+          "poster": "videos/phys-1-review1-shot.png",
+          "pdf": {
+            "t": "ملزمة الورشة — مسائل الفصل الأول محلولة (12 صفحة)",
+            "url": "files/physics-ch1-workshop1.pdf"
+          }
+        },
         "parts": [
           {
             "t": "التيار الكهربي وقانون أوم",

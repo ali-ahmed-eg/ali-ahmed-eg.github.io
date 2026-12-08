@@ -925,9 +925,13 @@
         ((c.teacher || s.teacher) ? '<span>' + esc(c.teacher || s.teacher) + (c.year ? ' · ' + esc(c.year) : '') + '</span>' : '') + '</div>' +
         (pct > 0 ? ring(pct, 60, 5) : chip) + '</div>';
     if (c.review) {
-      h += '<h2 class="sec-t">مراجعة الباب</h2>' +
-        '<div class="srcnote">المراجعة ' + plist(c.review).length + ' أجزاء بتشتغل ورا بعض · ' + esc(c.review.dur || '') + '</div>' +
+      h += '<h2 class="sec-t">' + esc(c.review.label || 'مراجعة الباب') + '</h2>' +
+        (c.review.label ? '' : '<div class="srcnote">المراجعة ' + plist(c.review).length + ' أجزاء بتشتغل ورا بعض · ' + esc(c.review.dur || '') + '</div>') +
         vlistHTML([c.review], sid) + '<div class="vwrap"></div>';
+      if (c.review.pdf) {
+        h += '<a class="pdfrow" href="' + esc(c.review.pdf.url) + '" target="_blank" rel="noopener">' +
+          '<span class="pi">PDF</span><span class="pn">' + esc(c.review.pdf.t) + '</span><span class="pa">تحميل</span></a>';
+      }
     }
     if (total) {
       h += '<h2 class="sec-t">الفيديوهات (' + total + ')</h2>' +
