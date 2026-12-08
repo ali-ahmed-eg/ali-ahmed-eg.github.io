@@ -577,7 +577,7 @@
       h += '<a class="lec" href="#/s/' + sid + '/c/' + c.n + '">' + th +
         '<div class="lec-body"><div class="lec-meta">' +
           (first ? '<span class="badge">' + esc(c.vlabel || ((c.parts || []).filter(function (p) { return p.file || p.vid || plist(p).length; }).length + ' فيديو')) + '</span>' : '<span class="badge grey">\u0627\u0644\u0641\u064a\u062f\u064a\u0648 \u0642\u0631\u064a\u0628\u064b\u0627</span>') +
-          (exq ? '<span class="badge' + (first ? ' grey' : '') + '">امتحان · ' + exq + ' سؤال</span>' : '<span class="badge grey">امتحان قريبًا</span>') +
+          (exq ? '<span class="badge' + (first ? ' grey' : '') + '">امتحان · ' + exq + ' سؤال</span>' : '') +
           (st && st.best != null ? '<span class="clock ok">درجتك ' + st.best + '/' + st.total + '</span>' : '') +
           (c.teacher ? '<span class="clock">' + esc(c.teacher) + (c.year ? ' · ' + esc(c.year) : '') + '</span>' : '') +
         '</div>' +
@@ -629,12 +629,12 @@
       h += '<a class="pdfrow" href="' + esc(c.pdf.url) + '" target="_blank" rel="noopener">' +
         '<span class="pi">PDF</span><span class="pn">' + esc(c.pdf.t) + '</span><span class="pa">تحميل</span></a>';
     }
-    h += '<h2 class="sec-t">المهام المطلوبة</h2>' +
-      (ex ? '<div class="task"><span class="ti">' + IC.exam + '</span>' +
+    h += (ex ? '<h2 class="sec-t">المهام المطلوبة</h2>' +
+      '<div class="task"><span class="ti">' + IC.exam + '</span>' +
               '<span class="tname">الامتحان · ' + exMeta + ' سؤال<small>' + (st && st.best != null ? 'أحسن نتيجة ' + st.best + '/' + st.total : 'جاهز للبدء') + '</small></span>' +
               (st && st.best != null ? '<span class="chip done">خلصت</span>' : '<span class="chip ready">جاهز</span>') +
               '<a class="btn-green" href="#/s/' + sid + '/p/' + c.exam + '/exam">' + (st && st.best != null ? 'تاني' : 'ابدأ') + '</a></div>'
-           : '<div class="task"><span class="ti">' + IC.exam + '</span><span class="tname">لا يوجد الآن<small>امتحان قريبًا</small></span></div>') +
+           : '') +
       '<a class="feedback" href="#/soon/feedback">شاركنا رأيك في هذا الدرس</a>' +
       '</div>';
     app.innerHTML = h;
