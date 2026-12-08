@@ -69,7 +69,10 @@ html[data-theme="theme-light"]{background:#f4f2fb}
 .landstats b{display:block;font-size:20px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}
 .landstats span{display:block;font-size:10.5px;color:rgba(255,255,255,.68);font-weight:700;margin-top:1px}
 .landstats div+div{border-inline-start:1px solid rgba(255,255,255,.12)}
-.wa{position:fixed;inset-inline-start:16px;bottom:20px;width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;font-size:22px;display:grid;place-items:center;box-shadow:0 12px 24px -10px rgba(0,0,0,.5);z-index:5}
+.sup{position:fixed;inset-inline-start:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9;display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;text-decoration:none;font-size:13.5px;font-weight:800;padding:11px 15px;border-radius:999px;box-shadow:0 14px 26px -12px rgba(0,0,0,.6)}
+.sup svg{width:19px;height:19px;display:block;flex:0 0 auto}
+.sup:active{transform:translateY(1px)}
+body.theme-exam .sup{bottom:calc(86px + env(safe-area-inset-bottom))}
 .login{padding-top:56px}
 .login h1{font-size:26px}
 .codein{width:100%;margin:22px 0 16px;padding:17px;border-radius:var(--r-md);border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.96);color:#2b1450;font-size:20px;font-weight:900;text-align:center;letter-spacing:2px;font-family:inherit;box-shadow:var(--sh3)}

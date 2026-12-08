@@ -34,7 +34,9 @@
     var sum = 0; for (var i = 0; i < body.length; i++) sum = (sum * 31 + body.charCodeAt(i)) % 1296;
     return body + '-' + ('0' + sum.toString(36).toUpperCase()).slice(-2);
   }
-  var WA = 'https://wa.me/201226585929';
+  /* ===== دعم المنصة: رقم واحد في مكان واحد، غيّره من هنا وبس ===== */
+  var SUPPORT_NUMBER = '16507537943';
+  var WA = 'https://wa.me/' + SUPPORT_NUMBER;
 
   /* ---------- أدوات العرض ---------- */
   var IC = {
@@ -47,7 +49,8 @@
     user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>',
     bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9a6 6 0 1 1 12 0c0 4 1.5 5.5 2 6H4c.5-.5 2-2 2-6z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
     card: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/></svg>',
-    exam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>'
+    exam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
+    chat: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.4-.2-2.6.7.7-2.5-.2-.4A8 8 0 0 1 12 4zm-3.3 4c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2s.8 2.2.9 2.4c.1.2 1.6 2.6 4 3.5 2 .8 2.4.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3l-1.4-.7c-.2-.1-.4-.1-.5.1l-.6.8c-.1.2-.3.2-.5.1-.2-.1-.9-.3-1.7-1-.6-.6-1-1.2-1.1-1.4-.1-.2 0-.3.1-.4l.4-.5c.1-.2.1-.3 0-.5l-.6-1.5c-.2-.4-.3-.4-.5-.4z"/></svg>'
   };
   function ring(pct, size, stroke, cls, track) {
     var r = (size - stroke) / 2, c = 2 * Math.PI * r, off = c * (1 - Math.max(0, Math.min(100, pct)) / 100), m = size / 2;
@@ -86,7 +89,59 @@
   function setTheme(c) { document.body.className = c; document.documentElement.setAttribute('data-theme', c); }
   window.addEventListener('hashchange', route);
 
-  function route() {
+  function route() { routeInner(); mountSupport(); }
+
+  /* ---------- زر الدعم الفني في آخر كل صفحة ---------- */
+  function supportWhere() {
+    var seg = (location.hash || '#/').replace(/^#/, '').split('/').filter(Boolean);
+    var page = 'الصفحة الرئيسية', lesson = '—';
+    if (seg[0] === 'login') page = 'تسجيل الدخول';
+    else if (seg[0] === 'home') page = 'لوحتي';
+    else if (seg[0] === 'subjects') page = 'المواد';
+    else if (seg[0] === 'soon') page = 'صفحة قريبًا';
+    else if (seg[0] === 's' && seg[1]) {
+      var s = subj(seg[1]);
+      if (s) {
+        page = s.name;
+        if (seg[2] === 'c' && seg[3]) {
+          var c = chap(seg[1], parseInt(seg[3], 10));
+          if (c) page = s.name + ' › ' + c.name;
+        } else if (seg[2] === 'p' && seg[3]) {
+          var k = parseInt(seg[3], 10), chn = null, lsn = null;
+          (s.chapters || []).forEach(function (x) {
+            if (x.exam === k) chn = x.name;
+            (x.parts || []).forEach(function (pt) { if (pt.exam === k) lsn = pt.t; });
+          });
+          if (chn) lesson = 'امتحان ' + chn;
+          else if (lsn) lesson = 'امتحان الدرس: ' + lsn;
+          else lesson = 'امتحان';
+        }
+      }
+    }
+    return { page: page, lesson: lesson };
+  }
+  function supportHref() {
+    var w = supportWhere();
+    var msg = 'السلام عليكم، محتاج مساعدة في المنصة.\n'
+      + 'الصفحة: ' + w.page + '\n'
+      + 'الدرس: ' + w.lesson + '\n\n'
+      + 'المشكلة: ';
+    return WA + '?text=' + encodeURIComponent(msg);
+  }
+  function mountSupport() {
+    var old = document.getElementById('sup');
+    if (old) old.parentNode.removeChild(old);
+    var a = document.createElement('a');
+    a.id = 'sup';
+    a.className = 'sup';
+    a.href = supportHref();
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.innerHTML = IC.chat + '<span>الدعم الفني</span>';
+    document.body.appendChild(a);
+  }
+
+  function routeInner() {
     if (examTimer) { clearInterval(examTimer); examTimer = null; }
     if (/[?&]k=2027/.test(location.search)) setAuth(true);
     setTheme('');
@@ -132,7 +187,6 @@
           '<div><b>' + st.exams + '</b><span>امتحان</span></div>' +
           '<div><b>' + st.subjects + '</b><span>مواد</span></div>' +
         '</div>' +
-        '<a class="wa" href="' + WA + '" aria-label="واتساب">✆</a>' +
       '</div>';
     window.scrollTo(0, 0);
   }
