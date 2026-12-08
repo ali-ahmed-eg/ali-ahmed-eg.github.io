@@ -96,6 +96,12 @@ window.SUBJECTS = [
             "file": "videos/bio-1-3-v3.mp4",
             "poster": "videos/bio-1-3-v2-shot.jpg",
             "exam": 11
+          },
+          {
+            "t": "الغضاريف والمفاصل والأربطة والأوتار",
+            "dur": "13:37",
+            "file": "videos/bio-1-4.mp4",
+            "poster": "videos/bio-1-4-shot.jpg"
           }
         ]
       },
