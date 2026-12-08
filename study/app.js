@@ -214,22 +214,23 @@
   }
 
   /* ---------- أدوات الفيديوهات ---------- */
+  function plist(p) { return (p.files && p.files.length) ? p.files : (p.file ? [p.file] : []); }
   function vlistHTML(parts, sid) {
     var h = '<div class="vlist">';
     (parts || []).forEach(function (p) {
-      if (!p.file && !p.vid) {
+      if (!p.file && !p.vid && !plist(p).length) {
         h += '<div class="vpart vsoon"><span class="vthumb vfile"><span class="vp"></span></span>' +
           '<span class="vinfo"><span class="vname">' + esc(p.t) + '</span><span class="vmeta">' + (p.dur ? '\u23f1 ' + esc(p.dur) : '\u0628\u064a\u062a\u062c\u0647\u0632') + '</span></span>' +
           '<span class="chip">\u0642\u0631\u064a\u0628\u064b\u0627</span></div>';
         return;
       }
-      var th = p.file
+      var th = (p.file || plist(p).length)
         ? (p.poster
             ? '<span class="vthumb"><img src="' + esc(p.poster) + '" alt="" loading="lazy" width="86" height="52"><span class="vp">' + IC.play + '</span></span>'
             : '<span class="vthumb vfile"><span class="vp">' + IC.play + '</span></span>')
         : '<span class="vthumb"><img src="https://i.ytimg.com/vi/' + esc(p.vid) + '/mqdefault.jpg" alt="" loading="lazy" width="86" height="52"><span class="vp">' + IC.play + '</span></span>';
-      var btn = p.file
-        ? '<button class="btn-blue" data-file="' + esc(p.file) + '" data-poster="' + esc(p.poster || '') + '" data-start="' + (p.start || 0) + '">\u0645\u0634\u0627\u0647\u062f\u0629</button>'
+      var btn = (p.file || plist(p).length)
+        ? '<button class="btn-blue" data-files="' + esc(plist(p).join('|')) + '" data-poster="' + esc(p.poster || '') + '" data-start="' + (p.start || 0) + '">\u0645\u0634\u0627\u0647\u062f\u0629</button>'
         : '<button class="btn-blue" data-vid="' + esc(p.vid) + '" data-start="' + (p.start || 0) + '">\u0645\u0634\u0627\u0647\u062f\u0629</button>';
       h += '<div class="vpart">' + th +
         '<span class="vinfo"><span class="vname">' + esc(p.t) + '</span><span class="vmeta">' + (p.dur ? '\u23f1 ' + esc(p.dur) : '') + '</span></span>' +
@@ -247,15 +248,19 @@
     return h + '</div>';
   }
   function wirePlayers() {
-    Array.prototype.forEach.call(document.querySelectorAll('.btn-blue[data-vid],.btn-blue[data-file]'), function (b) {
+    Array.prototype.forEach.call(document.querySelectorAll('.btn-blue[data-vid],.btn-blue[data-files]'), function (b) {
       b.addEventListener('click', function () {
-        var vid = b.getAttribute('data-vid'), file = b.getAttribute('data-file'), poster = b.getAttribute('data-poster') || '', st0 = parseInt(b.getAttribute('data-start') || '0', 10);
+        var vid = b.getAttribute('data-vid'), fl = (b.getAttribute('data-files') || '').split('|').filter(Boolean), poster = b.getAttribute('data-poster') || '', st0 = parseInt(b.getAttribute('data-start') || '0', 10);
         var list = b.parentNode && b.parentNode.parentNode;
         if (!list) return;
         var w = list.nextElementSibling;
         if (!w || String(w.className).indexOf('vwrap') < 0) { w = document.createElement('div'); w.className = 'vwrap'; list.parentNode.insertBefore(w, list.nextSibling); }
-        if (file) {
-          w.innerHTML = '<div class="player"><video controls playsinline preload="metadata" autoplay' + (poster ? ' poster="' + esc(poster) + '"' : '') + ' src="' + esc(file) + (st0 ? '#t=' + st0 : '') + '"></video></div>';
+        if (fl.length) {
+          w.innerHTML = '<div class="player"><video controls playsinline preload="metadata" autoplay' + (poster ? ' poster="' + esc(poster) + '"' : '') + ' src="' + esc(fl[0]) + (st0 ? '#t=' + st0 : '') + '"></video></div>';
+          if (fl.length > 1) {
+            var vd = w.querySelector('video'), nx = 1;
+            vd.addEventListener('ended', function () { if (nx < fl.length) { vd.src = fl[nx++]; vd.play(); } });
+          }
         } else {
           w.innerHTML = '<div class="player"><iframe src="https://www.youtube.com/embed/' + encodeURIComponent(vid) + '?rel=0&modestbranding=1&playsinline=1&autoplay=1' + (st0 ? '&start=' + st0 : '') + '" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
         }
@@ -279,12 +284,12 @@
       var exm = c.exam != null ? (content(sid, c.exam) || {}).exam : null;
       var exq = exm ? ((exm.questions) || []).length : 0;
       var pct = examPct(sid, c);
-      var first = (c.parts || []).filter(function (p) { return p.file || p.vid; })[0];
+      var first = (c.parts || []).filter(function (p) { return p.file || p.vid || plist(p).length; })[0];
       var th = first
         ? '<div class="lec-th">' +
             '<span class="chnum">' + c.n + '</span>' +
             '<span class="chplay">' + IC.play + '</span>' +
-            (first.poster ? '<img src="' + esc(first.poster) + '" alt="" loading="lazy" width="320" height="180">' : first.file ? '' : '<img src="https://i.ytimg.com/vi/' + esc(first.vid) + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">') +
+            (first.poster ? '<img src="' + esc(first.poster) + '" alt="" loading="lazy" width="320" height="180">' : (first.file || plist(first).length) ? '' : '<img src="https://i.ytimg.com/vi/' + esc(first.vid) + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">') +
             '<div class="chtitle">' + esc(c.name) + '</div>' +
           '</div>'
         : '<div class="lec-th noimg">' +
@@ -293,7 +298,7 @@
           '</div>';
       h += '<a class="lec" href="#/s/' + sid + '/c/' + c.n + '">' + th +
         '<div class="lec-body"><div class="lec-meta">' +
-          (first ? '<span class="badge">' + esc(c.vlabel || ((c.parts || []).filter(function (p) { return p.file || p.vid; }).length + ' فيديو')) + '</span>' : '<span class="badge grey">\u0627\u0644\u0641\u064a\u062f\u064a\u0648 \u0642\u0631\u064a\u0628\u064b\u0627</span>') +
+          (first ? '<span class="badge">' + esc(c.vlabel || ((c.parts || []).filter(function (p) { return p.file || p.vid || plist(p).length; }).length + ' فيديو')) + '</span>' : '<span class="badge grey">\u0627\u0644\u0641\u064a\u062f\u064a\u0648 \u0642\u0631\u064a\u0628\u064b\u0627</span>') +
           (exq ? '<span class="badge' + (first ? ' grey' : '') + '">امتحان · ' + exq + ' سؤال</span>' : '<span class="badge grey">امتحان قريبًا</span>') +
           (st && st.best != null ? '<span class="clock ok">درجتك ' + st.best + '/' + st.total + '</span>' : '') +
           (c.teacher ? '<span class="clock">' + esc(c.teacher) + (c.year ? ' · ' + esc(c.year) : '') + '</span>' : '') +

@@ -49,8 +49,9 @@ window.SUBJECTS = [
         "parts": [
           {
             "t": "الدعامة في النبات",
-            "dur": "",
-            "soon": true,
+            "dur": "12:18",
+            "files": ["videos/bio-1-1-a.mp4", "videos/bio-1-1-b.mp4"],
+            "poster": "videos/bio-1-1.jpg",
             "exam": 9
           },
           {
