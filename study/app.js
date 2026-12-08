@@ -348,6 +348,7 @@
         '<div class="ach"><b>' + st.done + '/' + st.total + '</b><span>فصول خلصتها</span></div>' +
         '<div class="ach"><b>' + st.best + '%</b><span>أفضل نتيجة</span></div>' +
       '</div>' +
+      '<div class="visits" id="visits" hidden></div>' +
       '<a class="pill-grey" href="#/subjects">' + IC.book + ' الدخول للمحاضرات الآن</a>' +
       '<nav class="dmenu">' +
         '<a class="drow" href="#/subjects"><span class="di">' + IC.book + '</span>الدروس والمحاضرات<i class="chev">' + IC.next + '</i></a>' +
@@ -362,6 +363,14 @@
     var out = function () { Store.signOut(); DB = {}; go('#/'); };
     document.getElementById('out').addEventListener('click', out);
     document.getElementById('out2').addEventListener('click', out);
+    loadVisits(function (v) {
+      var el = document.getElementById('visits');
+      if (!el) return;
+      if (v.total == null) { el.remove(); return; }   /* مفيش رقم حقيقي، مفيش سطر */
+      el.hidden = false;
+      el.innerHTML = '<div class="vrow"><b>' + v.total + '</b><span>زيارة للمنصة</span></div>' +
+                     '<div class="vrow"><b>' + (v.today || 0) + '</b><span>زيارة النهاردة</span></div>';
+    });
     window.scrollTo(0, 0);
   }
 
@@ -1083,6 +1092,30 @@
     }
   }
 
+  /* ---------- عدّاد الزيارات: عدّة واحدة لكل جلسة، ومفيش أي بيانات شخصية ---------- */
+  var CNT = 'https://abacus.jasoncameron.dev';
+  var CNT_NS = 'ali-study-2027';
+  function dayKey() {
+    var d = new Date();
+    return 'd-' + d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function countVisit() {
+    try {
+      if (sessionStorage.getItem('cnt-s')) return;
+      sessionStorage.setItem('cnt-s', '1');
+      fetch(CNT + '/hit/' + CNT_NS + '/visits-total').catch(function () {});
+      fetch(CNT + '/hit/' + CNT_NS + '/' + dayKey()).catch(function () {});
+    } catch (e) {}
+  }
+  function loadVisits(cb) {
+    var out = { total: null, today: null }, done = 0;
+    function fin() { if (++done === 2) cb(out); }
+    fetch(CNT + '/get/' + CNT_NS + '/visits-total').then(function (r) { return r.json(); })
+      .then(function (j) { out.total = j && j.value; fin(); }).catch(fin);
+    fetch(CNT + '/get/' + CNT_NS + '/' + dayKey()).then(function (r) { return r.json(); })
+      .then(function (j) { out.today = j && j.value; fin(); }).catch(fin);
+  }
+
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
@@ -1096,6 +1129,7 @@
       });
     });
   }
+  countVisit();
   Store.ready().then(function () {
     DB = Store.getProgress() || {};
     route();
