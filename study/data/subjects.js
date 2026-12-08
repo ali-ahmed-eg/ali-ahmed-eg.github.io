@@ -508,7 +508,6 @@ window.SUBJECTS = [
       {
         "n": 2,
         "name": "Unit 2",
-        "exam": 2,
         "pdf": {
           "t": "ملزمة الوحدة التانية",
           "url": "https://cdn1.mrenglishawy.com/tafwila/Unit2-Tafwila-3sec.pdf"
