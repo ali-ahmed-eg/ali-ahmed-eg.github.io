@@ -1,4 +1,4 @@
-/* منصة على احمد صلاح — حساب ← ترحيب ← لوحة ← فصول ← فصل ← امتحان */
+/* منصة على احمد صلاح — حساب ← ترحيب ← لوحة ← فصول ← باب ← امتحان */
 (function () {
   'use strict';
   /* كل حساب وليه تقدمه، والمخزن كله في store.js */
@@ -126,20 +126,20 @@
         '<a class="burger" href="#/login" aria-label="القائمة">☰</a>' +
         '<div class="brand"><span class="mark">ع</span><span>منصة على احمد صلاح</span></div>' +
         '<div class="land-in">' +
-          '<span class="kicker">تالتة ثانوي · ' + st.subjects + ' مواد · ' + st.total + ' فصل</span>' +
+          '<span class="kicker">تالتة ثانوي · ' + st.subjects + ' مواد · ' + st.total + ' باب</span>' +
           '<img class="land-photo" src="img/ali.jpg" alt="على احمد صلاح" width="630" height="786">' +
           '<h1>منصة <em>على احمد صلاح</em></h1>' +
-          '<p class="land-sub">مرحباً بك. تالتة ثانوي: امتحان بعد كل فصل، ودرجتك على طول.</p>' +
+          '<p class="land-sub">مرحباً بك. تالتة ثانوي: امتحان بعد كل باب، ودرجتك على طول.</p>' +
           '<div class="feat">' +
-            '<div class="fc"><span class="fi">' + IC.book + '</span><span><b>المنهج كامل</b><span>' + st.total + ' فصل بالترتيب</span></span></div>' +
-            '<div class="fc"><span class="fi">' + IC.chart + '</span><span><b>متابعة مستمرة</b><span>امتحان بعد كل فصل</span></span></div>' +
+            '<div class="fc"><span class="fi">' + IC.book + '</span><span><b>المنهج كامل</b><span>' + st.total + ' باب بالترتيب</span></span></div>' +
+            '<div class="fc"><span class="fi">' + IC.chart + '</span><span><b>متابعة مستمرة</b><span>امتحان بعد كل باب</span></span></div>' +
             '<div class="fc"><span class="fi">' + IC.medal + '</span><span><b>نتائج مميزة</b><span>درجة وكود تسليم</span></span></div>' +
           '</div>' +
           '<a class="btn-yellow" href="#/login">سجل دخولك</a>' +
           '<a class="btn-outline" href="#/login">ابدأ الآن</a>' +
         '</div>' +
         '<div class="landstats">' +
-          '<div><b>' + st.total + '</b><span>فصل</span></div>' +
+          '<div><b>' + st.total + '</b><span>باب</span></div>' +
           '<div><b>' + st.exams + '</b><span>امتحان</span></div>' +
           '<div><b>' + st.subjects + '</b><span>مواد</span></div>' +
         '</div>' +
@@ -500,7 +500,7 @@
       var st = subjStats(s), pct = st.total ? Math.round(st.done / st.total * 100) : 0;
       h += '<a href="#/s/' + s.id + '" style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f1edf8;text-decoration:none;color:inherit">' +
         '<span style="flex:1;min-width:0"><b style="display:block;font-size:14px">' + esc(s.name) + '</b>' +
-        '<span style="font-size:12px;color:#6b6480">خلّصت ' + st.done + ' من ' + st.total + ' فصل</span></span>' +
+        '<span style="font-size:12px;color:#6b6480">خلّصت ' + st.done + ' من ' + st.total + ' باب</span></span>' +
         '<span style="font-size:14px;font-weight:900;color:#5b21b6">' + pct + '%</span></a>';
     });
     h += '</div></div>';
@@ -753,7 +753,7 @@
     shownSubjects().forEach(function (s) {
       var st = subjStats(s), pct = st.total ? Math.round(st.done / st.total * 100) : 0;
       h += '<a class="subj" href="#/s/' + s.id + '"><span class="si">' + esc(s.name.slice(0, 2)) + '</span>' +
-        '<span style="flex:1;min-width:0"><b>' + esc(s.name) + '</b><span>' + (s.teacher ? esc(s.teacher) + ' · ' : '') + st.total + ' فصل · ' + st.exams + ' امتحان</span></span>' +
+        '<span style="flex:1;min-width:0"><b>' + esc(s.name) + '</b><span>' + (s.teacher ? esc(s.teacher) + ' · ' : '') + st.total + ' باب · ' + st.exams + ' امتحان</span></span>' +
         '<span class="sprog">' + ring(pct, 42, 4, 'light-r', '#efeafb') + '</span><i class="chev">' + IC.next + '</i></a>';
     });
     h += '</div></div>';
@@ -824,8 +824,8 @@
     var sst = subjStats(s), spct = sst.total ? Math.round(sst.done / sst.total * 100) : 0;
     var h = '<div class="light">' + crumbs(s.name) +
       '<div class="lhead"><div class="lhi"><b>' + esc(s.name) + '</b>' +
-        '<span>' + (s.teacher ? esc(s.teacher) + ' · ' : '') + sst.total + ' فصل · ' + sst.exams + ' امتحان</span></div>' +
-        (spct > 0 ? ring(spct, 58, 5) : '<span class="badge-hero">' + sst.total + ' فصل</span>') + '</div>' +
+        '<span>' + (s.teacher ? esc(s.teacher) + ' · ' : '') + sst.total + ' باب · ' + sst.exams + ' امتحان</span></div>' +
+        (spct > 0 ? ring(spct, 58, 5) : '<span class="badge-hero">' + sst.total + ' باب</span>') + '</div>' +
       '<div class="cards">';
     shownChapters(s).forEach(function (c) {
       var st = c.exam != null ? P(sid, c.exam).exam : null;
