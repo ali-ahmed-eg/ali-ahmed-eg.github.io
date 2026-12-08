@@ -32,6 +32,16 @@
   function norm(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
   function codeKey(s) { return norm(s).toUpperCase().replace(/\s+/g, ''); }
   function mail(code) { return codeKey(code).toLowerCase() + DOMAIN; }
+  function digits(s) { return String(s == null ? '' : s).replace(/[^0-9]/g, ''); }
+  /* رقم مصري -> 20 + الرقم القومي (01xxxxxxxxx / 1xxxxxxxxx / 201xxxxxxxxx كلهم بيبقوا واحد) */
+  function normPhone(s) {
+    var d = digits(s);
+    if (/^01[0125][0-9]{8}$/.test(d)) return '2' + d;
+    if (/^1[0125][0-9]{8}$/.test(d)) return '20' + d;
+    if (/^201[0125][0-9]{8}$/.test(d)) return d;
+    return '';
+  }
+  function identMail(id) { var ph = normPhone(id); return ph ? ph + DOMAIN : mail(id); }
   function fail(msg) { return Promise.reject(new Error(msg)); }
   function isAuthErr(m) { return /invalid login|invalid credentials|invalid email or password/i.test(String(m || '')); }
 
@@ -144,6 +154,8 @@
         if (!s) { session = null; progress = null; return null; }
         var meta = (s.user && s.user.user_metadata) || {};
         return profile(s.user.id, meta.name).then(function (pr) {
+          pr.email = (s.user && s.user.email) || '';
+          pr.phone = normPhone(String(pr.email).split('@')[0]);
           session = pr;
           return loadProgress();
         }).then(function () { return session; });
@@ -153,13 +165,16 @@
     createAccount: function (data) {
       data = data || {};
       var nm = norm(data.name), pw = String(data.password == null ? '' : data.password);
+      var ph = normPhone(data.phone);
       if (!nm) return fail('اكتب اسمك');
+      if (!ph) return fail('اكتب رقم تليفون مصري صح');
       if (pw.length < 8) return fail('كلمة السر ٨ حروف على الأقل');
       var code = newCode();
       var c = sb();
-      return c.auth.signUp({ email: mail(code), password: pw, options: { data: { name: nm } } }).then(function (r) {
+      return c.auth.signUp({ email: ph + DOMAIN, password: pw, options: { data: { name: nm } } }).then(function (r) {
         if (r.error) {
-          if (isAuthErr(r.error.message)) return fail('الكود ده مستخدم، جرب تاني');
+          if (/already registered|already exists|user already/i.test(String(r.error.message || ''))) return fail('الرقم ده متسجل قبل كده، ادخل بيه');
+          if (isAuthErr(r.error.message)) return fail('الرقم ده مستخدم، جرب تاني');
           return fail('مش قادر أعمل الحساب: ' + r.error.message);
         }
         if (!r.data || !r.data.session) return fail('الحساب اتعمل بس محتاج تأكيد من السيرفر، كلم الأستاذ');
@@ -167,31 +182,33 @@
         var row = {
           id: u.id,
           display_name: nm,
-          student_code: code,
-          governorate: norm(data.governorate) || null,
-          gender: norm(data.gender) || null,
-          birthdate: data.birthdate ? String(data.birthdate) : null
+          student_code: code
         };
         return c.from('students').insert(row).then(function (ins) {
           if (ins.error) return fail('الحساب اتعمل بس بياناته ما اتحفظتش، جرب تدخل تاني');
-          session = { id: u.id, name: nm, code: code };
+          session = { id: u.id, name: nm, code: code, email: ph + DOMAIN, phone: ph };
           progress = {};
           return session;
         });
       });
     },
 
-    signIn: function (code, password) {
+    signIn: function (ident, password) {
       var c = sb();
-      var ck = codeKey(code);
-      if (!ck) return fail('اكتب كود الطالب');
-      return c.auth.signInWithPassword({ email: mail(ck), password: String(password == null ? '' : password) }).then(function (r) {
+      var raw = norm(ident);
+      if (!raw) return fail('اكتب رقم تليفونك');
+      var email = identMail(raw);
+      return c.auth.signInWithPassword({ email: email, password: String(password == null ? '' : password) }).then(function (r) {
         if (r.error) {
-          if (isAuthErr(r.error.message)) return fail('الكود أو كلمة السر غلط');
+          if (isAuthErr(r.error.message)) return fail('الرقم أو كلمة السر غلط');
           return fail('مش قادر تدخل دلوقتي، جرب تاني');
         }
         var meta = (r.data.user && r.data.user.user_metadata) || {};
-        return profile(r.data.user.id, meta.name);
+        return profile(r.data.user.id, meta.name).then(function (pr) {
+          pr.email = email;
+          pr.phone = normPhone(email.split('@')[0]);
+          return pr;
+        });
       }).then(function (pr) {
         session = pr;
         return loadProgress();
@@ -222,7 +239,8 @@
       var np = String(newPw == null ? '' : newPw);
       if (np.length < 8) return fail('كلمة السر الجديدة ٨ حروف على الأقل');
       var c = sb();
-      return c.auth.signInWithPassword({ email: mail(session.code), password: String(oldPw == null ? '' : oldPw) }).then(function (r) {
+      var loginEmail = session.email || mail(session.code);
+      return c.auth.signInWithPassword({ email: loginEmail, password: String(oldPw == null ? '' : oldPw) }).then(function (r) {
         if (r.error) return fail('كلمة السر الحالية غلط');
         return c.auth.updateUser({ password: np }).then(function (u) {
           if (u.error) return fail('مش قادر أغيّر كلمة السر، جرب تاني');
@@ -237,7 +255,7 @@
     },
 
     currentUser: function () {
-      return session ? { id: session.id, name: session.name, code: session.code } : null;
+      return session ? { id: session.id, name: session.name, code: session.code, phone: session.phone || '' } : null;
     },
 
     getProgress: function () { return progress || {}; },

@@ -193,15 +193,9 @@
         '<div class="fld"><span>الاسم</span>' +
           '<input id="nm" class="codein txt" type="text" autocomplete="name" placeholder="اسمك">' +
           '<em class="fmsg" id="e_nm"></em></div>' +
-        '<div class="fld"><span>المحافظة</span>' +
-          '<select id="gov" class="codein txt"><option value="">اختار المحافظة</option>' + govs + '</select>' +
-          '<em class="fmsg" id="e_gov"></em></div>' +
-        '<div class="fld"><span>النوع</span>' +
-          '<select id="gnd" class="codein txt"><option value="">اختار</option><option value="male">ذكر</option><option value="female">أنثى</option></select>' +
-          '<em class="fmsg" id="e_gnd"></em></div>' +
-        '<div class="fld"><span>تاريخ الميلاد</span>' +
-          '<input id="bd" class="codein txt" type="date">' +
-          '<em class="fmsg" id="e_bd"></em></div>' +
+        '<div class="fld"><span>رقم التليفون</span>' +
+          '<input id="ph" class="codein txt" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx">' +
+          '<em class="fmsg" id="e_ph"></em></div>' +
         '<div class="fld"><span>الباسورد</span>' +
           '<div class="pwrow"><input id="pw" class="codein txt" type="password" autocomplete="new-password" placeholder="٨ حروف على الأقل">' +
           '<button class="eye" id="eye" type="button">ورّي</button></div>' +
@@ -223,9 +217,7 @@
     btn.addEventListener('click', function () {
       var v = {
         name: document.getElementById('nm').value,
-        governorate: document.getElementById('gov').value,
-        gender: document.getElementById('gnd').value,
-        birthdate: bd.value,
+        phone: document.getElementById('ph').value,
         password: document.getElementById('pw').value,
         password2: document.getElementById('pw2').value
       };
@@ -233,29 +225,22 @@
       var nm = (v.name || '').replace(/\s+/g, ' ').trim();
       if (!nm) e.nm = 'اكتب اسمك';
       else if (nm.length < 3) e.nm = 'الاسم ٣ حروف على الأقل';
-      if (!v.governorate) e.gov = 'اختار المحافظة';
-      if (!v.gender) e.gnd = 'اختار النوع';
-      if (!v.birthdate) e.bd = 'اختار تاريخ الميلاد';
-      else {
-        var age = ageOf(v.birthdate);
-        if (age == null) e.bd = 'التاريخ مش صح';
-        else if (age < 10) e.bd = 'السن لازم ١٠ سنين على الأقل';
-        else if (age > 60) e.bd = 'التاريخ ده قديم أوي، راجعه';
-      }
+      var phd = String(v.phone || '').replace(/[^0-9]/g, '');
+      if (!phd) e.ph = 'اكتب رقم تليفونك';
+      else if (!/^(01[0125][0-9]{8}|1[0125][0-9]{8}|201[0125][0-9]{8})$/.test(phd)) e.ph = 'اكتب رقم مصري صح، زي 01xxxxxxxxx';
       if (!v.password) e.pw = 'اكتب كلمة السر';
       else if (v.password.length < 8) e.pw = 'كلمة السر ٨ حروف على الأقل';
       if (!v.password2) e.pw2 = 'أكد كلمة السر';
       else if (v.password2 !== v.password) e.pw2 = 'كلمتين السر مش زي بعض';
 
-      var ids = ['nm', 'gov', 'gnd', 'bd', 'pw', 'pw2'];
+      var ids = ['nm', 'ph', 'pw', 'pw2'];
       var bad = ids.filter(function (k) { return e[k]; })[0];
       ids.forEach(function (k) { fieldErr(k, e[k]); });
       if (bad) { var f = document.getElementById(bad); if (f && f.focus) f.focus(); return; }
 
       btn.disabled = true; btn.textContent = 'بنجهّز حسابك…';
       Store.createAccount({
-        name: nm, governorate: v.governorate, gender: v.gender,
-        birthdate: v.birthdate, password: v.password
+        name: nm, phone: v.phone, password: v.password
       }).then(function (u) {
         DB = Store.getProgress() || {};
         codeScreen(u);
@@ -275,7 +260,7 @@
         '<div class="brand"><span class="mark">ع</span><span>منصة على احمد صلاح</span></div>' +
         '<div class="land-in login">' +
         '<h1>حسابك جاهز يا ' + esc(u.name) + '</h1>' +
-        '<p class="hint">ده كودك، بيه بتدخل المنصة تاني. صوّره أو احفظه.</p>' +
+        '<p class="hint">بتدخل المنصة برقم تليفونك والباسورد. وده كودك في المنصة، بيظهر في الداشبورد.</p>' +
         '<div class="newcode"><b>' + esc(u.code) + '</b><button id="cp" type="button">انسخ</button></div>' +
         '<button class="btn-yellow" id="go">يلا ندخل</button>' +
       '</div></div>';
@@ -295,14 +280,16 @@
         '<div class="brand"><span class="mark">ع</span><span>منصة على احمد صلاح</span></div>' +
         '<div class="land-in login">' +
         '<h1>ادخل بحسابك</h1>' +
-        '<div class="fld"><span>كود الطالب</span>' +
-          '<input id="cd" class="codein txt" type="text" autocapitalize="characters" autocomplete="username" placeholder="AH-0000">' +
+        '<div class="fld"><span>رقم التليفون</span>' +
+          '<input id="cd" class="codein txt" type="tel" inputmode="tel" dir="ltr" autocomplete="username" placeholder="01xxxxxxxxx">' +
           '<em class="fmsg" id="e_cd"></em></div>' +
         '<div class="fld"><span>الباسورد</span>' +
           '<div class="pwrow"><input id="pw" class="codein txt" type="password" autocomplete="current-password" placeholder="كلمة السر">' +
           '<button class="eye" id="eye" type="button">ورّي</button></div>' +
           '<em class="fmsg" id="e_pw"></em></div>' +
         '<button class="btn-yellow" id="go">دخول</button>' +
+        '<p class="hint">عندك كود من الأول؟ اكتبه مكان الرقم.</p>' +
+        '<p class="hint">نسيت الباسورد؟ كلم مستر علي.</p>' +
         '<a class="alt" href="#/signup">معندكش حساب؟ <b>اعمل حساب</b></a>' +
       '</div></div>';
     eyeToggle();
@@ -311,7 +298,7 @@
       var cd = document.getElementById('cd').value;
       var pw = document.getElementById('pw').value;
       fieldErr('cd', ''); fieldErr('pw', '');
-      if (!cd.trim()) { fieldErr('cd', 'اكتب كودك'); return; }
+      if (!cd.trim()) { fieldErr('cd', 'اكتب رقمك'); return; }
       if (!pw) { fieldErr('pw', 'اكتب كلمة السر'); return; }
       btn.disabled = true; btn.textContent = 'بندخل…';
       Store.signIn(cd, pw).then(function () {
@@ -413,6 +400,7 @@
       '<div class="strip"><a class="ic" href="#/home">' + IC.back + '</a><span class="strip-brand">خاص بي</span></div>' +
       '<div class="dcode" style="margin-top:6px"><span>اسمك في المنصة</span><b id="menm">' + esc(u.name || '') + '</b></div>' +
       '<div class="dcode"><span>كودك في المنصة</span><b>' + esc(u.code || '') + '</b></div>' +
+      '<div class="dcode"><span>رقم الدخول</span><b dir="ltr" id="meph">' + (u.phone ? '01•••••' + String(u.phone).slice(-4) : '—') + '</b></div>' +
       '<div class="achievements">' +
         '<div class="ach"><span class="spark">★</span><b>' + points() + '</b><span>نقاطك</span></div>' +
         '<div class="ach"><b>' + st.done + '/' + st.total + '</b><span>فصول خلصتها</span></div>' +

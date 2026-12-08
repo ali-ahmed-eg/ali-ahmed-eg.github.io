@@ -39,6 +39,12 @@ window.SUBJECTS = [
             "dur": "8:51",
             "file": "videos/ar-1-5.mp4",
             "poster": "videos/ar-1-5-shot.png"
+          },
+          {
+            "t": "المنصوبات — ستة أنواع وأمثلة من الكتاب",
+            "dur": "8:31",
+            "file": "videos/ar-1-6.mp4",
+            "poster": "videos/ar-1-6-shot.png"
           }
         ]
       },
