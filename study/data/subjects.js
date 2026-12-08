@@ -85,7 +85,7 @@ window.SUBJECTS = [
           {
             "t": "الدرقية وجارات الدرقية والكظرية",
             "dur": "11:58",
-            "file": "videos/bio-2-2.mp4",
+            "file": "videos/bio-2-2-v2.mp4",
             "poster": "videos/bio-2-2-shot.jpg",
             "exam": 13
           }
