@@ -276,7 +276,7 @@
           '</div>';
       h += '<a class="lec" href="#/s/' + sid + '/c/' + c.n + '">' + th +
         '<div class="lec-body"><div class="lec-meta">' +
-          (first ? '<span class="badge">' + esc(c.vlabel || (c.parts.length + ' فيديو')) + '</span>' : '') +
+          (first ? '<span class="badge">' + esc(c.vlabel || (c.parts.length + ' فيديو')) + '</span>' : '<span class="badge grey">\u0627\u0644\u0641\u064a\u062f\u064a\u0648 \u0642\u0631\u064a\u0628\u064b\u0627</span>') +
           (exq ? '<span class="badge' + (first ? ' grey' : '') + '">امتحان · ' + exq + ' سؤال</span>' : '<span class="badge grey">مقفل</span>') +
           (st && st.best != null ? '<span class="clock ok">درجتك ' + st.best + '/' + st.total + '</span>' : '') +
           (c.teacher ? '<span class="clock">' + esc(c.teacher) + (c.year ? ' · ' + esc(c.year) : '') + '</span>' : '') +
@@ -317,6 +317,9 @@
       h += '<h2 class="sec-t">الفيديوهات (' + total + ')</h2>' +
         '<div class="srcnote">' + esc(c.vsrc || ('من قناة ' + (s.channel || s.teacher) + ' الرسمية')) + '</div>' +
         vlistHTML(parts) + '<div class="vwrap"></div>';
+    }
+    if (!total) {
+      h += '<div class="task"><span class="ti">' + IC.video + '</span><span class="tname">\u0627\u0644\u0641\u064a\u062f\u064a\u0648 \u0644\u0633\u0647 \u0645\u0634 \u0645\u062a\u0627\u062d<small>\u0628\u064a\u062a\u062c\u0647\u0632 \u0648\u0647\u064a\u0646\u0632\u0644 \u0647\u0646\u0627 \u0623\u0648\u0644 \u0645\u0627 \u064a\u062e\u0644\u0635</small></span></div>';
     }
     if (c.pdf) {
       h += '<a class="pdfrow" href="' + esc(c.pdf.url) + '" target="_blank" rel="noopener">' +
