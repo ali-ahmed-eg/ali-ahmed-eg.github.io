@@ -4,10 +4,10 @@ var SHELL = [
   'index.html',
   'app.css?v=22',
   'app.js?v=22',
-  'data/subjects.js',
-  'data/content-ar.js',
-  'data/content-bio.js',
-  'data/content-exams.js',
+  'data/subjects.js?v=22',
+  'data/content-ar.js?v=22',
+  'data/content-bio.js?v=22',
+  'data/content-exams.js?v=22',
   'assets/fonts/cairo-arabic.woff2',
   'assets/fonts/cairo-latin.woff2'
 ];
