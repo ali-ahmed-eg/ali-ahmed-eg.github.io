@@ -26,6 +26,7 @@
   var session = null;     /* {id, name, code} */
   var progress = null;    /* كائن التقدم للحساب اللي داخل */
   var feedback = {};      /* تقييمات الدروس: sid/key -> نجوم */
+  var notes = {};         /* ملاحظات الطالب على الدروس: sid/key -> نص */
 
   function norm(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
   function codeKey(s) { return norm(s).toUpperCase().replace(/\s+/g, ''); }
@@ -62,11 +63,8 @@
         if (r.error) throw new Error('مش قادر أجيب تقدمك، جرب تاني');
         var db = {};
         feedback = {};
+        notes = {};
         (r.data || []).forEach(function (row) {
-          if (row.kind === 'feedback') {
-            feedback[row.item_key] = row.score;
-            return;
-          }
           if (row.kind !== 'exam') return;
           var parts = String(row.item_key || '').split('/');
           var sid = parts.shift();
@@ -77,7 +75,25 @@
           db[sid][k] = { exam: { best: best, total: row.total, at: row.completed_at || row.updated_at } };
         });
         progress = db;
-        return db;
+        return loadFeedback().then(function () { return db; });
+      });
+  }
+
+  /* تقييمات الدروس من جدول lesson_feedback: صف واحد لكل طالب لكل درس */
+  function loadFeedback() {
+    if (!session) return Promise.resolve({});
+    return sb().from('lesson_feedback')
+      .select('lesson_key,rating,note')
+      .eq('student_id', session.id)
+      .then(function (r) {
+        if (r.error) return {};   /* التقييم مش بيوقف المنصة، بنحاول تاني بعدين */
+        feedback = {};
+        notes = {};
+        (r.data || []).forEach(function (row) {
+          feedback[row.lesson_key] = row.rating;
+          notes[row.lesson_key] = row.note || '';
+        });
+        return feedback;
       });
   }
 
@@ -211,13 +227,20 @@
 
     getFeedback: function () { return feedback || {}; },
 
-    saveFeedback: function (sid, key, stars) {
-      if (!session) return Promise.resolve();
+    getNote: function (sid, key) { return (notes || {})[sid + '/' + key] || ''; },
+
+    saveFeedback: function (sid, key, stars, note) {
+      if (!session) return fail('ادخل بحسابك الأول عشان تقييمك يتحفظ');
       var k = sid + '/' + key;
-      feedback[k] = stars;
-      return sb().from('progress')
-        .upsert([{ student_id: session.id, kind: 'feedback', item_key: k, score: stars, total: 5, completed_at: new Date().toISOString() }], { onConflict: 'student_id,kind,item_key' })
-        .then(function (r) { if (r.error) throw r.error; return true; })
+      var n = String(note == null ? '' : note).replace(/\s+/g, ' ').trim().slice(0, 800);
+      return sb().from('lesson_feedback')
+        .upsert([{ student_id: session.id, lesson_key: k, rating: stars, note: n || null }], { onConflict: 'student_id,lesson_key' })
+        .then(function (r) {
+          if (r.error) throw r.error;
+          feedback[k] = stars;
+          notes[k] = n;
+          return true;
+        })
         .catch(function () { throw new Error('مش قادر أحفظ تقييمك، جرب تاني'); });
     },
 

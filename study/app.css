@@ -309,3 +309,8 @@ body.theme-exam .nextbar{position:fixed;inset-inline:0;bottom:0;z-index:6;margin
 .fbstars button.on{color:#ffb400}
 .fbmsg{display:block;min-height:20px;font-size:13px;color:#0f9d58;font-weight:800;margin:4px 0 10px}
 .fbcancel{background:#f1edf8;border:0;border-radius:12px;padding:11px 22px;font-weight:800;font-family:inherit;font-size:14px;color:#4a3b6b}
+.fbnote{width:100%;box-sizing:border-box;margin:8px 0 2px;padding:11px 12px;border:1px solid #dcd4ee;border-radius:12px;font-family:inherit;font-size:14px;line-height:1.5;color:#1a1030;background:#faf8ff;resize:vertical;min-height:66px}
+.fbnote::placeholder{color:#8b80a6}
+.fbmsg.bad{color:#c0392b}
+.fbsave{background:#4a2e8f;color:#fff;border:0;border-radius:12px;padding:11px 26px;font-weight:800;font-family:inherit;font-size:14px;margin:0 6px}
+.fbsave:disabled{opacity:.6}

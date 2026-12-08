@@ -879,31 +879,50 @@
       var old = document.querySelector('.fbsheet');
       if (old) old.parentNode.removeChild(old);
       var cur = (Store.getFeedback ? Store.getFeedback()[sid + '/' + key] : 0) || 0;
+      var curNote = (Store.getNote ? Store.getNote(sid, key) : '') || '';
+      var picked = cur;
       var sheet = document.createElement('div');
       sheet.className = 'fbsheet';
       sheet.innerHTML = '<div class="fbbox"><b>الدرس ده ساعدك؟</b>' +
         '<div class="fbstars">' + [1, 2, 3, 4, 5].map(function (n) {
           return '<button type="button" data-n="' + n + '" class="' + (n <= cur ? 'on' : '') + '">★</button>';
         }).join('') + '</div>' +
+        '<textarea class="fbnote" id="fbnote" rows="3" maxlength="800" placeholder="ملاحظة (اختياري)"></textarea>' +
         '<em class="fbmsg" id="fbmsg"></em>' +
+        '<button type="button" class="fbsave" id="fbsave">احفظ</button>' +
         '<button type="button" class="fbcancel" id="fbcancel">إلغاء</button></div>';
       document.body.appendChild(sheet);
+      document.getElementById('fbnote').value = curNote;
       document.getElementById('fbcancel').addEventListener('click', function () { sheet.parentNode.removeChild(sheet); });
       Array.prototype.forEach.call(sheet.querySelectorAll('.fbstars button'), function (st) {
         st.addEventListener('click', function () {
           var n = parseInt(st.getAttribute('data-n'), 10);
+          picked = n;
           Array.prototype.forEach.call(sheet.querySelectorAll('.fbstars button'), function (x) {
             x.classList.toggle('on', parseInt(x.getAttribute('data-n'), 10) <= n);
           });
-          var msg = document.getElementById('fbmsg');
-          if (msg) msg.textContent = 'بيتحفظ…';
-          Store.saveFeedback(sid, key, n).then(function () {
-            if (msg) msg.textContent = 'شكرًا، تقييمك اتسجل';
-            b.textContent = 'قيّمت الدرس ده ' + n + ' من ٥ · غيّر تقييمك';
-            setTimeout(function () { if (sheet.parentNode) sheet.parentNode.removeChild(sheet); }, 900);
-          }).catch(function (e) {
-            if (msg) msg.textContent = String((e && e.message) || 'مش قادر أحفظ تقييمك، جرب تاني');
-          });
+          var m0 = document.getElementById('fbmsg');
+          if (m0) { m0.textContent = ''; m0.classList.remove('bad'); }
+        });
+      });
+      document.getElementById('fbsave').addEventListener('click', function () {
+        var msg = document.getElementById('fbmsg');
+        var btn = document.getElementById('fbsave');
+        if (!picked) {
+          if (msg) { msg.textContent = 'اختار عدد النجوم الأول'; msg.classList.add('bad'); }
+          return;
+        }
+        var noteEl = document.getElementById('fbnote');
+        var note = noteEl ? noteEl.value : '';
+        if (msg) { msg.textContent = 'بيتحفظ…'; msg.classList.remove('bad'); }
+        if (btn) btn.disabled = true;
+        Store.saveFeedback(sid, key, picked, note).then(function () {
+          if (msg) { msg.textContent = 'شكرًا، تقييمك اتسجل'; msg.classList.remove('bad'); }
+          b.textContent = 'قيّمت الدرس ده ' + picked + ' من ٥ · غيّر تقييمك';
+          setTimeout(function () { if (sheet.parentNode) sheet.parentNode.removeChild(sheet); }, 900);
+        }).catch(function (e) {
+          if (btn) btn.disabled = false;
+          if (msg) { msg.textContent = String((e && e.message) || 'مش قادر أحفظ تقييمك، جرب تاني'); msg.classList.add('bad'); }
         });
       });
     });
