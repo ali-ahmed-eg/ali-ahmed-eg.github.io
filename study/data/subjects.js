@@ -56,7 +56,7 @@ window.SUBJECTS = [
           {
             "t": "الدعامة والحركة: الهيكل والغضاريف والمفاصل",
             "dur": "3:30",
-            "file": "videos/bio-1-2.mp4",
+            "file": "videos/bio-1-2-v2.mp4",
             "exam": 10
           },
           {
