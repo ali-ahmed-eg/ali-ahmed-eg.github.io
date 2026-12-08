@@ -109,11 +109,7 @@
     var seg = (location.hash || '#/').replace(/^#/, '').split('/').filter(Boolean);
     /* الجيولوجيا اتشالت مادة في ٢٠٢٧ ومحتواها بقى الباب السابع في الأحياء:
        أي رابط قديم للجيولوجيا يوصل لباب «الأحياء وعلوم الأرض» بدل صفحة فاضية */
-    if (seg[0] === 's' && seg[1] === 'geology') {
-      var q = new URLSearchParams(location.search || '');
-      go('/s/biology/c/7' + (q.toString() ? '?' + q.toString() : ''));
-      return;
-    }
+    if (seg[0] === 's' && seg[1] === 'geology') { go('#/s/biology/c/7'); return; }
     if (!seg.length) { if (authed()) { go('#/home'); return; } return renderLanding(); }
     if (seg[0] === 'login') return renderLogin();
     if (seg[0] === 'signup') return renderSignup();
