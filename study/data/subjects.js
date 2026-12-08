@@ -93,7 +93,7 @@ window.SUBJECTS = [
           {
             "t": "الهيكل الطرفي",
             "dur": "14:07",
-            "file": "videos/bio-1-3-v2.mp4",
+            "file": "videos/bio-1-3-v3.mp4",
             "poster": "videos/bio-1-3-v2-shot.jpg",
             "exam": 11
           }
@@ -434,6 +434,12 @@ window.SUBJECTS = [
             "dur": "10:03",
             "file": "videos/en-1-2.mp4",
             "poster": "videos/en-1-2-shot.jpg"
+          },
+          {
+            "t": "Tired Hands, Caring Hearts",
+            "dur": "11:31",
+            "file": "videos/en-1-3.mp4",
+            "poster": "videos/en-1-3-shot.jpg"
           }
         ]
       },
