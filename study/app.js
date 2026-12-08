@@ -502,7 +502,8 @@
           if (!q) return;
           var st = P(s.id, p.exam).exam;
           if (st && st.best != null) return;
-          items.push({ kind: 'امتحان الدرس', name: p.t, q: q, href: '#/s/' + s.id + '/p/' + p.exam + '/exam' });
+          var lbl = ((((content(s.id, p.exam) || {}).exam) || {}).label) || p.t;
+          items.push({ kind: 'امتحان الدرس', name: lbl, q: q, href: '#/s/' + s.id + '/p/' + p.exam + '/exam' });
         });
         if (items.length) chs.push({ chapter: c.name, items: items });
       });
@@ -643,7 +644,7 @@
         if (pq) {
           h += '<a class="task" href="#/s/' + sid + '/p/' + p.exam + '/exam">' +
             '<span class="ti">' + IC.exam + '</span>' +
-            '<span class="tname">\u0627\u0645\u062a\u062d\u0627\u0646 \u0627\u0644\u062f\u0631\u0633<small>' + pq + ' \u0633\u0624\u0627\u0644' + (pst && pst.best != null ? ' \u00b7 \u062f\u0631\u062c\u062a\u0643 ' + pst.best + '/' + pst.total : '') + '</small></span>' +
+            '<span class="tname">' + esc(pc.label || 'امتحان الدرس') + '<small>' + pq + ' \u0633\u0624\u0627\u0644' + (pst && pst.best != null ? ' \u00b7 \u062f\u0631\u062c\u062a\u0643 ' + pst.best + '/' + pst.total : '') + '</small></span>' +
             '<span class="chip ready">\u0627\u0628\u062f\u0623</span></a>';
         }
       }
@@ -773,7 +774,7 @@
     var ch = null; (s.chapters || []).forEach(function (x) { if (x.exam === n) ch = x; });
     var lesson = null;
     if (!ch) { (s.chapters || []).forEach(function (x) { (x.parts || []).forEach(function (pt) { if (pt.exam === n) lesson = { title: pt.t, chapter: x.name }; }); }); }
-    var h = '<div class="light">' + crumbs(s.name) + '<div class="lhead"><div class="lhi"><b>' + esc(ch ? ch.name : (lesson ? lesson.title : 'امتحان')) + '</b>' +
+    var h = '<div class="light">' + crumbs(s.name) + '<div class="lhead"><div class="lhi"><b>' + esc(ex.label || (ch ? ch.name : (lesson ? lesson.title : 'امتحان'))) + '</b>' +
       '<span>' + qs.length + ' سؤال · ' + (ex.minutes || 15) + ' دقيقة</span></div>' +
       (examPct(sid, ch || { exam: n }) > 0 ? ring(examPct(sid, ch || { exam: n }), 60, 5) : '') + '</div>';
     if (!qs.length) { app.innerHTML = h + '<div class="soon"><span>قريب</span></div></div>'; return; }
@@ -787,7 +788,24 @@
         '<div><b>' + (ex.minutes || 15) + '</b><span>دقيقة</span></div>' +
         '<div><b>' + (qs.length * 10) + '</b><span>نقطة</span></div>' +
       '</div></div></div><div class="nextbar"><button class="btn" id="start">ابدأ</button></div>';
-    document.getElementById('start').addEventListener('click', function () { runExam(body, sid, n, qs, ex); });
+    document.getElementById('start').addEventListener('click', function () { runExam(body, sid, n, prepQuestions(qs, ex), ex); });
+  }
+
+  function shuffleArr(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  /* امتحان التسميع: ترتيب الأسئلة والاختيارات بيتلخبط كل محاولة */
+  function prepQuestions(qs, ex) {
+    var list = qs.map(function (q) { return { q: q.q, e: q.e, o: q.o.slice(), c: q.c }; });
+    if (!ex || !ex.shuffle) return list;
+    list = list.map(function (q) {
+      var idx = q.o.map(function (_, k) { return k; });
+      idx = shuffleArr(idx);
+      return { q: q.q, e: q.e, o: idx.map(function (k) { return q.o[k]; }), c: idx.indexOf(q.c) };
+    });
+    return shuffleArr(list);
   }
 
   function runExam(body, sid, n, qs, ex) {
@@ -847,7 +865,8 @@
       if (wrong.length) {
         h += '<div class="revhead">راجع الإجابات (' + wrong.length + ')</div>' + wrong.map(function (w, k) {
           return '<div class="rev"><p class="qq">' + (k + 1) + '. ' + w.q.q + '</p>' +
-            '<p class="aa">' + w.q.o[w.q.c] + '</p>' + (w.q.e ? '<p class="why">' + w.q.e + '</p>' : '') + '</div>';
+            (w.a != null && w.a >= 0 ? '<p class="why">اخترت: ' + w.q.o[w.a] + '</p>' : '<p class="why">سيبتها فاضية</p>') +
+            '<p class="aa">الصح: ' + w.q.o[w.q.c] + '</p>' + (w.q.e ? '<p class="why">' + w.q.e + '</p>' : '') + '</div>';
         }).join('');
       }
       body.innerHTML = h;

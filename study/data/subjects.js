@@ -373,7 +373,8 @@ window.SUBJECTS = [
             "t": "My Day in the Hospital",
             "dur": "11:44",
             "file": "videos/en-1-1.mp4",
-            "poster": "videos/en-1-1-shot.jpg"
+            "poster": "videos/en-1-1-shot.jpg",
+            "exam": 20
           }
         ]
       },
