@@ -985,7 +985,8 @@
   /* امتحان التسميع: ترتيب الأسئلة والاختيارات بيتلخبط كل محاولة */
   function prepQuestions(qs, ex) {
     var list = qs.map(function (q) { return { q: q.q, e: q.e, o: q.o.slice(), c: q.c }; });
-    if (!ex || !ex.shuffle) return list;
+    /* كل امتحان على المنصة بيترتب من جديد كل محاولة: الأسئلة والاختيارات */
+
     list = list.map(function (q) {
       var idx = q.o.map(function (_, k) { return k; });
       idx = shuffleArr(idx);
