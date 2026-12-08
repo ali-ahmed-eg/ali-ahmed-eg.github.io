@@ -105,6 +105,7 @@
     if (seg[0] === 'soon') return renderSoon(seg[1] || '');
     if (seg[0] === 'me') return renderMe();
     if (seg[0] === 'schedule') return renderSchedule();
+    if (seg[0] === 'notes') return renderNotes();
     if (seg[0] === 's' && seg[1]) {
       if (seg[2] === 'c' && seg[3]) return renderChapter(seg[1], parseInt(seg[3], 10));
       if (seg[2] === 'p' && seg[3] && seg[4] === 'exam') return renderExam(seg[1], parseInt(seg[3], 10));
@@ -349,7 +350,7 @@
       '<nav class="dmenu">' +
         '<a class="drow" href="#/subjects"><span class="di">' + IC.book + '</span>الدروس والمحاضرات<i class="chev">' + IC.next + '</i></a>' +
         '<a class="drow" href="#/soon/interactive"><span class="di">' + IC.spark + '</span>المحتوى التفاعلي<i class="chev">' + IC.next + '</i></a>' +
-        '<a class="drow" href="#/soon/notes"><span class="di">' + IC.bell + '</span>خلي بالك<i class="chev">' + IC.next + '</i></a>' +
+        '<a class="drow" href="#/notes"><span class="di">' + IC.bell + '</span>خلي بالك<i class="chev">' + IC.next + '</i></a>' +
         '<a class="drow" href="#/schedule"><span class="di">' + IC.bell + '</span>جدول المحاضرات<i class="chev">' + IC.next + '</i></a>' +
         '<a class="drow" href="#/me"><span class="di">' + IC.user + '</span>خاص بي<i class="chev">' + IC.next + '</i></a>' +
         '<a class="drow" href="#/soon/subs"><span class="di">' + IC.card + '</span>اشتراكاتي<i class="chev">' + IC.next + '</i></a>' +
@@ -481,6 +482,64 @@
     });
   }
 
+
+
+  /* ---------- ٢د خلي بالك ---------- */
+  function pendingGroups() {
+    var out = [];
+    shownSubjects().forEach(function (s) {
+      var chs = [];
+      shownChapters(s).forEach(function (c) {
+        var items = [];
+        var cq = chQ(s.id, c);
+        var cst = c.exam != null ? P(s.id, c.exam).exam : null;
+        if (cq && !(cst && cst.best != null)) {
+          items.push({ kind: 'امتحان الفصل', name: c.name, q: cq, href: '#/s/' + s.id + '/p/' + c.exam + '/exam' });
+        }
+        (c.parts || []).forEach(function (p) {
+          if (p.exam == null) return;
+          var q = ((((content(s.id, p.exam) || {}).exam) || {}).questions || []).length;
+          if (!q) return;
+          var st = P(s.id, p.exam).exam;
+          if (st && st.best != null) return;
+          items.push({ kind: 'امتحان الدرس', name: p.t, q: q, href: '#/s/' + s.id + '/p/' + p.exam + '/exam' });
+        });
+        if (items.length) chs.push({ chapter: c.name, items: items });
+      });
+      if (chs.length) out.push({ subj: s.name, chapters: chs });
+    });
+    return out;
+  }
+  function renderNotes() {
+    setTheme('theme-dash');
+    var groups = pendingGroups(), total = 0;
+    groups.forEach(function (g) { g.chapters.forEach(function (c) { total += c.items.length; }); });
+    var h = '<div class="dash">' +
+      '<div class="strip"><a class="ic" href="#/home">' + IC.back + '</a><span class="strip-brand">خلي بالك</span></div>' +
+      '<p style="color:rgba(255,255,255,.72);margin:6px 4px 12px;font-size:13.5px;line-height:1.6">' +
+        (total ? 'اللي لسه فاضل عليك، بالترتيب زي الكتاب. كل صف بيفتح امتحانه.' : 'مفيش حاجة فاضلة عليك دلوقتي.') +
+      '</p>';
+    groups.forEach(function (g) {
+      h += '<h2 style="font-size:16px;margin:16px 4px 8px;color:#fff">' + esc(g.subj) + '</h2>' +
+        '<div style="background:#fff;border-radius:18px;padding:6px 14px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030">';
+      g.chapters.forEach(function (c) {
+        h += '<div style="padding:10px 0 2px;border-bottom:1px solid #f1edf8">' +
+          '<b style="display:block;font-size:13.5px;color:#5b21b6;margin-bottom:4px">' + esc(c.chapter) + '</b>';
+        c.items.forEach(function (it) {
+          h += '<a href="' + it.href + '" style="display:flex;align-items:center;gap:10px;padding:9px 0;text-decoration:none;color:inherit">' +
+            '<span class="ti" style="flex:0 0 auto;opacity:.7">' + IC.exam + '</span>' +
+            '<span style="flex:1;min-width:0"><b style="display:block;font-size:13.5px">' + esc(it.name) + '</b>' +
+            '<span style="font-size:11.5px;color:#6b6480">' + esc(it.kind) + ' · ' + it.q + ' سؤال</span></span>' +
+            '<i class="chev">' + IC.next + '</i></a>';
+        });
+        h += '</div>';
+      });
+      h += '</div>';
+    });
+    h += '</div>';
+    app.innerHTML = h;
+    window.scrollTo(0, 0);
+  }
 
   /* ---------- ٢ج جدول المحاضرات ---------- */
   function baseName(f) { return String(f || '').split('/').pop(); }
