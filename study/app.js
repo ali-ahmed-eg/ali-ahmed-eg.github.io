@@ -15,7 +15,7 @@
   function hasFilm(p) { return !!(p && (p.file || p.vid || (p.files && p.files.length))); }
   function chQ(sid, c) { return c.exam != null ? ((((content(sid, c.exam) || {}).exam) || {}).questions || []).length : 0; }
   function chapShown(sid, c) { return chQ(sid, c) > 0 || (c.parts || []).some(hasFilm) || hasFilm(c.review); }
-  function shownChapters(s) { return (s.chapters || []).filter(function (c) { return chapShown(s.id, c); }); }
+  function shownChapters(s) { return (s.chapters || []).filter(function (c) { return !c.hidden && chapShown(s.id, c); }); }
   function subjShown(s) { return shownChapters(s).length > 0; }
   function shownSubjects() { return (window.SUBJECTS || []).filter(subjShown); }
   function points() {
@@ -104,6 +104,7 @@
     if (seg[0] === 'subjects') return renderSubjects();
     if (seg[0] === 'soon') return renderSoon(seg[1] || '');
     if (seg[0] === 'me') return renderMe();
+    if (seg[0] === 'schedule') return renderSchedule();
     if (seg[0] === 's' && seg[1]) {
       if (seg[2] === 'c' && seg[3]) return renderChapter(seg[1], parseInt(seg[3], 10));
       if (seg[2] === 'p' && seg[3] && seg[4] === 'exam') return renderExam(seg[1], parseInt(seg[3], 10));
@@ -349,6 +350,7 @@
         '<a class="drow" href="#/subjects"><span class="di">' + IC.book + '</span>الدروس والمحاضرات<i class="chev">' + IC.next + '</i></a>' +
         '<a class="drow" href="#/soon/interactive"><span class="di">' + IC.spark + '</span>المحتوى التفاعلي<i class="chev">' + IC.next + '</i></a>' +
         '<a class="drow" href="#/soon/notes"><span class="di">' + IC.bell + '</span>خلي بالك<i class="chev">' + IC.next + '</i></a>' +
+        '<a class="drow" href="#/schedule"><span class="di">' + IC.bell + '</span>جدول المحاضرات<i class="chev">' + IC.next + '</i></a>' +
         '<a class="drow" href="#/me"><span class="di">' + IC.user + '</span>خاص بي<i class="chev">' + IC.next + '</i></a>' +
         '<a class="drow" href="#/soon/subs"><span class="di">' + IC.card + '</span>اشتراكاتي<i class="chev">' + IC.next + '</i></a>' +
       '</nav>' +
@@ -477,6 +479,63 @@
         if (/الحالية/.test(m)) fieldErr('opw', m); else toast(m);
       });
     });
+  }
+
+
+  /* ---------- ٢ج جدول المحاضرات ---------- */
+  function baseName(f) { return String(f || '').split('/').pop(); }
+  function lectureRows() {
+    var dates = window.PUBLISH_DATES || {}, out = [];
+    shownSubjects().forEach(function (s) {
+      shownChapters(s).forEach(function (c) {
+        (c.parts || []).forEach(function (p) {
+          if (!hasFilm(p)) return;
+          var f = plist(p)[0];
+          out.push({
+            subj: s.name, chapter: c.name, lesson: p.t,
+            date: dates[baseName(f)] || '',
+            t: Date.parse(dates[baseName(f)] || '') || 0,
+            sid: s.id, cn: c.n
+          });
+        });
+      });
+    });
+    out.sort(function (a, b) { return b.t - a.t; });
+    return out;
+  }
+  function renderSchedule() {
+    setTheme('theme-dash');
+    var rows = lectureRows();
+    var up = (window.SCHEDULE_UPCOMING || []).filter(function (u) { return u && u.date; });
+    var h = '<div class="dash">' +
+      '<div class="strip"><a class="ic" href="#/home">' + IC.back + '</a><span class="strip-brand">جدول المحاضرات</span></div>' +
+      '<p style="color:rgba(255,255,255,.72);margin:6px 4px 12px;font-size:13.5px;line-height:1.6">المحاضرات اللي نزلت فعلًا على المنصة، الأحدث الأول.</p>' +
+      '<div style="background:#fff;border-radius:18px;padding:6px 14px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030">';
+    if (!rows.length) {
+      h += '<div style="padding:16px 0;color:#6b6480;text-align:center">مفيش محاضرات منزّلة لحد دلوقتي.</div>';
+    } else {
+      h += rows.map(function (r) {
+        return '<a href="#/s/' + r.sid + '/c/' + r.cn + '" style="display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f1edf8;text-decoration:none;color:inherit">' +
+          '<span style="flex:1;min-width:0"><b style="display:block;font-size:14px">' + esc(r.lesson) + '</b>' +
+          '<span style="font-size:12px;color:#6b6480">' + esc(r.subj) + ' · ' + esc(r.chapter) + '</span></span>' +
+          (r.date ? '<span style="font-size:12.5px;color:#5b21b6;font-weight:800">' + fmtDate(r.date) + '</span>' : '') +
+          '<i class="chev">' + IC.next + '</i></a>';
+      }).join('');
+    }
+    h += '</div>';
+    if (up.length) {
+      h += '<h2 style="font-size:17px;margin:20px 4px 8px;color:#fff">الجاي</h2>' +
+        '<div style="background:#fff;border-radius:18px;padding:6px 14px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030">' +
+        up.map(function (u) {
+          return '<div style="display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f1edf8">' +
+            '<span style="flex:1;min-width:0"><b style="display:block;font-size:14px">' + esc(u.lesson || '') + '</b>' +
+            '<span style="font-size:12px;color:#6b6480">' + esc(u.subj || '') + (u.chapter ? ' · ' + esc(u.chapter) : '') + '</span></span>' +
+            '<span style="font-size:12.5px;color:#5b21b6;font-weight:800">' + fmtDate(u.date) + '</span></div>';
+        }).join('') + '</div>';
+    }
+    h += '</div>';
+    app.innerHTML = h;
+    window.scrollTo(0, 0);
   }
 
   /* ---------- ٣ المواد ---------- */

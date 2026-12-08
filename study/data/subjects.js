@@ -355,10 +355,19 @@ window.SUBJECTS = [
         "pdf": {
           "t": "ملزمة الوحدة الأولى",
           "url": "https://cdn1.mrenglishawy.com/tafwila/TafwilaUnitOne.pdf"
-        }
+        },
+        "parts": [
+          {
+            "t": "My Day in the Hospital",
+            "dur": "11:44",
+            "file": "videos/en-1-1.mp4",
+            "poster": "videos/en-1-1-shot.jpg"
+          }
+        ]
       },
       {
         "n": 2,
+        "hidden": true,
         "name": "Unit 2",
         "exam": 2,
         "pdf": {
@@ -368,6 +377,7 @@ window.SUBJECTS = [
       },
       {
         "n": 3,
+        "hidden": true,
         "name": "Unit 3",
         "exam": 3,
         "pdf": {
@@ -377,16 +387,19 @@ window.SUBJECTS = [
       },
       {
         "n": 4,
+        "hidden": true,
         "name": "Unit 4: Marine life",
         "exam": 4
       },
       {
         "n": 5,
+        "hidden": true,
         "name": "Unit 5: From muscles to mindset",
         "exam": 5
       },
       {
         "n": 6,
+        "hidden": true,
         "name": "Unit 6: Let’s hang out",
         "exam": 6
       }
