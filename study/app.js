@@ -948,6 +948,7 @@
       '</div>';
     app.innerHTML = h;
     wirePlayers();
+    wireFeedback(sid, 'c' + c.n);
     window.scrollTo(0, 0);
   }
 
