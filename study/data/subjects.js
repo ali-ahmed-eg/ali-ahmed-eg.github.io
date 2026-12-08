@@ -334,7 +334,19 @@ window.SUBJECTS = [
     "code": "GE",
     "name": "الجيولوجيا وعلوم البيئة",
     "chapters": [
-      { "n": 1, "name": "مادة الأرض", "exam": 1 },
+      {
+        "n": 1,
+        "name": "مادة الأرض",
+        "exam": 1,
+        "parts": [
+          {
+            "t": "مادة الأرض",
+            "dur": "7:22",
+            "file": "videos/geo-1-1.mp4",
+            "poster": "videos/geo-1-1-shot.jpg"
+          }
+        ]
+      },
       { "n": 2, "name": "مكونات كوكب الأرض", "exam": 2 },
       { "n": 3, "name": "التراكيب الجيولوجية", "exam": 3 },
       { "n": 4, "name": "المعادن والصخور", "exam": 4 },
