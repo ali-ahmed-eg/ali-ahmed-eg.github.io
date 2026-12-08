@@ -24,7 +24,7 @@ window.SUBJECTS = [
           },
           {
             "t": "اسم المرّة والهيئة والمقصور والممدود والمنقوص",
-            "dur": "15:47",
+            "dur": "15:45",
             "file": "videos/ar-1-3.mp4",
             "poster": "videos/ar-1-3-shot.png"
           },
