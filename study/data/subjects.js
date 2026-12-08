@@ -102,6 +102,12 @@ window.SUBJECTS = [
             "dur": "13:37",
             "file": "videos/bio-1-4.mp4",
             "poster": "videos/bio-1-4-shot.jpg"
+          },
+          {
+            "t": "الحركة في الكائنات الحية وحركة النبات",
+            "dur": "13:23",
+            "file": "videos/bio-1-5.mp4",
+            "poster": "videos/bio-1-5-shot.jpg"
           }
         ]
       },
@@ -431,14 +437,14 @@ window.SUBJECTS = [
           {
             "t": "My Day in the Hospital",
             "dur": "11:44",
-            "file": "videos/en-1-1.mp4",
+            "file": "videos/en-1-1-v2.mp4",
             "poster": "videos/en-1-1-shot.jpg",
             "exam": 20
           },
           {
             "t": "Emergency Call",
             "dur": "10:03",
-            "file": "videos/en-1-2.mp4",
+            "file": "videos/en-1-2-v2.mp4",
             "poster": "videos/en-1-2-shot.jpg"
           },
           {
