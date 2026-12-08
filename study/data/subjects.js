@@ -209,6 +209,13 @@ window.SUBJECTS = [
             "file": "videos/chem-1-5.mp4",
             "poster": "videos/chem-1-5-shot.jpg",
             "exam": 10
+          },
+          {
+            "t": "خواص الحديد الكيميائية وأكاسيده التلاتة",
+            "dur": "13:54",
+            "file": "videos/chem-1-6.mp4",
+            "poster": "videos/chem-1-6-shot.jpg",
+            "exam": 11
           }
         ]
       },
