@@ -1,13 +1,10 @@
-/* منصة علوه — ترحيب ← لوحة ← فصول ← فصل ← امتحان */
+/* منصة على احمد صلاح — حساب ← ترحيب ← لوحة ← فصول ← فصل ← امتحان */
 (function () {
   'use strict';
-  var KEY = 'alowa.study.v6', AKEY = 'alowa.auth';
+  /* كل حساب وليه تقدمه، والمخزن كله في store.js */
   var DB = {};
-  try { DB = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { DB = {}; }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) {} }
-  function authed() { try { return localStorage.getItem(AKEY) === '1'; } catch (e) { return false; } }
-  function setAuth(v) { try { v ? localStorage.setItem(AKEY, '1') : localStorage.removeItem(AKEY); } catch (e) {} }
-  var STUDENT = 'AH-2027';
+  function save() { try { Store.setProgress(DB); } catch (e) {} }
+  function authed() { return !!(window.Store && Store.currentUser()); }
   function S(sid) { if (!DB[sid]) DB[sid] = {}; return DB[sid]; }
   function P(sid, n) { var s = S(sid); if (!s['p' + n]) s['p' + n] = {}; return s['p' + n]; }
   function subj(id) { return (window.SUBJECTS || []).filter(function (s) { return s.id === id; })[0]; }
@@ -87,11 +84,11 @@
 
   function route() {
     if (examTimer) { clearInterval(examTimer); examTimer = null; }
-    if (/[?&]k=2027/.test(location.search)) setAuth(true);
     setTheme('');
     var seg = (location.hash || '#/').replace(/^#/, '').split('/').filter(Boolean);
     if (!seg.length) { if (authed()) { go('#/home'); return; } return renderLanding(); }
     if (seg[0] === 'login') return renderLogin();
+    if (seg[0] === 'signup') return renderSignup();
     if (!authed()) { go('#/'); return; }
     if (seg[0] === 'home') return renderDash();
     if (seg[0] === 'subjects') return renderSubjects();
@@ -135,41 +132,62 @@
     window.scrollTo(0, 0);
   }
 
-  function renderLogin() {
+  function authScreen(up) {
     setTheme('theme-landing');
     app.innerHTML =
       '<div class="land"><div class="glow g1"></div><div class="glow g2"></div>' +
         '<div class="brand"><span class="mark">ع</span><span>منصة على احمد صلاح</span></div>' +
         '<div class="land-in login">' +
-        '<h1>ادخل بالكود</h1>' +
-        '<input id="code" class="codein" inputmode="text" autocomplete="off" placeholder="الكود">' +
-        '<button class="btn-yellow" id="go">دخول</button>' +
-        '<p class="hint">الكود بيوصلك من المستر.</p>' +
+        '<h1>' + (up ? 'اعمل حسابك' : 'ادخل بحسابك') + '</h1>' +
+        '<input id="nm" class="codein txt first" type="text" autocomplete="' + (up ? 'nickname' : 'username') + '" placeholder="اسمك">' +
+        '<input id="pw" class="codein txt" type="password" autocomplete="' + (up ? 'new-password' : 'current-password') + '" placeholder="كلمة السر">' +
+        '<button class="btn-yellow" id="go">' + (up ? 'اعمل الحساب' : 'دخول') + '</button>' +
+        '<a class="alt" href="#/' + (up ? 'login' : 'signup') + '">' +
+          (up ? 'عندك حساب؟ <b>ادخل</b>' : 'معندكش حساب؟ <b>اعمل حساب</b>') + '</a>' +
+        (up ? '<p class="hint">احفظ كلمة السر، مفيش استرجاع دلوقتي.</p>' : '') +
       '</div></div>';
-    var f = function () {
-      var v = (document.getElementById('code').value || '').trim().toUpperCase().replace(/\s+/g, '');
-      if (v === '2027' || v === 'AH-2027' || v === 'AH2027') { setAuth(true); go('#/home'); }
-      else toast('الكود غلط');
+    var btn = document.getElementById('go');
+    var label = up ? 'اعمل الحساب' : 'دخول';
+    var send = function () {
+      var nm = document.getElementById('nm').value;
+      var pw = document.getElementById('pw').value;
+      btn.disabled = true;
+      btn.textContent = up ? 'بنجهّز حسابك…' : 'بندخل…';
+      (up ? Store.createAccount(nm, pw) : Store.signIn(nm, pw)).then(function () {
+        DB = Store.getProgress() || {};
+        go('#/home');
+      }, function (e) {
+        btn.disabled = false;
+        btn.textContent = label;
+        toast((e && e.message) || 'حصلت مشكلة، جرب تاني');
+      });
     };
-    document.getElementById('go').addEventListener('click', f);
-    document.getElementById('code').addEventListener('keydown', function (e) { if (e.key === 'Enter') f(); });
+    btn.addEventListener('click', send);
+    document.getElementById('pw').addEventListener('keydown', function (e) { if (e.key === 'Enter') send(); });
     window.scrollTo(0, 0);
   }
+  function renderLogin() { authScreen(false); }
+  function renderSignup() { authScreen(true); }
 
   /* ---------- ٢ لوحة الطالب ---------- */
+  function hello() {
+    var u = (window.Store && Store.currentUser()) || {};
+    var nm = (u.name || '').trim();
+    return nm ? 'أهلاً بيك يا <span class="cy">' + esc(nm) + '</span>' : 'أهلاً بيك';
+  }
+
   function renderDash() {
     setTheme('theme-dash');
     var st = allStats();
     app.innerHTML = '<div class="dash">' +
-      '<div class="strip"><span class="strip-brand"><span class="mark">ع</span>علوه</span><button class="ic" id="out" aria-label="خروج">⎋</button></div>' +
-      '<h1 class="dash-h">مرحباً بك من جديد<br><span class="cy">علوه</span></h1>' +
+      '<div class="strip"><span class="strip-brand"><span class="mark">ع</span>لوحة الطالب</span><button class="ic" id="out" aria-label="خروج">⎋</button></div>' +
+      '<h1 class="dash-h">' + hello() + '</h1>' +
       '<div class="achievements">' +
         '<div class="ach"><span class="spark">★</span><b>' + points() + '</b><span>نقاطك</span></div>' +
         '<div class="ach"><b>' + st.done + '/' + st.total + '</b><span>فصول خلصتها</span></div>' +
         '<div class="ach"><b>' + st.best + '%</b><span>أفضل نتيجة</span></div>' +
       '</div>' +
       '<a class="pill-grey" href="#/subjects">' + IC.book + ' الدخول للمحاضرات الآن</a>' +
-      '<div class="dcode"><span>كود الطالب داخل المنصة</span><b>' + STUDENT + '</b></div>' +
       '<nav class="dmenu">' +
         '<a class="drow" href="#/subjects"><span class="di">' + IC.book + '</span>الدروس والمحاضرات<i class="chev">‹</i></a>' +
         '<a class="drow" href="#/soon/interactive"><span class="di">' + IC.spark + '</span>المحتوى التفاعلي<i class="chev">‹</i></a>' +
@@ -179,7 +197,7 @@
       '</nav>' +
       '<button class="btn-red" id="out2">تسجيل خروج</button>' +
     '</div>';
-    var out = function () { setAuth(false); go('#/'); };
+    var out = function () { Store.signOut(); DB = {}; go('#/'); };
     document.getElementById('out').addEventListener('click', out);
     document.getElementById('out2').addEventListener('click', out);
     window.scrollTo(0, 0);
@@ -488,5 +506,11 @@
       });
     });
   }
-  route();
+  Store.ready().then(function () {
+    DB = Store.getProgress() || {};
+    route();
+  }, function () {
+    DB = {};
+    route();
+  });
 })();
