@@ -11,6 +11,13 @@
   function content(sid, n) { return (window.CONTENT && window.CONTENT[sid] && window.CONTENT[sid][n]) || null; }
   function part(sid, n) { var s = subj(sid); if (!s) return null; return (s.parts || []).filter(function (p) { return p.n === n; })[0]; }
   function chap(sid, n) { var s = subj(sid); if (!s) return null; return (s.chapters || []).filter(function (c) { return c.n === n; })[0]; }
+  /* مبدأ المنصة: ماينفعش يظهر صف مفيش وراه حاجة شغالة */
+  function hasFilm(p) { return !!(p && (p.file || p.vid || (p.files && p.files.length))); }
+  function chQ(sid, c) { return c.exam != null ? ((((content(sid, c.exam) || {}).exam) || {}).questions || []).length : 0; }
+  function chapShown(sid, c) { return chQ(sid, c) > 0 || (c.parts || []).some(hasFilm) || hasFilm(c.review); }
+  function shownChapters(s) { return (s.chapters || []).filter(function (c) { return chapShown(s.id, c); }); }
+  function subjShown(s) { return shownChapters(s).length > 0; }
+  function shownSubjects() { return (window.SUBJECTS || []).filter(subjShown); }
   function points() {
     var n = 0;
     Object.keys(DB).forEach(function (sid) { Object.keys(DB[sid]).forEach(function (k) { var p = DB[sid][k]; if (p.exam && p.exam.best != null) n += p.exam.best * 10; }); });
@@ -62,20 +69,20 @@
     return Math.round(st.best / st.total * 100);
   }
   function subjStats(s) {
-    var chs = s.chapters || [], done = 0, exams = 0;
+    var chs = shownChapters(s), done = 0, exams = 0;
     chs.forEach(function (c) { if (c.exam != null && content(s.id, c.exam)) exams++; if (examPct(s.id, c) > 0 || (c.exam != null && P(s.id, c.exam).exam && P(s.id, c.exam).exam.best != null)) done++; });
     return { total: chs.length, done: done, exams: exams };
   }
   function allStats() {
     var total = 0, done = 0, exams = 0, videos = 0, best = 0;
-    (window.SUBJECTS || []).forEach(function (s) {
+    shownSubjects().forEach(function (s) {
       var st = subjStats(s); total += st.total; done += st.done; exams += st.exams;
-      (s.chapters || []).forEach(function (c) {
+      shownChapters(s).forEach(function (c) {
         videos += (c.parts || []).length;
         if (c.exam != null) { var e = P(s.id, c.exam).exam; if (e && e.best != null && e.total) best = Math.max(best, Math.round(e.best / e.total * 100)); }
       });
     });
-    return { total: total, done: done, exams: exams, videos: videos, best: best, subjects: (window.SUBJECTS || []).length };
+    return { total: total, done: done, exams: exams, videos: videos, best: best, subjects: shownSubjects().length };
   }
 
   document.documentElement.setAttribute('data-build', 'v18');
@@ -480,7 +487,7 @@
   function renderSubjects() {
     setTheme('theme-light');
     var h = '<div class="light">' + crumbs('') + '<div class="cards">';
-    (window.SUBJECTS || []).forEach(function (s) {
+    shownSubjects().forEach(function (s) {
       var st = subjStats(s), pct = st.total ? Math.round(st.done / st.total * 100) : 0;
       h += '<a class="subj" href="#/s/' + s.id + '"><span class="si">' + esc(s.name.slice(0, 2)) + '</span>' +
         '<span style="flex:1;min-width:0"><b>' + esc(s.name) + '</b><span>' + (s.teacher ? esc(s.teacher) + ' · ' : '') + st.total + ' فصل · ' + st.exams + ' امتحان</span></span>' +
@@ -557,7 +564,7 @@
         '<span>' + (s.teacher ? esc(s.teacher) + ' · ' : '') + sst.total + ' فصل · ' + sst.exams + ' امتحان</span></div>' +
         (spct > 0 ? ring(spct, 58, 5) : '<span class="badge-hero">' + sst.total + ' فصل</span>') + '</div>' +
       '<div class="cards">';
-    (s.chapters || []).forEach(function (c) {
+    shownChapters(s).forEach(function (c) {
       var st = c.exam != null ? P(sid, c.exam).exam : null;
       var exm = c.exam != null ? (content(sid, c.exam) || {}).exam : null;
       var exq = exm ? ((exm.questions) || []).length : 0;
@@ -606,7 +613,7 @@
     var exMeta = ex ? ((ex.exam || {}).questions || []).length : 0;
     var st = c.exam != null ? P(sid, c.exam).exam : null;
     var pct = examPct(sid, c);
-    var parts = c.parts || [], total = parts.length;
+    var parts = (c.parts || []).filter(hasFilm), total = parts.length;
     var chip = total ? '<span class="badge-hero">' + total + ' فيديو</span>' : (exMeta ? '<span class="badge-hero">' + exMeta + ' سؤال</span>' : '');
     var h = '<div class="light">' + crumbs(s.name) +
       '<div class="lhead"><div class="lhi"><b>' + esc(c.name) + '</b>' +
@@ -621,9 +628,6 @@
       h += '<h2 class="sec-t">الفيديوهات (' + total + ')</h2>' +
         (c.vsrc ? '<div class="srcnote">' + esc(c.vsrc) + '</div>' : '') +
         vlistHTML(parts, sid) + '<div class="vwrap"></div>';
-    }
-    if (!total) {
-      h += '<div class="task"><span class="ti">' + IC.video + '</span><span class="tname">\u0627\u0644\u0641\u064a\u062f\u064a\u0648 \u0644\u0633\u0647 \u0645\u0634 \u0645\u062a\u0627\u062d<small>\u0628\u064a\u062a\u062c\u0647\u0632 \u0648\u0647\u064a\u0646\u0632\u0644 \u0647\u0646\u0627 \u0623\u0648\u0644 \u0645\u0627 \u064a\u062e\u0644\u0635</small></span></div>';
     }
     if (c.pdf) {
       h += '<a class="pdfrow" href="' + esc(c.pdf.url) + '" target="_blank" rel="noopener">' +
