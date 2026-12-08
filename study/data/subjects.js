@@ -188,6 +188,13 @@ window.SUBJECTS = [
             "file": "videos/chem-1-2.mp4",
             "poster": "videos/chem-1-2-shot.jpg",
             "exam": 7
+          },
+          {
+            "t": "الخواص العامة والمغناطيسية",
+            "dur": "13:08",
+            "file": "videos/chem-1-3.mp4",
+            "poster": "videos/chem-1-3-shot.jpg",
+            "exam": 8
           }
         ]
       },
