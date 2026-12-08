@@ -293,7 +293,7 @@ window.SUBJECTS = [
           },
           {
             "t": "التحليل الوزني",
-            "dur": "10:42",
+            "dur": "10:43",
             "file": "videos/chem-2-7.mp4",
             "poster": "videos/chem-2-7-shot.jpg"
           }
