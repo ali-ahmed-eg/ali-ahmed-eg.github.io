@@ -64,6 +64,12 @@ window.SUBJECTS = [
             "dur": "12:10",
             "file": "videos/ar-3-1.mp4",
             "poster": "videos/ar-3-1-shot.png"
+          },
+          {
+            "t": "الاتجاه الوجداني — ونص المساء لخليل مطران",
+            "dur": "13:38",
+            "file": "videos/ar-3-2.mp4",
+            "poster": "videos/ar-3-2-shot.png"
           }
         ]
       },
