@@ -217,6 +217,12 @@
   function vlistHTML(parts) {
     var h = '<div class="vlist">';
     (parts || []).forEach(function (p) {
+      if (!p.file && !p.vid) {
+        h += '<div class="vpart vsoon"><span class="vthumb vfile"><span class="vp"></span></span>' +
+          '<span class="vinfo"><span class="vname">' + esc(p.t) + '</span><span class="vmeta">' + (p.dur ? '\u23f1 ' + esc(p.dur) : '\u0628\u064a\u062a\u062c\u0647\u0632') + '</span></span>' +
+          '<span class="chip">\u0642\u0631\u064a\u0628\u064b\u0627</span></div>';
+        return;
+      }
       var th = p.file
         ? '<span class="vthumb vfile"><span class="vp">' + IC.play + '</span></span>'
         : '<span class="vthumb"><img src="https://i.ytimg.com/vi/' + esc(p.vid) + '/mqdefault.jpg" alt="" loading="lazy" width="86" height="52"><span class="vp">' + IC.play + '</span></span>';
@@ -262,7 +268,7 @@
       var exm = c.exam != null ? (content(sid, c.exam) || {}).exam : null;
       var exq = exm ? ((exm.questions) || []).length : 0;
       var pct = examPct(sid, c);
-      var first = (c.parts || [])[0];
+      var first = (c.parts || []).filter(function (p) { return p.file || p.vid; })[0];
       var th = first
         ? '<div class="lec-th">' +
             '<span class="chnum">' + c.n + '</span>' +
@@ -276,7 +282,7 @@
           '</div>';
       h += '<a class="lec" href="#/s/' + sid + '/c/' + c.n + '">' + th +
         '<div class="lec-body"><div class="lec-meta">' +
-          (first ? '<span class="badge">' + esc(c.vlabel || (c.parts.length + ' فيديو')) + '</span>' : '<span class="badge grey">\u0627\u0644\u0641\u064a\u062f\u064a\u0648 \u0642\u0631\u064a\u0628\u064b\u0627</span>') +
+          (first ? '<span class="badge">' + esc(c.vlabel || ((c.parts || []).filter(function (p) { return p.file || p.vid; }).length + ' فيديو')) + '</span>' : '<span class="badge grey">\u0627\u0644\u0641\u064a\u062f\u064a\u0648 \u0642\u0631\u064a\u0628\u064b\u0627</span>') +
           (exq ? '<span class="badge' + (first ? ' grey' : '') + '">امتحان · ' + exq + ' سؤال</span>' : '<span class="badge grey">مقفل</span>') +
           (st && st.best != null ? '<span class="clock ok">درجتك ' + st.best + '/' + st.total + '</span>' : '') +
           (c.teacher ? '<span class="clock">' + esc(c.teacher) + (c.year ? ' · ' + esc(c.year) : '') + '</span>' : '') +
