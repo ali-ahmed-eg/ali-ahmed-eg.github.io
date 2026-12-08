@@ -61,7 +61,7 @@ window.SUBJECTS = [
         "parts": [
           {
             "t": "مدرسة الإحياء والبعث — جيل التطوير ونص غربة وحنين",
-            "dur": "12:09",
+            "dur": "12:10",
             "file": "videos/ar-3-1.mp4",
             "poster": "videos/ar-3-1-shot.png"
           }
