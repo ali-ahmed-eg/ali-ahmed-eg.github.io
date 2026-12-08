@@ -1011,4 +1011,166 @@ window.CONTENT = window.CONTENT || {};
         "c": 0
     }
 ] } };
+  C.english[23] = { exam: { label: 'امتحان الدرس', minutes: 12, shuffle: true, questions: [
+    {
+        "q": "In the article, \"dynasties\" means",
+        "o": [
+            "long rivers in Egypt",
+            "ancient temples",
+            "ruling families that held power for generations",
+            "groups of workers"
+        ],
+        "c": 2
+    },
+    {
+        "q": "\"Sophisticated devices\" are devices that are",
+        "o": [
+            "very old and simple",
+            "complex or advanced in design and technology",
+            "cheap and easy to repair",
+            "made of wood"
+        ],
+        "c": 1
+    },
+    {
+        "q": "Levers and ramps are mentioned in the article as examples of",
+        "o": [
+            "modern computers",
+            "steam engines",
+            "cotton gins",
+            "simple machines"
+        ],
+        "c": 3
+    },
+    {
+        "q": "\"The early innovations laid the groundwork for future engineering\" means they",
+        "o": [
+            "made the preparations necessary for something to succeed later",
+            "destroyed what was built before",
+            "stopped work completely",
+            "copied the work of other countries"
+        ],
+        "c": 0
+    },
+    {
+        "q": "A cotton gin is a machine invented to",
+        "o": [
+            "make cotton clothes",
+            "water cotton fields",
+            "separate cotton fibers from seeds quickly",
+            "carry cotton by train"
+        ],
+        "c": 2
+    },
+    {
+        "q": "\"Cotton gins and steam engines revolutionized agriculture and transportation\" means they",
+        "o": [
+            "damaged them slightly",
+            "changed them completely",
+            "were used only in cities",
+            "were invented in Egypt"
+        ],
+        "c": 1
+    },
+    {
+        "q": "\"Egypt continues to adopt modern technology\" means Egypt continues to",
+        "o": [
+            "refuse modern technology",
+            "sell modern technology",
+            "repair old machines",
+            "accept and start using modern technology"
+        ],
+        "c": 3
+    },
+    {
+        "q": "Government \"initiatives\" are",
+        "o": [
+            "important first steps or plans to achieve a goal",
+            "new kinds of machines",
+            "old traditional crafts",
+            "museums in Cairo"
+        ],
+        "c": 0
+    },
+    {
+        "q": "\"Smart infrastructure\" refers to",
+        "o": [
+            "the workers in a factory",
+            "the money a company earns",
+            "the basic systems and structures a country needs to operate",
+            "the history of a city"
+        ],
+        "c": 2
+    },
+    {
+        "q": "Museums use 3D scanning to preserve ancient \"artifacts\". Artifacts are",
+        "o": [
+            "modern machines",
+            "objects made by people long ago",
+            "maps of Egypt",
+            "tools used in factories today"
+        ],
+        "c": 1
+    },
+    {
+        "q": "\"Egypt charges full steam ahead into the digital age\" means Egypt",
+        "o": [
+            "moves slowly and carefully",
+            "stops to repair its machines",
+            "goes back to old methods",
+            "proceeds with as much speed and energy as possible"
+        ],
+        "c": 3
+    },
+    {
+        "q": "The expression \"full steam ahead\" is used in the article to describe",
+        "o": [
+            "Egypt's move into the digital age",
+            "the building of the pyramids",
+            "the weather in winter",
+            "a train journey to Europe"
+        ],
+        "c": 0
+    },
+    {
+        "q": "Why did ancient Egyptians use levers and ramps?",
+        "o": [
+            "To import machinery from Europe",
+            "To scan ancient artifacts",
+            "To build the pyramids and temples",
+            "To run steam engines"
+        ],
+        "c": 2
+    },
+    {
+        "q": "What happened to some traditional crafts during the Industrial Revolution?",
+        "o": [
+            "They became more popular",
+            "They disappeared as machines took over",
+            "They were exported to Europe",
+            "They were protected by law"
+        ],
+        "c": 1
+    },
+    {
+        "q": "Why do some people worry about modern machines?",
+        "o": [
+            "They think machines are too slow",
+            "They believe machines cost nothing",
+            "They want fewer factories",
+            "They fear machines may replace human labor"
+        ],
+        "c": 3
+    },
+    {
+        "q": "How does Egypt keep its connection with the past while using new technology?",
+        "o": [
+            "By using 3D scanning to preserve ancient artifacts",
+            "By stopping all new projects",
+            "By importing old machines from Europe",
+            "By closing its museums"
+        ],
+        "c": 0
+    }
+] } };
 })();

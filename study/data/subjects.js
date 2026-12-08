@@ -507,13 +507,21 @@ window.SUBJECTS = [
       },
       {
         "n": 2,
-        "hidden": true,
         "name": "Unit 2",
         "exam": 2,
         "pdf": {
           "t": "ملزمة الوحدة التانية",
           "url": "https://cdn1.mrenglishawy.com/tafwila/Unit2-Tafwila-3sec.pdf"
-        }
+        },
+        "parts": [
+          {
+            "t": "Machines in Egypt: Past and Present",
+            "dur": "8:19",
+            "file": "videos/en-2-1.mp4",
+            "poster": "videos/en-2-1-shot.jpg",
+            "exam": 23
+          }
+        ]
       },
       {
         "n": 3,
