@@ -109,6 +109,13 @@ window.SUBJECTS = [
             "file": "videos/bio-3-1.mp4",
             "poster": "videos/bio-3-1-shot.jpg",
             "exam": 15
+          },
+          {
+            "t": "التكاثر الجنسي والاقتران والتكاثر بالأمشاج",
+            "dur": "12:28",
+            "file": "videos/bio-3-2.mp4",
+            "poster": "videos/bio-3-2-shot.jpg",
+            "exam": 16
           }
         ]
       },
