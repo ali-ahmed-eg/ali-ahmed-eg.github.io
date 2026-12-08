@@ -73,7 +73,16 @@ window.SUBJECTS = [
       {
         "n": 2,
         "name": "الفصل الثاني: التنسيق الهرموني",
-        "exam": 3
+        "exam": 3,
+        "parts": [
+          {
+            "t": "الهرمونات والغدة النخامية",
+            "dur": "12:27",
+            "file": "videos/bio-2-1.mp4",
+            "poster": "videos/bio-2-1-shot.jpg",
+            "exam": 12
+          }
+        ]
       },
       {
         "n": 3,
