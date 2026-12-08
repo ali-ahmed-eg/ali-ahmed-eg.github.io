@@ -849,4 +849,166 @@ window.CONTENT = window.CONTENT || {};
         "c": 3
     }
 ] } };
+  C.english[22] = { exam: { label: 'امتحان الدرس', minutes: 12, shuffle: true, questions: [
+    {
+        "q": "Which is the correct order of the parts of a blog post?",
+        "o": [
+            "Introduction – Title – Conclusion – Main Body",
+            "Main Body – Title – Introduction – Conclusion",
+            "Title – Introduction – Main Body – Conclusion",
+            "Title – Main Body – Introduction – Conclusion"
+        ],
+        "c": 2
+    },
+    {
+        "q": "What is the purpose of a catchy title?",
+        "o": [
+            "To make people want to click and read",
+            "To summarise the whole post",
+            "To give the writer's opinion at the end",
+            "To list the paragraphs"
+        ],
+        "c": 0
+    },
+    {
+        "q": "What is the purpose of the introduction?",
+        "o": [
+            "To give the final thought",
+            "To describe every detail",
+            "To ask the reader to stop reading",
+            "To introduce the topic and hook the reader"
+        ],
+        "c": 3
+    },
+    {
+        "q": "What is the purpose of the main body?",
+        "o": [
+            "To repeat the title",
+            "To develop the ideas and give details",
+            "To end the post",
+            "To count the words"
+        ],
+        "c": 1
+    },
+    {
+        "q": "What is the purpose of the conclusion?",
+        "o": [
+            "To introduce a new topic",
+            "To list the links",
+            "To summarise the main points and give a final thought",
+            "To describe the title"
+        ],
+        "c": 2
+    },
+    {
+        "q": "A blog post is ..............",
+        "o": [
+            "a formal school essay",
+            "a letter to a doctor",
+            "a list of new words",
+            "an article or a piece of writing published on a blog"
+        ],
+        "c": 3
+    },
+    {
+        "q": "According to the tip box, the style of a blog post is usually ..............",
+        "o": [
+            "informal or semi-formal",
+            "very formal",
+            "poetic",
+            "official"
+        ],
+        "c": 0
+    },
+    {
+        "q": "\"Engaging\" means ..............",
+        "o": [
+            "long and detailed",
+            "difficult to read",
+            "catching the reader's attention",
+            "written in the passive voice"
+        ],
+        "c": 2
+    },
+    {
+        "q": "According to the tip box, a blog post should be ..............",
+        "o": [
+            "as long as possible",
+            "not too long, so it is easy to read online",
+            "about many topics at the same time",
+            "written only for doctors and nurses"
+        ],
+        "c": 1
+    },
+    {
+        "q": "Which is the best catchy title for a post about how you relax after a busy day?",
+        "o": [
+            "A Report About Relaxation",
+            "Relaxation Is Important in Life",
+            "My Day",
+            "The 20 Minutes That Save My Day"
+        ],
+        "c": 3
+    },
+    {
+        "q": "Which sentence is the best introduction hook?",
+        "o": [
+            "Have you ever finished a long day and felt you needed one small thing to feel alive again?",
+            "I will now write about my day.",
+            "Finally, I go to bed.",
+            "The end."
+        ],
+        "c": 0
+    },
+    {
+        "q": "In the model post \"My Unwelcome Visitor\", which paragraph is the conclusion?",
+        "o": [
+            "The one that starts with \"Hello everyone!\"",
+            "The one that starts with \"But then, the symptoms got much worse.\"",
+            "The one that starts with \"Now, I am healthy again\"",
+            "The one that starts with \"So, I called my clinic\""
+        ],
+        "c": 2
+    },
+    {
+        "q": "In the model post, \"The Unwelcome Visitor\" is ..............",
+        "o": [
+            "a doctor",
+            "a cold",
+            "a neighbour",
+            "a nurse"
+        ],
+        "c": 1
+    },
+    {
+        "q": "Which linker best starts the second paragraph of the main body?",
+        "o": [
+            "Finally",
+            "In short",
+            "Once upon a time",
+            "The second reason is simple"
+        ],
+        "c": 3
+    },
+    {
+        "q": "A good conclusion usually ..............",
+        "o": [
+            "adds three new ideas",
+            "summarises the main points and gives a final thought or a question",
+            "repeats the title word for word",
+            "lists the words you have learned"
+        ],
+        "c": 1
+    },
+    {
+        "q": "The writing task asks for a blog post of ..............",
+        "o": [
+            "180–200 words",
+            "50–80 words",
+            "100–120 words",
+            "300–350 words"
+        ],
+        "c": 0
+    }
+] } };
 })();
