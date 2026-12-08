@@ -864,7 +864,49 @@
     h += '</div>';
     app.innerHTML = h;
     wirePlayers();
+    wireFeedback(sid, 'c' + c.n);
     window.scrollTo(0, 0);
+  }
+
+
+  /* ---------- تقييم الدرس ---------- */
+  function wireFeedback(sid, key) {
+    var b = document.getElementById('fbq');
+    if (!b) return;
+    var saved = (window.Store && Store.getFeedback) ? Store.getFeedback()[sid + '/' + key] : null;
+    if (saved) b.textContent = 'قيّمت الدرس ده ' + saved + ' من ٥ · غيّر تقييمك';
+    b.addEventListener('click', function () {
+      var old = document.querySelector('.fbsheet');
+      if (old) old.parentNode.removeChild(old);
+      var cur = (Store.getFeedback ? Store.getFeedback()[sid + '/' + key] : 0) || 0;
+      var sheet = document.createElement('div');
+      sheet.className = 'fbsheet';
+      sheet.innerHTML = '<div class="fbbox"><b>الدرس ده ساعدك؟</b>' +
+        '<div class="fbstars">' + [1, 2, 3, 4, 5].map(function (n) {
+          return '<button type="button" data-n="' + n + '" class="' + (n <= cur ? 'on' : '') + '">★</button>';
+        }).join('') + '</div>' +
+        '<em class="fbmsg" id="fbmsg"></em>' +
+        '<button type="button" class="fbcancel" id="fbcancel">إلغاء</button></div>';
+      document.body.appendChild(sheet);
+      document.getElementById('fbcancel').addEventListener('click', function () { sheet.parentNode.removeChild(sheet); });
+      Array.prototype.forEach.call(sheet.querySelectorAll('.fbstars button'), function (st) {
+        st.addEventListener('click', function () {
+          var n = parseInt(st.getAttribute('data-n'), 10);
+          Array.prototype.forEach.call(sheet.querySelectorAll('.fbstars button'), function (x) {
+            x.classList.toggle('on', parseInt(x.getAttribute('data-n'), 10) <= n);
+          });
+          var msg = document.getElementById('fbmsg');
+          if (msg) msg.textContent = 'بيتحفظ…';
+          Store.saveFeedback(sid, key, n).then(function () {
+            if (msg) msg.textContent = 'شكرًا، تقييمك اتسجل';
+            b.textContent = 'قيّمت الدرس ده ' + n + ' من ٥ · غيّر تقييمك';
+            setTimeout(function () { if (sheet.parentNode) sheet.parentNode.removeChild(sheet); }, 900);
+          }).catch(function (e) {
+            if (msg) msg.textContent = String((e && e.message) || 'مش قادر أحفظ تقييمك، جرب تاني');
+          });
+        });
+      });
+    });
   }
 
   /* ---------- ٥ الفصل ---------- */
@@ -902,7 +944,7 @@
               (st && st.best != null ? '<span class="chip done">خلصت</span>' : '<span class="chip ready">جاهز</span>') +
               '<a class="btn-green" href="#/s/' + sid + '/p/' + c.exam + '/exam">' + (st && st.best != null ? 'تاني' : 'ابدأ') + '</a></div>'
            : '') +
-      '<a class="feedback" href="#/soon/feedback">شاركنا رأيك في هذا الدرس</a>' +
+      '<button class="feedback" id="fbq" type="button">شاركنا رأيك في هذا الدرس</button>' +
       '</div>';
     app.innerHTML = h;
     wirePlayers();
