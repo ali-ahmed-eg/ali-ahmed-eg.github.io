@@ -229,7 +229,16 @@ window.SUBJECTS = [
       {
         "n": 2,
         "name": "الفصل الثاني: الكاتيونات والأنيونات",
-        "exam": 2
+        "exam": 2,
+        "parts": [
+          {
+            "t": "مقدمة التحليل الكيميائي",
+            "dur": "13:07",
+            "file": "videos/chem-2-1.mp4",
+            "poster": "videos/chem-2-1-shot.jpg",
+            "exam": 13
+          }
+        ]
       },
       {
         "n": 3,
