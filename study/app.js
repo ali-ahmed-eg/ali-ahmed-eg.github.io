@@ -390,7 +390,7 @@
         var kind = 'امتحان', nm = '';
         if (String(k) === 'practice') { kind = 'تدريب'; nm = 'المحتوى التفاعلي'; }
         (s.chapters || []).forEach(function (c) {
-          if (c.exam === n) { kind = 'امتحان الفصل'; nm = c.name; }
+          if (c.exam === n) { kind = 'امتحان الباب'; nm = c.name; }
         });
         if (!nm) {
           (s.chapters || []).forEach(function (c) {
@@ -528,7 +528,7 @@
       var s = subj(sid);
       if (!s) return renderInteractive('', 0);
       var h = '<div class="dash">' + head +
-        '<p style="color:rgba(255,255,255,.72);margin:6px 4px 12px;font-size:13.5px">اختار الفصل اللي عايز تتدرب عليه.</p>' +
+        '<p style="color:rgba(255,255,255,.72);margin:6px 4px 12px;font-size:13.5px">اختار الباب اللي عايز تتدرب عليه.</p>' +
         '<div style="background:#fff;border-radius:18px;padding:6px 14px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030">';
       var any = false;
       shownChapters(s).forEach(function (c) {
@@ -545,7 +545,7 @@
       app.innerHTML = h; window.scrollTo(0, 0); return;
     }
     var h2 = '<div class="dash">' + head +
-      '<p style="color:rgba(255,255,255,.72);margin:6px 4px 12px;font-size:13.5px">تدريب سريع: ١٠ أسئلة عشوائية من الفصل، وكل سؤال بيقولك صح ولا غلط على طول.</p>' +
+      '<p style="color:rgba(255,255,255,.72);margin:6px 4px 12px;font-size:13.5px">تدريب سريع: ١٠ أسئلة عشوائية من الباب، وكل سؤال بيقولك صح ولا غلط على طول.</p>' +
       '<div style="background:#fff;border-radius:18px;padding:6px 14px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030">';
     shownSubjects().forEach(function (s) {
       var q = 0;
@@ -568,7 +568,7 @@
     var letters = ['أ', 'ب', 'ج', 'د', 'هـ'];
     var h = '<div class="dash">' + head +
       '<p style="color:rgba(255,255,255,.72);margin:6px 4px 10px;font-size:13px">' + esc(s.name) + ' · ' + esc(c.name) + '</p>' +
-      (pool.length < 10 ? '<p style="color:#ffd23f;margin:0 4px 10px;font-size:13px">الفصل ده فيه ' + pool.length + ' سؤال بس، فالتدريب هيكون ' + pool.length + ' أسئلة.</p>' : '') +
+      (pool.length < 10 ? '<p style="color:#ffd23f;margin:0 4px 10px;font-size:13px">الباب ده فيه ' + pool.length + ' سؤال بس، فالتدريب هيكون ' + pool.length + ' أسئلة.</p>' : '') +
       '<div style="background:#fff;border-radius:18px;padding:16px 14px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030" id="pwrap"></div></div>';
     app.innerHTML = h;
     var wrap = document.getElementById('pwrap');
@@ -638,7 +638,7 @@
         var cq = chQ(s.id, c);
         var cst = c.exam != null ? P(s.id, c.exam).exam : null;
         if (cq && !(cst && cst.best != null)) {
-          items.push({ kind: 'امتحان الفصل', name: c.name, q: cq, href: '#/s/' + s.id + '/p/' + c.exam + '/exam' });
+          items.push({ kind: 'امتحان الباب', name: c.name, q: cq, href: '#/s/' + s.id + '/p/' + c.exam + '/exam' });
         }
         (c.parts || []).forEach(function (p) {
           if (p.exam == null) return;
@@ -909,7 +909,7 @@
     });
   }
 
-  /* ---------- ٥ الفصل ---------- */
+  /* ---------- ٥ الباب ---------- */
   function renderChapter(sid, n) {
     var s = subj(sid), c = chap(sid, n);
     if (!s || !c) return renderChapters(sid);
@@ -1047,7 +1047,7 @@
           '<circle cx="86" cy="86" r="' + r + '" fill="none" stroke="url(#g1)" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + c2.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/>' +
           '<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#4bf7a1"/></linearGradient></defs>' +
         '</svg><div class="rt"><b>' + score + '/' + total + '</b><span>' + pct + '%</span></div></div>' +
-        '<div class="resline">' + (pct >= 80 ? 'ممتاز، كمّل كده' : pct >= 50 ? 'كويس، راجع اللي غلط' : 'راجع الفصل تاني') + '</div>' +
+        '<div class="resline">' + (pct >= 80 ? 'ممتاز، كمّل كده' : pct >= 50 ? 'كويس، راجع اللي غلط' : 'راجع الباب تاني') + '</div>' +
         '<div class="pts">★ +' + (score * 10) + ' نقطة</div>' +
       '</div>';
       if (wrong.length) {
