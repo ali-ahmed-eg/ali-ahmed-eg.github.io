@@ -1173,4 +1173,166 @@ window.CONTENT = window.CONTENT || {};
         "c": 0
     }
 ] } };
+  C.english[24] = { exam: { label: 'امتحان الدرس', minutes: 12, shuffle: true, questions: [
+    {
+        "q": "\"Drivers\" are ..............",
+        "o": [
+            "wires that connect devices",
+            "small printers",
+            "software that helps devices work",
+            "names of websites"
+        ],
+        "c": 2
+    },
+    {
+        "q": "\"Offline\" means ..............",
+        "o": [
+            "not connected to the network",
+            "working very fast",
+            "saved on a CD",
+            "turned up loud"
+        ],
+        "c": 0
+    },
+    {
+        "q": "\"To right-click\" means to ..............",
+        "o": [
+            "press the left mouse button twice",
+            "turn the computer off",
+            "print a page",
+            "press the right mouse button"
+        ],
+        "c": 3
+    },
+    {
+        "q": "\"To troubleshoot\" means to ..............",
+        "o": [
+            "buy a new computer",
+            "fix problems step by step",
+            "write a report",
+            "call a client"
+        ],
+        "c": 1
+    },
+    {
+        "q": "\"Urgency\" means ..............",
+        "o": [
+            "importance requiring rapid action",
+            "a long delay",
+            "a kind of cable",
+            "a software version"
+        ],
+        "c": 0
+    },
+    {
+        "q": "\"Cables\" are ..............",
+        "o": [
+            "programs that print",
+            "parts of a screen",
+            "wires used to connect devices",
+            "new versions of software"
+        ],
+        "c": 2
+    },
+    {
+        "q": "A \"version\" of a program is ..............",
+        "o": [
+            "a person who repairs printers",
+            "one form of something that is slightly different from other forms",
+            "the password of the computer",
+            "the cable at the back"
+        ],
+        "c": 1
+    },
+    {
+        "q": "The manager asked us to finish the report with .............. because the client was waiting.",
+        "o": [
+            "drivers",
+            "cables",
+            "version",
+            "urgency"
+        ],
+        "c": 3
+    },
+    {
+        "q": "The computer will not work if the correct .............. are not installed.",
+        "o": [
+            "cables",
+            "versions",
+            "drivers",
+            "technicians"
+        ],
+        "c": 2
+    },
+    {
+        "q": "The website was .............. yesterday for maintenance, so nobody could open it.",
+        "o": [
+            "offline",
+            "updated",
+            "urgent",
+            "right-clicked"
+        ],
+        "c": 0
+    },
+    {
+        "q": "You are the customer. You want to explain the cause of the problem. You say:",
+        "o": [
+            "\"That should solve the issue.\"",
+            "\"Can you check the cable?\"",
+            "\"Please try restarting it.\"",
+            "\"It's not working because the cable is loose.\""
+        ],
+        "c": 3
+    },
+    {
+        "q": "You are the technician. You want the customer to look at something. You say:",
+        "o": [
+            "\"What should I do?\"",
+            "\"Can you check the cable at the back?\"",
+            "\"It's not working because it's old.\"",
+            "\"Hello, I need help with my printer.\""
+        ],
+        "c": 1
+    },
+    {
+        "q": "You are the technician. You want the customer to do something. You say:",
+        "o": [
+            "\"Please try restarting the printer.\"",
+            "\"What should I do?\"",
+            "\"I need help with my printer.\"",
+            "\"That should solve the issue.\""
+        ],
+        "c": 0
+    },
+    {
+        "q": "You are the technician and you think the problem is solved. You say:",
+        "o": [
+            "\"Can you check the settings?\"",
+            "\"Hello, I need help with my printer.\"",
+            "\"That should solve the issue.\"",
+            "\"What should I do?\""
+        ],
+        "c": 2
+    },
+    {
+        "q": "You are the customer and you want to ask what to do next. You say:",
+        "o": [
+            "\"Please try restarting it.\"",
+            "\"That should solve the issue.\"",
+            "\"Can you check the cable?\"",
+            "\"What should I do?\""
+        ],
+        "c": 3
+    },
+    {
+        "q": "You are the customer and you start the call. You say:",
+        "o": [
+            "\"Please try restarting it.\"",
+            "\"Hello, I need help with my printer.\"",
+            "\"That should solve the issue.\"",
+            "\"Can you check the cable?\""
+        ],
+        "c": 1
+    }
+] } };
 })();

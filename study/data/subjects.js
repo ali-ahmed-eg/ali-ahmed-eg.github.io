@@ -530,6 +530,13 @@ window.SUBJECTS = [
             "file": "videos/en-2-1.mp4",
             "poster": "videos/en-2-1-shot.jpg",
             "exam": 23
+          },
+          {
+            "t": "Technical Support Call",
+            "dur": "11:04",
+            "file": "videos/en-2-2.mp4",
+            "poster": "videos/en-2-2-shot.jpg",
+            "exam": 24
           }
         ]
       },
