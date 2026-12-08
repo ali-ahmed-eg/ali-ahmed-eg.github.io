@@ -846,7 +846,7 @@
           '</div>';
       h += '<a class="lec" href="#/s/' + sid + '/c/' + c.n + '">' + th +
         '<div class="lec-body"><div class="lec-meta">' +
-          (first ? '<span class="badge">' + esc(c.vlabel || ((c.parts || []).filter(function (p) { return p.file || p.vid || plist(p).length; }).length + ' فيديو')) + '</span>' : '<span class="badge grey">\u0627\u0644\u0641\u064a\u062f\u064a\u0648 \u0642\u0631\u064a\u0628\u064b\u0627</span>') +
+          (first ? '<span class="badge">' + esc(c.vlabel || ((c.parts || []).filter(function (p) { return p.file || p.vid || plist(p).length; }).length + ' فيديو')) + '</span>' : '') +
           (exq ? '<span class="badge' + (first ? ' grey' : '') + '">امتحان · ' + exq + ' سؤال</span>' : '') +
           (st && st.best != null ? '<span class="clock ok">درجتك ' + st.best + '/' + st.total + '</span>' : '') +
           (c.teacher ? '<span class="clock">' + esc(c.teacher) + (c.year ? ' · ' + esc(c.year) : '') + '</span>' : '') +

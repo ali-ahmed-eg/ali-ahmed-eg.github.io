@@ -303,16 +303,24 @@ window.SUBJECTS = [
             "dur": "9:32",
             "file": "videos/chem-3-1.mp4",
             "poster": "videos/chem-3-1-shot.jpg"
+          },
+          {
+            "t": "طبيعة المواد والتركيز",
+            "dur": "9:02",
+            "file": "videos/chem-3-2.mp4",
+            "poster": "videos/chem-3-2-shot.jpg"
           }
         ]
       },
       {
         "n": 4,
+        "hidden": true,
         "name": "الفصل الرابع: الكيمياء الكهربية",
         "exam": 4
       },
       {
         "n": 5,
+        "hidden": true,
         "name": "الفصل الخامس: الكيمياء العضوية",
         "exam": 5
       }
