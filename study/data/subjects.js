@@ -131,6 +131,12 @@ window.SUBJECTS = [
             "dur": "13:13",
             "file": "videos/adab-mihjar.mp4",
             "poster": "videos/adab-mihjar-shot.png"
+          },
+          {
+            "t": "من أنت يا نفسي؟ — ميخائيل نعيمة",
+            "dur": "16:01",
+            "file": "videos/adab-nafsi.mp4",
+            "poster": "videos/adab-nafsi-shot.png"
           }
         ]
       },
