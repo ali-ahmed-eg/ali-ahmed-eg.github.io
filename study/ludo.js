@@ -163,11 +163,21 @@
   }
 
   var G = {
-    st: null, busy: false, muted: false, moves: [], anim: [], canvas: null,
+    st: null, busy: false, muted: false, level: 'easy', moves: [], anim: [], canvas: null,
     ctx: null, size: 0, die: 1, root: null, msg: '', saved: null
   };
 
   function loadMute() { try { return localStorage.getItem('alowa_ludo_mute') === '1'; } catch (e) { return false; } }
+  function loadLevel() { try { return localStorage.getItem('alowa_ludo_level') === 'normal' ? 'normal' : 'easy'; } catch (e) { return 'easy'; } }
+  function saveLevel(v) { try { localStorage.setItem('alowa_ludo_level', v); } catch (e) {} }
+
+  /* الكمبيوتر في المستوى السهل بيلعب كويس بس بيغلط: ساعات بيسيب أحسن قطعة أو فرصة قتل */
+  function easyPick(st, die) {
+    var mv = legalMoves(st, die, 1);
+    if (!mv.length) return null;
+    if (Math.random() < 0.5) return mv[Math.floor(Math.random() * mv.length)];
+    return aiPick(st, die, 1);
+  }
   function saveMute(v) { try { localStorage.setItem('alowa_ludo_mute', v ? '1' : '0'); } catch (e) {} }
 
   function cell() { return G.size / 15; }
@@ -192,6 +202,10 @@
   }
   function px(rc) { var c = cell(); return [(rc[1] + 0.5) * c, (rc[0] + 0.5) * c]; }
 
+  function colOf(h) {
+    return (h === YOU || h === CPU) ? HOUSE_COL[h] : { main: '#d5d0e2', soft: '#f4f2f8' };
+  }
+
   function rr(ctx, x, y, w, h, r) {
     ctx.beginPath();
     ctx.moveTo(x + r, y);
@@ -209,9 +223,9 @@
     ctx.fillStyle = '#fbfaff'; ctx.fillRect(0, 0, S, S);
 
     [0, 1, 2, 3].forEach(function (h) {
-      var y = YARD[h], col = HOUSE_COL[h];
+      var y = YARD[h], col = colOf(h);
       var active = (h === YOU || h === CPU);
-      ctx.globalAlpha = active ? 1 : 0.42;
+      ctx.globalAlpha = active ? 1 : 0.5;
       ctx.fillStyle = col.main;
       rr(ctx, y[1] * c + c * 0.12, y[0] * c + c * 0.12, c * 5.76, c * 5.76, c * 0.7);
       ctx.fill();
@@ -226,8 +240,8 @@
       [0, 1, 2, 3].forEach(function (h) { if (START[h] === i) startH = h; });
       var x = rc[1] * c + 1, y = rc[0] * c + 1, w = c - 2;
       if (startH !== null) {
-        ctx.fillStyle = HOUSE_COL[startH].main;
-        ctx.globalAlpha = (startH === YOU || startH === CPU) ? 1 : 0.4;
+        ctx.fillStyle = colOf(startH).main;
+        ctx.globalAlpha = (startH === YOU || startH === CPU) ? 1 : 0.55;
         rr(ctx, x, y, w, w, c * 0.16); ctx.fill(); ctx.globalAlpha = 1;
       } else {
         ctx.fillStyle = '#fff';
@@ -242,9 +256,9 @@
     });
 
     [0, 1, 2, 3].forEach(function (h) {
-      var col = HOUSE_COL[h], active = (h === YOU || h === CPU);
+      var col = colOf(h), active = (h === YOU || h === CPU);
       HOME[h].forEach(function (rc) {
-        ctx.globalAlpha = active ? 1 : 0.4;
+        ctx.globalAlpha = active ? 1 : 0.55;
         ctx.fillStyle = col.soft;
         ctx.strokeStyle = col.main;
         ctx.lineWidth = 1;
@@ -260,8 +274,8 @@
      [2, [cx + half, cy - half], [cx + half, cy + half]],
      [3, [cx + half, cy + half], [cx - half, cy + half]],
      [0, [cx - half, cy + half], [cx - half, cy - half]]].forEach(function (t) {
-      var h = t[0], col = HOUSE_COL[h], active = (h === YOU || h === CPU);
-      ctx.globalAlpha = active ? 1 : 0.4;
+      var h = t[0], col = colOf(h), active = (h === YOU || h === CPU);
+      ctx.globalAlpha = active ? 1 : 0.5;
       ctx.fillStyle = col.main;
       ctx.beginPath();
       ctx.moveTo(t[1][0], t[1][1]);
@@ -349,6 +363,11 @@
           '<span class="lp-pill" id="lp-you"><i class="dot gold"></i>أنت <b id="you-home">0</b>/4</span>' +
           '<span class="lp-pill" id="lp-cpu"><i class="dot violet"></i>الكمبيوتر <b id="cpu-home">0</b>/4</span>' +
         '</div>' +
+        '<div class="ludo-levels">' +
+          '<button class="lvl" data-lvl="easy" type="button">سهل</button>' +
+          '<button class="lvl" data-lvl="normal" type="button">عادي</button>' +
+          '<span class="lvl-hint">مستوى الكمبيوتر</span>' +
+        '</div>' +
         '<div class="ludo-turn you" id="ludo-turn">دورك</div>' +
         '<div class="ludo-stage"><canvas id="ludo-canvas"></canvas>' +
           '<div class="ludo-over" id="ludo-over" hidden><div class="lo-card">' +
@@ -383,6 +402,9 @@
     var r = el('ludo-roll');
     if (r) { r.disabled = G.busy || st.over != null || st.turn !== 0; r.textContent = st.turn === 0 ? 'ارمي النرد' : 'استنى الكمبيوتر'; }
     if (el('die-face')) el('die-face').textContent = G.die || '·';
+    Array.prototype.forEach.call(document.querySelectorAll('.lvl'), function (b) {
+      b.className = 'lvl' + ((b.getAttribute('data-lvl') === G.level) ? ' on' : '');
+    });
     var m = el('ludo-mute');
     if (m) { m.textContent = G.muted ? '🔇' : '🔊'; m.setAttribute('aria-pressed', G.muted ? 'true' : 'false'); }
   }
@@ -470,7 +492,7 @@
     G.busy = true; refreshHud();
     setTimeout(function () {
       rollDie().then(function (v) {
-        var mv = aiPick(st, v, 1);
+        var mv = G.level === 'easy' ? easyPick(st, v) : aiPick(st, v, 1);
         if (!mv) {
           setMsg('الكمبيوتر مالوش حركة.');
           setTimeout(function () { G.busy = false; endTurn(); }, 800);
@@ -487,7 +509,8 @@
     setTimeout(function () { beep(win ? 880 : 220, 0.22, 'sine', 0.06); }, 150);
     var pts = homeCount(st, 0) * 10 + (win ? 30 : 0);
     el('lo-t').textContent = win ? 'كسبت الجولة!' : 'الكمبيوتر كسب';
-    el('lo-s').textContent = (win ? 'دخلت الأربع قطع المركز.' : 'الكمبيوتر دخل الأربع قطع قبلك.') + ' نقطتك في الجولة: ' + pts;
+    var why = homeCount(st, 0) + ' قطعة وصلت المركز × ١٠' + (win ? ' + ٣٠ لكسب الجولة' : '');
+    el('lo-s').textContent = (win ? 'دخلت الأربع قطع المركز.' : 'الكمبيوتر دخل الأربع قطع قبلك.') + ' نقطتك في الجولة: ' + pts + ' (' + why + ')';
     el('lo-save').textContent = '…';
     el('ludo-over').hidden = false;
     saveScore(pts, win);
@@ -541,6 +564,13 @@
   function bind() {
     el('ludo-roll').addEventListener('click', playerRoll);
     el('ludo-die').addEventListener('click', playerRoll);
+    Array.prototype.forEach.call(document.querySelectorAll('.lvl'), function (b) {
+      b.addEventListener('click', function () {
+        G.level = b.getAttribute('data-lvl') === 'normal' ? 'normal' : 'easy';
+        saveLevel(G.level); refreshHud();
+        setMsg(G.level === 'easy' ? 'مستوى سهل — الكمبيوتر بيلعب كويس بس بيغلط.' : 'مستوى عادي — الكمبيوتر بيلعب بأقصى تركيزه.');
+      });
+    });
     el('ludo-mute').addEventListener('click', function () { G.muted = !G.muted; saveMute(G.muted); refreshHud(); });
     el('lo-again').addEventListener('click', function () { el('ludo-over').hidden = true; start(); });
     el('ludo-canvas').addEventListener('click', function (e) {
@@ -571,6 +601,7 @@
   function mount(root) {
     G.root = root;
     G.muted = loadMute();
+    G.level = loadLevel();
     root.innerHTML = shell();
     bind();
     start();

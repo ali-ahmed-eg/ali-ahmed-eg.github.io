@@ -362,3 +362,7 @@ body.theme-exam .nextbar{position:fixed;inset-inline:0;bottom:0;z-index:6;margin
 .lo-s{font-size:12.5px;color:#4a4463;margin-top:6px;line-height:1.8}
 .lo-save{font-size:12px;color:#5b21b6;font-weight:800;margin:10px 0 12px;line-height:1.7}
 .lo-card .btn-yellow{width:100%;padding:13px}
+.ludo-levels{display:flex;align-items:center;gap:8px;justify-content:center;margin:10px 16px 0}
+.lvl{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.7);border-radius:999px;padding:6px 16px;font-size:12.5px;font-weight:800}
+.lvl.on{background:linear-gradient(160deg,var(--accent2),var(--accent));border-color:transparent;color:#2b1450;box-shadow:0 10px 20px -14px rgba(255,210,63,.9)}
+.lvl-hint{font-size:11px;color:rgba(255,255,255,.42);font-weight:700}
