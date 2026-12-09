@@ -537,19 +537,22 @@ window.SUBJECTS = [
             "t": "الحث الكهرومغناطيسي",
             "dur": "11:50",
             "file": "videos/phys-3-1.mp4",
-            "poster": "videos/phys-3-1-shot.png"
+            "poster": "videos/phys-3-1-shot.png",
+            "exam": 7
           },
           {
             "t": "دينامو التيار المتردد",
             "dur": "9:59",
             "file": "videos/phys-3-2.mp4",
-            "poster": "videos/phys-3-2-shot.png"
+            "poster": "videos/phys-3-2-shot.png",
+            "exam": 8
           },
           {
             "t": "المحول الكهربي",
             "dur": "9:20",
             "file": "videos/phys-3-3.mp4",
-            "poster": "videos/phys-3-3-shot.png"
+            "poster": "videos/phys-3-3-shot.png",
+            "exam": 9
           }
         ]
       },

@@ -2569,9 +2569,178 @@ window.CONTENT.english[31] = {
   ]
  }
 };
+window.CONTENT.english[32] = {
+ "exam": {
+  "label": "امتحان الدرس",
+  "minutes": 14,
+  "shuffle": true,
+  "questions": [
+   {
+    "q": "According to the article, global sea level in 2016 was about ......... higher than the 1983 average.",
+    "o": [
+     "8.2 mm",
+     "82 mm",
+     "275 mm",
+     "820 mm"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Projections suggest a potential rise of ......... by 2100.",
+    "o": [
+     "0.02 to 0.2 metres",
+     "0.2 to 0.82 metres",
+     "0.2 to 2 metres",
+     "2 to 20 metres"
+    ],
+    "c": 2
+   },
+   {
+    "q": "According to the article, the rise in sea level is accompanied by .........",
+    "o": [
+     "a fall in ocean temperatures",
+     "less coastal flooding",
+     "the growth of glaciers",
+     "an increase in coastal flooding"
+    ],
+    "c": 3
+   },
+   {
+    "q": "The rise in global sea level is described in the article as a .........",
+    "o": [
+     "natural phenomenon",
+     "seasonal change",
+     "local problem",
+     "short-term event"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Which two mechanisms drive the rise in sea level?",
+    "o": [
+     "rainfall and river floods",
+     "melting ice and thermal expansion",
+     "wind and waves",
+     "earthquakes and volcanoes"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Thermal expansion means that seawater .........",
+    "o": [
+     "freezes faster in winter",
+     "becomes saltier over time",
+     "takes up more space as it warms",
+     "moves to colder regions"
+    ],
+    "c": 2
+   },
+   {
+    "q": "About ......... million people live in low-lying coastal zones.",
+    "o": [
+     "27",
+     "75",
+     "175",
+     "275"
+    ],
+    "c": 3
+   },
+   {
+    "q": "\"Exposed to floods\" means .........",
+    "o": [
+     "in danger from floods and not protected",
+     "protected by sea walls",
+     "far away from the sea",
+     "used to floods"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Most of the world's megacities are .........",
+    "o": [
+     "in mountain areas",
+     "in desert regions",
+     "in coastal areas",
+     "on small islands only"
+    ],
+    "c": 2
+   },
+   {
+    "q": "\"Climate migration\" means .........",
+    "o": [
+     "animals moving north",
+     "people moving to safer areas because of climate change",
+     "the movement of clouds",
+     "seasonal travel for work"
+    ],
+    "c": 1
+   },
+   {
+    "q": "To \"mitigate\" greenhouse gas emissions means to ......... them.",
+    "o": [
+     "increase",
+     "measure",
+     "ignore",
+     "reduce"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Amphibious architecture is an example of .........",
+    "o": [
+     "an adaptation strategy",
+     "a cause of sea level rise",
+     "a type of greenhouse gas",
+     "a climate agreement"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Building the new airport was a ......... project that took five years.",
+    "o": [
+     "potential",
+     "amphibious",
+     "large-scale",
+     "exposed"
+    ],
+    "c": 2
+   },
+   {
+    "q": "The teacher ......... the students on their trip.",
+    "o": [
+     "expanded",
+     "accompanied",
+     "indicated",
+     "mitigated"
+    ],
+    "c": 1
+   },
+   {
+    "q": "The red light on the machine ......... that it is not working properly.",
+    "o": [
+     "accompanies",
+     "expands",
+     "migrates",
+     "indicates"
+    ],
+    "c": 3
+   },
+   {
+    "q": "The company plans an ......... of its offices to hire more employees.",
+    "o": [
+     "expansion",
+     "exposure",
+     "accompaniment",
+     "indication"
+    ],
+    "c": 0
+   }
+  ]
+ }
+};
 window.CONTENT.english[33] = {
  "exam": {
-  "label": "امتحان مراجعة الوحدات 1-3",
+  "label": "امتحان مراجعة الوحدات ١–٣",
   "minutes": 18,
   "shuffle": true,
   "questions": [
@@ -2774,6 +2943,3697 @@ window.CONTENT.english[33] = {
      "ignore"
     ],
     "c": 1
+   }
+  ]
+ }
+};
+window.CONTENT.english[34] = {
+ "exam": {
+  "label": "امتحان الدرس",
+  "minutes": 14,
+  "shuffle": true,
+  "questions": [
+   {
+    "q": "The article says worldwide issues like climate change, poverty and hunger .........",
+    "o": [
+     "can be solved by one person alone",
+     "cannot be ignored and need collective action",
+     "are not important",
+     "are only a local problem"
+    ],
+    "c": 1
+   },
+   {
+    "q": "According to the article, when everyone takes small but meaningful steps, .........",
+    "o": [
+     "nothing changes",
+     "the problem grows",
+     "the combined impact could be huge",
+     "only governments benefit"
+    ],
+    "c": 2
+   },
+   {
+    "q": "The article says we should use the knowledge we gain to .........",
+    "o": [
+     "earn more money",
+     "travel more",
+     "ignore the problems",
+     "reflect on our global responsibilities"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Which of these is mentioned in the article as an example of a small step?",
+    "o": [
+     "reducing waste",
+     "building more factories",
+     "cutting down forests",
+     "using more water"
+    ],
+    "c": 0
+   },
+   {
+    "q": "\"History shows that social shifts often begin with .........\"",
+    "o": [
+     "governments only",
+     "big companies",
+     "small, insistent efforts",
+     "new laws only"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Environmental ruin cannot be reversed overnight, but sustainable choices might .........",
+    "o": [
+     "stop it at once",
+     "slow its progression",
+     "make it worse",
+     "be impossible"
+    ],
+    "c": 1
+   },
+   {
+    "q": "In persuasive writing, a \"clear opinion\" means that the writer .........",
+    "o": [
+     "hides their view",
+     "only asks questions",
+     "gives statistics only",
+     "states their opinion or position clearly"
+    ],
+    "c": 3
+   },
+   {
+    "q": "\"Strong reasons and evidence\" includes .........",
+    "o": [
+     "reasons, facts, examples or statistics",
+     "only personal stories",
+     "rhetorical questions only",
+     "a call to action"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Emotional appeal uses words that make the reader feel .........",
+    "o": [
+     "bored",
+     "nothing at all",
+     "fear, hope, guilt or pride",
+     "confused"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Which group of words is an example of persuasive language?",
+    "o": [
+     "maybe, perhaps, sometimes",
+     "must, should, urgent, clearly",
+     "yesterday, tomorrow, soon",
+     "however, although, whereas"
+    ],
+    "c": 1
+   },
+   {
+    "q": "\"What will happen if we do nothing?\" is an example of .........",
+    "o": [
+     "a statistic",
+     "an example",
+     "a definition",
+     "a rhetorical question"
+    ],
+    "c": 3
+   },
+   {
+    "q": "A \"call to action\" means .........",
+    "o": [
+     "telling the reader what they should do after reading",
+     "describing a problem in detail",
+     "giving a definition of a word",
+     "telling a personal story"
+    ],
+    "c": 0
+   },
+   {
+    "q": "\"History shows that social shifts often begin with small, insistent efforts.\" Which characteristic of persuasive writing does this show?",
+    "o": [
+     "emotional appeal",
+     "call to action",
+     "strong reasons and evidence",
+     "persuasive language"
+    ],
+    "c": 2
+   },
+   {
+    "q": "The writing task asks for a persuasive essay of ......... words.",
+    "o": [
+     "80-100",
+     "180-200",
+     "250-300",
+     "300-350"
+    ],
+    "c": 1
+   },
+   {
+    "q": "The title of the essay in the writing task is .........",
+    "o": [
+     "Climate Change Today",
+     "How to Help Our Environment",
+     "Protect Nature",
+     "Small Actions, Big Impact"
+    ],
+    "c": 1
+   },
+   {
+    "q": "\"Rather than feeling powerless, we should recognise that every positive action contributes to a larger solution.\" This sentence uses .........",
+    "o": [
+     "emotional appeal",
+     "statistics",
+     "a definition",
+     "a rhetorical question"
+    ],
+    "c": 0
+   }
+  ]
+ }
+};
+window.CONTENT.english[35] = {
+ "exam": {
+  "label": "امتحان الدرس",
+  "minutes": 14,
+  "shuffle": true,
+  "questions": [
+   {
+    "q": "Coral reefs are often called .........",
+    "o": [
+     "the silent desert",
+     "colorful underwater cities",
+     "the deep forest",
+     "ocean highways"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Coral reefs grow .........",
+    "o": [
+     "in a few weeks",
+     "overnight",
+     "slowly over thousands of years",
+     "only in cold water"
+    ],
+    "c": 2
+   },
+   {
+    "q": "When conditions are poor, corals .........",
+    "o": [
+     "grow faster",
+     "change their shape",
+     "move to deeper water",
+     "bleach and lose their vivid colours"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Marine biologists protect coral reefs by .........",
+    "o": [
+     "educating communities and promoting eco-friendly tourism",
+     "building hotels on the coast",
+     "catching more fish",
+     "keeping tourists away from the sea"
+    ],
+    "c": 0
+   },
+   {
+    "q": "\"A stitch in time saves nine\" means .........",
+    "o": [
+     "nine stitches are better than one",
+     "fixing a small problem early prevents a much bigger one later",
+     "time is money",
+     "never start a job late"
+    ],
+    "c": 1
+   },
+   {
+    "q": "\"A thing of the past\" means something that .........",
+    "o": [
+     "is very modern",
+     "is expensive",
+     "no longer exists or is no longer used",
+     "happens every year"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Coral reefs protect coastal areas from .........",
+    "o": [
+     "divers",
+     "tourists",
+     "fishing boats",
+     "storms and erosion"
+    ],
+    "c": 3
+   },
+   {
+    "q": "The article says coral reefs are \"priceless\", which means they are .........",
+    "o": [
+     "extremely valuable",
+     "cheap",
+     "easy to replace",
+     "free to visit"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Some marine ecosystems are extremely ......... and can be damaged easily.",
+    "o": [
+     "vivid",
+     "bleached",
+     "fragile",
+     "thriving"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Sea turtles can only ......... in clean waters with plenty of food sources.",
+    "o": [
+     "bleach",
+     "thrive",
+     "erode",
+     "pollute"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Rising sea levels and strong waves can cause severe coastal ......... over time.",
+    "o": [
+     "erosion",
+     "vividness",
+     "protection",
+     "shelter"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Coral reefs are home to many fish whose ......... colours attract divers from around the world.",
+    "o": [
+     "vivid",
+     "fragile",
+     "pale",
+     "lifeless"
+    ],
+    "c": 0
+   },
+   {
+    "q": "The sun ......... the old wooden fence a pale gray.",
+    "o": [
+     "thrived",
+     "eroded",
+     "bleached",
+     "sheltered"
+    ],
+    "c": 2
+   },
+   {
+    "q": "\"Every little action makes a difference\" means that .........",
+    "o": [
+     "only big actions matter",
+     "small actions can help the reefs",
+     "nothing can be done",
+     "actions make no difference"
+    ],
+    "c": 1
+   },
+   {
+    "q": "According to the article, the main threats to coral reefs are .........",
+    "o": [
+     "tourism and diving",
+     "storms and waves",
+     "sea turtles and small fish",
+     "pollution, climate change and destructive fishing"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Which sentence from the article is a call to action?",
+    "o": [
+     "We must act now, before the reefs become a thing of the past.",
+     "Coral reefs grow slowly over thousands of years.",
+     "Some people may underestimate the importance of coral reefs.",
+     "Beneath the surface of the warm, crystal-clear ocean lies a breathtaking world."
+    ],
+    "c": 0
+   }
+  ]
+ }
+};
+window.CONTENT.english[36] = {
+ "exam": {
+  "label": "امتحان الدرس",
+  "minutes": 14,
+  "shuffle": true,
+  "questions": [
+   {
+    "q": "\"The Ocean's Gentle Giants\" is the title of .........",
+    "o": [
+     "Unit 4 Lesson 1",
+     "Unit 4 Lesson 2",
+     "Unit 3 Lesson 5",
+     "Review 1"
+    ],
+    "c": 1
+   },
+   {
+    "q": "How many human-made dangers to whales are mentioned in the clip?",
+    "o": [
+     "two",
+     "three",
+     "five",
+     "eight"
+    ],
+    "c": 2
+   },
+   {
+    "q": "In the clip, \"magnificent\" means .........",
+    "o": [
+     "dangerous",
+     "slow",
+     "noisy",
+     "impressive and splendid"
+    ],
+    "c": 3
+   },
+   {
+    "q": "The phrase \"haunting songs\" describes songs that .........",
+    "o": [
+     "stay in your mind for a long time",
+     "are very loud",
+     "are sung by ships",
+     "are short and sad"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Whales' daily life is a struggle because .........",
+    "o": [
+     "they sleep too much",
+     "they work hard to find food and survive",
+     "they live alone",
+     "they cannot swim fast"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Why are fast ships dangerous to whales?",
+    "o": [
+     "they carry plastic",
+     "they make whales sing",
+     "they strike and kill whales",
+     "they spill oil"
+    ],
+    "c": 2
+   },
+   {
+    "q": "The word \"entangled\" means .........",
+    "o": [
+     "swimming slowly",
+     "singing loudly",
+     "feeding in groups",
+     "twisted and caught, for example in a net"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Ship noise harms whales because it disrupts their .........",
+    "o": [
+     "communication",
+     "breathing",
+     "colour",
+     "size"
+    ],
+    "c": 0
+   },
+   {
+    "q": "The word \"hazardous\" means .........",
+    "o": [
+     "helpful",
+     "expensive",
+     "dangerous or risky",
+     "quiet"
+    ],
+    "c": 2
+   },
+   {
+    "q": "\"Non-invasive\" drones .........",
+    "o": [
+     "enter the whale's body",
+     "study whales without touching or disturbing them",
+     "cut the whale's skin",
+     "are used only in hospitals"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Whales play a vital role in the ocean, which means their role is .........",
+    "o": [
+     "small",
+     "unknown",
+     "temporary",
+     "essential"
+    ],
+    "c": 3
+   },
+   {
+    "q": "\"All whale species are currently safe and not facing any threats.\" This statement is .........",
+    "o": [
+     "false",
+     "true",
+     "partly true",
+     "not mentioned"
+    ],
+    "c": 0
+   },
+   {
+    "q": "\"Scientists use drones to study whales without disturbing them.\" This statement is .........",
+    "o": [
+     "false",
+     "not mentioned",
+     "true",
+     "true only for one species"
+    ],
+    "c": 2
+   },
+   {
+    "q": "\"Dedicated scientists\" are scientists who .........",
+    "o": [
+     "work only at night",
+     "give a lot of time and effort because they care",
+     "study only plants",
+     "travel by ship"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Which word means \"very impressive, beautiful, or splendid\"?",
+    "o": [
+     "hazardous",
+     "dedicated",
+     "entangled",
+     "magnificent"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Whales are mammals because they .........",
+    "o": [
+     "breathe air and feed their young",
+     "lay eggs in the sea",
+     "have gills",
+     "live only in cold water"
+    ],
+    "c": 0
+   }
+  ]
+ }
+};
+window.CONTENT.physics[6] = {
+ "exam": {
+  "label": "امتحان الدرس",
+  "minutes": 14,
+  "shuffle": true,
+  "questions": [
+   {
+    "q": "المحرك الكهربي جهاز بيحوّل الطاقة الكهربية إلى طاقة .........",
+    "o": [
+     "حرارية",
+     "ميكانيكية",
+     "كيميائية",
+     "ضوئية"
+    ],
+    "c": 1
+   },
+   {
+    "q": "محرك التيار الكهربي المستمر بيشتغل بمصدر .........",
+    "o": [
+     "متردد زي شبكة الكهربا",
+     "حراري",
+     "مستمر زي البطارية",
+     "ضوئي"
+    ],
+    "c": 2
+   },
+   {
+    "q": "القلب الحديدي في ملف المحرك بيتكون من أقراص رقيقة معزولة عن بعضها عشان .........",
+    "o": [
+     "تحد من التيارات الدوامية",
+     "تزيد سرعة الدوران",
+     "تزيد عدد اللفات",
+     "تعزل الملف عن البطارية"
+    ],
+    "c": 0
+   },
+   {
+    "q": "المغناطيس في أبسط صورة للمحرك بيكون على شكل .........",
+    "o": [
+     "حلقة دائرية",
+     "قضيب مستقيم واحد",
+     "ملف حلزوني",
+     "حدوة الفرس"
+    ],
+    "c": 3
+   },
+   {
+    "q": "طرفا ملف المحرك بيتصلوا بنصين من اسطوانة معدنية مشقوقة اسمها .........",
+    "o": [
+     "الفرشاة",
+     "المبادل",
+     "القلب الحديدي",
+     "الحدوة"
+    ],
+    "c": 1
+   },
+   {
+    "q": "النصان x و y في الاسطوانة المشقوقة .........",
+    "o": [
+     "معزولين عن بعضهم",
+     "متوصلين ببعض كهربيًا",
+     "ثابتين ما بيدوروش",
+     "متوصلين بالمجال المغناطيسي بس"
+    ],
+    "c": 0
+   },
+   {
+    "q": "الخط الواصل بين الفرشتين F1 و F2 بيكون ......... لخطوط المجال المغناطيسي.",
+    "o": [
+     "عمودي",
+     "مائل 45 درجة",
+     "عشوائي",
+     "موازي"
+    ],
+    "c": 3
+   },
+   {
+    "q": "الفرق الأساسي بين المحرك الكهربي والجلفانومتر إن ملف المحرك .........",
+    "o": [
+     "بيلف شوية وبعدين يقف",
+     "ما بيدورش خالص",
+     "لازم يدور باستمرار في نفس الاتجاه",
+     "بيدور في اتجاهين بالتبادل"
+    ],
+    "c": 2
+   },
+   {
+    "q": "التيار الكهربي في ملف المحرك بيعكس اتجاهه .........",
+    "o": [
+     "كل نص دورة",
+     "كل دورة كاملة",
+     "كل تلات دورات",
+     "ما بيعكش أبدًا"
+    ],
+    "c": 0
+   },
+   {
+    "q": "عند تشغيل المحرك والفرشاة F1 متصلة بالقطب الموجب وملامسة للنصف x، التيار بيمر في الملف في الاتجاه .........",
+    "o": [
+     "ABCD",
+     "DCBA",
+     "ADCB",
+     "BADC"
+    ],
+    "c": 1
+   },
+   {
+    "q": "عند تشغيل المحرك والفرشاة F1 متصلة بالقطب الموجب وملامسة للنصف x، القوة المؤثرة على السلك AB بتكون اتجاهها .........",
+    "o": [
+     "إلى أسفل",
+     "صفر",
+     "في اتجاه مستوى الملف",
+     "إلى أعلى"
+    ],
+    "c": 3
+   },
+   {
+    "q": "لما مستوى الملف يبقى عمودي على خطوط الفيض المغناطيسي، عزم الازدواج .........",
+    "o": [
+     "بيبقى أقصى قيمة",
+     "بيبقى ثابت",
+     "بينعدم",
+     "بيتضاعف"
+    ],
+    "c": 2
+   },
+   {
+    "q": "الملف بيكمل دورانه بعد ما عزم الازدواج ينعدم بسبب .........",
+    "o": [
+     "زيادة التيار",
+     "قصوره الذاتي (الإنرشيا)",
+     "زيادة عدد اللفات",
+     "انعكاس المجال المغناطيسي"
+    ],
+    "c": 1
+   },
+   {
+    "q": "بعد ما النصين x و y يتبادلوا موضعهم بالنسبة للفرشتين، القوة المؤثرة على السلك AB بتبقى .........",
+    "o": [
+     "إلى أسفل",
+     "إلى أعلى زي الأول",
+     "صفر",
+     "في اتجاه مستوى الملف"
+    ],
+    "c": 0
+   },
+   {
+    "q": "في محرك فيه عدة ملفات، عدد قطع الاسطوانة المشقوقة بيساوي .........",
+    "o": [
+     "عدد الملفات",
+     "نص عدد الملفات",
+     "ضعف عدد اللفات في الملف الواحد",
+     "ضعف عدد الملفات"
+    ],
+    "c": 3
+   },
+   {
+    "q": "عشان نحصل على عزم دوران ثابت عند النهاية العظمى، بنستخدم .........",
+    "o": [
+     "ملف واحد بس بتيار أقوى",
+     "مغناطيس أضعف",
+     "عدة ملفات بزوايا صغيرة متساوية بين مستوياتها",
+     "اسطوانة من قطعة واحدة"
+    ],
+    "c": 2
+   }
+  ]
+ }
+};
+window.CONTENT.physics[7] = {
+ "exam": {
+  "label": "امتحان الدرس",
+  "minutes": 14,
+  "shuffle": true,
+  "questions": [
+   {
+    "q": "الحث الكهرومغناطيسي هو توليد ......... في ملف نتيجة تغير الفيض المغناطيسي اللي بيقطعه.",
+    "o": [
+     "قوة دافعة كهربية مستحثة",
+     "تيار مستمر ثابت",
+     "مجال مغناطيسي دائم",
+     "مقاومة كهربية"
+    ],
+    "c": 0
+   },
+   {
+    "q": "اللي اكتشف ظاهرة الحث الكهرومغناطيسي هو العالم .........",
+    "o": [
+     "أورستد",
+     "فلمنج",
+     "فاراداي",
+     "لنز"
+    ],
+    "c": 2
+   },
+   {
+    "q": "في تجربة فاراداي، مؤشر الجلفانومتر بينحرف لما .........",
+    "o": [
+     "المغناطيس ساكن جوه الملف",
+     "المغناطيس يتحرك بالنسبة للملف",
+     "الملف موصول ببطارية",
+     "الجلفانومتر يتقفل"
+    ],
+    "c": 1
+   },
+   {
+    "q": "لو المغناطيس ساكن جوه الملف، التيار المستحث بيساوي صفر لأن .........",
+    "o": [
+     "الملف مش موصل",
+     "المجال ضعيف",
+     "عدد اللفات قليل",
+     "مفيش تغير في الفيض اللي بيقطع الملف"
+    ],
+    "c": 3
+   },
+   {
+    "q": "قاعدة لنز بتقول إن اتجاه التيار المستحث .........",
+    "o": [
+     "يساعد التغيير اللي عمله",
+     "يعاكس التغيير اللي عمله",
+     "مستقل عن التغيير",
+     "دايمًا في اتجاه المجال"
+    ],
+    "c": 1
+   },
+   {
+    "q": "لما قرّبنا القطب الشمالي للمغناطيس من الملف، الطرف المواجه من الملف بيبقى .........",
+    "o": [
+     "شمالي، فيحصل تنافر",
+     "جنوبي، فيحصل تجاذب",
+     "شمالي، فيحصل تجاذب",
+     "جنوبي، فيحصل تنافر"
+    ],
+    "c": 0
+   },
+   {
+    "q": "قانون فاراداي: القوة الدافعة المستحثة بتساوي .........",
+    "o": [
+     "عدد اللفات في معدل تغير الفيض",
+     "معدل تغير الفيض على عدد اللفات",
+     "عدد اللفات في الفيض",
+     "سالب عدد اللفات في معدل تغير الفيض"
+    ],
+    "c": 3
+   },
+   {
+    "q": "الإشارة السالبة في قانون فاراداي بترجع لـ .........",
+    "o": [
+     "قاعدة اليد اليمنى",
+     "قانون أوم",
+     "قاعدة لنز",
+     "قاعدة اليد اليسرى"
+    ],
+    "c": 2
+   },
+   {
+    "q": "في قاعدة اليد اليمنى لفلمنج، الإبهام بيشير لاتجاه .........",
+    "o": [
+     "الحركة",
+     "المجال المغناطيسي",
+     "التيار المستحث",
+     "القوة المؤثرة على السلك"
+    ],
+    "c": 0
+   },
+   {
+    "q": "في نفس القاعدة، الوسطى بتشير لاتجاه .........",
+    "o": [
+     "الحركة",
+     "التيار المستحث",
+     "المجال المغناطيسي",
+     "كثافة الفيض"
+    ],
+    "c": 1
+   },
+   {
+    "q": "قاعدة اليد اليسرى لفلمنج بتستخدم في تعيين اتجاه .........",
+    "o": [
+     "التيار المستحث في سلك بيتحرك في مجال",
+     "المجال الناتج عن تيار",
+     "الفيض المغناطيسي",
+     "القوة المؤثرة على سلك بيمر بيه تيار في مجال"
+    ],
+    "c": 3
+   },
+   {
+    "q": "وحدة قياس معامل الحث المتبادل هي .........",
+    "o": [
+     "الفولت",
+     "الأمبير",
+     "الهنري",
+     "الويبر"
+    ],
+    "c": 2
+   },
+   {
+    "q": "الهنري بيساوي .........",
+    "o": [
+     "فولت على أمبير",
+     "فولت في ثانية على أمبير",
+     "أمبير في ثانية على فولت",
+     "جول على كولوم"
+    ],
+    "c": 1
+   },
+   {
+    "q": "معامل الحث المتبادل بين ملفين بيتوقف على .........",
+    "o": [
+     "عدد لفات الملفين وحجمهم والمسافة بينهم",
+     "شدة التيار في الملف الابتدائي بس",
+     "مقاومة الملف الثانوي بس",
+     "لون سلك الملفين"
+    ],
+    "c": 0
+   },
+   {
+    "q": "الحث الذاتي معناه إن الملف بيتولد فيه قوة دافعة مستحثة لما .........",
+    "o": [
+     "ملف تاني يتحرك جنبه",
+     "درجة حرارته تتغير",
+     "يتوصل ببطارية أقوى",
+     "التيار اللي بيمر فيه هو نفسه يتغير"
+    ],
+    "c": 3
+   },
+   {
+    "q": "سلك مستقيم طوله ل بيتحرك بسرعة ثابتة v عمودي على مجال كثافته B، القوة الدافعة المستحثة فيه بتساوي .........",
+    "o": [
+     "B على ل v",
+     "B ل على v",
+     "B ل v",
+     "B v على ل"
+    ],
+    "c": 2
+   }
+  ]
+ }
+};
+window.CONTENT.physics[8] = {
+ "exam": {
+  "label": "امتحان الدرس",
+  "minutes": 14,
+  "shuffle": true,
+  "questions": [
+   {
+    "q": "المولد الكهربي بيحوّل الطاقة .........",
+    "o": [
+     "الكهربية لميكانيكية",
+     "الميكانيكية لكهربية",
+     "الكهربية لحرارية",
+     "الحرارية لكهربية"
+    ],
+    "c": 1
+   },
+   {
+    "q": "حلقتي الانزلاق في المولد البسيط .........",
+    "o": [
+     "ثابتة مش بتلف",
+     "بتلمس المغناطيس",
+     "بتحمل الفرشاتين",
+     "بتلف مع الملف ومتصلة بطرفيه"
+    ],
+    "c": 3
+   },
+   {
+    "q": "الفرشتان في المولد البسيط .........",
+    "o": [
+     "ثابتة وبتلامس حلقتَي الانزلاق",
+     "بتلف مع الملف",
+     "متصلة بالمغناطيس",
+     "من نفس مادة الحلقات"
+    ],
+    "c": 0
+   },
+   {
+    "q": "القوة الدافعة المستحثة بتساوي صفر لما .........",
+    "o": [
+     "الملف يبقى موازي لاتجاه الفيض",
+     "عدد اللفات يزيد",
+     "الملف يبقى عمودي على اتجاه الفيض",
+     "السرعة الزاوية تزيد"
+    ],
+    "c": 2
+   },
+   {
+    "q": "القوة الدافعة بتبقى نهاية عظمى لما الزاوية بين اتجاه السرعة واتجاه الفيض تبقى .........",
+    "o": [
+     "صفر",
+     "تسعين درجة",
+     "تلاتين درجة",
+     "ستين درجة"
+    ],
+    "c": 1
+   },
+   {
+    "q": "النهاية العظمى للقوة الدافعة المتولدة في مولد بتساوي .........",
+    "o": [
+     "كثافة الفيض في المساحة بس",
+     "عدد اللفات في التردد",
+     "المساحة في السرعة الزاوية",
+     "عدد اللفات في كثافة الفيض في المساحة في السرعة الزاوية"
+    ],
+    "c": 3
+   },
+   {
+    "q": "السرعة الزاوية أوميجا بتساوي .........",
+    "o": [
+     "اتنين باي في التردد",
+     "باي في التردد",
+     "التردد على اتنين باي",
+     "باي على التردد"
+    ],
+    "c": 0
+   },
+   {
+    "q": "القوة الدافعة اللحظية في المولد المتردد بتتغير مع الزمن على شكل .........",
+    "o": [
+     "خط مستقيم",
+     "قطع مكافئ",
+     "منحنى جيبي",
+     "منحنى لوغاريتمي"
+    ],
+    "c": 2
+   },
+   {
+    "q": "في مصر تردد شبكة الكهربا خمسين هرتز، يعني التيار المتردد بيغير اتجاهه .........",
+    "o": [
+     "خمسين مرة في الثانية",
+     "مية وعشرين مرة في الثانية",
+     "مرة كل ثانية",
+     "مية مرة في الثانية"
+    ],
+    "c": 3
+   },
+   {
+    "q": "التيار المتردد بيغير اتجاهه .........",
+    "o": [
+     "كل نص دورة",
+     "كل دورة كاملة",
+     "كل تلات دورات",
+     "مش بيغير اتجاهه"
+    ],
+    "c": 0
+   },
+   {
+    "q": "القيمة الفعالة للتيار المتردد بتساوي ......... من النهاية العظمى.",
+    "o": [
+     "صفر فاصلة خمسة",
+     "صفر فاصلة سبعمية وسبعة",
+     "صفر فاصلة ستة",
+     "واحد"
+    ],
+    "c": 1
+   },
+   {
+    "q": "لو الجهد الفعال في دايرة ميتين وأربعين فولت، النهاية العظمى للجهد تبقى حوالي .........",
+    "o": [
+     "ميتين وأربعين فولت",
+     "مية وتسعتاشر فولت",
+     "تلاتمية وتسعة وتلاتين فولت",
+     "أربعمية وتمانين فولت"
+    ],
+    "c": 2
+   },
+   {
+    "q": "المبدل في مولد التيار المستمر بيعمل إيه؟",
+    "o": [
+     "بيبدّل الاتصال بين الحلقات والفرشاتين كل نص دورة",
+     "بيزود عدد اللفات",
+     "بيقلل كثافة الفيض",
+     "بيوقف دوران الملف"
+    ],
+    "c": 0
+   },
+   {
+    "q": "منحنى الخرج في مولد التيار المستمر بيطلع .........",
+    "o": [
+     "موجات جيبية كاملة",
+     "خط أفقي ثابت",
+     "مفيش خرج خالص",
+     "نص موجات (نبضات) في اتجاه واحد"
+    ],
+    "c": 3
+   },
+   {
+    "q": "لو عدد لفات الملف في المولد اتضاعف، النهاية العظمى للقوة الدافعة .........",
+    "o": [
+     "بتقل للنص",
+     "بتتضاعف",
+     "بتفضل زي ما هي",
+     "بتبقى صفر"
+    ],
+    "c": 1
+   },
+   {
+    "q": "لو الملف وقف عن الدوران، القوة الدافعة المستحثة .........",
+    "o": [
+     "بتفضل نهاية عظمى",
+     "بتتضاعف",
+     "بتبقى صفر",
+     "بتقل للنص"
+    ],
+    "c": 2
+   }
+  ]
+ }
+};
+window.CONTENT.physics[9] = {
+ "exam": {
+  "label": "امتحان الدرس",
+  "minutes": 14,
+  "shuffle": true,
+  "questions": [
+   {
+    "q": "المحول الكهربي بيعتمد على .........",
+    "o": [
+     "الحث الذاتي",
+     "التيارات الدوامية",
+     "الحث المتبادل بين ملفين",
+     "قاعدة اليد اليمنى"
+    ],
+    "c": 2
+   },
+   {
+    "q": "المحول بيغير .........",
+    "o": [
+     "الجهد والتيار مع بقاء القدرة تقريبًا",
+     "التردد",
+     "القدرة",
+     "نوع التيار من متردد لمستمر"
+    ],
+    "c": 0
+   },
+   {
+    "q": "في المحول، نسبة الجهد الثانوي للجهد الابتدائي بتساوي .........",
+    "o": [
+     "عدد لفات الابتدائي على عدد لفات الثانوي",
+     "نسبة التيارين",
+     "الكفاءة",
+     "عدد لفات الثانوي على عدد لفات الابتدائي"
+    ],
+    "c": 3
+   },
+   {
+    "q": "المحول الرافع للجهد بيبقى فيه .........",
+    "o": [
+     "عدد لفات الثانوي أقل من الابتدائي",
+     "عدد لفات الثانوي أكبر من الابتدائي",
+     "اللفات متساوية",
+     "ملف واحد بس"
+    ],
+    "c": 1
+   },
+   {
+    "q": "لو جهد الثانوي أعلى من جهد الابتدائي، تيار الثانوي .........",
+    "o": [
+     "بيزيد بنفس النسبة",
+     "بيفضل ثابت",
+     "بيقل",
+     "بيبقى صفر"
+    ],
+    "c": 2
+   },
+   {
+    "q": "القلب الحديدي في المحول بيتعمل من شرائح رقيقة معزولة عشان .........",
+    "o": [
+     "يقلل التيارات الدوامية والفقد الحراري",
+     "يزود الجهد",
+     "يزود عدد اللفات",
+     "يعزل الملفين عن بعض"
+    ],
+    "c": 0
+   },
+   {
+    "q": "ليه بنرفع الجهد في خطوط نقل الكهربا؟",
+    "o": [
+     "عشان نقلل الجهد عند المستهلك",
+     "عشان نقلل عدد اللفات",
+     "عشان نزود التردد",
+     "عشان نقلل التيار والفقد في الأسلاك"
+    ],
+    "c": 3
+   },
+   {
+    "q": "كفاءة المحول بتتساوي .........",
+    "o": [
+     "الجهد الخارج على الجهد الداخل",
+     "القدرة الخارجة على القدرة الداخلة",
+     "التيار الخارج على التيار الداخل",
+     "عدد لفات الثانوي على الابتدائي"
+    ],
+    "c": 1
+   },
+   {
+    "q": "في محول مثالي، القدرة الكهربية الخارجة .........",
+    "o": [
+     "تساوي الداخلة",
+     "أكبر من الداخلة",
+     "أقل من الداخلة",
+     "بتبقى صفر"
+    ],
+    "c": 0
+   },
+   {
+    "q": "محول عدد لفات ابتدائيه ألف ومية لفة وثانويه مية وعشرة لفات، ده محول .........",
+    "o": [
+     "رافع للجهد عشر مرات",
+     "بنفس الجهد",
+     "خافض للجهد لعُشر الجهد",
+     "مش هيشتغل"
+    ],
+    "c": 2
+   },
+   {
+    "q": "شدة التيار في الملف الثانوي بتتناسب مع عدد لفات الثانوي .........",
+    "o": [
+     "طرديًا",
+     "عكسيًا",
+     "مفيش علاقة",
+     "طرديًا مع مربع العدد"
+    ],
+    "c": 1
+   },
+   {
+    "q": "من أسباب فقد الطاقة في المحول .........",
+    "o": [
+     "عدد لفات الملف الثانوي",
+     "تردد المصدر",
+     "طول سلك التوصيل للدايرة الخارجية بس",
+     "مقاومة أسلاك الملفين والتيارات الدوامية"
+    ],
+    "c": 3
+   },
+   {
+    "q": "محول كفاءته تمانين في المية ومدخله مية وات، القدرة الخارجة تبقى حوالي .........",
+    "o": [
+     "تمانين وات",
+     "مية وات",
+     "مية وعشرين وات",
+     "عشرين وات"
+    ],
+    "c": 0
+   },
+   {
+    "q": "محول ابتدائيه خمسمية لفة على مصدر ميتين وعشرين فولت، والمطلوب ثانوي جهده اتنين وعشرين فولت. عدد لفات الثانوي يبقى .........",
+    "o": [
+     "خمسمية لفة",
+     "مية لفة",
+     "خمسين لفة",
+     "خمس لفات"
+    ],
+    "c": 2
+   },
+   {
+    "q": "محول ابتدائيه ألف ومية لفة وجهده ميتين وعشرين فولت، وثانويه خمسين لفة. جهد الثانوي يبقى .........",
+    "o": [
+     "مية فولت",
+     "عشرة فولت",
+     "اتنين وعشرين فولت",
+     "خمسة فولت"
+    ],
+    "c": 1
+   },
+   {
+    "q": "المحول بيشتغل بـ .........",
+    "o": [
+     "تيار مستمر ثابت",
+     "أي نوع من التيار",
+     "تيار مستمر متقطع بس",
+     "تيار متردد"
+    ],
+    "c": 3
+   }
+  ]
+ }
+};
+window.CONTENT.english[37] = {
+ "exam": {
+  "label": "امتحان الدرس",
+  "minutes": 18,
+  "shuffle": true,
+  "questions": [
+   {
+    "q": "More than ......... of the ocean is still unexplored.",
+    "o": [
+     "20%",
+     "50%",
+     "80%",
+     "95%"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Deep-sea creatures produce their own light in order to .........",
+    "o": [
+     "attract prey and protect themselves",
+     "sleep at night",
+     "breathe underwater",
+     "migrate every year"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Dolphins communicate using .........",
+    "o": [
+     "colours",
+     "light signals only",
+     "long songs only",
+     "whistles and clicks"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Which of these is NOT mentioned as a danger to marine life?",
+    "o": [
+     "plastic",
+     "sunlight",
+     "overfishing",
+     "oil spills"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Marine protected areas and fishing laws are examples of .........",
+    "o": [
+     "dangers to the sea",
+     "natural disasters",
+     "actions to protect oceans",
+     "fishing methods"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Cooperation between countries is important because .........",
+    "o": [
+     "fish are very big",
+     "the sea is deep",
+     "whales sing songs",
+     "pollution and fish cross borders"
+    ],
+    "c": 3
+   },
+   {
+    "q": "\"The sea has fewer species than the land.\" This statement is .........",
+    "o": [
+     "false",
+     "true",
+     "partly true",
+     "not mentioned"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Whale songs can travel .........",
+    "o": [
+     "only a few metres",
+     "hundreds of kilometres",
+     "only in cold water",
+     "only at night"
+    ],
+    "c": 1
+   },
+   {
+    "q": "It was a ......... journey. (ten / hour)",
+    "o": [
+     "ten-hours",
+     "ten hour",
+     "ten-hours-long",
+     "ten-hour"
+    ],
+    "c": 3
+   },
+   {
+    "q": "She is a very ......... person. (open / mind)",
+    "o": [
+     "open-minded",
+     "open-minding",
+     "opened-mind",
+     "mind-open"
+    ],
+    "c": 0
+   },
+   {
+    "q": "They offered me a ......... job. (full / time)",
+    "o": [
+     "full-times",
+     "full time",
+     "full-time",
+     "time-full"
+    ],
+    "c": 2
+   },
+   {
+    "q": "He is a ......... scientist. (world / famous)",
+    "o": [
+     "world-fame",
+     "world-famous",
+     "famous-world",
+     "worldwide-famous"
+    ],
+    "c": 1
+   },
+   {
+    "q": "My ......... grandmother still loves hiking. (seventy / year / old)",
+    "o": [
+     "seventy-year-old",
+     "seventy-years-old",
+     "seventy-year",
+     "old-seventy-year"
+    ],
+    "c": 0
+   },
+   {
+    "q": "The water was so ......... that we could see the bottom.",
+    "o": [
+     "solid",
+     "cloud",
+     "colourfully",
+     "crystal clear"
+    ],
+    "c": 3
+   },
+   {
+    "q": "I took a photo of a ......... turtle.",
+    "o": [
+     "slowly-moving",
+     "slow-moving",
+     "move-slowly",
+     "slow-moved"
+    ],
+    "c": 1
+   },
+   {
+    "q": "We enjoyed a ......... sunset on the beach.",
+    "o": [
+     "heart-breaking",
+     "breathless",
+     "breathtaking",
+     "broken"
+    ],
+    "c": 2
+   },
+   {
+    "q": "The movie lasted for two hours. It was a .........",
+    "o": [
+     "two-hour movie",
+     "two-hours movie",
+     "movie two-hour",
+     "two hour's movie"
+    ],
+    "c": 0
+   },
+   {
+    "q": "She has blue eyes. She is a ......... girl.",
+    "o": [
+     "blue-eyes",
+     "eyes-blue",
+     "blue-eye",
+     "blue-eyed"
+    ],
+    "c": 3
+   },
+   {
+    "q": "The children at the party were very ......... and listened to the rules.",
+    "o": [
+     "old-fashioned",
+     "well-behaved",
+     "time-consuming",
+     "brand-new"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Writing a research paper is a ......... task.",
+    "o": [
+     "brand-new",
+     "long-lasting",
+     "time-consuming",
+     "densely-populated"
+    ],
+    "c": 2
+   }
+  ]
+ }
+};
+window.CONTENT.english[38] = {
+ "exam": {
+  "label": "امتحان الدرس",
+  "minutes": 18,
+  "shuffle": true,
+  "questions": [
+   {
+    "q": "The ocean is home to a wide variety of ......... creatures.",
+    "o": [
+     "few",
+     "amazing",
+     "cold",
+     "slow"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Deep-sea animals use glow-producing organs to .........",
+    "o": [
+     "sleep",
+     "hide from light",
+     "breathe",
+     "attract prey"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Sharks can detect a single drop of blood from .........",
+    "o": [
+     "miles away",
+     "a metre",
+     "the surface",
+     "the beach"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Many shark species are endangered because of .........",
+    "o": [
+     "cold water",
+     "tourism",
+     "overfishing and pollution",
+     "big waves"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Coral reefs are called \"the rainforests of the sea\" because they .........",
+    "o": [
+     "are green",
+     "support thousands of marine species",
+     "are made of trees",
+     "grow on land"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Coral bleaching is caused by .........",
+    "o": [
+     "divers",
+     "sharks",
+     "sea turtles",
+     "rising sea temperatures and human activities"
+    ],
+    "c": 3
+   },
+   {
+    "q": "After hatching, baby turtles face .........",
+    "o": [
+     "a hard journey to the sea",
+     "an easy life",
+     "no dangers",
+     "a long flight"
+    ],
+    "c": 0
+   },
+   {
+    "q": "\"mind-blowing\" means .........",
+    "o": [
+     "boring",
+     "slow",
+     "extremely amazing",
+     "dangerous"
+    ],
+    "c": 2
+   },
+   {
+    "q": "\"awe-inspiring\" means .........",
+    "o": [
+     "frightening only",
+     "filling you with wonder",
+     "very small",
+     "noisy"
+    ],
+    "c": 1
+   },
+   {
+    "q": "\"figuratively\" is the opposite of .........",
+    "o": [
+     "clearly",
+     "loudly",
+     "slowly",
+     "literally"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Marine biologists study fast-changing environments and .........",
+    "o": [
+     "create awareness about conservation",
+     "hunt sharks",
+     "sell coral",
+     "catch turtles"
+    ],
+    "c": 0
+   },
+   {
+    "q": "\"turn a blind eye\" means .........",
+    "o": [
+     "look carefully",
+     "protect something",
+     "ignore a problem",
+     "open the window"
+    ],
+    "c": 2
+   },
+   {
+    "q": "\"in deep water\" means .........",
+    "o": [
+     "swimming in the sea",
+     "a deep pool",
+     "drinking water",
+     "in serious trouble"
+    ],
+    "c": 3
+   },
+   {
+    "q": "A synonym of \"homes\" in the text is .........",
+    "o": [
+     "creatures",
+     "habitats",
+     "migrations",
+     "polyps"
+    ],
+    "c": 1
+   },
+   {
+    "q": "A synonym of \"animals\" in the text is .........",
+    "o": [
+     "creatures",
+     "habitats",
+     "reefs",
+     "sharks"
+    ],
+    "c": 0
+   },
+   {
+    "q": "The antonym of \"believable\" is .........",
+    "o": [
+     "believably",
+     "belief",
+     "unbelievable",
+     "believing"
+    ],
+    "c": 2
+   },
+   {
+    "q": "The antonym of \"light\" in the text is .........",
+    "o": [
+     "bright",
+     "darkness",
+     "sunlight",
+     "colour"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Choose the correct word: Baby sea turtles are ......... on sandy beaches.",
+    "o": [
+     "released",
+     "voted",
+     "detected",
+     "hatched"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Choose the correct word: The sonar device can ......... movement under the water.",
+    "o": [
+     "detect",
+     "miss",
+     "coordinate",
+     "thrive"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Choose the correct word: Coral reef ......... is important to marine life.",
+    "o": [
+     "losing",
+     "disability",
+     "conservation",
+     "reputation"
+    ],
+    "c": 2
+   }
+  ]
+ }
+};
+window.CONTENT.english[39] = {
+ "exam": {
+  "label": "امتحان الدرس",
+  "minutes": 18,
+  "shuffle": true,
+  "questions": [
+   {
+    "q": "A short story usually has ......... parts.",
+    "o": [
+     "two",
+     "three",
+     "four",
+     "five"
+    ],
+    "c": 1
+   },
+   {
+    "q": "In the beginning of a story, the writer .........",
+    "o": [
+     "solves the problem",
+     "writes the ending first",
+     "removes the conflict",
+     "introduces the main characters"
+    ],
+    "c": 3
+   },
+   {
+    "q": "\"Set the time and place\" is part of the ......... .",
+    "o": [
+     "beginning",
+     "middle",
+     "ending",
+     "title"
+    ],
+    "c": 0
+   },
+   {
+    "q": "In the middle of the story, the writer shows ......... .",
+    "o": [
+     "only the ending",
+     "the title of the story",
+     "the action or conflict",
+     "the writer's name"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Adding tension or surprise belongs to the ......... .",
+    "o": [
+     "beginning",
+     "middle",
+     "ending",
+     "title"
+    ],
+    "c": 1
+   },
+   {
+    "q": "The ending of a story should ......... .",
+    "o": [
+     "start a new conflict",
+     "introduce new characters",
+     "leave everything unclear",
+     "solve the problem"
+    ],
+    "c": 3
+   },
+   {
+    "q": "\"Show what the character learns or feels\" comes in the ......... .",
+    "o": [
+     "ending",
+     "beginning",
+     "middle",
+     "title"
+    ],
+    "c": 0
+   },
+   {
+    "q": "The Writing Tip advises writers to use ......... paragraphs.",
+    "o": [
+     "long",
+     "no",
+     "short",
+     "very long"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Which of these is a compound adjective?",
+    "o": [
+     "slowly",
+     "heart-warming",
+     "suddenly",
+     "angrily"
+    ],
+    "c": 1
+   },
+   {
+    "q": "\"She was over the moon\" is an example of ......... .",
+    "o": [
+     "a linking word",
+     "a suffix",
+     "a tense",
+     "an idiom"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Short stories are usually written in the ......... .",
+    "o": [
+     "past simple",
+     "present simple",
+     "future simple",
+     "imperative"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Which word is a linking word?",
+    "o": [
+     "beautiful",
+     "sailor",
+     "suddenly",
+     "storm"
+    ],
+    "c": 2
+   },
+   {
+    "q": "In dialog, the characters' speech goes between ......... .",
+    "o": [
+     "brackets",
+     "commas",
+     "full stops",
+     "quotation marks"
+    ],
+    "c": 3
+   },
+   {
+    "q": "The model story in the lesson is called ......... .",
+    "o": [
+     "Into the Depth of the Ocean",
+     "The Song of the Sea Woman",
+     "Ocean Legends",
+     "The Wise Sailor"
+    ],
+    "c": 1
+   },
+   {
+    "q": "In the model story, the sea woman lived in ......... .",
+    "o": [
+     "the deepest part of the ocean",
+     "a fishing boat",
+     "a village school",
+     "a cave on the beach"
+    ],
+    "c": 0
+   },
+   {
+    "q": "In the model story, Elias heard the singing while he was ......... .",
+    "o": [
+     "sleeping at home",
+     "walking to school",
+     "fishing alone",
+     "swimming in the river"
+    ],
+    "c": 2
+   },
+   {
+    "q": "The collocation that sets the scene in the model story is ......... .",
+    "o": [
+     "heart-stoppingly beautiful",
+     "a quiet fishing village",
+     "unable to move",
+     "long silver hair"
+    ],
+    "c": 1
+   },
+   {
+    "q": "In \"a glowing figure\", the word glowing is a participle used as ......... .",
+    "o": [
+     "a verb",
+     "an adverb",
+     "a noun",
+     "an adjective"
+    ],
+    "c": 3
+   },
+   {
+    "q": "The suffix in the word \"respectful\" is ......... .",
+    "o": [
+     "ful",
+     "re",
+     "spect",
+     "less"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Exercise 2 in the lesson asks you to ......... .",
+    "o": [
+     "read a poem about the sea",
+     "answer five questions",
+     "write a short story about your adventure in the sea",
+     "translate a text into Arabic"
+    ],
+    "c": 2
+   }
+  ]
+ }
+};
+window.CONTENT.english[40] = {
+ "exam": {
+  "label": "امتحان الدرس",
+  "minutes": 18,
+  "shuffle": true,
+  "questions": [
+   {
+    "q": "In the past, many jobs depended on ......... .",
+    "o": [
+     "physical effort",
+     "digital tools",
+     "soft skills",
+     "artificial intelligence"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Today, workplaces increasingly have machines ......... these tasks.",
+    "o": [
+     "performed",
+     "performing",
+     "perform",
+     "to perform"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Companies often get advanced systems ......... repetitive jobs.",
+    "o": [
+     "complete",
+     "to complete",
+     "completing",
+     "completed"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Repetitive jobs are jobs that ......... .",
+    "o": [
+     "need creativity and judgment",
+     "are done only by hand",
+     "pay the highest wages",
+     "happen again and again in the same way"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Which of these is a soft skill?",
+    "o": [
+     "emotional intelligence",
+     "construction",
+     "data management",
+     "digital literacy"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Workers who want to stay ahead of the curve must be open to ......... .",
+    "o": [
+     "avoiding technology",
+     "changing careers",
+     "continuous learning",
+     "physical training"
+    ],
+    "c": 2
+   },
+   {
+    "q": "\"Think outside the box\" means ......... .",
+    "o": [
+     "work inside the office",
+     "think in a creative and different way",
+     "follow the old rules",
+     "think about money"
+    ],
+    "c": 1
+   },
+   {
+    "q": "\"Climb the career ladder\" means ......... .",
+    "o": [
+     "climb real ladders",
+     "leave your job",
+     "work longer hours",
+     "move up to higher positions"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Human insight comes from ......... .",
+    "o": [
+     "human experience",
+     "machines",
+     "computer data",
+     "training programs"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Digital literacy means the ability to ......... .",
+    "o": [
+     "read and write fluently",
+     "work in a factory",
+     "understand and use digital tools and technology",
+     "speak English well"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Mindset means ......... .",
+    "o": [
+     "a kind of machine",
+     "a way of thinking or attitude",
+     "a job title",
+     "a training course"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Collaboration means ......... .",
+    "o": [
+     "working alone all the time",
+     "building structures",
+     "competing with others",
+     "working together with other people to achieve a goal"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Construction means ......... .",
+    "o": [
+     "building or creating structures",
+     "destroying old buildings",
+     "designing machines",
+     "training new staff"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Today, many companies get repetitive tasks ......... by machines.",
+    "o": [
+     "do",
+     "doing",
+     "done",
+     "did"
+    ],
+    "c": 2
+   },
+   {
+    "q": "The focus in modern work is on ......... .",
+    "o": [
+     "physical strength only",
+     "mental flexibility and human insight",
+     "long working hours",
+     "repeating the same task"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Governments get training programs ......... to help students prepare.",
+    "o": [
+     "design",
+     "designing",
+     "designs",
+     "designed"
+    ],
+    "c": 3
+   },
+   {
+    "q": "According to the text, critical thinking and emotional intelligence ......... be replaced by machines.",
+    "o": [
+     "cannot",
+     "can",
+     "must",
+     "should"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Which idiom means \"be more advanced or better prepared than others\"?",
+    "o": [
+     "think outside the box",
+     "climb the career ladder",
+     "stay ahead of the curve",
+     "in deep water"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Digital transformation means businesses have employees ......... in digital literacy.",
+    "o": [
+     "train",
+     "trained",
+     "training",
+     "trains"
+    ],
+    "c": 1
+   },
+   {
+    "q": "The unit \"From Muscles to Mindset\" is about ......... .",
+    "o": [
+     "life in the deep ocean",
+     "ocean legends and storytelling",
+     "the weather and climate",
+     "the changing workplace and human skills"
+    ],
+    "c": 3
+   }
+  ]
+ }
+};
+window.CONTENT.english[41] = {
+ "exam": {
+  "label": "امتحان الدرس",
+  "minutes": 18,
+  "shuffle": true,
+  "questions": [
+   {
+    "q": "Lesson 2 is mainly about ......... .",
+    "o": [
+     "the skills people will need in the future workforce",
+     "life in the deep ocean",
+     "ocean legends and storytelling",
+     "the story of a famous scientist"
+    ],
+    "c": 0
+   },
+   {
+    "q": "According to the text, technology ......... .",
+    "o": [
+     "will replace every job",
+     "is not changing the way we work",
+     "will not replace every job",
+     "makes learning unnecessary"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Machines do the ......... work.",
+    "o": [
+     "creative and human",
+     "repetitive and dangerous",
+     "best-paid and easiest",
+     "only office"
+    ],
+    "c": 1
+   },
+   {
+    "q": "People do the ......... work.",
+    "o": [
+     "repetitive and dangerous",
+     "machine",
+     "physical only",
+     "creative and human"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Which of these is NOT one of the skills that matter most in the future?",
+    "o": [
+     "physical strength",
+     "digital skills",
+     "critical thinking",
+     "emotional intelligence"
+    ],
+    "c": 0
+   },
+   {
+    "q": "......... needs digital skills to use new tools and data.",
+    "o": [
+     "Only IT engineers",
+     "Only company managers",
+     "Every worker",
+     "Only young people"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Jobs in ......... are expected to grow in the next ten years.",
+    "o": [
+     "coal mining and typing",
+     "green energy, health care, technology and data",
+     "manual farming only",
+     "filing and paperwork"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Technology changes how we work by ......... .",
+    "o": [
+     "ending all teamwork",
+     "reducing the need to learn",
+     "removing communication from work",
+     "more remote work and online meetings"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Flexibility means ......... .",
+    "o": [
+     "being able to change and adapt easily",
+     "the ability to manage your own and others' feelings",
+     "working alone all the time",
+     "earning a higher salary"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Emotional intelligence means ......... .",
+    "o": [
+     "being able to change and adapt easily",
+     "a very high IQ score",
+     "the ability to manage your own and others' feelings",
+     "the ability to repair machines"
+    ],
+    "c": 2
+   },
+   {
+    "q": "\"In the future, all jobs will be done by machines.\" This statement is ......... .",
+    "o": [
+     "True",
+     "False",
+     "Not mentioned in the text",
+     "True only for factories"
+    ],
+    "c": 1
+   },
+   {
+    "q": "\"Only people in the technology field need digital skills.\" This statement is ......... .",
+    "o": [
+     "True",
+     "Not mentioned in the text",
+     "True only for engineers",
+     "False"
+    ],
+    "c": 3
+   },
+   {
+    "q": "\"Jobs in green energy will likely increase.\" This statement is ......... .",
+    "o": [
+     "True",
+     "False",
+     "Not mentioned in the text",
+     "True only in Egypt"
+    ],
+    "c": 0
+   },
+   {
+    "q": "\"Communication will not be important in future jobs.\" This statement is ......... .",
+    "o": [
+     "True",
+     "Not mentioned in the text",
+     "False",
+     "True only for remote work"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Why will people need to keep learning new things?",
+    "o": [
+     "because schools ask them to",
+     "because technology changes fast and old skills may not be enough",
+     "because salaries fall every year",
+     "because machines stop working"
+    ],
+    "c": 1
+   },
+   {
+    "q": "What is the listening text about?",
+    "o": [
+     "how to repair machines",
+     "the history of the internet",
+     "how to open a bank account",
+     "future skills and how technology changes work"
+    ],
+    "c": 3
+   },
+   {
+    "q": "In the Role-Play, you imagine it is the year ......... .",
+    "o": [
+     "2030",
+     "2020",
+     "2040",
+     "2050"
+    ],
+    "c": 0
+   },
+   {
+    "q": "In the Role-Play, you choose ......... skills that people will need most.",
+    "o": [
+     "two",
+     "four",
+     "three",
+     "five"
+    ],
+    "c": 2
+   },
+   {
+    "q": "A growth mindset helps you ......... .",
+    "o": [
+     "avoid new tools",
+     "change and adapt easily",
+     "repeat the same task every day",
+     "work without any rest"
+    ],
+    "c": 1
+   },
+   {
+    "q": "As machines take repetitive work, people will focus on ......... .",
+    "o": [
+     "repeating tasks faster",
+     "physical strength",
+     "working longer hours",
+     "creativity and communication"
+    ],
+    "c": 3
+   }
+  ]
+ }
+};
+window.CONTENT.english[42] = {
+ "exam": {
+  "label": "امتحان الدرس",
+  "minutes": 18,
+  "shuffle": true,
+  "questions": [
+   {
+    "q": "In the listening text, smartphones are described as ......... .",
+    "o": [
+     "pocket-sized computers",
+     "large office machines",
+     "pocket-sized radios",
+     "heavy factory tools"
+    ],
+    "c": 0
+   },
+   {
+    "q": "The engineer said that new machines can do ......... work better and faster.",
+    "o": [
+     "creative and human",
+     "light and slow",
+     "heavy and repetitive",
+     "slow and expensive"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Workers must learn new skills to ......... .",
+    "o": [
+     "avoid technology",
+     "keep up with technology",
+     "leave their jobs",
+     "work longer hours"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Which risks does the text mention with technology?",
+    "o": [
+     "longer holidays and higher wages",
+     "better health and more free time",
+     "cheaper travel and safer roads",
+     "lost jobs, wrong information and less privacy"
+    ],
+    "c": 3
+   },
+   {
+    "q": "According to the text, the future depends on ......... .",
+    "o": [
+     "how we use technology",
+     "the price of machines",
+     "the number of robots",
+     "how fast computers are"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Robots can work all day ......... rest.",
+    "o": [
+     "with",
+     "under",
+     "without",
+     "through"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Machines cannot ......... .",
+    "o": [
+     "work all day",
+     "feel, judge or take responsibility",
+     "do repetitive work",
+     "help doctors"
+    ],
+    "c": 1
+   },
+   {
+    "q": "People should use technology ......... .",
+    "o": [
+     "quickly and cheaply",
+     "only at work",
+     "without learning anything",
+     "carefully and wisely"
+    ],
+    "c": 3
+   },
+   {
+    "q": "\"Technology is changing slowly today.\" This statement is ......... .",
+    "o": [
+     "False",
+     "True",
+     "Not mentioned in the text",
+     "True only in Egypt"
+    ],
+    "c": 0
+   },
+   {
+    "q": "\"Technology makes life easier but needs learning.\" This statement is ......... .",
+    "o": [
+     "False",
+     "Not mentioned in the text",
+     "True",
+     "True only for students"
+    ],
+    "c": 2
+   },
+   {
+    "q": "I had the mechanic ......... my brakes yesterday.",
+    "o": [
+     "fixed",
+     "fix",
+     "to fix",
+     "fixing"
+    ],
+    "c": 1
+   },
+   {
+    "q": "She got her brother ......... her with her project.",
+    "o": [
+     "help",
+     "helped",
+     "helping",
+     "to help"
+    ],
+    "c": 3
+   },
+   {
+    "q": "We get the carpets ......... every three months.",
+    "o": [
+     "cleaned",
+     "clean",
+     "to clean",
+     "cleaning"
+    ],
+    "c": 0
+   },
+   {
+    "q": "They got the teacher ......... the instructions again.",
+    "o": [
+     "explain",
+     "explained",
+     "to explain",
+     "explains"
+    ],
+    "c": 2
+   },
+   {
+    "q": "He had his phone ......... at the service center.",
+    "o": [
+     "repair",
+     "repaired",
+     "to repair",
+     "repairing"
+    ],
+    "c": 1
+   },
+   {
+    "q": "We will have the gardener ......... the plants tomorrow.",
+    "o": [
+     "to water",
+     "watered",
+     "watering",
+     "water"
+    ],
+    "c": 3
+   },
+   {
+    "q": "She ......... her dress made by a tailor next week.",
+    "o": [
+     "will have",
+     "will has",
+     "is have",
+     "have"
+    ],
+    "c": 0
+   },
+   {
+    "q": "My mother makes Sama ......... her room.",
+    "o": [
+     "to tidy",
+     "tidying",
+     "tidy",
+     "tidied"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Mr. Nasser allows Asmaa ......... for a walk.",
+    "o": [
+     "go",
+     "to go",
+     "going",
+     "went"
+    ],
+    "c": 1
+   },
+   {
+    "q": "\"A mechanic fixed my car.\" The causative form is ......... .",
+    "o": [
+     "I had fixed my car",
+     "I got my car fix",
+     "I have my car fixing",
+     "I had my car fixed"
+    ],
+    "c": 3
+   }
+  ]
+ }
+};
+window.CONTENT.english[43] = {
+ "exam": {
+  "label": "امتحان الدرس",
+  "minutes": 18,
+  "shuffle": true,
+  "questions": [
+   {
+    "q": "The story in Lesson 4 is set in the year ......... .",
+    "o": [
+     "2045",
+     "2025",
+     "2050",
+     "2075"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Technology in the story could do almost everything people ......... .",
+    "o": [
+     "never wanted",
+     "still refuse",
+     "once did",
+     "have forgotten"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Digital systems diagnosed illnesses with ......... .",
+    "o": [
+     "many mistakes",
+     "perfect accuracy",
+     "slow results",
+     "no doctors"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Many jobs disappeared in factories, offices and ......... .",
+    "o": [
+     "only schools",
+     "only hospitals",
+     "only farms",
+     "even creative fields"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Governments introduced ......... to help people after the job losses.",
+    "o": [
+     "basic income",
+     "higher prices",
+     "longer hours",
+     "new taxes"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Schools began teaching ......... skills.",
+    "o": [
+     "old-fashioned",
+     "only exam",
+     "future-proof",
+     "sports"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Every Friday afternoon, children gathered in a small cafe in Cairo around ......... .",
+    "o": [
+     "a famous engineer",
+     "an elderly woman named Amina",
+     "a robot teacher",
+     "a young writer"
+    ],
+    "c": 1
+   },
+   {
+    "q": "What made Amina's stories special?",
+    "o": [
+     "long words and difficult grammar",
+     "loud music and lights",
+     "special tools and cameras",
+     "a deep emotion, a human spark and a magic no program could imitate"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Dr. Sami was ......... .",
+    "o": [
+     "a leading engineer",
+     "a doctor in a hospital",
+     "a school teacher",
+     "a cafe owner"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Why did Dr. Sami visit the cafe?",
+    "o": [
+     "to buy the cafe",
+     "to sell his machines",
+     "to understand what made Amina's stories special",
+     "to meet the children's parents"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Amina's story was about ......... .",
+    "o": [
+     "a rich king and a garden",
+     "a lonely moon and a brave firefly",
+     "a lost ship and a storm",
+     "a clever robot and a boy"
+    ],
+    "c": 1
+   },
+   {
+    "q": "The system collected metaphors, plot twists and emotions, but it could not capture ......... .",
+    "o": [
+     "the words of the story",
+     "the names of the characters",
+     "the time of the story",
+     "the gasps, smiles and wide eyes of the children"
+    ],
+    "c": 3
+   },
+   {
+    "q": "\"We can copy the words, but we cannot restore ......... .\"",
+    "o": [
+     "the passion",
+     "the grammar",
+     "the story",
+     "the prize"
+    ],
+    "c": 0
+   },
+   {
+    "q": "The children felt a sense of ......... when they listened to Amina's stories.",
+    "o": [
+     "boredom",
+     "danger",
+     "warmth",
+     "coldness"
+    ],
+    "c": 2
+   },
+   {
+    "q": "The moon in Amina's story was ......... , just like some people in the modern world.",
+    "o": [
+     "angry",
+     "lonely",
+     "funny",
+     "famous"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Machines could not ......... the expressions on the children's faces.",
+    "o": [
+     "change",
+     "clean",
+     "count",
+     "capture"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Technology has become very ......... and replaced many jobs.",
+    "o": [
+     "advanced",
+     "slow",
+     "cheap",
+     "quiet"
+    ],
+    "c": 0
+   },
+   {
+    "q": "In the speaking task on page 79, the topic is ......... .",
+    "o": [
+     "Travel in Egypt",
+     "Books and Libraries",
+     "Machines vs. Humans",
+     "Sport and Health"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Which task must be done by humans, not machines?",
+    "o": [
+     "cleaning streets",
+     "performing heart surgery",
+     "repairing a computer",
+     "baking bread"
+    ],
+    "c": 1
+   },
+   {
+    "q": "The main message of the story is that ......... .",
+    "o": [
+     "machines will replace all storytellers",
+     "cafes are better than schools",
+     "engineers cannot learn anything",
+     "technology can copy words but not human feeling"
+    ],
+    "c": 3
+   }
+  ]
+ }
+};
+window.CONTENT.english[44] = {
+ "exam": {
+  "label": "امتحان الدرس",
+  "minutes": 18,
+  "shuffle": true,
+  "questions": [
+   {
+    "q": "The text in Lesson 5 is about a day in the year ......... .",
+    "o": [
+     "2050",
+     "2025",
+     "2045",
+     "2075"
+    ],
+    "c": 0
+   },
+   {
+    "q": "The writer wakes up to ......... .",
+    "o": [
+     "a loud alarm clock",
+     "a phone call from school",
+     "a soft voice from the AI assistant Noor",
+     "the radio in the kitchen"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Noor prepares breakfast using ......... .",
+    "o": [
+     "a human cook",
+     "a smart kitchen robot",
+     "a 3D printer",
+     "a delivery app"
+    ],
+    "c": 1
+   },
+   {
+    "q": "At school, the students wear ......... .",
+    "o": [
+     "uniforms with screens",
+     "watches that translate",
+     "headphones all day",
+     "smart glasses that show lessons in 3D"
+    ],
+    "c": 3
+   },
+   {
+    "q": "AI teachers correct the students' mistakes ......... .",
+    "o": [
+     "instantly",
+     "once a week",
+     "after the exam",
+     "never"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Noor helps with homework by ......... .",
+    "o": [
+     "writing the answers for the student",
+     "calling the teacher",
+     "asking questions to guide the student",
+     "doing nothing at all"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Sometimes the writer wonders if he is ......... .",
+    "o": [
+     "studying too much",
+     "thinking less on his own",
+     "sleeping too little",
+     "forgetting his friends"
+    ],
+    "c": 1
+   },
+   {
+    "q": "What does the writer miss?",
+    "o": [
+     "his old alarm clock",
+     "his school books",
+     "his teachers",
+     "doing things for himself"
+    ],
+    "c": 3
+   },
+   {
+    "q": "The last line says the writer hopes he does not forget ......... .",
+    "o": [
+     "how to be human",
+     "his homework",
+     "his vitamins",
+     "the weather"
+    ],
+    "c": 0
+   },
+   {
+    "q": "What type of writing is the text?",
+    "o": [
+     "a letter to a friend",
+     "a news report",
+     "a narrative (an imagined story)",
+     "a shopping list"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Narrative writing can be ......... .",
+    "o": [
+     "only real",
+     "real or imagined",
+     "only imagined",
+     "only about the future"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Characters in a narrative are ......... .",
+    "o": [
+     "only the writer",
+     "the place of the story",
+     "the lesson of the story",
+     "the people, animals or robots who take part in the events"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Setting means ......... .",
+    "o": [
+     "the time and place where the story happens",
+     "the problem in the story",
+     "the writer's feelings",
+     "the last sentence"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Plot means ......... .",
+    "o": [
+     "the title of the story",
+     "the main character",
+     "the events in order: a beginning, a middle and an end",
+     "the place of the story"
+    ],
+    "c": 2
+   },
+   {
+    "q": "A plot often includes ......... .",
+    "o": [
+     "only a description",
+     "a problem or conflict and a resolution",
+     "a list of words",
+     "two settings"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Point of view is usually ......... .",
+    "o": [
+     "only second person (you)",
+     "the narrator's name",
+     "always the future",
+     "first person (I) or third person (he, she)"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Dialog and description are used to ......... .",
+    "o": [
+     "bring the story to life",
+     "make the story shorter",
+     "hide the characters",
+     "change the setting"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Theme means ......... .",
+    "o": [
+     "the first line of the story",
+     "the number of characters",
+     "the deeper meaning or lesson of the story",
+     "the time of the story"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Emotion and voice help the writer ......... .",
+    "o": [
+     "count the words",
+     "connect with the reader",
+     "correct the grammar",
+     "plan the setting"
+    ],
+    "c": 1
+   },
+   {
+    "q": "The writing task asks for a story of about ......... .",
+    "o": [
+     "50 to 80 words",
+     "80 to 100 words",
+     "300 to 400 words",
+     "180 to 200 words"
+    ],
+    "c": 3
+   }
+  ]
+ }
+};
+window.CONTENT.english[45] = {
+ "exam": {
+  "label": "امتحان الدرس",
+  "minutes": 18,
+  "shuffle": true,
+  "questions": [
+   {
+    "q": "The writer describes his situation as the most ......... of his life.",
+    "o": [
+     "mortifying",
+     "boring",
+     "glamorous",
+     "ordinary"
+    ],
+    "c": 0
+   },
+   {
+    "q": "The friends went out to celebrate ......... .",
+    "o": [
+     "Sarah's birthday",
+     "the writer's new job",
+     "Rawan's promotion",
+     "the end of the exams"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Where did they celebrate?",
+    "o": [
+     "in a school hall",
+     "at a downtown restaurant",
+     "at Rawan's house",
+     "in a sports club"
+    ],
+    "c": 1
+   },
+   {
+    "q": "The atmosphere was lively, quite the opposite of their usual ......... gatherings.",
+    "o": [
+     "happy family",
+     "busy morning",
+     "quiet weekend",
+     "dull weeknight"
+    ],
+    "c": 3
+   },
+   {
+    "q": "The writer knocked over the drinks because of ......... .",
+    "o": [
+     "his clumsiness",
+     "the waiter",
+     "Sarah's bag",
+     "a loud noise"
+    ],
+    "c": 0
+   },
+   {
+    "q": "What got splashed in the accident?",
+    "o": [
+     "the writer's shirt",
+     "the restaurant table",
+     "Sarah's brand-new white dress",
+     "Rawan's bag"
+    ],
+    "c": 2
+   },
+   {
+    "q": "When Sarah came back, she found the writer ......... .",
+    "o": [
+     "laughing loudly",
+     "pale as a ghost",
+     "eating quietly",
+     "leaving the restaurant"
+    ],
+    "c": 1
+   },
+   {
+    "q": "What did Sarah do to show she was a true friend?",
+    "o": [
+     "she shouted at him",
+     "she left the restaurant angry",
+     "she asked him to pay for the dress",
+     "she calmed him and said such incidents happen all the time"
+    ],
+    "c": 3
+   },
+   {
+    "q": "What did the writer learn from the experience?",
+    "o": [
+     "true friends stand by your side, and he must be more careful",
+     "restaurants are dangerous places",
+     "he should never go out with friends",
+     "dresses are always expensive"
+    ],
+    "c": 0
+   },
+   {
+    "q": "\"hit the town\" means ......... .",
+    "o": [
+     "hit someone in the street",
+     "stay at home all evening",
+     "go out and enjoy yourself in the city",
+     "travel to another country"
+    ],
+    "c": 2
+   },
+   {
+    "q": "\"pale as a ghost\" means ......... .",
+    "o": [
+     "very angry and red",
+     "extremely pale because of shock",
+     "very tired after work",
+     "very happy and excited"
+    ],
+    "c": 1
+   },
+   {
+    "q": "\"stand by your side\" means ......... .",
+    "o": [
+     "walk next to someone",
+     "sit beside someone in class",
+     "wait outside a building",
+     "support someone, especially in difficult times"
+    ],
+    "c": 3
+   },
+   {
+    "q": "A synonym of promotion is ......... .",
+    "o": [
+     "advancement",
+     "disaster",
+     "dullness",
+     "clumsiness"
+    ],
+    "c": 0
+   },
+   {
+    "q": "An antonym of dull is ......... .",
+    "o": [
+     "boring",
+     "quiet",
+     "lively",
+     "slow"
+    ],
+    "c": 2
+   },
+   {
+    "q": "A synonym of disaster is ......... .",
+    "o": [
+     "promotion",
+     "catastrophe",
+     "atmosphere",
+     "confidence"
+    ],
+    "c": 1
+   },
+   {
+    "q": "\"unaware\" means ......... .",
+    "o": [
+     "very confident",
+     "extremely careful",
+     "easily annoyed",
+     "not knowing what is happening"
+    ],
+    "c": 3
+   },
+   {
+    "q": "\"mortifying\" means ......... .",
+    "o": [
+     "extremely embarrassing",
+     "extremely funny",
+     "extremely easy",
+     "extremely boring"
+    ],
+    "c": 0
+   },
+   {
+    "q": "\"The boy dropped the plate because he was ......... .\"",
+    "o": [
+     "glamorous",
+     "confident",
+     "clumsy",
+     "unaware"
+    ],
+    "c": 2
+   },
+   {
+    "q": "\"The actress looked absolutely ......... in her red evening gown.\"",
+    "o": [
+     "clumsy",
+     "glamorous",
+     "dull",
+     "pale"
+    ],
+    "c": 1
+   },
+   {
+    "q": "To invite a friend politely, you say ......... .",
+    "o": [
+     "You must come with us.",
+     "Come with us now.",
+     "Why did you not come with us?",
+     "Would you like to come with us?"
+    ],
+    "c": 3
+   }
+  ]
+ }
+};
+window.CONTENT.english[46] = {
+ "exam": {
+  "label": "امتحان الدرس",
+  "minutes": 18,
+  "shuffle": true,
+  "questions": [
+   {
+    "q": "\"To socialize\" means ......... .",
+    "o": [
+     "to mix socially with other people",
+     "to study alone for long hours",
+     "to avoid meeting new people",
+     "to work extra hours at home"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Hormones are ......... .",
+    "o": [
+     "small bones inside the ear",
+     "vitamins found in fresh fruit",
+     "chemical messengers that regulate body functions",
+     "cells that carry oxygen in the blood"
+    ],
+    "c": 2
+   },
+   {
+    "q": "People with strong friendships have lower rates of ......... .",
+    "o": [
+     "flu and colds",
+     "depression and anxiety",
+     "broken bones",
+     "toothache"
+    ],
+    "c": 1
+   },
+   {
+    "q": "To \"maintain\" something means to ......... .",
+    "o": [
+     "throw it away",
+     "buy a new one",
+     "forget about it",
+     "keep it in good condition"
+    ],
+    "c": 3
+   },
+   {
+    "q": "\"Superficially\" means ......... .",
+    "o": [
+     "as to the outer appearance only",
+     "in great detail",
+     "with strong feelings",
+     "for a very long time"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Face-to-face interaction is particularly powerful because ......... .",
+    "o": [
+     "it saves money",
+     "it takes less time",
+     "we read faces and voices",
+     "it needs no words"
+    ],
+    "c": 2
+   },
+   {
+    "q": "\"Well-being\" means ......... .",
+    "o": [
+     "the state of being rich and famous",
+     "the state of being comfortable, healthy or happy",
+     "the state of being busy all day",
+     "the state of being alone"
+    ],
+    "c": 1
+   },
+   {
+    "q": "The speaker says that quality matters more than ......... .",
+    "o": [
+     "money",
+     "fame",
+     "speed",
+     "quantity"
+    ],
+    "c": 3
+   },
+   {
+    "q": "According to the text, online connections ......... .",
+    "o": [
+     "can support us but cannot replace meeting people",
+     "are better than real friendships",
+     "are useless for everyone",
+     "replace family completely"
+    ],
+    "c": 0
+   },
+   {
+    "q": "The speaker encourages people to ......... .",
+    "o": [
+     "refuse all invitations",
+     "work longer hours",
+     "accept social invitations and make time for friends",
+     "stop using the internet"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Regular social interaction can strengthen our ......... system.",
+    "o": [
+     "nervous",
+     "immune",
+     "digestive",
+     "solar"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Which of these is NOT mentioned as a benefit of socializing?",
+    "o": [
+     "living longer",
+     "feeling more confident",
+     "a stronger immune system",
+     "spending more money"
+    ],
+    "c": 3
+   },
+   {
+    "q": "\"Anxiety\" is ......... .",
+    "o": [
+     "a feeling of worry or unease about an uncertain outcome",
+     "a strong feeling of happiness",
+     "a pain in the back",
+     "a love of travelling"
+    ],
+    "c": 0
+   },
+   {
+    "q": "\"Depression\" is ......... .",
+    "o": [
+     "a short moment of anger",
+     "a kind of headache",
+     "a mood disorder with sadness and loss of interest",
+     "a habit of eating too much"
+    ],
+    "c": 2
+   },
+   {
+    "q": "To \"strengthen\" something means to ......... .",
+    "o": [
+     "make it smaller",
+     "make it stronger",
+     "make it cheaper",
+     "make it quieter"
+    ],
+    "c": 1
+   },
+   {
+    "q": "People with friends tend to ......... .",
+    "o": [
+     "sleep less and work more",
+     "travel alone",
+     "forget their families",
+     "live longer and feel more confident"
+    ],
+    "c": 3
+   },
+   {
+    "q": "When we spend time with friends, our bodies release hormones that reduce ......... .",
+    "o": [
+     "stress",
+     "height",
+     "memory",
+     "appetite"
+    ],
+    "c": 0
+   },
+   {
+    "q": "A few close friends are better than ......... .",
+    "o": [
+     "a big family",
+     "a busy job",
+     "many superficial ones",
+     "a long holiday"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Socializing helps us develop better ......... .",
+    "o": [
+     "driving skills",
+     "social skills",
+     "cooking skills",
+     "computer skills"
+    ],
+    "c": 1
+   },
+   {
+    "q": "In the Role-Play, Student A is ......... .",
+    "o": [
+     "a doctor",
+     "the speaker of the listening text",
+     "a teacher explaining the lesson",
+     "not convinced that socializing is important"
+    ],
+    "c": 3
+   }
+  ]
+ }
+};
+window.CONTENT.english[47] = {
+ "exam": {
+  "label": "امتحان الدرس",
+  "minutes": 18,
+  "shuffle": true,
+  "questions": [
+   {
+    "q": "Hend and her friends decided to spend a whole ......... together.",
+    "o": [
+     "day",
+     "month",
+     "weekend",
+     "summer"
+    ],
+    "c": 0
+   },
+   {
+    "q": "They met at the gate of the park at ......... .",
+    "o": [
+     "eight in the evening",
+     "noon",
+     "ten in the morning",
+     "four in the afternoon"
+    ],
+    "c": 2
+   },
+   {
+    "q": "What food did Hend and her friends bring?",
+    "o": [
+     "pizza, cake and tea",
+     "sandwiches, fruit and juice",
+     "rice, chicken and water",
+     "bread, cheese and milk"
+    ],
+    "c": 1
+   },
+   {
+    "q": "In the morning they played ......... .",
+    "o": [
+     "tennis",
+     "basketball",
+     "volleyball",
+     "football"
+    ],
+    "c": 3
+   },
+   {
+    "q": "After lunch they played cards under ......... .",
+    "o": [
+     "a big tree",
+     "a small umbrella",
+     "the park gate",
+     "a cafe table"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Where were the ducks swimming?",
+    "o": [
+     "in the sea",
+     "in a swimming pool",
+     "in the lake",
+     "in the river"
+    ],
+    "c": 2
+   },
+   {
+    "q": "In the evening they went to ......... .",
+    "o": [
+     "a big restaurant in town",
+     "a small cafe near the park",
+     "the cinema",
+     "Hend's house"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Why was the day unforgettable for Hend?",
+    "o": [
+     "she won a football match",
+     "she got a new phone",
+     "the weather was rainy",
+     "all her old friends were together again"
+    ],
+    "c": 3
+   },
+   {
+    "q": "\"Will you come to the party?\", she asked. — She asked ......... .",
+    "o": [
+     "if I would come to the party",
+     "if I will come to the party",
+     "that I will come to the party?",
+     "if would I come to the party"
+    ],
+    "c": 0
+   },
+   {
+    "q": "\"Have you been to that new restaurant?\", he asked. — He asked ......... .",
+    "o": [
+     "if I have been to that new restaurant",
+     "if had I been to that new restaurant",
+     "if I had been to that new restaurant",
+     "that I had been to that new restaurant?"
+    ],
+    "c": 2
+   },
+   {
+    "q": "\"Did you enjoy the movie last night?\", dad asked. — Dad asked ......... .",
+    "o": [
+     "if I enjoyed the movie last night?",
+     "if I had enjoyed the movie the night before",
+     "did I enjoy the movie last night",
+     "if I did enjoy the movie the night before"
+    ],
+    "c": 1
+   },
+   {
+    "q": "\"Why can't you come to the party?\", she asked. — She asked ......... .",
+    "o": [
+     "why couldn't I come to the party",
+     "why can't I come to the party?",
+     "if I couldn't come to the party",
+     "why I couldn't come to the party"
+    ],
+    "c": 3
+   },
+   {
+    "q": "\"How long will you be in town?\", he asked. — He asked ......... .",
+    "o": [
+     "how long I would be in town",
+     "how long would I be in town",
+     "how long I will be in town?",
+     "that I would be in town"
+    ],
+    "c": 0
+   },
+   {
+    "q": "\"When are you free next week?\", my friend asked. — My friend asked ......... .",
+    "o": [
+     "when was I free next week",
+     "when I am free next week?",
+     "when I was free the following week",
+     "if I was free the following week"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Find the correct sentence.",
+    "o": [
+     "He asked me where did I want to eat.",
+     "He asked me where I wanted to eat.",
+     "He asked me where I did want to eat.",
+     "He asked me where did I wanted to eat."
+    ],
+    "c": 1
+   },
+   {
+    "q": "Find the correct sentence.",
+    "o": [
+     "She asked do I want to go shopping.",
+     "She asked if did I want to go shopping.",
+     "She asked that I wanted to go shopping.",
+     "She asked if I wanted to go shopping."
+    ],
+    "c": 3
+   },
+   {
+    "q": "Find the correct sentence.",
+    "o": [
+     "They asked if we could meet earlier.",
+     "They asked can we meet earlier.",
+     "They asked if can we meet earlier.",
+     "They asked if we can meet earlier."
+    ],
+    "c": 0
+   },
+   {
+    "q": "Find the correct sentence.",
+    "o": [
+     "She asked me why I didn't came to the party.",
+     "She asked me why hadn't I come to the party.",
+     "She asked me why I hadn't come to the party.",
+     "She asked me why I didn't come to the party?"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Which connecting words do we use to report a Yes/No question?",
+    "o": [
+     "what / where",
+     "if / whether",
+     "when / why",
+     "that / because"
+    ],
+    "c": 1
+   },
+   {
+    "q": "In reported questions, ......... .",
+    "o": [
+     "we keep the question mark",
+     "we put the verb before the subject",
+     "we never change the tense",
+     "we do not use a question mark"
+    ],
+    "c": 3
+   }
+  ]
+ }
+};
+window.CONTENT.english[48] = {
+ "exam": {
+  "label": "امتحان الدرس",
+  "minutes": 18,
+  "shuffle": true,
+  "questions": [
+   {
+    "q": "According to the passage, socializing is essential for ......... .",
+    "o": [
+     "our mental and physical well-being",
+     "earning more money",
+     "winning sports competitions",
+     "travelling to new countries"
+    ],
+    "c": 0
+   },
+   {
+    "q": "When we hang out with friends, our brains release ......... .",
+    "o": [
+     "a hormone that makes us sleepy",
+     "a chemical that makes us hungry",
+     "chemicals that make us feel happy and relaxed",
+     "a substance that makes us angry"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Regular social interaction helps ......... .",
+    "o": [
+     "raise our blood pressure",
+     "reduce stress and boost our immune system",
+     "stop us sleeping",
+     "make us forget our problems"
+    ],
+    "c": 1
+   },
+   {
+    "q": "People who maintain strong friendships tend to be ......... .",
+    "o": [
+     "more selfish",
+     "less patient",
+     "less healthy",
+     "more confident"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Hanging out with friends also teaches us ......... .",
+    "o": [
+     "communication, compromise and empathy",
+     "cooking and cleaning",
+     "driving and parking",
+     "drawing and painting"
+    ],
+    "c": 0
+   },
+   {
+    "q": "These social skills help us ......... .",
+    "o": [
+     "only at school",
+     "only in our free time",
+     "at school, at work and in relationships",
+     "only with our family"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Many people struggle to find time in their ......... .",
+    "o": [
+     "empty classrooms",
+     "packed schedules",
+     "quiet gardens",
+     "long holidays"
+    ],
+    "c": 1
+   },
+   {
+    "q": "According to the passage, technology can be ......... .",
+    "o": [
+     "completely useless",
+     "always harmful",
+     "the only way to meet friends",
+     "both beneficial and harmful"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Some people prefer online interaction to ......... .",
+    "o": [
+     "face-to-face meetings",
+     "phone calls",
+     "text messages",
+     "social media"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Others find choosing from so many entertainment options ......... .",
+    "o": [
+     "boring",
+     "cheap",
+     "overwhelming",
+     "easy"
+    ],
+    "c": 2
+   },
+   {
+    "q": "As we get older, our friend groups ......... .",
+    "o": [
+     "never change",
+     "often change",
+     "always grow",
+     "stay exactly the same"
+    ],
+    "c": 1
+   },
+   {
+    "q": "To keep old friendships, we sometimes need to ......... .",
+    "o": [
+     "stop meeting people",
+     "wait for a miracle",
+     "forget the past",
+     "make an effort"
+    ],
+    "c": 3
+   },
+   {
+    "q": "The writer says the effort to hang out with friends is ......... .",
+    "o": [
+     "always worth it",
+     "a waste of time",
+     "too expensive",
+     "only for young people"
+    ],
+    "c": 0
+   },
+   {
+    "q": "\"Interaction\" means ......... .",
+    "o": [
+     "a long journey by train",
+     "a kind of exam",
+     "communication or involvement between people",
+     "a type of food"
+    ],
+    "c": 2
+   },
+   {
+    "q": "\"Compromise\" means ......... .",
+    "o": [
+     "a fight that nobody wins",
+     "an agreement where each side gives up part of what they want",
+     "a promise that is never kept",
+     "a rule that everyone obeys"
+    ],
+    "c": 1
+   },
+   {
+    "q": "\"Packed\" means ......... .",
+    "o": [
+     "empty and quiet",
+     "clean and new",
+     "dark and cold",
+     "very full; crowded"
+    ],
+    "c": 3
+   },
+   {
+    "q": "\"Destructive\" means ......... .",
+    "o": [
+     "causing great damage or harm",
+     "bringing people together",
+     "making something stronger",
+     "saving time and money"
+    ],
+    "c": 0
+   },
+   {
+    "q": "\"Overwhelming\" describes something that is ......... .",
+    "o": [
+     "easy to forget",
+     "cheap to buy",
+     "so strong that it is hard to deal with",
+     "slow to arrive"
+    ],
+    "c": 2
+   },
+   {
+    "q": "\"Entertainment\" means ......... .",
+    "o": [
+     "duties that must be done at work",
+     "activities that amuse or interest people",
+     "subjects studied at school",
+     "problems that worry people"
+    ],
+    "c": 1
+   },
+   {
+    "q": "What is the main idea of the final paragraph?",
+    "o": [
+     "friends are not important after school",
+     "technology has destroyed friendship",
+     "busy people should stop socializing",
+     "the effort is worth it because moments of connection matter"
+    ],
+    "c": 3
    }
   ]
  }
