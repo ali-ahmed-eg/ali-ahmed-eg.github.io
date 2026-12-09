@@ -525,6 +525,12 @@ window.SUBJECTS = [
             "dur": "11:50",
             "file": "videos/phys-3-1.mp4",
             "poster": "videos/phys-3-1-shot.png"
+          },
+          {
+            "t": "دينامو التيار المتردد",
+            "dur": "9:59",
+            "file": "videos/phys-3-2.mp4",
+            "poster": "videos/phys-3-2-shot.png"
           }
         ]
       },
