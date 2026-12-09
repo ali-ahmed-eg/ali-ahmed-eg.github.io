@@ -45,6 +45,18 @@ window.SUBJECTS = [
             "dur": "8:31",
             "file": "videos/ar-1-6.mp4",
             "poster": "videos/ar-1-6-shot.png"
+          },
+          {
+            "t": "إعراب الفعل — المبني والمعرب (الوحدة الخامسة)",
+            "dur": "9:20",
+            "file": "videos/ar-1-7.mp4",
+            "poster": "videos/ar-1-7-shot.png"
+          },
+          {
+            "t": "التقديم والتأخير وكلا وكلتا — تكملة",
+            "dur": "4:21",
+            "file": "videos/ar-1-8.mp4",
+            "poster": "videos/ar-1-8-shot.png"
           }
         ]
       },
