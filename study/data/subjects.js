@@ -318,7 +318,15 @@ window.SUBJECTS = [
       {
         "n": 4,
         "name": "الباب الرابع: المناعة",
-        "exam": 5
+        "exam": 5,
+        "parts": [
+          {
+            "t": "مقدمة المناعة والمناعة في النبات",
+            "dur": "9:53",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-4-1.mp4",
+            "poster": "videos/bio-4-1-shot.jpg"
+          }
+        ]
       },
       {
         "n": 5,
