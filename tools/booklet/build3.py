@@ -137,10 +137,10 @@ def lesson_blocks(i, l, figset):
 
 def lhead(i, l, first):
     if first:
-        return ('<div class="lh"><div class="ln">الدرس %d</div><h2>%s</h2><div class="ldur">%s</div></div>'
-                % (i + 1, B.esc(l['title']), B.esc(l.get('dur', ''))))
-    return ('<div class="lh cont"><div class="ln">تكملة الدرس %d</div><h2>%s</h2></div>'
-            % (i + 1, B.esc(l['title'])))
+        return ('<div class="lh"><div class="ln">الدرس %s</div><h2>%s</h2><div class="ldur">%s</div></div>'
+                % (l.get('num', i + 1), B.esc(l['title']), B.esc(l.get('dur', ''))))
+    return ('<div class="lh cont"><div class="ln">تكملة الدرس %s</div><h2>%s</h2></div>'
+            % (l.get('num', i + 1), B.esc(l['title'])))
 
 
 def paginate(items, heads):

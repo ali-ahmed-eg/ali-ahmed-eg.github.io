@@ -202,8 +202,8 @@ def foot(n, chap):
     return '<div class="foot"><span>%s · %s</span><span class="pg">%d</span></div>' % (BRAND, esc(chap), n)
 
 def cover(d):
-    lis = ''.join('<li><span class="num">%d</span><span class="tt">%s</span><span class="d">%s</span></li>'
-                  % (i + 1, esc(l['title']), esc(l.get('dur', ''))) for i, l in enumerate(d['lessons']))
+    lis = ''.join('<li><span class="num">%s</span><span class="tt">%s</span><span class="d">%s</span></li>'
+                  % (l.get('num', i + 1), esc(l['title']), esc(l.get('dur', ''))) for i, l in enumerate(d['lessons']))
     nv = len(d['lessons']); nq = len(d.get('quiz', []))
     badges = ('<span class="bdg">%d فيديو</span><span class="bdg">امتحان · %d أسئلة</span>' % (nv, nq)) if nq else ('<span class="bdg">%d فيديو</span>' % nv)
     return ('<div class="page cover">'
