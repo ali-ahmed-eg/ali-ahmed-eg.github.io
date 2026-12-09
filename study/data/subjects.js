@@ -670,7 +670,8 @@ window.SUBJECTS = [
             "t": "An Interview with a Meteorologist",
             "dur": "9:55",
             "file": "videos/en-3-2.mp4",
-            "poster": "videos/en-3-2-shot.jpg"
+            "poster": "videos/en-3-2-shot.jpg",
+            "exam": 29
           }
         ],
         "pdf": {

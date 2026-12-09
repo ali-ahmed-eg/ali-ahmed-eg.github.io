@@ -2020,3 +2020,173 @@ window.CONTENT.english[28] = {
   ]
  }
 };
+
+window.CONTENT.english[29] = {
+ "exam": {
+  "label": "امتحان الدرس",
+  "minutes": 14,
+  "shuffle": true,
+  "questions": [
+   {
+    "q": "What does a meteorologist do?",
+    "o": [
+     "repairs weather stations",
+     "studies the atmosphere and predicts the weather",
+     "sells umbrellas and raincoats",
+     "teaches geography at school"
+    ],
+    "c": 1
+   },
+   {
+    "q": "According to Tamer, how far ahead can the weather be predicted reliably?",
+    "o": [
+     "about two days",
+     "about a month",
+     "about five days",
+     "about a year"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Which days of the forecast are the most reliable?",
+    "o": [
+     "the last three",
+     "the fifth and the sixth",
+     "every day after ten",
+     "the first three"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Beyond how many days can nobody give a real forecast?",
+    "o": [
+     "ten days",
+     "three days",
+     "twenty days",
+     "one week"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Has Egypt's weather changed in the last ten years?",
+    "o": [
+     "No, it is exactly the same.",
+     "Yes: summers are longer and hotter.",
+     "Yes, but only in winter.",
+     "No, only the rain has changed."
+    ],
+    "c": 1
+   },
+   {
+    "q": "How does the rain come now, according to Tamer?",
+    "o": [
+     "as gentle rain over many days",
+     "only in the mountains",
+     "as pouring rain in a few hours",
+     "as snow in the north"
+    ],
+    "c": 2
+   },
+   {
+    "q": "What else does Tamer say about the coast?",
+    "o": [
+     "The coast is getting colder.",
+     "There is less wind than before.",
+     "The sea is going down.",
+     "The nights are more humid."
+    ],
+    "c": 3
+   },
+   {
+    "q": "What does Tamer mean by \"extreme weather\"?",
+    "o": [
+     "the same weather, but stronger, longer and more dangerous",
+     "weather that happens far away",
+     "weather that scientists cannot measure",
+     "weather that only affects farmers"
+    ],
+    "c": 0
+   },
+   {
+    "q": "What future weather does Tamer expect for Egypt?",
+    "o": [
+     "colder winters and more rain",
+     "shorter summers and more wind",
+     "hotter summers, longer heat waves and less rain",
+     "the same weather as today"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Why is the rising sea a serious problem for Egypt?",
+    "o": [
+     "It brings more fish to the coast.",
+     "It threatens the Delta, where many people live and grow food.",
+     "It makes the desert greener.",
+     "It cools the cities in summer."
+    ],
+    "c": 1
+   },
+   {
+    "q": "Is Tamer hopeful about climate change?",
+    "o": [
+     "No, he thinks nothing can change.",
+     "Yes, he believes the climate will fix itself.",
+     "No, he refuses to talk about it.",
+     "Yes, he is hopeful about people, not about the climate."
+    ],
+    "c": 3
+   },
+   {
+    "q": "\"Scorching\" means ..............",
+    "o": [
+     "very hot",
+     "very cold",
+     "very windy",
+     "very wet"
+    ],
+    "c": 0
+   },
+   {
+    "q": "\"Humid\" means ..............",
+    "o": [
+     "cold and dry",
+     "cloudy and grey",
+     "hot and wet",
+     "sunny and cool"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Which word means \"a very long period of dangerously hot weather\"?",
+    "o": [
+     "forecast",
+     "heat wave",
+     "meteorologist",
+     "sandstorm"
+    ],
+    "c": 1
+   },
+   {
+    "q": "\"Pessimistic\" means ..............",
+    "o": [
+     "very happy about the future",
+     "sure that everything is fine",
+     "unable to decide",
+     "expecting a bad or negative outcome"
+    ],
+    "c": 3
+   },
+   {
+    "q": "\"Overcast\" means ..............",
+    "o": [
+     "cloudy and grey",
+     "raining heavily",
+     "with thick mist",
+     "extremely hot"
+    ],
+    "c": 0
+   }
+  ]
+ }
+};
