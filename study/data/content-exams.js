@@ -1678,3 +1678,174 @@ window.CONTENT.english[26] = {
   ]
  }
 };
+
+/* الوحدة ٢ · الدرس ٥ — For or Against? */
+window.CONTENT.english[27] = {
+ "exam": {
+  "label": "امتحان الدرس",
+  "minutes": 14,
+  "shuffle": true,
+  "questions": [
+   {
+    "q": "In an argumentative essay, the introduction ..............",
+    "o": [
+     "gives your second reason",
+     "introduces the topic and states your claim",
+     "mentions the opposite view and refutes it",
+     "repeats the title at the end"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Which part of the essay mentions the opposite side and explains why you disagree?",
+    "o": [
+     "the introduction",
+     "body paragraph 1",
+     "the opposing view",
+     "the conclusion"
+    ],
+    "c": 2
+   },
+   {
+    "q": "The conclusion should ..............",
+    "o": [
+     "restate your claim and summarize your main points",
+     "give a completely new reason",
+     "describe your school",
+     "ask the reader a question"
+    ],
+    "c": 0
+   },
+   {
+    "q": "\"In my opinion, students should not use phones in class.\" This sentence ..............",
+    "o": [
+     "gives an example",
+     "refutes the other side",
+     "introduces the opposite view",
+     "states your claim"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Which phrase introduces the other side of the argument?",
+    "o": [
+     "Firstly",
+     "Some people say that",
+     "For example",
+     "In conclusion"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Which phrase refutes the other side?",
+    "o": [
+     "Another reason is",
+     "To sum up",
+     "However, I disagree because",
+     "Firstly"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Which of these sentences gives a reason?",
+    "o": [
+     "Firstly, phones can distract students from the teacher.",
+     "In conclusion, phones can be helpful but are often a distraction.",
+     "Some people say that phones are useful for learning.",
+     "I believe that students should not use phones in class."
+    ],
+    "c": 0
+   },
+   {
+    "q": "In the school uniform essay, \"Firstly, uniforms help students focus on learning, not fashion.\" is ..............",
+    "o": [
+     "the introduction",
+     "the conclusion",
+     "the opposing view",
+     "body paragraph 1"
+    ],
+    "c": 3
+   },
+   {
+    "q": "\"Some people say uniforms limit personal expression. However, students can still show personality in other ways.\" This paragraph is ..............",
+    "o": [
+     "the introduction",
+     "body paragraph 1",
+     "the opposing view",
+     "the conclusion"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Which linking word shows a contrast?",
+    "o": [
+     "firstly",
+     "however",
+     "because",
+     "for example"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Which linking word introduces an example?",
+    "o": [
+     "for example",
+     "however",
+     "in conclusion",
+     "on the other hand"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Which linking word gives a reason?",
+    "o": [
+     "firstly",
+     "however",
+     "to sum up",
+     "because"
+    ],
+    "c": 3
+   },
+   {
+    "q": "\"Smartphones can be valuable learning tools in the classroom; .............. , their use also presents challenges.\"",
+    "o": [
+     "for example",
+     "however",
+     "because",
+     "firstly"
+    ],
+    "c": 1
+   },
+   {
+    "q": "\".............. , students can quickly access information.\"",
+    "o": [
+     "Firstly",
+     "However",
+     "On the other hand",
+     "Because"
+    ],
+    "c": 0
+   },
+   {
+    "q": "\"Smartphones can be a major distraction .............. students may be tempted to use them for social media or games.\"",
+    "o": [
+     "however",
+     "firstly",
+     "because",
+     "in conclusion"
+    ],
+    "c": 2
+   },
+   {
+    "q": "\".............. , while phones offer great educational potential, a balance must be found.\"",
+    "o": [
+     "However",
+     "For example",
+     "Firstly",
+     "In conclusion ---"
+    ],
+    "c": 3
+   }
+  ]
+ }
+};
