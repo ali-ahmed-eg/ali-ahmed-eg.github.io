@@ -517,9 +517,16 @@ window.SUBJECTS = [
       },
       {
         "n": 3,
-        "hidden": true,
         "name": "الباب الثالث: الحث الكهرومغناطيسي",
-        "exam": 3
+        "exam": 3,
+        "parts": [
+          {
+            "t": "الحث الكهرومغناطيسي",
+            "dur": "11:50",
+            "file": "videos/phys-3-1.mp4",
+            "poster": "videos/phys-3-1-shot.png"
+          }
+        ]
       },
       {
         "n": 4,
