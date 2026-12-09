@@ -2360,3 +2360,212 @@ window.CONTENT.english[30] = {
   ]
  }
 };
+window.CONTENT.english[31] = {
+ "exam": {
+  "label": "امتحان الدرس",
+  "minutes": 18,
+  "shuffle": true,
+  "questions": [
+   {
+    "q": "Why is Alexandria at risk from climate change?",
+    "o": [
+     "It is far from the sea.",
+     "It is low and much of it was built close to the sea.",
+     "It has no storms.",
+     "It is in the desert."
+    ],
+    "c": 1
+   },
+   {
+    "q": "What do scientists emphasize about sea levels?",
+    "o": [
+     "They are falling.",
+     "They never change.",
+     "They are rising faster than in the past.",
+     "They only rise in winter."
+    ],
+    "c": 2
+   },
+   {
+    "q": "According to Dr Fahmy, how much does a rise in the sea matter here?",
+    "o": [
+     "Only a rise of one metre matters.",
+     "Only the summer rise matters.",
+     "It does not matter at all.",
+     "Even a few centimetres matter."
+    ],
+    "c": 3
+   },
+   {
+    "q": "What do shop owners lose when the water comes?",
+    "o": [
+     "days of business",
+     "their customers only",
+     "nothing at all",
+     "their licence"
+    ],
+    "c": 0
+   },
+   {
+    "q": "What stays in the walls after the water leaves?",
+    "o": [
+     "sand",
+     "salt",
+     "paper",
+     "oil"
+    ],
+    "c": 1
+   },
+   {
+    "q": "What do the fishermen say about the sea?",
+    "o": [
+     "It is calmer than before.",
+     "It is always the same.",
+     "It is changing.",
+     "It is colder than before."
+    ],
+    "c": 2
+   },
+   {
+    "q": "How can the state protect coastal areas?",
+    "o": [
+     "by closing the beaches",
+     "by moving all the shops",
+     "by building more hotels",
+     "by building stronger sea walls and improving the drains"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Which of these can citizens do to help?",
+    "o": [
+     "keep the drains clear",
+     "build close to the water",
+     "ignore the warnings",
+     "stop reading the news"
+    ],
+    "c": 0
+   },
+   {
+    "q": "\"Flooding can stop businesses for days.\" This is ..............",
+    "o": [
+     "not mentioned in the report",
+     "false",
+     "true",
+     "about another city"
+    ],
+    "c": 2
+   },
+   {
+    "q": "\"Coastal cities are safe from climate change.\" This is ..............",
+    "o": [
+     "true",
+     "false",
+     "true only in winter",
+     "not mentioned"
+    ],
+    "c": 1
+   },
+   {
+    "q": "\"She can't be at home; her lights are off.\" The speaker means ..............",
+    "o": [
+     "she is able to be at home",
+     "she must be at home",
+     "she may be at home",
+     "I am sure she is not at home"
+    ],
+    "c": 3
+   },
+   {
+    "q": "\"They must be tired after walking all day.\" The speaker means ..............",
+    "o": [
+     "I am sure they are tired",
+     "I am not sure they are tired",
+     "they are not tired",
+     "they should be tired"
+    ],
+    "c": 0
+   },
+   {
+    "q": "\"There must have been a heavy storm last night.\" This is about ..............",
+    "o": [
+     "a storm that will happen",
+     "a storm that is happening now",
+     "being almost certain about something in the past",
+     "a plan for next week"
+    ],
+    "c": 2
+   },
+   {
+    "q": "\"They can't have heard the announcement.\" The speaker means ..............",
+    "o": [
+     "they were not able to hear it",
+     "I am sure they did not hear it",
+     "they may have heard it",
+     "they should have heard it"
+    ],
+    "c": 1
+   },
+   {
+    "q": "\"You should have taken an umbrella.\" This expresses ..............",
+    "o": [
+     "a rule for the future",
+     "a certain fact",
+     "a present habit",
+     "blame or regret about the past"
+    ],
+    "c": 3
+   },
+   {
+    "q": "\"You should eat more vegetables.\" This expresses ..............",
+    "o": [
+     "advice about the present",
+     "regret about the past",
+     "a past deduction",
+     "a certain fact about the past"
+    ],
+    "c": 0
+   },
+   {
+    "q": "\"You haven't eaten anything since morning, you ............. be hungry.\"",
+    "o": [
+     "might",
+     "can't",
+     "should",
+     "must"
+    ],
+    "c": 3
+   },
+   {
+    "q": "\"The garden looks wet. It ............. have rained last night.\"",
+    "o": [
+     "must",
+     "might",
+     "can't",
+     "shouldn't"
+    ],
+    "c": 0
+   },
+   {
+    "q": "\"He ............. be at home now because his car is not in the driveway.\"",
+    "o": [
+     "must",
+     "might",
+     "can't",
+     "should"
+    ],
+    "c": 2
+   },
+   {
+    "q": "\"The lights are still on even though everyone left. Someone ............. forgotten to switch them off.\"",
+    "o": [
+     "can't have",
+     "must have",
+     "might have",
+     "should have"
+    ],
+    "c": 1
+   }
+  ]
+ }
+};
