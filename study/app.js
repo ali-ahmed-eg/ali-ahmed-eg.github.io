@@ -25,7 +25,7 @@
   function hasFilm(p) { return !!(p && (p.file || p.vid || (p.files && p.files.length))); }
   function chQ(sid, c) { return c.exam != null ? ((((content(sid, c.exam) || {}).exam) || {}).questions || []).length : 0; }
   function anyFilm(x) { return Array.isArray(x) ? x.some(hasFilm) : hasFilm(x); }
-  function chapShown(sid, c) { return chQ(sid, c) > 0 || (c.parts || []).some(hasFilm) || anyFilm(c.review); }
+  function chapShown(sid, c) { return c.map === true || chQ(sid, c) > 0 || (c.parts || []).some(hasFilm) || anyFilm(c.review); }
   function shownChapters(s) { return (s.chapters || []).filter(function (c) { return !c.hidden && chapShown(s.id, c); }); }
   function subjShown(s) { return shownChapters(s).length > 0; }
   function shownSubjects() { return (window.SUBJECTS || []).filter(function (s) { return trackOk(s) && subjShown(s); }); }
@@ -925,6 +925,7 @@
         '<div class="lec-body"><div class="lec-meta">' +
           (first ? '<span class="badge">' + esc(c.vlabel || ((c.parts || []).filter(function (p) { return p.file || p.vid || plist(p).length; }).length + ' فيديو')) + '</span>' : '') +
           (exq ? '<span class="badge' + (first ? ' grey' : '') + '">امتحان · ' + exq + ' سؤال</span>' : '') +
+          ((c.units && c.units.length) ? '<span class="badge' + (first ? ' grey' : '') + '">' + c.units.length + ' وحدة</span>' : '') +
           (st && st.best != null ? '<span class="clock ok">درجتك ' + st.best + '/' + st.total + '</span>' : '') +
           (c.teacher ? '<span class="clock">' + esc(c.teacher) + (c.year ? ' · ' + esc(c.year) : '') + '</span>' : '') +
         '</div>' +
@@ -1072,6 +1073,21 @@
       h += '<h2 class="sec-t">الفيديوهات (' + total + ')</h2>' +
         (c.vsrc ? '<div class="srcnote">' + esc(c.vsrc) + '</div>' : '') +
         vlistHTML(parts, sid) + '<div class="vwrap"></div>';
+    }
+    /* الفرع اللي لسه مفيهوش فيلم: بنعرض وحداته ودروسه بترتيب كتاب الوزارة، من غير أي درس فاضي */
+    if (c.units && c.units.length) {
+      h += '<h2 class="sec-t">وحدات الفرع (' + c.units.length + ')</h2>' +
+        '<div class="srcnote">الوحدات والدروس بترتيب كتاب الوزارة. الدرس بيتفتح هنا أول ما فيلمه يخلص.</div>' +
+        '<div style="background:#fff;border-radius:18px;padding:6px 16px;margin:10px 0;box-shadow:0 6px 20px rgba(60,20,120,.08)">' +
+        c.units.map(function (u) {
+          return '<div style="padding:12px 0 4px;border-bottom:1px solid #f1edf8">' +
+            '<b style="display:block;font-size:14.5px;color:#1a1030;margin-bottom:6px">' + esc(u.name) + '</b>' +
+            (u.lessons || []).map(function (l) {
+              return '<div style="display:flex;gap:10px;padding:5px 0;font-size:13.5px;color:#4a4360">' +
+                '<span dir="ltr" style="color:#8b84a0;min-width:30px">' + esc(l.code || '') + '</span>' +
+                '<span>' + esc(l.t) + '</span></div>';
+            }).join('') + '</div>';
+        }).join('') + '</div>';
     }
     if (c.pdf) {
       h += '<a class="pdfrow" href="' + esc(c.pdf.url) + '" target="_blank" rel="noopener">' +
