@@ -74,9 +74,16 @@ window.SUBJECTS = [
       },
       {
         "n": 2,
-        "hidden": true,
         "name": "البلاغة",
-        "exam": 2
+        "exam": 2,
+        "parts": [
+          {
+            "t": "التجربة الشعرية والوحدة الفنية",
+            "dur": "10:22",
+            "file": "videos/ar-1-11.mp4",
+            "poster": "videos/ar-1-11-shot.png"
+          }
+        ]
       },
       {
         "n": 3,
