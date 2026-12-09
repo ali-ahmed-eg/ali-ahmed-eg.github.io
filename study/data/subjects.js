@@ -137,6 +137,12 @@ window.SUBJECTS = [
             "dur": "16:01",
             "file": "videos/adab-nafsi.mp4",
             "poster": "videos/adab-nafsi-shot.png"
+          },
+          {
+            "t": "الواقعية والشعر الجديد — المدرسة الجديدة",
+            "dur": "15:25",
+            "file": "videos/adab-waqeia.mp4",
+            "poster": "videos/adab-waqeia-shot.png"
           }
         ]
       },
