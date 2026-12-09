@@ -506,6 +506,12 @@ window.SUBJECTS = [
             "dur": "10:04",
             "file": "videos/phys-2-2.mp4",
             "poster": "videos/phys-2-2-shot.png"
+          },
+          {
+            "t": "تطبيقات: أجهزة القياس الكهربية",
+            "dur": "10:33",
+            "file": "videos/phys-2-3.mp4",
+            "poster": "videos/phys-2-3-shot.png"
           }
         ]
       },
