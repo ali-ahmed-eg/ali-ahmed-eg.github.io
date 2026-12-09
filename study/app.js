@@ -843,7 +843,8 @@
             ? '<span class="vthumb"><img src="' + esc(p.poster) + '" alt="" loading="lazy" width="86" height="52"><span class="vp">' + IC.play + '</span></span>'
             : '<span class="vthumb vfile"><span class="vp">' + IC.play + '</span></span>')
         : '<span class="vthumb"><img src="https://i.ytimg.com/vi/' + esc(p.vid) + '/mqdefault.jpg" alt="" loading="lazy" width="86" height="52"><span class="vp">' + IC.play + '</span></span>';
-      var vkey = sid ? (sid + '/' + (p.file || p.vid || '')) : '';
+      var vfile = (p.file || p.vid || ''); if (/^https?:/.test(vfile)) vfile = 'videos/' + vfile.split('/').pop();
+      var vkey = sid ? (sid + '/' + vfile) : '';
       var seen = vkey && window.Store && Store.getOpened && Store.getOpened()[vkey];
       var dattr = ' data-key="' + esc(vkey) + '" data-title="' + esc(p.t || '') + '"';
       var btn = (p.file || plist(p).length)

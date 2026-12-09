@@ -6638,3 +6638,212 @@ window.CONTENT.english[48] = {
   ]
  }
 };
+window.CONTENT.english[49] = {
+ "exam": {
+  "label": "امتحان الدرس",
+  "minutes": 18,
+  "shuffle": true,
+  "questions": [
+   {
+    "q": "A review is ......... .",
+    "o": [
+     "a written opinion about something you have experienced",
+     "a story about imaginary people",
+     "a list of new words",
+     "a letter to a friend about your day"
+    ],
+    "c": 0
+   },
+   {
+    "q": "The main purpose of a review is ......... .",
+    "o": [
+     "to entertain children",
+     "to sell products to companies",
+     "to inform and persuade your readers",
+     "to practise grammar only"
+    ],
+    "c": 2
+   },
+   {
+    "q": "A good review usually has ......... main parts.",
+    "o": [
+     "two",
+     "four",
+     "three",
+     "six"
+    ],
+    "c": 1
+   },
+   {
+    "q": "The introduction should include ......... .",
+    "o": [
+     "only the price",
+     "the full story of your life",
+     "the names of all the readers",
+     "the title, basic information and your general opinion"
+    ],
+    "c": 3
+   },
+   {
+    "q": "In body paragraph 1 of a film review, you describe ......... .",
+    "o": [
+     "plot, characters, acting and special effects",
+     "prices and opening hours",
+     "design and features",
+     "the weather and the traffic"
+    ],
+    "c": 0
+   },
+   {
+    "q": "For a restaurant, you describe ......... .",
+    "o": [
+     "plot and characters",
+     "design and features",
+     "atmosphere, food quality, service and prices",
+     "actors and directors"
+    ],
+    "c": 2
+   },
+   {
+    "q": "What should you use when you describe things in a review?",
+    "o": [
+     "long numbers",
+     "descriptive adjectives",
+     "only short verbs",
+     "question marks"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Body paragraph 2 is about ......... .",
+    "o": [
+     "the title of the film",
+     "the address of the restaurant",
+     "the price of the ticket only",
+     "your opinion and your reasons"
+    ],
+    "c": 3
+   },
+   {
+    "q": "The conclusion should ......... .",
+    "o": [
+     "restate your opinion and recommend the thing or not",
+     "introduce the film for the first time",
+     "describe every character in detail",
+     "give a list of new vocabulary"
+    ],
+    "c": 0
+   },
+   {
+    "q": "\"Overall, this film is a fantastic choice for anyone who enjoys thrillers.\" This sentence is ......... .",
+    "o": [
+     "an introduction",
+     "a description of the plot",
+     "a recommendation",
+     "a negative opinion"
+    ],
+    "c": 2
+   },
+   {
+    "q": "In the review of The Olive Tree, the food was ......... .",
+    "o": [
+     "cold and tasteless",
+     "excellent",
+     "too expensive",
+     "not served at all"
+    ],
+    "c": 1
+   },
+   {
+    "q": "In the review of The Olive Tree, the service was ......... .",
+    "o": [
+     "perfect",
+     "fast and friendly",
+     "better than the food",
+     "disappointing"
+    ],
+    "c": 3
+   },
+   {
+    "q": "In the review of The Olive Tree, the drinks took ......... .",
+    "o": [
+     "over thirty minutes",
+     "two minutes",
+     "an hour and a half",
+     "no time at all"
+    ],
+    "c": 0
+   },
+   {
+    "q": "The writer would not recommend The Olive Tree for ......... .",
+    "o": [
+     "a quick dinner",
+     "a family lunch",
+     "a special occasion",
+     "a cup of coffee"
+    ],
+    "c": 2
+   },
+   {
+    "q": "\"I really enjoyed ...\" states ......... .",
+    "o": [
+     "a recommendation",
+     "a positive opinion",
+     "contrasting ideas",
+     "a negative opinion"
+    ],
+    "c": 1
+   },
+   {
+    "q": "\"On the one hand ...\" is used for ......... .",
+    "o": [
+     "highlighting a positive point",
+     "making a recommendation",
+     "stating a fact",
+     "contrasting ideas"
+    ],
+    "c": 3
+   },
+   {
+    "q": "\"The best thing about ... was ...\" is used for ......... .",
+    "o": [
+     "highlighting a positive point",
+     "giving a balanced opinion",
+     "making a recommendation",
+     "describing the price"
+    ],
+    "c": 0
+   },
+   {
+    "q": "\"Although it was interesting, I thought ...\" gives ......... .",
+    "o": [
+     "a negative opinion only",
+     "a recommendation",
+     "a balanced opinion",
+     "a description"
+    ],
+    "c": 2
+   },
+   {
+    "q": "\"It was a bit disappointing because ...\" gives ......... .",
+    "o": [
+     "a positive opinion",
+     "a negative opinion",
+     "a recommendation",
+     "a summary"
+    ],
+    "c": 1
+   },
+   {
+    "q": "The short online review in the writing task should be ......... .",
+    "o": [
+     "180 to 200 words without a rating",
+     "one long sentence",
+     "a list of adjectives only",
+     "60 to 80 words with a star rating"
+    ],
+    "c": 3
+   }
+  ]
+ }
+};

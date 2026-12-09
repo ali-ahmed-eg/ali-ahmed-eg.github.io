@@ -137,9 +137,9 @@ window.SUBJECTS = [
           "t": "مراجعة الباب الأول",
           "dur": "35:20",
           "files": [
-            "videos/bio-1-review-1.mp4",
-            "videos/bio-1-review-2.mp4",
-            "videos/bio-1-review-3.mp4"
+            "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-review-1.mp4",
+            "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-review-2.mp4",
+            "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-review-3.mp4"
           ],
           "poster": "videos/bio-1-review-shot.jpg"
         },
@@ -148,46 +148,46 @@ window.SUBJECTS = [
           {
             "t": "الدعامة في النبات",
             "dur": "12:18",
-            "files": ["videos/bio-1-1-a.mp4", "videos/bio-1-1-b.mp4"],
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-1-a.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-1-b.mp4"],
             "poster": "videos/bio-1-1-shot.jpg",
             "exam": 9
           },
           {
             "t": "الهيكل المحوري",
             "dur": "14:02",
-            "file": "videos/bio-1-2-v5.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-2-v5.mp4",
             "poster": "videos/bio-1-2-v3-shot2.jpg",
             "exam": 10
           },
           {
             "t": "الهيكل الطرفي",
             "dur": "14:07",
-            "file": "videos/bio-1-3-v3.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-3-v3.mp4",
             "poster": "videos/bio-1-3-v2-shot.jpg",
             "exam": 11
           },
           {
             "t": "الغضاريف والمفاصل والأربطة والأوتار",
             "dur": "13:37",
-            "file": "videos/bio-1-4.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-4.mp4",
             "poster": "videos/bio-1-4-shot.jpg"
           },
           {
             "t": "الحركة في الكائنات الحية وحركة النبات",
             "dur": "13:23",
-            "file": "videos/bio-1-5.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-5.mp4",
             "poster": "videos/bio-1-5-shot.jpg"
           },
           {
             "t": "الجهاز العضلي وتركيب العضلة الهيكلية",
             "dur": "13:28",
-            "file": "videos/bio-1-6.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-6.mp4",
             "poster": "videos/bio-1-6-shot.jpg"
           },
           {
             "t": "السيال العصبي وآلية انقباض العضلة وإجهادها",
             "dur": "13:24",
-            "file": "videos/bio-1-7.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-7.mp4",
             "poster": "videos/bio-1-7-shot.jpg"
           }
         ]
@@ -200,21 +200,21 @@ window.SUBJECTS = [
           {
             "t": "الهرمونات والغدة النخامية",
             "dur": "12:27",
-            "file": "videos/bio-2-1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-2-1.mp4",
             "poster": "videos/bio-2-1-shot.jpg",
             "exam": 12
           },
           {
             "t": "الدرقية وجارات الدرقية والكظرية",
             "dur": "11:58",
-            "file": "videos/bio-2-2-v2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-2-2-v2.mp4",
             "poster": "videos/bio-2-2-shot.jpg",
             "exam": 13
           },
           {
             "t": "البنكرياس والمناسل وهرمونات القناة الهضمية",
             "dur": "11:40",
-            "file": "videos/bio-2-3.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-2-3.mp4",
             "poster": "videos/bio-2-3-shot.jpg",
             "exam": 14
           }
@@ -228,28 +228,28 @@ window.SUBJECTS = [
           {
             "t": "أهمية التكاثر والتكاثر اللاجنسي",
             "dur": "12:53",
-            "file": "videos/bio-3-1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-3-1.mp4",
             "poster": "videos/bio-3-1-shot.jpg",
             "exam": 15
           },
           {
             "t": "التكاثر الجنسي والاقتران والتكاثر بالأمشاج",
             "dur": "12:28",
-            "file": "videos/bio-3-2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-3-2.mp4",
             "poster": "videos/bio-3-2-shot.jpg",
             "exam": 16
           },
           {
             "t": "الزهرة والتلقيح والإخصاب",
             "dur": "12:14",
-            "file": "videos/bio-3-3.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-3-3.mp4",
             "poster": "videos/bio-3-3-shot.jpg",
             "exam": 17
           },
           {
             "t": "الثمرة والبذرة والجهاز التناسلي الذكري",
             "dur": "11:33",
-            "file": "videos/bio-3-4.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-3-4.mp4",
             "poster": "videos/bio-3-4-shot.jpg",
             "exam": 18
           }
@@ -278,13 +278,13 @@ window.SUBJECTS = [
           {
             "t": "مادة الأرض",
             "dur": "7:22",
-            "file": "videos/geo-1-1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/geo-1-1.mp4",
             "poster": "videos/geo-1-1-shot.jpg"
           },
           {
             "t": "مكونات كوكب الأرض",
             "dur": "7:14",
-            "file": "videos/geo-2-1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/geo-2-1.mp4",
             "poster": "videos/geo-2-1-shot.png"
           }
         ]
@@ -309,49 +309,49 @@ window.SUBJECTS = [
           {
             "t": "العناصر الانتقالية",
             "dur": "12:55",
-            "file": "videos/chem-1-1-v2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-1-v2.mp4",
             "poster": "videos/chem-1-1-shot.jpg",
             "exam": 6
           },
           {
             "t": "التوزيع الإلكتروني وحالات التأكسد",
             "dur": "13:33",
-            "file": "videos/chem-1-2-v2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-2-v2.mp4",
             "poster": "videos/chem-1-2-shot.jpg",
             "exam": 7
           },
           {
             "t": "الخواص العامة والمغناطيسية",
             "dur": "13:08",
-            "file": "videos/chem-1-3-v3.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-3-v3.mp4",
             "poster": "videos/chem-1-3-shot.jpg",
             "exam": 8
           },
           {
             "t": "الحديد: من الخام للملب",
             "dur": "13:13",
-            "file": "videos/chem-1-4-v2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-4-v2.mp4",
             "poster": "videos/chem-1-4-shot.jpg",
             "exam": 9
           },
           {
             "t": "السبائك",
             "dur": "11:49",
-            "file": "videos/chem-1-5.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-5.mp4",
             "poster": "videos/chem-1-5-shot.jpg",
             "exam": 10
           },
           {
             "t": "خواص الحديد الكيميائية وأكاسيده التلاتة",
             "dur": "13:54",
-            "file": "videos/chem-1-6.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-6.mp4",
             "poster": "videos/chem-1-6-shot.jpg",
             "exam": 11
           },
           {
             "t": "أسئلة الباب الأول محلولة",
             "dur": "15:15",
-            "file": "videos/chem-1-7.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-7.mp4",
             "poster": "videos/chem-1-7-shot.jpg",
             "exam": 12
           }
@@ -369,48 +369,48 @@ window.SUBJECTS = [
           {
             "t": "مقدمة التحليل الكيميائي",
             "dur": "13:07",
-            "file": "videos/chem-2-1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-1.mp4",
             "poster": "videos/chem-2-1-shot.jpg",
             "exam": 13
           },
           {
             "t": "كشف الأنيونات، المجموعة الأولى",
             "dur": "13:00",
-            "file": "videos/chem-2-2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-2.mp4",
             "poster": "videos/chem-2-2-shot.jpg",
             "exam": 14
           },
           {
             "t": "المجموعتان التانية والتالتة من الأنيونات",
             "dur": "12:55",
-            "file": "videos/chem-2-3.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-3.mp4",
             "poster": "videos/chem-2-3-shot.jpg",
             "exam": 15
           },
           {
             "t": "الشق القاعدي · الكاتيونات",
             "dur": "12:50",
-            "file": "videos/chem-2-4.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-4.mp4",
             "poster": "videos/chem-2-4-shot.jpg",
             "exam": 16
           },
           {
             "t": "المعايرة",
             "dur": "13:16",
-            "file": "videos/chem-2-5.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-5.mp4",
             "poster": "videos/chem-2-5-shot.jpg",
             "exam": 17
           },
           {
             "t": "الحسابات الكيميائية",
             "dur": "11:15",
-            "file": "videos/chem-2-6.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-6.mp4",
             "poster": "videos/chem-2-6-shot.jpg"
           },
           {
             "t": "التحليل الوزني",
             "dur": "10:43",
-            "file": "videos/chem-2-7.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-7.mp4",
             "poster": "videos/chem-2-7-shot.jpg"
           }
         ]
@@ -423,13 +423,13 @@ window.SUBJECTS = [
           {
             "t": "النظام المتزن ومعدل التفاعل",
             "dur": "9:32",
-            "file": "videos/chem-3-1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-1.mp4",
             "poster": "videos/chem-3-1-shot.jpg"
           },
           {
             "t": "طبيعة المواد والتركيز",
             "dur": "9:02",
-            "file": "videos/chem-3-2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-2.mp4",
             "poster": "videos/chem-3-2-shot.jpg"
           }
         ]
@@ -463,7 +463,7 @@ window.SUBJECTS = [
             "t": "ورشة الفصل الأول — مسائل محلولة",
             "label": "ورشة الفصل الأول — مسائل محلولة",
             "dur": "10:55",
-            "file": "videos/phys-1-review1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-review1.mp4",
             "poster": "videos/phys-1-review1-shot.png",
             "pdf": {
               "t": "ملزمة الورشة — مسائل الفصل الأول محلولة (12 صفحة)",
@@ -474,7 +474,7 @@ window.SUBJECTS = [
             "t": "ورشة الفصل الأول — مسائل محلولة (٢)",
             "label": "ورشة الفصل الأول — مسائل محلولة (٢)",
             "dur": "9:57",
-            "file": "videos/phys-1-review2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-review2.mp4",
             "poster": "videos/phys-1-review2-shot.png",
             "pdf": {
               "t": "ملزمة الورشة — مسائل محلولة (٢) · الأسئلة 13 إلى 24",
@@ -486,19 +486,19 @@ window.SUBJECTS = [
           {
             "t": "التيار الكهربي وقانون أوم",
             "dur": "13:22",
-            "file": "videos/phys-1-1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-1.mp4",
             "poster": "videos/phys-1-1-shot.jpg"
           },
           {
             "t": "قانون أوم للدائرة المغلقة",
             "dur": "14:48",
-            "file": "videos/phys-1-2-v2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-2-v2.mp4",
             "poster": "videos/phys-1-2-shot.jpg"
           },
           {
             "t": "قانونا كيرتشوف",
             "dur": "11:20",
-            "file": "videos/phys-1-3.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-3.mp4",
             "poster": "videos/phys-1-3-shot.png"
           }
         ]
@@ -511,19 +511,19 @@ window.SUBJECTS = [
           {
             "t": "المجال المغناطيسي لتيار كهربي",
             "dur": "12:50",
-            "file": "videos/phys-2-1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-2-1.mp4",
             "poster": "videos/phys-2-1-shot.png"
           },
           {
             "t": "القوة التي يؤثر بها مجال مغناطيسي على السلك",
             "dur": "10:04",
-            "file": "videos/phys-2-2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-2-2.mp4",
             "poster": "videos/phys-2-2-shot.png"
           },
           {
             "t": "تطبيقات: أجهزة القياس الكهربية",
             "dur": "10:33",
-            "file": "videos/phys-2-3.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-2-3.mp4",
             "poster": "videos/phys-2-3-shot.png"
           }
         ]
@@ -536,23 +536,49 @@ window.SUBJECTS = [
           {
             "t": "الحث الكهرومغناطيسي",
             "dur": "11:50",
-            "file": "videos/phys-3-1.mp4",
-            "poster": "videos/phys-3-1-shot.png",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-3-1.mp4",
+            "poster": "videos/phys-3-1-shot.png"
+          ,
             "exam": 7
           },
           {
             "t": "دينامو التيار المتردد",
             "dur": "9:59",
-            "file": "videos/phys-3-2.mp4",
-            "poster": "videos/phys-3-2-shot.png",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-3-2.mp4",
+            "poster": "videos/phys-3-2-shot.png"
+          ,
             "exam": 8
           },
           {
             "t": "المحول الكهربي",
             "dur": "9:20",
-            "file": "videos/phys-3-3.mp4",
-            "poster": "videos/phys-3-3-shot.png",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-3-3.mp4",
+            "poster": "videos/phys-3-3-shot.png"
+          ,
             "exam": 9
+          },
+          {
+            "t": "محرك التيار الكهربي المستمر",
+            "dur": "10:06",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-3-4.mp4",
+            "poster": "videos/phys-3-4-shot.png",
+            "exam": 6
+          }
+        ],
+        "review": [
+          {
+            "t": "ورشة مراجعة الفصل الثالث — الجزء الأول",
+            "label": "ورشة مراجعة الفصل الثالث — الجزء الأول",
+            "dur": "9:35",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-ch3-ws1.mp4",
+            "poster": "videos/phys-ch3-ws1-shot.png"
+          },
+          {
+            "t": "ورشة مراجعة الفصل الثالث — الجزء الثاني",
+            "label": "ورشة مراجعة الفصل الثالث — الجزء الثاني",
+            "dur": "14:02",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-ch3-ws2.mp4",
+            "poster": "videos/phys-ch3-ws2-shot.png"
           }
         ]
       },
@@ -587,33 +613,33 @@ window.SUBJECTS = [
           {
             "t": "My Day in the Hospital",
             "dur": "11:44",
-            "file": "videos/en-1-1-v2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-1-1-v2.mp4",
             "poster": "videos/en-1-1-shot.jpg",
             "exam": 20
           },
           {
             "t": "Emergency Call",
             "dur": "10:03",
-            "file": "videos/en-1-2-v2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-1-2-v2.mp4",
             "poster": "videos/en-1-2-shot.jpg"
           },
           {
             "t": "Tired Hands, Caring Hearts",
             "dur": "11:31",
-            "file": "videos/en-1-3.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-1-3.mp4",
             "poster": "videos/en-1-3-shot.jpg"
           },
           {
             "t": "Beyond the White Coat",
             "dur": "14:38",
-            "file": "videos/en-1-4.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-1-4.mp4",
             "poster": "videos/en-1-4-shot.jpg",
             "exam": 21
           },
           {
             "t": "My Blog Post",
             "dur": "11:27",
-            "file": "videos/en-1-5.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-1-5.mp4",
             "poster": "videos/en-1-5-shot.jpg",
             "exam": 22
           }
@@ -630,35 +656,35 @@ window.SUBJECTS = [
           {
             "t": "Machines in Egypt: Past and Present",
             "dur": "8:19",
-            "file": "videos/en-2-1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-2-1.mp4",
             "poster": "videos/en-2-1-shot.jpg",
             "exam": 23
           },
           {
             "t": "Technical Support Call",
             "dur": "11:04",
-            "file": "videos/en-2-2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-2-2.mp4",
             "poster": "videos/en-2-2-shot.jpg",
             "exam": 24
           },
           {
             "t": "The Role of Machines",
             "dur": "11:14",
-            "file": "videos/en-2-3.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-2-3.mp4",
             "poster": "videos/en-2-3-shot.jpg",
             "exam": 25
           },
           {
             "t": "Our Machine-Driven World",
             "dur": "7:09",
-            "file": "videos/en-2-4.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-2-4.mp4",
             "poster": "videos/en-2-4-shot.jpg",
             "exam": 26
           },
           {
             "t": "For or Against?",
             "dur": "6:59",
-            "file": "videos/en-2-5.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-2-5.mp4",
             "poster": "videos/en-2-5-shot.jpg",
             "exam": 27
           }
@@ -672,23 +698,37 @@ window.SUBJECTS = [
           {
             "t": "Global Climate Justice and Activism",
             "dur": "7:18",
-            "file": "videos/en-3-1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-3-1.mp4",
             "poster": "videos/en-3-1-shot.jpg",
             "exam": 28
           },
           {
             "t": "An Interview with a Meteorologist",
             "dur": "9:55",
-            "file": "videos/en-3-2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-3-2.mp4",
             "poster": "videos/en-3-2-shot.jpg",
             "exam": 29
           },
           {
             "t": "Coastal Climate Change and Cities",
             "dur": "12:00",
-            "file": "videos/en-3-3.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-3-3.mp4",
             "poster": "videos/en-3-3-shot.jpg",
             "exam": 31
+          },
+          {
+            "t": "Global Climate",
+            "dur": "6:22",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-3-4.mp4",
+            "poster": "videos/en-3-4-shot.jpg",
+            "exam": 32
+          },
+          {
+            "t": "How to Help Our Environment",
+            "dur": "6:03",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-3-5.mp4",
+            "poster": "videos/en-3-5-shot.jpg",
+            "exam": 34
           }
         ],
         "pdf": {
@@ -703,21 +743,129 @@ window.SUBJECTS = [
       },
       {
         "n": 4,
-        "hidden": true,
         "name": "Unit 4: Marine life",
-        "exam": 4
+        "exam": 4,
+        "parts": [
+          {
+            "t": "A Colorful Underwater City",
+            "dur": "6:26",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-4-1.mp4",
+            "poster": "videos/en-4-1-shot.jpg",
+            "exam": 35
+          },
+          {
+            "t": "The Ocean's Gentle Giants",
+            "dur": "7:53",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-4-2.mp4",
+            "poster": "videos/en-4-2-shot.jpg",
+            "exam": 36
+          },
+          {
+            "t": "The Underwater World",
+            "dur": "11:58",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-4-3.mp4",
+            "poster": "videos/en-4-3-shot.jpg",
+            "exam": 37
+          },
+          {
+            "t": "Into the Depth of the Ocean",
+            "dur": "10:08",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-4-4.mp4",
+            "poster": "videos/en-4-4-shot.jpg",
+            "exam": 38
+          },
+          {
+            "t": "Ocean Legends and Storytelling",
+            "dur": "9:51",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-4-5.mp4",
+            "poster": "videos/en-4-5-shot.jpg",
+            "exam": 39
+          }
+        ]
       },
       {
         "n": 5,
-        "hidden": true,
         "name": "Unit 5: From muscles to mindset",
-        "exam": 5
+        "exam": 5,
+        "parts": [
+          {
+            "t": "Discover Your Future!",
+            "dur": "10:49",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-5-1.mp4",
+            "poster": "videos/en-5-1-shot.jpg",
+            "exam": 40
+          },
+          {
+            "t": "Skills for the Future",
+            "dur": "7:19",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-5-2.mp4",
+            "poster": "videos/en-5-2-shot.jpg",
+            "exam": 41
+          },
+          {
+            "t": "The Rapid Change in Technology",
+            "dur": "10:41",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-5-3.mp4",
+            "poster": "videos/en-5-3-shot.jpg",
+            "exam": 42
+          },
+          {
+            "t": "The Power of Human Connection",
+            "dur": "9:41",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-5-4.mp4",
+            "poster": "videos/en-5-4-shot.jpg",
+            "exam": 43
+          },
+          {
+            "t": "Life in the Year 2050: My AI Assistant",
+            "dur": "7:07",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-5-5.mp4",
+            "poster": "videos/en-5-5-shot.jpg",
+            "exam": 44
+          }
+        ]
       },
       {
         "n": 6,
-        "hidden": true,
         "name": "Unit 6: Let’s hang out",
-        "exam": 6
+        "exam": 6,
+        "parts": [
+          {
+            "t": "An Embarrassing Moment",
+            "dur": "10:05",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-6-1.mp4",
+            "poster": "videos/en-6-1-shot.jpg",
+            "exam": 45
+          },
+          {
+            "t": "The Power of Socializing",
+            "dur": "8:35",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-6-2.mp4",
+            "poster": "videos/en-6-2-shot.jpg",
+            "exam": 46
+          },
+          {
+            "t": "A Beautiful Day with Friends",
+            "dur": "8:05",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-6-3.mp4",
+            "poster": "videos/en-6-3-shot.jpg",
+            "exam": 47
+          },
+          {
+            "t": "Why Hanging Out Matters",
+            "dur": "9:26",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-6-4.mp4",
+            "poster": "videos/en-6-4-shot.jpg",
+            "exam": 48
+          },
+          {
+            "t": "Tell the World What You Saw!",
+            "dur": "7:25",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-6-5.mp4",
+            "poster": "videos/en-6-5-shot.jpg",
+            "exam": 49
+          }
+        ]
       }
     ]
   },
