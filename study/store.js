@@ -183,6 +183,7 @@
           id: u.id,
           display_name: nm,
           student_code: code,
+          phone: ph,
           governorate: norm(data.governorate) || null,
           gender: norm(data.gender) || null,
           birthdate: data.birthdate ? String(data.birthdate) : null

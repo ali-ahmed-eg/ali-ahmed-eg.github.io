@@ -47,6 +47,11 @@ h1{font-size:22px;margin:0 0 6px}
     <div class="card"><b id="nReal">—</b><span>حسابات طلبة</span></div>
     <div class="card"><b id="nToday">—</b><span>طلبة دخلوا النهاردة</span></div>
   </div>
+  <div class="cards">
+    <div class="card"><b id="vToday">—</b><span>زوار النهاردة</span></div>
+    <div class="card"><b id="vWeek">—</b><span>زوار آخر ٧ أيام</span></div>
+    <div class="card"><b id="vTotal">—</b><span>كل الزوار</span></div>
+  </div>
   <div class="panel">
     <h2>الحسابات — الأحدث دخولًا الأول</h2>
     <div id="list"></div>
@@ -81,7 +86,7 @@ h1{font-size:22px;margin:0 0 6px}
     var a=new Date(iso), b=new Date();
     return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
   }
-  fetch(URL_+'/rest/v1/rpc/students_roster',{method:'POST',cache:'no-store',
+  fetch(URL_+'/rest/v1/rpc/students_roster_v2',{method:'POST',cache:'no-store',
     headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},
     body:JSON.stringify({p_token:TOKEN})})
   .then(function(r){ if(!r.ok) throw new Error('bad'); return r.json(); })
@@ -99,6 +104,7 @@ h1{font-size:22px;margin:0 0 6px}
         '<span class="code">'+(s.student_code||'')+'</span>'+
         (t?'<span class="chip test">تجربة</span>':'')+'</div>'+
         '<div class="meta">'+
+          '<span>التليفون: <b dir="ltr">'+(s.phone||'—')+'</b></span>'+
           '<span>المحافظة: <b>'+(s.governorate||'—')+'</b></span>'+
           '<span>سجّل: <b>'+fmt(s.signed_up)+'</b></span>'+
           '<span>آخر دخول: <b>'+fmt(s.last_seen)+'</b> '+(s.last_seen?'<span style="opacity:.7">('+ago(s.last_seen)+')</span>':'')+'</span>'+
@@ -110,6 +116,28 @@ h1{font-size:22px;margin:0 0 6px}
     }).join('');
   })
   .catch(function(){ document.getElementById('err').style.display='block'; });
+
+  /* عداد الزوار: صف واحد لكل جهاز في اليوم */
+  fetch(URL_+'/rest/v1/rpc/visits_stats',{method:'POST',cache:'no-store',
+    headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},
+    body:JSON.stringify({p_token:TOKEN})})
+  .then(function(r){ if(!r.ok) throw new Error('bad'); return r.json(); })
+  .then(function(rows){
+    rows=rows||[];
+    var today=new Date();
+    var iso=function(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); };
+    var t=iso(today), wk=iso(new Date(today.getTime()-6*86400000));
+    var vT=0, vW=0, vAll=0;
+    rows.forEach(function(r){
+      vAll+=r.visitors||0;
+      if(r.day===t) vT+=r.visitors||0;
+      if(r.day>=wk) vW+=r.visitors||0;
+    });
+    document.getElementById('vToday').textContent=vT;
+    document.getElementById('vWeek').textContent=vW;
+    document.getElementById('vTotal').textContent=vAll;
+  })
+  .catch(function(){});
 })();
 </script>
 </body>

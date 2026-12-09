@@ -1143,6 +1143,30 @@
     }
   }
 
+  /* عداد الزوار: رقم عشوائي بيتحفظ على الجهاز، وبيتبعت للسيرفر مرة كل نص ساعة */
+  function countVisit() {
+    try {
+      var id = localStorage.getItem('alowa-visitor');
+      if (!id) {
+        id = 'v' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+        localStorage.setItem('alowa-visitor', id);
+      }
+      var now = Date.now();
+      var prev = parseInt(localStorage.getItem('alowa-visit-at') || '0', 10);
+      if (now - prev < 30 * 60 * 1000) return;
+      var u = window.SUPABASE_URL, k = window.SUPABASE_ANON_KEY;
+      if (!u || !k || !window.fetch) return;
+      localStorage.setItem('alowa-visit-at', String(now));
+      fetch(u + '/rest/v1/rpc/visit', {
+        method: 'POST',
+        headers: { 'apikey': k, 'Authorization': 'Bearer ' + k, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_visitor: id }),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  countVisit();
+
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
