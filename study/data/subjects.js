@@ -294,7 +294,7 @@ window.SUBJECTS = [
           },
           {
             "t": "التوزيع الإلكتروني وحالات التأكسد",
-            "dur": "13:24",
+            "dur": "13:33",
             "file": "videos/chem-1-2-v2.mp4",
             "poster": "videos/chem-1-2-shot.jpg",
             "exam": 7

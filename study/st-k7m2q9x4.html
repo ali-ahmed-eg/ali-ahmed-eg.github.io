@@ -123,19 +123,10 @@ h1{font-size:22px;margin:0 0 6px}
     body:JSON.stringify({p_token:TOKEN})})
   .then(function(r){ if(!r.ok) throw new Error('bad'); return r.json(); })
   .then(function(rows){
-    rows=rows||[];
-    var today=new Date();
-    var iso=function(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); };
-    var t=iso(today), wk=iso(new Date(today.getTime()-6*86400000));
-    var vT=0, vW=0, vAll=0;
-    rows.forEach(function(r){
-      vAll+=r.visitors||0;
-      if(r.day===t) vT+=r.visitors||0;
-      if(r.day>=wk) vW+=r.visitors||0;
-    });
-    document.getElementById('vToday').textContent=vT;
-    document.getElementById('vWeek').textContent=vW;
-    document.getElementById('vTotal').textContent=vAll;
+    var r=(rows&&rows[0])||{};
+    document.getElementById('vToday').textContent=(r.today_visitors||0);
+    document.getElementById('vWeek').textContent=(r.week_visitors||0);
+    document.getElementById('vTotal').textContent=(r.all_visitors||0);
   })
   .catch(function(){});
 })();
