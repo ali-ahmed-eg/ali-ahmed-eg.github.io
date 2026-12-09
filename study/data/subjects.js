@@ -63,6 +63,12 @@ window.SUBJECTS = [
             "dur": "8:45",
             "file": "videos/ar-1-9.mp4",
             "poster": "videos/ar-1-9-shot.png"
+          },
+          {
+            "t": "الممنوع من الصرف",
+            "dur": "8:42",
+            "file": "videos/ar-1-10.mp4",
+            "poster": "videos/ar-1-10-shot.png"
           }
         ]
       },
