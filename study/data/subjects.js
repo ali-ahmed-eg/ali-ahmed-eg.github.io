@@ -679,6 +679,12 @@ window.SUBJECTS = [
             "file": "videos/en-3-2.mp4",
             "poster": "videos/en-3-2-shot.jpg",
             "exam": 29
+          },
+          {
+            "t": "Coastal Climate Change and Cities",
+            "dur": "10:22",
+            "file": "videos/en-3-3.mp4",
+            "poster": "videos/en-3-3-shot.jpg"
           }
         ],
         "pdf": {
