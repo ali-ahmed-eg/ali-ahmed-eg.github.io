@@ -143,6 +143,12 @@ window.SUBJECTS = [
             "dur": "15:25",
             "file": "videos/adab-waqeia.mp4",
             "poster": "videos/adab-waqeia-shot.png"
+          },
+          {
+            "t": "النسور — محمد إبراهيم أبو سنة",
+            "dur": "20:02",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/adab-nosour.mp4",
+            "poster": "videos/adab-nosour-shot.png"
           }
         ]
       },
