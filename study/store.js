@@ -258,6 +258,25 @@
       try { return sb().auth.signOut().catch(function () {}); } catch (e) { return Promise.resolve(); }
     },
 
+    needsPhone: function () { return !!(session && !session.phone); },
+
+    /* الحسابات القديمة اللي دخلت بالكود: الرقم بيتحفظ في students.phone عن طريق دالة على السيرفر */
+    setPhone: function (raw) {
+      if (!session) return fail('ادخل الأول');
+      var ph = normPhone(raw);
+      if (!ph) return fail('اكتب رقم تليفون مصري صح');
+      var local = ph.replace(/^20/, '0');
+      return sb().rpc('set_my_phone', { p_phone: local }).then(function (r) {
+        if (r.error) throw new Error('مش قادر أحفظ رقمك، جرب تاني');
+        var res = String(r.data == null ? '' : r.data);
+        if (res === 'ok') { session.phone = local; return local; }
+        if (res === 'taken') return fail('الرقم ده متسجل على حساب تاني، كلم مستر علي على واتساب');
+        if (res === 'bad') return fail('اكتب رقم تليفون مصري صح');
+        if (res === 'no_auth') return fail('ادخل الأول');
+        return fail('مش قادر أحفظ رقمك، جرب تاني');
+      });
+    },
+
     currentUser: function () {
       return session ? { id: session.id, name: session.name, code: session.code, phone: session.phone || '' } : null;
     },

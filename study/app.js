@@ -340,6 +340,7 @@
       Store.signIn(cd, pw).then(function () {
         DB = Store.getProgress() || {};
         go('#/home');
+        askPhone();
       }, function (err) {
         btn.disabled = false; btn.textContent = 'دخول';
         fieldErr('pw', (err && err.message) || 'حصلت مشكلة، جرب تاني');
@@ -907,6 +908,42 @@
   }
 
 
+  /* ---------- طلب رقم التليفون للحسابات القديمة ---------- */
+  function askPhone() {
+    if (!window.Store || !Store.needsPhone || !Store.needsPhone()) return;
+    if (document.getElementById('phsheet')) return;
+    var sheet = document.createElement('div');
+    sheet.className = 'fbsheet';
+    sheet.id = 'phsheet';
+    sheet.innerHTML = '<div class="fbbox">' +
+      '<b>حط رقم تليفونك</b>' +
+      '<p style="font-size:13px;color:#5f5a73;margin:8px 0 12px;line-height:1.8">حسابك مسجل بكود من الأول. اكتب رقم الموبايل مرة واحدة عشان يبقى ظاهر في حسابك.</p>' +
+      '<input class="codein txt" id="phn" type="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" style="border:1.5px solid #d9d2ea;color:#2b1450;background:#fff">' +
+      '<em class="fbmsg" id="phmsg"></em>' +
+      '<button type="button" class="fbsave" id="phsave">احفظ الرقم</button>' +
+      '</div>';
+    document.body.appendChild(sheet);
+    var inp = document.getElementById('phn');
+    var msg = document.getElementById('phmsg');
+    var btn = document.getElementById('phsave');
+    inp.focus();
+    var save = function () {
+      msg.textContent = 'بيتحفظ…';
+      msg.classList.remove('bad');
+      btn.disabled = true;
+      Store.setPhone(inp.value).then(function () {
+        msg.textContent = 'تم، رقمك اتحفظ';
+        setTimeout(function () { if (sheet.parentNode) sheet.parentNode.removeChild(sheet); }, 900);
+      }, function (e) {
+        btn.disabled = false;
+        msg.textContent = (e && e.message) || 'مش قادر أحفظ رقمك، جرب تاني';
+        msg.classList.add('bad');
+      });
+    };
+    btn.addEventListener('click', save);
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') save(); });
+  }
+
   /* ---------- تقييم الدرس ---------- */
   function wireFeedback(sid, key) {
     var b = document.getElementById('fbq');
@@ -1183,6 +1220,7 @@
   Store.ready().then(function () {
     DB = Store.getProgress() || {};
     route();
+    askPhone();
   }, function () {
     DB = {};
     route();
