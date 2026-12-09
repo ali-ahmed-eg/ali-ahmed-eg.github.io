@@ -682,7 +682,7 @@ window.SUBJECTS = [
           },
           {
             "t": "Coastal Climate Change and Cities",
-            "dur": "10:22",
+            "dur": "12:00",
             "file": "videos/en-3-3.mp4",
             "poster": "videos/en-3-3-shot.jpg",
             "exam": 30
