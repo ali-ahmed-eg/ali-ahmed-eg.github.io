@@ -400,7 +400,10 @@
       t.className = 'ludo-turn ' + (st.over != null ? 'done' : (st.turn === 0 ? 'you' : 'cpu'));
     }
     var r = el('ludo-roll');
-    if (r) { r.disabled = G.busy || st.over != null || st.turn !== 0; r.textContent = st.turn === 0 ? 'ارمي النرد' : 'استنى الكمبيوتر'; }
+    if (r) {
+      r.disabled = G.busy || st.over != null || st.turn !== 0 || G.moves.length > 0;
+      r.textContent = st.turn === 0 ? (G.moves.length ? 'اختار قطعة' : 'ارمي النرد') : 'استنى الكمبيوتر';
+    }
     if (el('die-face')) el('die-face').textContent = G.die || '·';
     Array.prototype.forEach.call(document.querySelectorAll('.lvl'), function (b) {
       b.className = 'lvl' + ((b.getAttribute('data-lvl') === G.level) ? ' on' : '');
@@ -432,6 +435,7 @@
 
   function playerRoll() {
     if (G.busy || G.st.over != null || G.st.turn !== 0) return;
+    if (G.moves.length) return;   /* فيه قطعة مستنية تختار — مينفعش ترمي تاني */
     G.busy = true; G.moves = []; refreshHud();
     rollDie().then(function (v) {
       var mv = legalMoves(G.st, v, 0);
@@ -616,6 +620,7 @@
     legalMoves: legalMoves,
     applyMove: applyMove,
     aiPick: aiPick,
+    easyPick: easyPick,
     homeCount: homeCount,
     _state: function () { return G.st; }
   };
