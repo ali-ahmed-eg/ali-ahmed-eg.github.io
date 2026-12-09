@@ -125,6 +125,12 @@ window.SUBJECTS = [
             "dur": "12:32",
             "file": "videos/adab-5.mp4",
             "poster": "videos/adab-5-shot.png"
+          },
+          {
+            "t": "مدرسة المهاجر — أدب المهاجر",
+            "dur": "13:13",
+            "file": "videos/adab-mihjar.mp4",
+            "poster": "videos/adab-mihjar-shot.png"
           }
         ]
       },
