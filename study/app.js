@@ -794,7 +794,7 @@
     return '<a class="ic" id="bell" href="#/notifs" aria-label="الإشعارات" style="position:relative">' + IC.bell +
       (u ? '<b id="bellc" style="position:absolute;top:-5px;left:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#ef4444;color:#fff;font-size:11px;line-height:18px;text-align:center">' + u + '</b>' : '') + '</a>';
   }
-  var VAPID_PUBLIC = (window.VAPID_PUBLIC_KEY || 'BCwi2rar-oIFitP-8uM8-_48Dt4Xwu2nfFiViAPeWeh49kwD_S4-5taTMRa88wTsa4DmWsvwdSnW4pr0_l_kRfc');
+  var VAPID_PUBLIC = (window.VAPID_PUBLIC_KEY || 'BEc-UkK5sPukwqGHgreFD3kQQD_WwUYCRaQplNJ6-s6y-7sQf1-0qcmUF0TT8Tjum7zxcwmrPKEv__-mISQQIJg');
   function b64u(s) {
     var p = '='.repeat((4 - s.length % 4) % 4), b = (s + p).replace(/-/g, '+').replace(/_/g, '/'), r = atob(b), a = new Uint8Array(r.length);
     for (var i = 0; i < r.length; i++) a[i] = r.charCodeAt(i);
