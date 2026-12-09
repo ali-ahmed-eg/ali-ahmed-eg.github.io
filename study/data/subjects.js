@@ -147,7 +147,7 @@ window.SUBJECTS = [
           {
             "t": "النسور — محمد إبراهيم أبو سنة",
             "dur": "20:02",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/adab-nosour.mp4",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/adab-nosour-p0.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/adab-nosour-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/adab-nosour-p2.mp4"],
             "poster": "videos/adab-nosour-shot.png"
           }
         ]

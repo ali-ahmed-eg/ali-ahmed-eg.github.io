@@ -415,7 +415,7 @@
   function loadLudo(cb) {
     if (window.Ludo) return cb(null);
     var s = document.createElement('script');
-    s.src = 'ludo.js?v=201';
+    s.src = 'ludo.js?v=202';
     s.onload = function () { cb(null); };
     s.onerror = function () { cb(new Error('load')); };
     document.head.appendChild(s);
