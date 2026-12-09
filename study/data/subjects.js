@@ -109,6 +109,7 @@ window.SUBJECTS = [
     "id": "biology",
     "code": "BIO",
     "name": "الأحياء",
+    "tracks": ["science"],
     "chapters": [
       {
         "n": 1,
@@ -275,6 +276,7 @@ window.SUBJECTS = [
     "id": "chemistry",
     "code": "CH",
     "name": "الكيمياء",
+    "tracks": ["science"],
     "chapters": [
       {
         "n": 1,
@@ -431,6 +433,7 @@ window.SUBJECTS = [
     "id": "physics",
     "code": "PH",
     "name": "الفيزياء",
+    "tracks": ["science"],
     "chapters": [
       {
         "n": 1,

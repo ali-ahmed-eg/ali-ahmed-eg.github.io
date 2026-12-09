@@ -58,10 +58,10 @@
   }
 
   function profile(uid, fallbackName) {
-    return sb().from('students').select('display_name, student_code').eq('id', uid).maybeSingle().then(function (r) {
+    return sb().from('students').select('display_name, student_code, track').eq('id', uid).maybeSingle().then(function (r) {
       if (r.error) throw new Error('مش قادر أقرا بيانات الحساب، جرب تاني');
-      if (r.data) return { id: uid, name: norm(r.data.display_name), code: r.data.student_code || '' };
-      return { id: uid, name: norm(fallbackName), code: '' };
+      if (r.data) return { id: uid, name: norm(r.data.display_name), code: r.data.student_code || '', track: r.data.track || '' };
+      return { id: uid, name: norm(fallbackName), code: '', track: '' };
     });
   }
 
@@ -169,6 +169,7 @@
       if (!nm) return fail('اكتب اسمك');
       if (!ph) return fail('اكتب رقم تليفون مصري صح');
       if (pw.length < 8) return fail('كلمة السر ٨ حروف على الأقل');
+      var tk = data.track === 'math' ? 'math' : 'science';
       var code = newCode();
       var c = sb();
       return c.auth.signUp({ email: ph + DOMAIN, password: pw, options: { data: { name: nm } } }).then(function (r) {
@@ -190,8 +191,10 @@
         };
         return c.from('students').insert(row).then(function (ins) {
           if (ins.error) return fail('الحساب اتعمل بس بياناته ما اتحفظتش، جرب تدخل تاني');
-          session = { id: u.id, name: nm, code: code, email: ph + DOMAIN, phone: ph };
+          session = { id: u.id, name: nm, code: code, email: ph + DOMAIN, phone: ph, track: tk };
           progress = {};
+          /* المسار بيتحفظ على السيرفر — لو فشل الحساب بيكمل بمسار علوم */
+          try { c.rpc('set_my_track', { p_track: tk }).then(function () {}, function () {}); } catch (e) {}
           return session;
         });
       });
@@ -222,7 +225,7 @@
     fullProfile: function () {
       if (!session) return Promise.resolve(null);
       return sb().from('students')
-        .select('display_name,student_code,governorate,gender,birthdate')
+        .select('display_name,student_code,governorate,gender,birthdate,track')
         .eq('id', session.id).maybeSingle()
         .then(function (r) {
           if (r.error) throw new Error('مش قادر أقرا بيانات حسابك، جرب تاني');
@@ -233,7 +236,8 @@
             code: d.student_code || session.code,
             governorate: d.governorate || '',
             gender: d.gender || '',
-            birthdate: d.birthdate || ''
+            birthdate: d.birthdate || '',
+            track: d.track || ''
           };
         });
     },
@@ -277,8 +281,23 @@
       });
     },
 
+    /* المسار: science أو math — الافتراضي علوم */
+    setTrack: function (raw) {
+      if (!session) return fail('ادخل الأول');
+      var tk = String(raw == null ? '' : raw);
+      if (tk !== 'science' && tk !== 'math') return fail('اختار مسارك: علوم ولا رياضة');
+      return sb().rpc('set_my_track', { p_track: tk }).then(function (r) {
+        if (r.error) throw new Error('مش قادر أغيّر المسار، جرب تاني');
+        var res = String(r.data == null ? '' : r.data);
+        if (res === 'ok') { session.track = tk; return tk; }
+        if (res === 'no_auth') return fail('ادخل الأول');
+        if (res === 'bad') return fail('اختار مسارك: علوم ولا رياضة');
+        return fail('مش قادر أغيّر المسار، جرب تاني');
+      });
+    },
+
     currentUser: function () {
-      return session ? { id: session.id, name: session.name, code: session.code, phone: session.phone || '' } : null;
+      return session ? { id: session.id, name: session.name, code: session.code, phone: session.phone || '', track: session.track || '' } : null;
     },
 
     getProgress: function () { return progress || {}; },

@@ -7,7 +7,17 @@
   function authed() { return !!(window.Store && Store.currentUser()); }
   function S(sid) { if (!DB[sid]) DB[sid] = {}; return DB[sid]; }
   function P(sid, n) { var s = S(sid); if (!s['p' + n]) s['p' + n] = {}; return s['p' + n]; }
-  function subj(id) { return (window.SUBJECTS || []).filter(function (s) { return s.id === id; })[0]; }
+  function subjRaw(id) { return (window.SUBJECTS || []).filter(function (s) { return s.id === id; })[0]; }
+  /* المسار: علوم أو رياضة — اللي مساره مش محدد بيشوف علوم */
+  function myTrack() {
+    var u = (window.Store && Store.currentUser && Store.currentUser()) || {};
+    return u.track === 'math' ? 'math' : 'science';
+  }
+  function trackOk(s) {
+    var t = (s && s.tracks) || null;
+    return !t || !t.length || t.indexOf(myTrack()) >= 0;
+  }
+  function subj(id) { var s = subjRaw(id); return (s && trackOk(s)) ? s : null; }
   function content(sid, n) { return (window.CONTENT && window.CONTENT[sid] && window.CONTENT[sid][n]) || null; }
   function part(sid, n) { var s = subj(sid); if (!s) return null; return (s.parts || []).filter(function (p) { return p.n === n; })[0]; }
   function chap(sid, n) { var s = subj(sid); if (!s) return null; return (s.chapters || []).filter(function (c) { return c.n === n; })[0]; }
@@ -18,7 +28,7 @@
   function chapShown(sid, c) { return chQ(sid, c) > 0 || (c.parts || []).some(hasFilm) || anyFilm(c.review); }
   function shownChapters(s) { return (s.chapters || []).filter(function (c) { return !c.hidden && chapShown(s.id, c); }); }
   function subjShown(s) { return shownChapters(s).length > 0; }
-  function shownSubjects() { return (window.SUBJECTS || []).filter(subjShown); }
+  function shownSubjects() { return (window.SUBJECTS || []).filter(function (s) { return trackOk(s) && subjShown(s); }); }
   function points() {
     var n = 0;
     Object.keys(DB).forEach(function (sid) { Object.keys(DB[sid]).forEach(function (k) { var p = DB[sid][k]; if (p.exam && p.exam.best != null) n += p.exam.best * 10; }); });
@@ -212,6 +222,11 @@
         '<div class="fld"><span>المحافظة</span>' +
           '<select id="gov" class="codein txt"><option value="">اختار المحافظة</option>' + govs + '</select>' +
           '<em class="fmsg" id="e_gov"></em></div>' +
+        '<div class="fld"><span>مسارك</span>' +
+          '<select id="trk" class="codein txt"><option value="">اختار مسارك</option>' +
+            '<option value="science">علوم — أحياء وكيمياء وفيزياء</option>' +
+            '<option value="math">رياضة — رياضيات</option></select>' +
+          '<em class="fmsg" id="e_trk"></em></div>' +
         '<div class="fld"><span>النوع</span>' +
           '<select id="gnd" class="codein txt"><option value="">اختار</option><option value="male">ذكر</option><option value="female">أنثى</option></select>' +
           '<em class="fmsg" id="e_gnd"></em></div>' +
@@ -241,6 +256,7 @@
         name: document.getElementById('nm').value,
         phone: document.getElementById('ph').value,
         governorate: document.getElementById('gov').value,
+        track: document.getElementById('trk').value,
         gender: document.getElementById('gnd').value,
         birthdate: bd.value,
         password: document.getElementById('pw').value,
@@ -254,6 +270,7 @@
       if (!phd) e.ph = 'اكتب رقم تليفونك';
       else if (!/^(01[0125][0-9]{8}|1[0125][0-9]{8}|201[0125][0-9]{8})$/.test(phd)) e.ph = 'اكتب رقم مصري صح، زي 01xxxxxxxxx';
       if (!v.governorate) e.gov = 'اختار المحافظة';
+      if (!v.track) e.trk = 'اختار مسارك: علوم ولا رياضة';
       if (!v.gender) e.gnd = 'اختار النوع';
       if (!v.birthdate) e.bd = 'اختار تاريخ الميلاد';
       else {
@@ -267,7 +284,7 @@
       if (!v.password2) e.pw2 = 'أكد كلمة السر';
       else if (v.password2 !== v.password) e.pw2 = 'كلمتين السر مش زي بعض';
 
-      var ids = ['nm', 'ph', 'gov', 'gnd', 'bd', 'pw', 'pw2'];
+      var ids = ['nm', 'ph', 'gov', 'trk', 'gnd', 'bd', 'pw', 'pw2'];
       var bad = ids.filter(function (k) { return e[k]; })[0];
       ids.forEach(function (k) { fieldErr(k, e[k]); });
       if (bad) { var f = document.getElementById(bad); if (f && f.focus) f.focus(); return; }
@@ -275,7 +292,7 @@
       btn.disabled = true; btn.textContent = 'بنجهّز حسابك…';
       Store.createAccount({
         name: nm, phone: v.phone, governorate: v.governorate, gender: v.gender,
-        birthdate: v.birthdate, password: v.password
+        birthdate: v.birthdate, password: v.password, track: v.track
       }).then(function (u) {
         DB = Store.getProgress() || {};
         codeScreen(u);
@@ -446,7 +463,10 @@
       '<div id="medet" style="background:#fff;border-radius:18px;padding:14px 16px;margin:12px 0;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030">' +
         '<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f1edf8"><span style="color:#6b6480">المحافظة</span><b id="megov" style="color:#1a1030">…</b></div>' +
         '<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f1edf8"><span style="color:#6b6480">النوع</span><b id="megnd" style="color:#1a1030">…</b></div>' +
-        '<div style="display:flex;justify-content:space-between;padding:7px 0"><span style="color:#6b6480">تاريخ الميلاد</span><b id="mebd" style="color:#1a1030">…</b></div>' +
+        '<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f1edf8"><span style="color:#6b6480">تاريخ الميلاد</span><b id="mebd" style="color:#1a1030">…</b></div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0 3px"><span style="color:#6b6480">مسارك</span>' +
+          '<select id="metrk" class="codein txt" style="max-width:62%;border:1.5px solid #ddd6ee;background:#faf8ff;border-radius:10px;padding:6px 8px;font-size:13.5px">' +
+            '<option value="science">علوم</option><option value="math">رياضة</option></select></div>' +
       '</div>' +
       '<h2 style="font-size:17px;margin:18px 4px 8px;color:#fff">امتحاناتك</h2>' +
       '<div id="meex" style="background:#fff;border-radius:18px;padding:6px 14px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030"></div>' +
@@ -490,6 +510,24 @@
           '<b style="font-size:15px;color:#5b21b6">' + r.best + '/' + (r.total == null ? '—' : r.total) + '</b>' +
           '<span style="font-size:12px;color:#6b6480;min-width:34px;text-align:left">' + pct + '%</span></div>';
       }).join('');
+    }
+
+    /* المسار: علوم / رياضة */
+    var trksel = document.getElementById('metrk');
+    if (trksel) {
+      trksel.value = myTrack();
+      trksel.addEventListener('change', function () {
+        var v = trksel.value;
+        trksel.disabled = true;
+        Store.setTrack(v).then(function () {
+          toast('مسارك بقى ' + (v === 'math' ? 'رياضة' : 'علوم'));
+          setTimeout(function () { location.reload(); }, 700);
+        }, function (e) {
+          trksel.disabled = false;
+          trksel.value = myTrack();
+          toast((e && e.message) || 'مش قادر أغيّر المسار، جرب تاني');
+        });
+      });
     }
 
     /* تغيير كلمة السر */
