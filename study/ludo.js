@@ -175,7 +175,7 @@
   function easyPick(st, die) {
     var mv = legalMoves(st, die, 1);
     if (!mv.length) return null;
-    if (Math.random() < 0.5) return mv[Math.floor(Math.random() * mv.length)];
+    if (Math.random() < 0.65) return mv[Math.floor(Math.random() * mv.length)];
     return aiPick(st, die, 1);
   }
   function saveMute(v) { try { localStorage.setItem('alowa_ludo_mute', v ? '1' : '0'); } catch (e) {} }
