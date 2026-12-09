@@ -678,11 +678,11 @@
         '</div>' +
         '<div class="net-hero"><b>إزاي تحب تلعب؟</b><span>نفس اللوحة ونفس القواعد. لوحدك مع الكمبيوتر، أو مع صاحبك على نفس اللوحة.</span></div>' +
         '<button class="net-pick" id="pick-cpu" type="button">' +
-          '<span class="np-i gold">' + ((window.IC && IC.spark) ? IC.spark : '') + '</span>' +
+          '<span class="np-i gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg></span>' +
           '<span class="np-t"><b>العب مع الكمبيوتر</b><span>لوحدك على طول، مستوى سهل أو عادي</span></span>' +
         '</button>' +
         '<button class="net-pick" id="pick-net" type="button">' +
-          '<span class="np-i violet">' + ((window.IC && IC.user) ? IC.user : '') + '</span>' +
+          '<span class="np-i violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.3 2.5-5 5.5-5s5.5 1.7 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.4c2.6.2 4.5 1.7 4.5 4.6"/></svg></span>' +
           '<span class="np-t"><b>العب مع صاحبك</b><span>غرفة بكود، هو يلعب من موبايله</span></span>' +
         '</button>' +
         '<div class="card ludo-board-card"><div class="lb-h">أحسن النهاردة</div><div class="lb-body" id="lb-body">…</div></div>' +
@@ -714,7 +714,7 @@
         '</div>' +
         '<div class="net-card">' +
           '<b>غرفة بينك وبين صاحبك</b>' +
-          '<span class="net-sub">اللي بيعمل الغرفة بيطلعله كود، يبعته لصحبه، وصحبه يدخل بيه من موبايله. اللوحة واحدة والاتنين بيلعبوا عليها.</span>' +
+          '<span class="net-sub">اللي بيعمل الغرفة بيطلعله كود، يبعته لصاحبه، وصاحبه يدخل بيه من موبايله. اللوحة واحدة والاتنين بيلعبوا عليها.</span>' +
           (u ? '' : '<label class="net-lb" for="net-name">اسمك</label><input id="net-name" class="net-in" type="text" maxlength="18" placeholder="الاسم اللي هيظهر لصاحبك">') +
           '<button class="btn-yellow net-b" id="net-create" type="button">اعمل غرفة</button>' +
           '<div class="net-or"><span>أو</span></div>' +
