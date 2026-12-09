@@ -1,6 +1,8 @@
-/* منصة على احمد صلاح — استراحة · لودو (انت والكمبيوتر)
+/* منصة على احمد صلاح — استراحة · لودو
    محرك اللعبة كله هنا: لوحة ١٥×١٥، مسار ٥٢ خانة، ممرات البيت، قواعد كاملة، وكمبيوتر بيلعب معقول.
-   من غير أي مكتبة خارجية. */
+   وفيه وضع تاني: تلعب مع صاحبك على نفس اللوحة من موبايلين — غرفة بكود على قنوات Supabase Realtime
+   (broadcast + presence) بالمفتاح العام، من غير أي جدول ولا فنكشن على السيرفر.
+   من غير أي مكتبة خارجية غير supabase-js اللي الصفحة محمّلاها أصلاً. */
 (function () {
   'use strict';
 
@@ -164,7 +166,8 @@
 
   var G = {
     st: null, busy: false, muted: false, level: 'easy', moves: [], anim: [], canvas: null,
-    ctx: null, size: 0, die: 1, root: null, msg: '', saved: null
+    ctx: null, size: 0, die: 1, root: null, msg: '', saved: null,
+    me: 0, mode: 'cpu'
   };
 
   function loadMute() { try { return localStorage.getItem('alowa_ludo_mute') === '1'; } catch (e) { return false; } }
@@ -293,7 +296,7 @@
         var a = G.anim.filter(function (x) { return x.p === p && x.i === i; })[0];
         var rc = a ? [a.r, a.c] : tokenCell(p, G.st.tokens[p][i], i);
         var pt = px(rc);
-        var playable = p === 0 && !G.busy && G.moves.some(function (m) { return m.token === i; });
+        var playable = p === G.me && !G.busy && G.moves.some(function (m) { return m.token === i; });
         var R = c * 0.34;
         if (playable) {
           ctx.beginPath(); ctx.arc(pt[0], pt[1], R + c * (0.12 + pulse * 0.1), 0, 6.284);
@@ -602,7 +605,9 @@
     refreshHud(); draw();
   }
 
-  function mount(root) {
+  function mountCpu(root) {
+    netClose();
+    G.mode = 'cpu'; G.me = 0;
     G.root = root;
     G.muted = loadMute();
     G.level = loadLevel();
@@ -614,6 +619,530 @@
     setTimeout(resize, 60);
   }
 
+  /* ================= أونلاين: غرفة بكود بين لاعبين =================
+     مفيش جدول ومفيش فنكشن: قناة Realtime واحدة اسمها ludo-<الكود>.
+     اللي بيعمل الغرفة = اللاعب 0 (الدهبي)، اللي داخل بالكود = اللاعب 1 (البنفسجي).
+     كل تغيير في اللوحة بيتبعت كصورة كاملة للدولة، فلو رسالة ضاعت الصورة اللي بعدها بتصلّح كل حاجة. */
+  var NET = {
+    on: false, role: '', code: '', ch: null, sb: null, key: '', seq: 0,
+    mySeat: 0, myName: '', oppName: '', started: false, oppHere: false, screen: '',
+    waitIv: null, waitStart: 0, oppGoneAt: 0
+  };
+
+  function netClient() {
+    if (!NET.sb) {
+      NET.sb = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY, {
+        auth: { persistSession: false, autoRefreshToken: false }
+      });
+    }
+    return NET.sb;
+  }
+  function myName() {
+    var u = window.Store && Store.currentUser ? Store.currentUser() : null;
+    var n = (u && u.name) ? String(u.name).trim() : '';
+    if (n) return n;
+    return NET.myName || 'لاعب';
+  }
+  function newCode() {
+    var d = '';
+    for (var i = 0; i < 4; i++) d += String(Math.floor(Math.random() * 10));
+    return d;
+  }
+  function roomLink(code) {
+    return location.origin + location.pathname + '#/break/' + code;
+  }
+  function copyText(t, btn, okMsg) {
+    function done() { if (btn) { var o = btn.textContent; btn.textContent = okMsg; setTimeout(function () { btn.textContent = o; }, 1500); } }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = t; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(done, fallback); return; }
+    } catch (e) {}
+    fallback();
+  }
+  function backIcon() { return (window.IC && window.IC.back) ? window.IC.back : '‹'; }
+
+  function modeShell() {
+    return '' +
+      '<div class="dash ludo-page">' +
+        '<div class="strip">' +
+          '<a class="ic" href="#/home" aria-label="رجوع">' + backIcon() + '</a>' +
+          '<span class="strip-brand">استراحة · لودو</span>' +
+          '<button class="ic" id="ludo-mute" aria-label="الصوت"></button>' +
+        '</div>' +
+        '<div class="net-hero"><b>إزاي تحب تلعب؟</b><span>نفس اللوحة ونفس القواعد. لوحدك مع الكمبيوتر، أو مع صاحبك على نفس اللوحة.</span></div>' +
+        '<button class="net-pick" id="pick-cpu" type="button">' +
+          '<span class="np-i gold">' + ((window.IC && IC.spark) ? IC.spark : '') + '</span>' +
+          '<span class="np-t"><b>العب مع الكمبيوتر</b><span>لوحدك على طول، مستوى سهل أو عادي</span></span>' +
+        '</button>' +
+        '<button class="net-pick" id="pick-net" type="button">' +
+          '<span class="np-i violet">' + ((window.IC && IC.user) ? IC.user : '') + '</span>' +
+          '<span class="np-t"><b>العب مع صاحبك</b><span>غرفة بكود، هو يلعب من موبايله</span></span>' +
+        '</button>' +
+        '<div class="card ludo-board-card"><div class="lb-h">أحسن النهاردة</div><div class="lb-body" id="lb-body">…</div></div>' +
+      '</div>';
+  }
+
+  function mount(root, opts) {
+    G.root = root;
+    G.muted = loadMute();
+    G.level = loadLevel();
+    netClose();
+    if (opts && opts.code) return mountWait(root, String(opts.code).replace(/[^0-9]/g, '').slice(0, 4), 'guest');
+    root.innerHTML = modeShell();
+    var m = el('ludo-mute');
+    if (m) { m.textContent = G.muted ? '🔇' : '🔊'; m.addEventListener('click', function () { G.muted = !G.muted; saveMute(G.muted); m.textContent = G.muted ? '🔇' : '🔊'; }); }
+    el('pick-cpu').addEventListener('click', function () { mountCpu(root); });
+    el('pick-net').addEventListener('click', function () { mountLobby(root); });
+    loadBoard();
+  }
+
+  function lobbyShell() {
+    var u = window.Store && Store.currentUser ? Store.currentUser() : null;
+    return '' +
+      '<div class="dash ludo-page">' +
+        '<div class="strip">' +
+          '<button class="ic" id="net-back" aria-label="رجوع">' + backIcon() + '</button>' +
+          '<span class="strip-brand">لودو · مع صاحبك</span>' +
+          '<button class="ic" id="ludo-mute" aria-label="الصوت"></button>' +
+        '</div>' +
+        '<div class="net-card">' +
+          '<b>غرفة بينك وبين صاحبك</b>' +
+          '<span class="net-sub">اللي بيعمل الغرفة بيطلعله كود، يبعته لصحبه، وصحبه يدخل بيه من موبايله. اللوحة واحدة والاتنين بيلعبوا عليها.</span>' +
+          (u ? '' : '<label class="net-lb" for="net-name">اسمك</label><input id="net-name" class="net-in" type="text" maxlength="18" placeholder="الاسم اللي هيظهر لصاحبك">') +
+          '<button class="btn-yellow net-b" id="net-create" type="button">اعمل غرفة</button>' +
+          '<div class="net-or"><span>أو</span></div>' +
+          '<label class="net-lb" for="net-code">عندك كود؟</label>' +
+          '<input id="net-code" class="net-in net-code-in" type="text" inputmode="numeric" maxlength="4" placeholder="٤ أرقام">' +
+          '<button class="btn-outline net-b" id="net-join" type="button">ادخل بالكود</button>' +
+          '<div class="net-err" id="net-err"></div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function mountLobby(root) {
+    netClose();
+    root.innerHTML = lobbyShell();
+    var m = el('ludo-mute');
+    if (m) { m.textContent = G.muted ? '🔇' : '🔊'; m.addEventListener('click', function () { G.muted = !G.muted; saveMute(G.muted); m.textContent = G.muted ? '🔇' : '🔊'; }); }
+    el('net-back').addEventListener('click', function () { mount(root, null); });
+    el('net-create').addEventListener('click', function () {
+      var nm = el('net-name') ? String(el('net-name').value || '').trim() : '';
+      if (nm) NET.myName = nm.slice(0, 18);
+      mountWait(root, newCode(), 'host');
+    });
+    el('net-join').addEventListener('click', function () {
+      var c = String(el('net-code').value || '').replace(/[^0-9]/g, '');
+      if (c.length !== 4) { el('net-err').textContent = 'الكود ٤ أرقام.'; return; }
+      var nm = el('net-name') ? String(el('net-name').value || '').trim() : '';
+      if (nm) NET.myName = nm.slice(0, 18);
+      mountWait(root, c, 'guest');
+    });
+    var ci = el('net-code');
+    if (ci) ci.addEventListener('input', function () { ci.value = String(ci.value || '').replace(/[^0-9]/g, '').slice(0, 4); });
+  }
+
+  function waitShell(code, role) {
+    return '' +
+      '<div class="dash ludo-page">' +
+        '<div class="strip">' +
+          '<button class="ic" id="net-back" aria-label="رجوع">' + backIcon() + '</button>' +
+          '<span class="strip-brand">لودو · مع صاحبك</span>' +
+          '<button class="ic" id="ludo-mute" aria-label="الصوت"></button>' +
+        '</div>' +
+        (role === 'host' ?
+          '<div class="net-card net-wait">' +
+            '<b>الغرفة جاهزة</b>' +
+            '<span class="net-sub">ابعت الكود ده لصاحبك، وهو يدخله في «العب مع صاحبك» ← «عندك كود؟»</span>' +
+            '<div class="net-code-big" id="net-code-big">' + code + '</div>' +
+            '<button class="btn-yellow net-b" id="net-copy-code" type="button">انسخ الكود</button>' +
+            '<button class="btn-outline net-b" id="net-copy-link" type="button">انسخ اللينك</button>' +
+            '<div class="net-hint" id="net-wait-hint">مستني صاحبك يدخل…</div>' +
+            '<button class="net-plain" id="net-cancel" type="button">إلغاء الغرفة</button>' +
+          '</div>' :
+          '<div class="net-card net-wait">' +
+            '<b>بتدخل غرفة ' + code + '</b>' +
+            '<span class="net-sub">مستنيين نلاقي الغرفة، لحظة…</span>' +
+            '<div class="net-hint" id="net-wait-hint">بدور على الغرفة…</div>' +
+            '<button class="net-plain" id="net-cancel" type="button">رجوع</button>' +
+          '</div>') +
+      '</div>';
+  }
+
+  function mountWait(root, code, role) {
+    netClose();
+    if (!code || code.length !== 4) { mountLobby(root); return; }
+    NET.on = true; NET.role = role; NET.code = code; NET.screen = 'wait';
+    NET.mySeat = role === 'host' ? 0 : 1;
+    NET.key = 'p' + Math.random().toString(36).slice(2, 10);
+    G.mode = 'net'; G.me = NET.mySeat;
+    root.innerHTML = waitShell(code, role);
+    var m = el('ludo-mute');
+    if (m) { m.textContent = G.muted ? '🔇' : '🔊'; m.addEventListener('click', function () { G.muted = !G.muted; saveMute(G.muted); m.textContent = G.muted ? '🔇' : '🔊'; }); }
+    el('net-back').addEventListener('click', function () { netLeave(root); });
+    el('net-cancel').addEventListener('click', function () { netLeave(root); });
+    if (role === 'host') {
+      el('net-copy-code').addEventListener('click', function () {
+        copyText(code, el('net-copy-code'), 'اتنسخ ✓');
+      });
+      el('net-copy-link').addEventListener('click', function () {
+        copyText('تعالى نلعب لودو على منصة علوه — الكود ' + code + '\n' + roomLink(code), el('net-copy-link'), 'اتنسخ ✓');
+      });
+    }
+    netOpen();
+    /* الغرفة ما تعلقش للأبد: ضيف مش داخل = ١٠ دقايق وبعدين الكود يقف، وضيف خرج بقاله ٣ دقايق = الغرفة تتقفل */
+    NET.waitStart = Date.now();
+    if (NET.waitIv) clearInterval(NET.waitIv);
+    NET.waitIv = setInterval(function () {
+      if (!NET.on) return;
+      var now = Date.now();
+      if (NET.screen === 'wait') {
+        if (NET.role === 'guest' && !NET.oppHere && now - NET.waitStart > 6000) {
+          var h = el('net-wait-hint');
+          if (h) h.textContent = 'مفيش غرفة بالكود ده. اتأكد من الكود وجرب تاني.';
+        }
+        if (NET.role === 'host' && !NET.oppHere && now - NET.waitStart > 600000) {
+          netClose();
+          mountLobby(G.root);
+          var e2 = el('net-err');
+          if (e2) e2.textContent = 'الكود وقف لأن مفيش حد دخل. اعمل غرفة جديدة.';
+        }
+        return;
+      }
+      if (NET.screen === 'game' && !NET.oppHere && NET.oppGoneAt && now - NET.oppGoneAt > 180000) {
+        netLeave(G.root);
+      }
+    }, 2000);
+  }
+
+  function netOpen() {
+    var ch = netClient().channel('ludo-' + NET.code, {
+      config: { broadcast: { self: false }, presence: { key: NET.key } }
+    });
+    NET.ch = ch;
+    ch.on('broadcast', { event: 'msg' }, function (m) { netOnMsg(m && m.payload ? m.payload : {}); });
+    ch.on('presence', { event: 'sync' }, function () { netPresence(); });
+    ch.on('presence', { event: 'join' }, function () { netPresence(); });
+    ch.on('presence', { event: 'leave' }, function () { netPresence(); });
+    ch.subscribe(function (st) {
+      if (st === 'SUBSCRIBED') {
+        try { ch.track({ seat: NET.mySeat, name: myName() }); } catch (e) {}
+      } else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') {
+        netBanner('النت فصل الغرفة. جرّب تدخل تاني.', 'رجوع', function () { netLeave(G.root); });
+      }
+    });
+  }
+
+  function netPresence() {
+    if (!NET.on || !NET.ch) return;
+    var state = {};
+    try { state = NET.ch.presenceState() || {}; } catch (e) { state = {}; }
+    var here = false, nm = '';
+    Object.keys(state).forEach(function (k) {
+      (state[k] || []).forEach(function (mt) {
+        if (!mt || mt.seat === NET.mySeat) return;
+        here = true;
+        if (mt.name) nm = String(mt.name);
+      });
+    });
+    var was = NET.oppHere;
+    NET.oppHere = here;
+    if (nm) NET.oppName = nm;
+    if (here && !was) netOppJoined();
+    if (!here && was) netOppLeft();
+    if (NET.screen === 'game') netHud();
+  }
+
+  function netOppJoined() {
+    if (NET.screen === 'wait') {
+      if (NET.role === 'host') netEnterGame(true);
+      else netSend({ t: 'ask' });
+      return;
+    }
+    netBanner('', '', null);
+    if (NET.role === 'host') netPushState(null); else netSend({ t: 'ask' });
+    netHud();
+  }
+
+  function netOppLeft() {
+    NET.oppGoneAt = Date.now();
+    if (NET.screen === 'wait') {
+      var hint = el('net-wait-hint');
+      if (hint && NET.role === 'guest') hint.textContent = 'مفيش غرفة بالكود ده. اتأكد من الكود وجرب تاني.';
+      return;
+    }
+    netBanner(NET.oppName + ' خرج من اللعبة. ممكن يستنى يرجع، أو تقفل الغرفة.', 'اقفل الغرفة', function () { netLeave(G.root); });
+    netHud();
+  }
+
+  function netClose() {
+    try { if (NET.ch) { try { NET.ch.untrack(); } catch (e) {} } } catch (e) {}
+    try { if (NET.ch && NET.sb) NET.sb.removeChannel(NET.ch); } catch (e) {}
+    NET.ch = null; NET.on = false; NET.started = false; NET.oppHere = false; NET.code = '';
+    NET.screen = ''; NET.seq = 0; NET.oppName = '';
+    G.mode = 'cpu'; G.me = 0; G.st = null; G.busy = false; G.moves = []; G.anim = []; G.die = null;
+    if (NET.waitIv) { clearInterval(NET.waitIv); NET.waitIv = null; }
+  }
+
+  function netLeave(root) {
+    try { if (NET.ch) netSend({ t: 'bye' }); } catch (e) {}
+    netClose();
+    mount(root || G.root, null);
+  }
+
+  function netBanner(t, btnLabel, fn) {
+    var b = el('net-banner');
+    if (!b) return;
+    if (!t) { b.hidden = true; b.innerHTML = ''; return; }
+    b.innerHTML = '<span>' + esc(t) + '</span>' + (btnLabel ? '<button class="net-banner-b" type="button">' + esc(btnLabel) + '</button>' : '');
+    b.hidden = false;
+    if (btnLabel && fn) b.querySelector('button').addEventListener('click', fn);
+  }
+
+  function netGameShell() {
+    return '' +
+      '<div class="dash ludo-page">' +
+        '<div class="strip">' +
+          '<button class="ic" id="net-out" aria-label="خروج">' + backIcon() + '</button>' +
+          '<span class="strip-brand">لودو · مع ' + esc(NET.oppName || 'صاحبك') + '</span>' +
+          '<button class="ic" id="ludo-mute" aria-label="الصوت"></button>' +
+        '</div>' +
+        '<div class="ludo-top">' +
+          '<span class="lp-pill"><i class="dot gold"></i>أنت <b id="net-me-home">0</b>/4</span>' +
+          '<span class="lp-pill"><i class="dot violet"></i><span id="net-opp-name">' + esc(NET.oppName || 'صاحبك') + '</span> <b id="net-opp-home">0</b>/4</span>' +
+        '</div>' +
+        '<div class="ludo-turn you" id="net-turn">…</div>' +
+        '<div class="ludo-stage"><canvas id="ludo-canvas"></canvas>' +
+          '<div class="ludo-over" id="net-over" hidden><div class="lo-card">' +
+            '<div class="lo-t" id="net-over-t">…</div>' +
+            '<div class="lo-s" id="net-over-s"></div>' +
+            '<div class="lo-save" id="net-save"></div>' +
+            '<button class="btn-yellow" id="net-again" type="button">العب تاني</button>' +
+            '<button class="btn-outline" id="net-leave" type="button">اقفل الغرفة</button>' +
+          '</div></div>' +
+        '</div>' +
+        '<div class="ludo-actions">' +
+          '<button class="die" id="net-die" aria-label="النرد"><span id="die-face">·</span></button>' +
+          '<button class="btn-yellow ludo-roll" id="net-roll" type="button">ارمي النرد</button>' +
+        '</div>' +
+        '<div class="ludo-msg" id="net-msg">…</div>' +
+        '<div class="net-banner" id="net-banner" hidden></div>' +
+      '</div>';
+  }
+
+  function netEnterGame(fresh) {
+    NET.screen = 'game';
+    G.root.innerHTML = netGameShell();
+    var m = el('ludo-mute');
+    if (m) { m.textContent = G.muted ? '🔇' : '🔊'; m.addEventListener('click', function () { G.muted = !G.muted; saveMute(G.muted); m.textContent = G.muted ? '🔇' : '🔊'; }); }
+    el('net-out').addEventListener('click', function () { netLeave(G.root); });
+    el('net-roll').addEventListener('click', netRoll);
+    el('net-die').addEventListener('click', netRoll);
+    el('net-leave').addEventListener('click', function () { netLeave(G.root); });
+    el('net-again').addEventListener('click', function () { netReset(); });
+    el('ludo-canvas').addEventListener('click', function (e) {
+      if (G.busy || !G.moves.length || !netMyTurn()) return;
+      var r = e.currentTarget.getBoundingClientRect();
+      var x = e.clientX - r.left, y = e.clientY - r.top, c = cell();
+      var best = null, bd = 1e9;
+      for (var i = 0; i < 4; i++) {
+        var pt = px(tokenCell(NET.mySeat, G.st.tokens[NET.mySeat][i], i));
+        var d = Math.sqrt(Math.pow(pt[0] - x, 2) + Math.pow(pt[1] - y, 2));
+        if (d < bd) { bd = d; best = i; }
+      }
+      if (best == null || bd > c * 0.75) return;
+      var mv = G.moves.filter(function (m) { return m.token === best; })[0];
+      if (!mv) { setNetMsg('القطعة دي مش قادرة تتحرك بالرقم ده.'); return; }
+      netMove(mv);
+    });
+    if (!NET.resizeBound) { NET.resizeBound = true; window.addEventListener('resize', netResizeOnce); }
+    if (fresh) netReset(); else { netHud(); }
+    resize();
+    setTimeout(resize, 60);
+  }
+  function netResizeOnce() { if (G.mode === 'net') resize(); }
+
+  function netSend(o) {
+    try { if (NET.ch) NET.ch.send({ type: 'broadcast', event: 'msg', payload: o }); } catch (e) {}
+  }
+  function netSnap() {
+    var st = G.st || newGame();
+    return { tokens: [st.tokens[0].slice(), st.tokens[1].slice()], turn: st.turn, over: st.over, die: G.die || null };
+  }
+  function netPushState(mv) {
+    NET.seq++;
+    netSend({ t: 'st', seq: NET.seq, st: netSnap(), mv: mv || null, from: NET.mySeat });
+  }
+  function setNetMsg(t) { var e = el('net-msg'); if (e) e.textContent = t; G.msg = t; }
+
+  function netOnMsg(p) {
+    if (!p || !p.t) return;
+    if (p.t === 'ask') { if (G.st) netPushState(null); return; }
+    if (p.t === 'bye') { netOppLeft(); return; }
+    if (p.t === 'die') {
+      if (p.seq <= NET.seq) return;
+      NET.seq = p.seq;
+      G.die = p.die;
+      if (el('die-face')) el('die-face').textContent = p.die;
+      setNetMsg((NET.oppName || 'صاحبك') + ' رمى ' + p.die + '.');
+      netHud();
+      return;
+    }
+    if (p.t === 'st') {
+      if (p.seq <= NET.seq && G.st && NET.screen === 'game') return;
+      if (p.seq > NET.seq) NET.seq = p.seq;
+      if (NET.screen === 'wait') { netEnterGame(false); }
+      netAdopt(p);
+    }
+  }
+
+  function netAdopt(p) {
+    var s = p.st || {};
+    NET.started = true;
+    if (!G.st) G.st = newGame();
+    if (s.tokens) G.st.tokens = [s.tokens[0].slice(), s.tokens[1].slice()];
+    G.st.turn = s.turn == null ? 0 : s.turn;
+    G.st.over = s.over == null ? null : s.over;
+    G.die = s.die || null;
+    G.moves = []; G.busy = false;
+    if (el('die-face')) el('die-face').textContent = G.die || '·';
+    if (el('net-over') && G.st.over == null) el('net-over').hidden = true;
+    var mv = p.mv;
+    if (mv && mv.seat !== NET.mySeat) {
+      setNetMsg((NET.oppName || 'صاحبك') + (mv.to === FINISH ? ' وصّل قطعة للمركز!' : (mv.capture && mv.capture.length ? ' قتل قطعتك!' : ' حَرّك.')));
+      animateSteps(mv.seat, mv.token, mv.from < 0 ? -1 : mv.from, mv.to, function () {
+        if (mv.capture && mv.capture.length) {
+          beep(300, 0.16, 'sawtooth', 0.06);
+          animateBack(NET.mySeat, mv.capture[0], function () { netHud(); });
+        } else netHud();
+      });
+    } else {
+      draw();
+    }
+    netHud();
+    if (G.st.over != null) netOver();
+  }
+
+  function netHud() {
+    if (G.mode !== 'net' || !G.st) return;
+    var st = G.st, opp = 1 - NET.mySeat;
+    if (el('net-me-home')) el('net-me-home').textContent = homeCount(st, NET.mySeat);
+    if (el('net-opp-home')) el('net-opp-home').textContent = homeCount(st, opp);
+    var t = el('net-turn');
+    if (t) {
+      t.textContent = st.over != null ? 'خلصت الجولة'
+        : (!NET.oppHere ? 'مستني ' + (NET.oppName || 'صاحبك') + ' يرجع'
+        : (st.turn === NET.mySeat ? 'دورك' : 'دور ' + (NET.oppName || 'صاحبك')));
+      t.className = 'ludo-turn ' + (st.over != null ? 'done' : (st.turn === NET.mySeat ? 'you' : 'cpu'));
+    }
+    var r = el('net-roll');
+    if (r) {
+      var mine = netMyTurn() && NET.oppHere;
+      r.disabled = !mine || G.busy || G.moves.length > 0;
+      r.textContent = !NET.oppHere ? 'مستني صاحبك' : (mine ? (G.moves.length ? 'اختار قطعة' : 'ارمي النرد') : 'استنى دورك');
+    }
+    if (el('die-face')) el('die-face').textContent = G.die || '·';
+  }
+
+  function netMyTurn() {
+    return NET.started && G.st && G.st.over == null && G.st.turn === NET.mySeat;
+  }
+
+  function netRoll() {
+    if (!netMyTurn() || G.busy || G.moves.length) return;
+    G.busy = true; netHud();
+    rollDie().then(function (v) {
+      G.die = v;
+      NET.seq++;
+      netSend({ t: 'die', seq: NET.seq, die: v, seat: NET.mySeat });
+      var mv = legalMoves(G.st, v, NET.mySeat);
+      if (!mv.length) {
+        setNetMsg(v === 6 ? 'جبت ٦ بس مفيش قطعة تقدر تتحرك.' : 'مفيش حركة ممكنة بالرقم ده، الدور لصاحبك.');
+        setTimeout(function () { G.busy = false; netPass(); }, 850);
+        return;
+      }
+      if (mv.length === 1) { setTimeout(function () { netMove(mv[0]); }, 280); return; }
+      G.moves = mv; G.busy = false;
+      setNetMsg('اختار القطعة اللي عايز تحركها.');
+      netHud(); kick();
+    });
+  }
+
+  function netPass() {
+    G.die = null;
+    G.st.turn = 1 - NET.mySeat;
+    G.moves = [];
+    netPushState(null);
+    netHud(); draw();
+    setNetMsg(G.st.turn === NET.mySeat ? 'دورك.' : 'دور ' + (NET.oppName || 'صاحبك') + '.');
+  }
+
+  function netMove(mv) {
+    if (!netMyTurn()) return;
+    G.busy = true; G.moves = [];
+    var ev = applyMove(G.st, mv, NET.mySeat);
+    var me = NET.mySeat, opp = 1 - NET.mySeat;
+    var after = function () {
+      G.busy = false;
+      G.die = null;
+      if (G.st.over == null && mv.die !== 6) G.st.turn = opp;
+      G.moves = [];
+      netPushState({ seat: me, token: mv.token, from: mv.from, to: mv.to, capture: ev.capture });
+      netHud(); draw();
+      if (G.st.over != null) { netOver(); return; }
+      setNetMsg(mv.die === 6 ? 'جبت ٦ — دور تاني.' : 'دور ' + (NET.oppName || 'صاحبك') + '.');
+    };
+    animateSteps(me, mv.token, mv.from < 0 ? -1 : mv.from, mv.to, function () {
+      if (ev.capture.length) {
+        beep(300, 0.16, 'sawtooth', 0.06);
+        setNetMsg('قتلت قطعة ' + (NET.oppName || 'صاحبك') + ' ورجّعتها بيتها!');
+        animateBack(opp, ev.capture[0], after);
+      } else {
+        if (ev.home) { beep(880, 0.12, 'sine', 0.06); setNetMsg('قطعة وصلت المركز!'); }
+        else if (mv.to > LAST_RING) setNetMsg('قطعة دخلت ممر البيت.');
+        else setNetMsg('تحركت.');
+        after();
+      }
+    });
+  }
+
+  function netReset() {
+    G.st = newGame(); G.die = null; G.busy = false; G.moves = []; G.anim = [];
+    NET.started = true;
+    if (el('net-over')) el('net-over').hidden = true;
+    netPushState(null);
+    netHud(); draw();
+    setNetMsg(G.st.turn === NET.mySeat ? 'دورك — ارمي النرد.' : 'دور ' + (NET.oppName || 'صاحبك') + ' — ارمي النرد.');
+  }
+
+  function netOver() {
+    var win = G.st.over === NET.mySeat;
+    beep(win ? 660 : 300, 0.14, 'sine', 0.06);
+    setTimeout(function () { beep(win ? 880 : 220, 0.22, 'sine', 0.06); }, 150);
+    var pts = homeCount(G.st, NET.mySeat) * 10 + (win ? 30 : 0);
+    if (el('net-over-t')) el('net-over-t').textContent = win ? 'كسبت الجولة!' : ((NET.oppName || 'صاحبك') + ' كسب الجولة');
+    if (el('net-over-s')) el('net-over-s').textContent = win ? 'دخلت الأربع قطع المركز.' : 'صاحبك دخل الأربع قطع قبلك. الجولة الجاية ليك.';
+    if (el('net-over')) el('net-over').hidden = false;
+    var u = window.Store && Store.currentUser ? Store.currentUser() : null;
+    if (el('net-save')) el('net-save').textContent = '…';
+    if (u && Store.ludoSubmit) {
+      Store.ludoSubmit(pts, win).then(function (row) {
+        if (el('net-save')) el('net-save').textContent = 'النتيجة اتحفظت على حسابك · نقطك ' + (row ? row.points : pts) + '.';
+      }).catch(function () {
+        if (el('net-save')) el('net-save').textContent = 'مش قادر أحفظ النتيجة دلوقتي.';
+      });
+    } else if (el('net-save')) {
+      el('net-save').textContent = 'مش داخل بحساب — النتيجة مش هتتحفظ.';
+    }
+    netHud();
+  }
+
   window.Ludo = {
     mount: mount,
     newGame: newGame,
@@ -622,6 +1151,7 @@
     aiPick: aiPick,
     easyPick: easyPick,
     homeCount: homeCount,
-    _state: function () { return G.st; }
+    _state: function () { return G.st; },
+    _net: function () { return { G: G, NET: NET, tokenCell: tokenCell, cell: cell }; }
   };
 })();

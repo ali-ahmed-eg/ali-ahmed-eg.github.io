@@ -123,6 +123,8 @@
     if (!seg.length) { if (authed()) { go('#/home'); return; } return renderLanding(); }
     if (seg[0] === 'login') return renderLogin();
     if (seg[0] === 'signup') return renderSignup();
+    /* لودو مع صاحبك: الرابط بالكود بيفتح من غير حساب — صاحبك مش لازم يعمل حساب عشان يلعب */
+    if (seg[0] === 'break') return renderBreak(seg[1] || '');
     if (!authed()) { go('#/'); return; }
     if (seg[0] === 'home') return renderDash();
     if (seg[0] === 'subjects') return renderSubjects();
@@ -130,7 +132,6 @@
     if (seg[0] === 'me') return renderMe();
     if (seg[0] === 'schedule') return renderSchedule();
     if (seg[0] === 'notifs') return renderNotifs();
-    if (seg[0] === 'break') return renderBreak();
     if (seg[0] === 'notes') return renderNotes();
     if (seg[0] === 'interactive') return renderInteractive(seg[1] || '', parseInt(seg[2] || '', 10));
     if (seg[0] === 'subs') return renderSubs();
@@ -414,12 +415,12 @@
   function loadLudo(cb) {
     if (window.Ludo) return cb(null);
     var s = document.createElement('script');
-    s.src = 'ludo.js?v=190';
+    s.src = 'ludo.js?v=191';
     s.onload = function () { cb(null); };
     s.onerror = function () { cb(new Error('load')); };
     document.head.appendChild(s);
   }
-  function renderBreak() {
+  function renderBreak(code) {
     setTheme('theme-dash');
     var head = '<div class="strip"><a class="ic" href="#/home" aria-label="رجوع">' + IC.back + '</a><span class="strip-brand">استراحة</span></div>';
     app.innerHTML = '<div class="dash">' + head + '<div class="empty" style="padding:34px 16px">بيتحمّل…</div></div>';
@@ -428,7 +429,7 @@
         app.innerHTML = '<div class="dash">' + head + '<div style="margin:18px 16px;background:#fff;border-radius:18px;padding:18px;color:#4a4463">مش قادر أحمّل اللعبة، جرب تاني.</div></div>';
         return;
       }
-      Ludo.mount(app);
+      Ludo.mount(app, { code: code || '' });
     });
     window.scrollTo(0, 0);
   }
