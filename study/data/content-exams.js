@@ -2569,3 +2569,212 @@ window.CONTENT.english[31] = {
   ]
  }
 };
+window.CONTENT.english[33] = {
+ "exam": {
+  "label": "امتحان مراجعة الوحدات 1-3",
+  "minutes": 18,
+  "shuffle": true,
+  "questions": [
+   {
+    "q": "\"She found the work rewarding because she could see the positive impact she was making.\" The synonym of \"rewarding\" is .........",
+    "o": [
+     "hateful",
+     "wasteful",
+     "fulfilling",
+     "unpleasant"
+    ],
+    "c": 2
+   },
+   {
+    "q": "\"Engineers are constantly working to improve the efficiency of solar panels.\" The synonym of \"efficiency\" is .........",
+    "o": [
+     "toughness",
+     "productivity",
+     "ease",
+     "electricity"
+    ],
+    "c": 1
+   },
+   {
+    "q": "\"The museum featured a sophisticated security system.\" The synonym of \"sophisticated\" is .........",
+    "o": [
+     "advanced",
+     "simple",
+     "humble",
+     "tolerant"
+    ],
+    "c": 0
+   },
+   {
+    "q": "\"Planting trees in cities can help mitigate the effects of air pollution.\" The synonym of \"mitigate\" is .........",
+    "o": [
+     "finish",
+     "invest",
+     "endanger",
+     "reduce"
+    ],
+    "c": 3
+   },
+   {
+    "q": "\"She preferred handmade tools over an automated system.\" The word \"automated\" is the opposite of .........",
+    "o": [
+     "robotic",
+     "manual",
+     "mechanical",
+     "digital"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Paramedics are trained to ......... first aid quickly.",
+    "o": [
+     "administer",
+     "moan",
+     "collapse",
+     "migrate"
+    ],
+    "c": 0
+   },
+   {
+    "q": "The fire caused complete ......... in the market.",
+    "o": [
+     "scope",
+     "equity",
+     "migration",
+     "chaos"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Roads and bridges are part of a country's .........",
+    "o": [
+     "chaos",
+     "consciousness",
+     "infrastructure",
+     "equity"
+    ],
+    "c": 2
+   },
+   {
+    "q": "\"She might be at the library.\" Here \"might\" expresses .........",
+    "o": [
+     "possibility",
+     "certainty",
+     "permission",
+     "obligation"
+    ],
+    "c": 0
+   },
+   {
+    "q": "The project ......... by engineers at the moment.",
+    "o": [
+     "designs",
+     "design",
+     "was designed",
+     "is being designed"
+    ],
+    "c": 3
+   },
+   {
+    "q": "He told me ......... that button.",
+    "o": [
+     "not touch",
+     "not to touch",
+     "to not touch",
+     "no touching"
+    ],
+    "c": 1
+   },
+   {
+    "q": "They said they ......... going to the park.",
+    "o": [
+     "are",
+     "will",
+     "were",
+     "would"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Which of the following sentences is structurally correct?",
+    "o": [
+     "He told me that he will comes tomorrow.",
+     "He told me that he is coming the next day.",
+     "He told me that he has come the next day.",
+     "He told me that he would come the next day."
+    ],
+    "c": 3
+   },
+   {
+    "q": "Which of the following sentences is structurally correct?",
+    "o": [
+     "He told me not to be late.",
+     "He said to not to be late.",
+     "He said to not be late.",
+     "He told to not be late."
+    ],
+    "c": 0
+   },
+   {
+    "q": "Which of the following sentences is structurally correct?",
+    "o": [
+     "They asked us do the project.",
+     "They asked us to doing the project.",
+     "They asked us to do the project.",
+     "They asked us did the project."
+    ],
+    "c": 2
+   },
+   {
+    "q": "Which of the following sentences is structurally correct?",
+    "o": [
+     "She might be know the answer.",
+     "She might know the answer.",
+     "She might knows the answer.",
+     "She might to know the answer."
+    ],
+    "c": 1
+   },
+   {
+    "q": "According to Unit 3, global sea level in 2016 was about ......... higher than the 1983 average.",
+    "o": [
+     "8.2 mm",
+     "27 mm",
+     "275 mm",
+     "82 mm"
+    ],
+    "c": 3
+   },
+   {
+    "q": "\"Exposed to floods\" means .........",
+    "o": [
+     "in danger from floods and not protected",
+     "protected by sea walls",
+     "far away from the sea",
+     "used to floods"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Amphibious architecture is an example of .........",
+    "o": [
+     "a cause of sea level rise",
+     "a type of greenhouse gas",
+     "an adaptation strategy",
+     "a climate agreement"
+    ],
+    "c": 2
+   },
+   {
+    "q": "To \"mitigate\" greenhouse gas emissions means to ......... them.",
+    "o": [
+     "increase",
+     "reduce",
+     "measure",
+     "ignore"
+    ],
+    "c": 1
+   }
+  ]
+ }
+};
