@@ -694,7 +694,12 @@
     G.muted = loadMute();
     G.level = loadLevel();
     netClose();
-    if (opts && opts.code) return mountWait(root, String(opts.code).replace(/[^0-9]/g, '').slice(0, 4), 'guest');
+    if (opts && opts.code) {
+      var cd = String(opts.code).replace(/[^0-9]/g, '').slice(0, 4);
+      var us = (window.Store && Store.currentUser) ? Store.currentUser() : null;
+      if (!us && !NET.myName) return mountGuestName(root, cd);
+      return mountWait(root, cd, 'guest');
+    }
     root.innerHTML = modeShell();
     var m = el('ludo-mute');
     if (m) { m.textContent = G.muted ? '🔇' : '🔊'; m.addEventListener('click', function () { G.muted = !G.muted; saveMute(G.muted); m.textContent = G.muted ? '🔇' : '🔊'; }); }
@@ -746,6 +751,35 @@
     });
     var ci = el('net-code');
     if (ci) ci.addEventListener('input', function () { ci.value = String(ci.value || '').replace(/[^0-9]/g, '').slice(0, 4); });
+  }
+
+  /* صاحبك اللي مش على المنصة: بيدخل باللينك ويكتب اسمه، وبعد كده على طول للعبة */
+  function mountGuestName(root, code) {
+    netClose();
+    root.innerHTML = '' +
+      '<div class="dash ludo-page">' +
+        '<div class="strip">' +
+          '<a class="ic" href="#/home" aria-label="رجوع">' + backIcon() + '</a>' +
+          '<span class="strip-brand">لودو · مع صاحبك</span>' +
+          '<button class="ic" id="ludo-mute" aria-label="الصوت"></button>' +
+        '</div>' +
+        '<div class="net-card">' +
+          '<b>اتدعيت للعبة لودو</b>' +
+          '<span class="net-sub">الكود ' + code + ' — اكتب اسمك بس وهتدخل على اللوحة على طول، مش محتاج حساب.</span>' +
+          '<label class="net-lb" for="guest-name">اسمك</label>' +
+          '<input id="guest-name" class="net-in" type="text" maxlength="18" placeholder="اسمك اللي هيظهر لصاحبك">' +
+          '<button class="btn-yellow net-b" id="guest-go" type="button">ادخل الغرفة</button>' +
+        '</div>' +
+      '</div>';
+    var m = el('ludo-mute');
+    if (m) { m.textContent = G.muted ? '🔇' : '🔊'; m.addEventListener('click', function () { G.muted = !G.muted; saveMute(G.muted); m.textContent = G.muted ? '🔇' : '🔊'; }); }
+    var inp = el('guest-name');
+    if (inp) inp.focus();
+    el('guest-go').addEventListener('click', function () {
+      var nm = inp ? String(inp.value || '').trim() : '';
+      NET.myName = nm ? nm.slice(0, 18) : 'لاعب';
+      mountWait(root, code, 'guest');
+    });
   }
 
   function waitShell(code, role) {
