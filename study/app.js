@@ -240,7 +240,7 @@
         '<div class="fld"><span>مسارك</span>' +
           '<select id="trk" class="codein txt"><option value="">اختار مسارك</option>' +
             '<option value="science">علوم — أحياء وكيمياء وفيزياء</option>' +
-            '<option value="math">رياضة — رياضيات</option></select>' +
+            '<option value="math">رياضة — رياضيات وكيمياء وفيزياء</option></select>' +
           '<em class="fmsg" id="e_trk"></em></div>' +
         '<div class="fld"><span>النوع</span>' +
           '<select id="gnd" class="codein txt"><option value="">اختار</option><option value="male">ذكر</option><option value="female">أنثى</option></select>' +
@@ -427,7 +427,7 @@
   function loadLudo(cb) {
     if (window.Ludo) return cb(null);
     var s = document.createElement('script');
-    s.src = 'ludo.js?v=204';
+    s.src = 'ludo.js?v=205';
     s.onload = function () { cb(null); };
     s.onerror = function () { cb(new Error('load')); };
     document.head.appendChild(s);
