@@ -18,6 +18,18 @@
     return !t || !t.length || t.indexOf(myTrack()) >= 0;
   }
   function subj(id) { var s = subjRaw(id); return (s && trackOk(s)) ? s : null; }
+  /* مادة موجودة بس مش في مسار الطالب: صفحة واضحة بدل ما نرجّعه لقائمة المواد */
+  function outOfTrack(sid) { var s = subjRaw(sid); return !!(s && !trackOk(s)); }
+  function renderOutOfTrack(sid) {
+    var s = subjRaw(sid) || {};
+    setTheme('theme-light');
+    app.innerHTML = '<div class="light">' + crumbs(s.name || '') +
+      '<div class="lhead"><div class="lhi"><b>' + esc(s.name || 'المادة') + '</b><span>المادة دي مش في مسارك</span></div></div>' +
+      '<div class="soon"><span>مسار تاني</span></div>' +
+      '<div class="nextbar"><a class="btn" href="#/subjects">شوف موادك</a></div>' +
+      '</div>';
+    window.scrollTo(0, 0);
+  }
   function content(sid, n) { return (window.CONTENT && window.CONTENT[sid] && window.CONTENT[sid][n]) || null; }
   function part(sid, n) { var s = subj(sid); if (!s) return null; return (s.parts || []).filter(function (p) { return p.n === n; })[0]; }
   function chap(sid, n) { var s = subj(sid); if (!s) return null; return (s.chapters || []).filter(function (c) { return c.n === n; })[0]; }
@@ -415,7 +427,7 @@
   function loadLudo(cb) {
     if (window.Ludo) return cb(null);
     var s = document.createElement('script');
-    s.src = 'ludo.js?v=203';
+    s.src = 'ludo.js?v=204';
     s.onload = function () { cb(null); };
     s.onerror = function () { cb(new Error('load')); };
     document.head.appendChild(s);
@@ -1043,7 +1055,7 @@
 
   /* ---------- ٤ قايمة الفصول ---------- */
   function renderChapters(sid) {
-    var s = subj(sid); if (!s) return renderSubjects();
+    var s = subj(sid); if (!s) { if (outOfTrack(sid)) return renderOutOfTrack(sid); return renderSubjects(); }
     setTheme('theme-light');
     var sst = subjStats(s), spct = sst.total ? Math.round(sst.done / sst.total * 100) : 0;
     var h = '<div class="light">' + crumbs(s.name) +
@@ -1193,7 +1205,8 @@
   /* ---------- ٥ الباب ---------- */
   function renderChapter(sid, n) {
     var s = subj(sid), c = chap(sid, n);
-    if (!s || !c) return renderChapters(sid);
+    if (!s) { if (outOfTrack(sid)) return renderOutOfTrack(sid); return renderSubjects(); }
+    if (!c) return renderChapters(sid);
     setTheme('theme-light');
     var ex = c.exam != null ? content(sid, c.exam) : null;
     var exMeta = ex ? ((ex.exam || {}).questions || []).length : 0;
@@ -1258,7 +1271,7 @@
   /* ---------- امتحان ---------- */
   function renderExam(sid, n) {
     var s = subj(sid), c = content(sid, n), p = part(sid, n);
-    if (!s) return renderSubjects();
+    if (!s) { if (outOfTrack(sid)) return renderOutOfTrack(sid); return renderSubjects(); }
     if (!c || !((c.exam || {}).questions || []).length) {
       setTheme('theme-light');
       var backCh = 1, backName = s.name;

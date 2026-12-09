@@ -355,7 +355,7 @@ window.SUBJECTS = [
     "id": "chemistry",
     "code": "CH",
     "name": "الكيمياء",
-    "tracks": ["science"],
+    "tracks": ["science", "math"],
     "chapters": [
       {
         "n": 1,
@@ -516,7 +516,7 @@ window.SUBJECTS = [
     "id": "physics",
     "code": "PH",
     "name": "الفيزياء",
-    "tracks": ["science"],
+    "tracks": ["science", "math"],
     "chapters": [
       {
         "n": 1,
