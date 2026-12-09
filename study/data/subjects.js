@@ -101,6 +101,30 @@ window.SUBJECTS = [
             "dur": "13:38",
             "file": "videos/ar-3-2.mp4",
             "poster": "videos/ar-3-2-shot.png"
+          },
+          {
+            "t": "مدرسة الديوان — العقاد وشكري والمازني",
+            "dur": "12:45",
+            "file": "videos/adab-3.mp4",
+            "poster": "videos/adab-3-shot.png"
+          },
+          {
+            "t": "في رثاء مي — للشاعر عباس محمود العقاد",
+            "dur": "9:52",
+            "file": "videos/adab-mai.mp4",
+            "poster": "videos/adab-mai-shot.png"
+          },
+          {
+            "t": "مدرسة أبولو — رائدها أحمد زكي أبو شادي",
+            "dur": "12:38",
+            "file": "videos/adab-4.mp4",
+            "poster": "videos/adab-4-shot.png"
+          },
+          {
+            "t": "أهواك يا وطني — محمود حسن إسماعيل",
+            "dur": "12:32",
+            "file": "videos/adab-5.mp4",
+            "poster": "videos/adab-5-shot.png"
           }
         ]
       },
