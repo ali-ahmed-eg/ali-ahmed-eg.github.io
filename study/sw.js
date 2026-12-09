@@ -1,17 +1,18 @@
 /* منصة على احمد صلاح — شبكة الأول: البيلد الجديد مايتخباش ورا كاش قديم */
-var CACHE = 'alowa-v181';
+var CACHE = 'alowa-v182';
 var SHELL = [
   'index.html',
-  'app.css?v=181',
-  'app.js?v=181',
-  'store.js?v=181',
-  'data/publish-dates.js?v=181',
-  'data/subjects.js?v=181',
-  'data/content-ar.js?v=181',
-  'data/content-bio.js?v=181',
-  'data/content-exams.js?v=181',
+  'app.css?v=182',
+  'app.js?v=182',
+  'store.js?v=182',
+  'data/publish-dates.js?v=182',
+  'data/subjects.js?v=182',
+  'data/content-ar.js?v=182',
+  'data/content-bio.js?v=182',
+  'data/content-exams.js?v=182',
   'assets/fonts/cairo-arabic.woff2',
-  'assets/fonts/cairo-latin.woff2'
+  'assets/fonts/cairo-latin.woff2',
+  'img/icon-192.png'
 ];
 
 self.addEventListener('install', function (e) {
@@ -67,4 +68,27 @@ self.addEventListener('fetch', function (e) {
   if (/\.(js|css|html)$/.test(url.pathname)) { e.respondWith(networkFirst(req)); return; }
   if (/\.(woff2?|png|jpg|jpeg|webp|svg|ico)$/.test(url.pathname)) { e.respondWith(cacheFirst(req)); return; }
   e.respondWith(networkFirst(req));
+});
+
+
+/* إشعارات الدروس الجديدة (Web Push) */
+self.addEventListener('push', function (e) {
+  var d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (err) { d = { title: 'منصة على احمد صلاح', body: e.data ? e.data.text() : '' }; }
+  e.waitUntil(self.registration.showNotification(d.title || 'منصة على احمد صلاح', {
+    body: d.body || '', icon: 'img/icon-192.png', badge: 'img/icon-192.png', tag: d.tag || undefined, dir: 'rtl', lang: 'ar',
+    data: { url: d.url || './#/notifs' }
+  }));
+});
+self.addEventListener('notificationclick', function (e) {
+  e.notification.close();
+  var url = new URL((e.notification.data && e.notification.data.url) || './#/notifs', self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].url.indexOf(self.registration.scope) === 0 && 'focus' in list[i]) {
+        return list[i].focus().then(function (c) { try { c.navigate(url); } catch (err) {} return c; });
+      }
+    }
+    return self.clients.openWindow(url);
+  }));
 });

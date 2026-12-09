@@ -27,6 +27,7 @@
   var progress = null;    /* كائن التقدم للحساب اللي داخل */
   var feedback = {};      /* تقييمات الدروس: sid/key -> نجوم */
   var notes = {};         /* ملاحظات الطالب على الدروس: sid/key -> نص */
+  var reads = {};         /* الإشعارات اللي الطالب قراها: key -> عدد الدروس وقت القراءة */
   var opened = {};        /* الدروس اللي فتحها الطالب: key -> {title,first,last} */
 
   function norm(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
@@ -86,7 +87,7 @@
           db[sid][k] = { exam: { best: best, total: row.total, at: row.completed_at || row.updated_at } };
         });
         progress = db;
-        return Promise.all([loadFeedback(), loadOpened()]).then(function () { return db; });
+        return Promise.all([loadFeedback(), loadOpened(), loadReads()]).then(function () { return db; });
       });
   }
 
@@ -145,7 +146,40 @@
       }).catch(function () { return {}; });
   }
 
+  /* الإشعارات المقروءة من جدول notification_reads: صف لكل طالب لكل إشعار */
+  function loadReads() {
+    reads = {};
+    if (!session) return Promise.resolve(reads);
+    return sb().from('notification_reads').select('notif_key,seen_count').eq('student_id', session.id)
+      .then(function (r) {
+        if (r.error) return reads;
+        (r.data || []).forEach(function (row) { reads[row.notif_key] = row.seen_count || 0; });
+        return reads;
+      }).catch(function () { return reads; });
+  }
+
   var Store = {
+    getReads: function () { return reads || {}; },
+
+    markNotifsRead: function (items) {
+      if (!session || !items || !items.length) return Promise.resolve(false);
+      var now = new Date().toISOString();
+      var rows = items.map(function (i) { reads[i.key] = i.count; return { student_id: session.id, notif_key: i.key, seen_count: i.count, read_at: now }; });
+      return sb().from('notification_reads').upsert(rows, { onConflict: 'student_id,notif_key' })
+        .then(function (r) { if (r.error) throw r.error; return true; })
+        .catch(function () { return false; });
+    },
+
+    savePush: function (sub) {
+      if (!session) return fail('ادخل بحسابك الأول');
+      var j = sub && sub.toJSON ? sub.toJSON() : sub;
+      if (!j || !j.endpoint || !j.keys) return fail('الاشتراك مش كامل');
+      return sb().from('push_subscriptions')
+        .upsert([{ student_id: session.id, endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, user_agent: String(navigator.userAgent || '').slice(0, 200) }], { onConflict: 'endpoint' })
+        .then(function (r) { if (r.error) throw r.error; return true; })
+        .catch(function () { throw new Error('مش قادر أسجل الإشعارات، جرب تاني'); });
+    },
+
     ready: function () {
       var p;
       try { p = sb().auth.getSession(); } catch (e) { return Promise.resolve(null); }

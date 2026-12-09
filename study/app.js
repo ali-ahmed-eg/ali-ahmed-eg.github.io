@@ -129,6 +129,7 @@
     if (seg[0] === 'soon') return renderSoon(seg[1] || '');
     if (seg[0] === 'me') return renderMe();
     if (seg[0] === 'schedule') return renderSchedule();
+    if (seg[0] === 'notifs') return renderNotifs();
     if (seg[0] === 'notes') return renderNotes();
     if (seg[0] === 'interactive') return renderInteractive(seg[1] || '', parseInt(seg[2] || '', 10));
     if (seg[0] === 'subs') return renderSubs();
@@ -382,7 +383,7 @@
     setTheme('theme-dash');
     var st = allStats();
     app.innerHTML = '<div class="dash">' +
-      '<div class="strip"><span class="strip-brand"><span class="mark">ع</span>لوحة الطالب</span><button class="ic" id="out" aria-label="خروج">⎋</button></div>' +
+      '<div class="strip"><span class="strip-brand"><span class="mark">ع</span>لوحة الطالب</span><span style="display:flex;gap:8px">' + bellHtml() + '<button class="ic" id="out" aria-label="خروج">⎋</button></span></div>' +
       '<h1 class="dash-h">' + hello() + '</h1>' +
       '<div class="dcode"><span>كودك في المنصة</span><b>' + esc(((window.Store && Store.currentUser()) || {}).code || '') + '</b></div>' +
       '<div class="achievements">' +
@@ -750,6 +751,125 @@
     h += '</div>';
     app.innerHTML = h;
     window.scrollTo(0, 0);
+  }
+
+  /* ---------- الإشعارات: بتتولد من نشر الدروس نفسه ---------- */
+  /* كل فيلم ليه وقت نشر كامل في publish-dates (تاريخ + ساعة). الدروس اللي نزلت في نفس المادة
+     خلال ساعة من أول واحد بتتجمع في إشعار واحد. التواريخ القديمة (يوم بس) مش بتعمل إشعار. */
+  var NOTIF_WINDOW = 3600000;
+  function notifList() {
+    var rows = lectureRows().filter(function (r) { return /\d{2}:\d{2}/.test(r.date) && r.t; });
+    var by = {};
+    rows.forEach(function (r) { (by[r.sid] = by[r.sid] || []).push(r); });
+    var out = [];
+    Object.keys(by).forEach(function (sid) {
+      var list = by[sid].slice().sort(function (a, b) { return a.t - b.t; });
+      var cur = null;
+      list.forEach(function (r) {
+        if (!cur || r.t - cur.start > NOTIF_WINDOW) { cur = { sid: sid, subj: r.subj, start: r.t, last: r.t, items: [] }; out.push(cur); }
+        cur.items.push(r); cur.last = Math.max(cur.last, r.t);
+      });
+    });
+    out.forEach(function (n) {
+      n.key = n.sid + '@' + new Date(n.start).toISOString();
+      n.count = n.items.length;
+      var f = n.items[0];
+      n.title = n.count === 1 ? 'درس جديد في ' + n.subj : n.count + ' دروس جديدة في ' + n.subj;
+      n.body = n.count === 1 ? f.lesson : n.items.slice(0, 3).map(function (x) { return x.lesson; }).join(' · ') + (n.count > 3 ? ' و' + (n.count - 3) + ' كمان' : '');
+      n.href = '#/s/' + f.sid + '/c/' + f.cn;
+    });
+    if (/[?&]ntest=1/.test(location.search + location.hash)) {
+      out.push({ sid: 'demo', subj: 'الإنجليزي', start: Date.now(), last: Date.now(), count: 3, key: 'demo-ntest',
+        title: '٣ دروس جديدة في الإنجليزي', body: 'تجربة الإشعارات · التجربة دي بتظهرلك انت بس', href: '#/home' });
+    }
+    out.sort(function (a, b) { return b.last - a.last; });
+    return out.slice(0, 30);
+  }
+  function unreadNotifs() {
+    var rd = (window.Store && Store.getReads && Store.getReads()) || {};
+    return notifList().filter(function (n) { return (rd[n.key] || 0) < n.count; });
+  }
+  function bellHtml() {
+    var u = unreadNotifs().length;
+    return '<a class="ic" id="bell" href="#/notifs" aria-label="الإشعارات" style="position:relative">' + IC.bell +
+      (u ? '<b id="bellc" style="position:absolute;top:-5px;left:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#ef4444;color:#fff;font-size:11px;line-height:18px;text-align:center">' + u + '</b>' : '') + '</a>';
+  }
+  var VAPID_PUBLIC = (window.VAPID_PUBLIC_KEY || 'BCwi2rar-oIFitP-8uM8-_48Dt4Xwu2nfFiViAPeWeh49kwD_S4-5taTMRa88wTsa4DmWsvwdSnW4pr0_l_kRfc');
+  function b64u(s) {
+    var p = '='.repeat((4 - s.length % 4) % 4), b = (s + p).replace(/-/g, '+').replace(/_/g, '/'), r = atob(b), a = new Uint8Array(r.length);
+    for (var i = 0; i < r.length; i++) a[i] = r.charCodeAt(i);
+    return a;
+  }
+  function pushState() {
+    var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+    if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return ios && !standalone ? 'ios-install' : 'unsupported';
+    if (Notification.permission === 'denied') return 'denied';
+    return Notification.permission === 'granted' ? 'granted' : 'ask';
+  }
+  function usedEnough() {
+    var o = (window.Store && Store.getOpened && Store.getOpened()) || {};
+    return Object.keys(o).length >= 2 || examRows().length >= 1;
+  }
+  function pushCardHtml() {
+    var st = pushState();
+    if (st === 'unsupported' || st === 'denied') return '';
+    var box = 'background:#fff;border-radius:18px;padding:14px 16px;margin:0 0 14px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030';
+    if (st === 'ios-install') return '<div style="' + box + '"><b>إشعارات الدروس الجديدة</b><p style="margin:6px 0 0;font-size:13px;line-height:1.7;color:#6b6480">على الآيفون: افتح المنصة من Safari، اضغط زر المشاركة، واختار «إضافة إلى الشاشة الرئيسية»، وافتحها من هناك وفعّل الإشعارات.</p></div>';
+    if (st === 'granted') return '<div style="' + box + '"><b>إشعارات الدروس الجديدة</b><p id="pushmsg" style="margin:6px 0 0;font-size:13px;color:#6b6480">مفعّلة على الجهاز ده.</p></div>';
+    if (!usedEnough()) return '';
+    return '<div style="' + box + '"><b>عايز تعرف أول ما ينزل درس جديد؟</b><p id="pushmsg" style="margin:6px 0 10px;font-size:13px;line-height:1.7;color:#6b6480">فعّل الإشعارات وهيجيلك تنبيه على الجهاز لما درس ينزل. وتقدر توقفها في أي وقت.</p><button class="btn-blue" id="pushon" type="button">فعّل الإشعارات</button></div>';
+  }
+  function wirePush() {
+    var b = document.getElementById('pushon');
+    if (!b) return;
+    b.addEventListener('click', function () {
+      var msg = document.getElementById('pushmsg');
+      b.disabled = true;
+      Notification.requestPermission().then(function (perm) {
+        if (perm !== 'granted') throw new Error('الإذن مش متاح، تقدر تفعّله من إعدادات المتصفح');
+        return navigator.serviceWorker.ready;
+      }).then(function (reg) {
+        return reg.pushManager.getSubscription().then(function (s) { return s || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(VAPID_PUBLIC) }); });
+      }).then(function (sub) { return Store.savePush(sub); }).then(function () {
+        if (msg) msg.textContent = 'تمام، الإشعارات اتفعّلت على الجهاز ده.';
+        b.style.display = 'none';
+      }).catch(function (e) {
+        b.disabled = false;
+        if (msg) msg.textContent = String((e && e.message) || 'حصلت مشكلة، جرب تاني');
+      });
+    });
+  }
+  function ago(t) {
+    var m = Math.round((Date.now() - t) / 60000);
+    if (m < 1) return 'دلوقتي';
+    if (m < 60) return 'من ' + m + ' دقيقة';
+    var h = Math.round(m / 60);
+    if (h < 24) return 'من ' + h + ' ساعة';
+    return fmtDate(new Date(t).toISOString());
+  }
+  function renderNotifs() {
+    setTheme('theme-dash');
+    var list = notifList(), rd = Store.getReads() || {};
+    var h = '<div class="dash"><div class="strip"><a class="ic" href="#/home">' + IC.back + '</a><span class="strip-brand">الإشعارات</span></div>' +
+      '<div style="height:10px"></div>' + pushCardHtml();
+    if (!list.length) {
+      h += '<div style="background:#fff;border-radius:18px;padding:18px;text-align:center;color:#6b6480">مفيش إشعارات لسه. أول ما ينزل درس جديد هتلاقيه هنا.</div>';
+    } else {
+      h += '<div style="background:#fff;border-radius:18px;padding:6px 14px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030">' + list.map(function (n) {
+        var un = (rd[n.key] || 0) < n.count;
+        return '<a class="notif" data-unread="' + (un ? '1' : '0') + '" href="' + n.href + '" style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #f1edf8;text-decoration:none;color:inherit">' +
+          '<span style="width:9px;height:9px;border-radius:50%;flex:0 0 9px;background:' + (un ? '#ef4444' : 'transparent') + '"></span>' +
+          '<span style="flex:1;min-width:0"><b style="display:block;font-size:14px">' + esc(n.title) + '</b>' +
+          '<span style="font-size:12.5px;color:#6b6480">' + esc(n.body) + '</span></span>' +
+          '<span style="font-size:12px;color:#5b21b6;font-weight:800">' + ago(n.last) + '</span></a>';
+      }).join('') + '</div>';
+    }
+    app.innerHTML = h + '</div>';
+    window.scrollTo(0, 0);
+    wirePush();
+    var un = list.filter(function (n) { return (rd[n.key] || 0) < n.count; }).map(function (n) { return { key: n.key, count: n.count }; });
+    if (un.length) Store.markNotifsRead(un);
   }
 
   /* ---------- ٢ج جدول المحاضرات ---------- */
