@@ -130,6 +130,7 @@
     if (seg[0] === 'me') return renderMe();
     if (seg[0] === 'schedule') return renderSchedule();
     if (seg[0] === 'notifs') return renderNotifs();
+    if (seg[0] === 'break') return renderBreak();
     if (seg[0] === 'notes') return renderNotes();
     if (seg[0] === 'interactive') return renderInteractive(seg[1] || '', parseInt(seg[2] || '', 10));
     if (seg[0] === 'subs') return renderSubs();
@@ -395,6 +396,7 @@
       '<nav class="dmenu">' +
         '<a class="drow" href="#/subjects"><span class="di">' + IC.book + '</span>الدروس والمحاضرات<i class="chev">' + IC.next + '</i></a>' +
         '<a class="drow" href="#/interactive"><span class="di">' + IC.spark + '</span>المحتوى التفاعلي<i class="chev">' + IC.next + '</i></a>' +
+        '<a class="drow" href="#/break"><span class="di">' + IC.spark + '</span>استراحة · لودو<i class="chev">' + IC.next + '</i></a>' +
         '<a class="drow" href="#/notes"><span class="di">' + IC.bell + '</span>خلي بالك<i class="chev">' + IC.next + '</i></a>' +
         '<a class="drow" href="#/schedule"><span class="di">' + IC.bell + '</span>جدول المحاضرات<i class="chev">' + IC.next + '</i></a>' +
         '<a class="drow" href="#/me"><span class="di">' + IC.user + '</span>خاص بي<i class="chev">' + IC.next + '</i></a>' +
@@ -405,6 +407,29 @@
     var out = function () { Store.signOut(); DB = {}; go('#/'); };
     document.getElementById('out').addEventListener('click', out);
     document.getElementById('out2').addEventListener('click', out);
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- ٢ز استراحة · لودو ---------- */
+  function loadLudo(cb) {
+    if (window.Ludo) return cb(null);
+    var s = document.createElement('script');
+    s.src = 'ludo.js?v=184';
+    s.onload = function () { cb(null); };
+    s.onerror = function () { cb(new Error('load')); };
+    document.head.appendChild(s);
+  }
+  function renderBreak() {
+    setTheme('theme-dash');
+    var head = '<div class="strip"><a class="ic" href="#/home" aria-label="رجوع">' + IC.back + '</a><span class="strip-brand">استراحة</span></div>';
+    app.innerHTML = '<div class="dash">' + head + '<div class="empty" style="padding:34px 16px">بيتحمّل…</div></div>';
+    loadLudo(function (err) {
+      if (err || !window.Ludo) {
+        app.innerHTML = '<div class="dash">' + head + '<div style="margin:18px 16px;background:#fff;border-radius:18px;padding:18px;color:#4a4463">مش قادر أحمّل اللعبة، جرب تاني.</div></div>';
+        return;
+      }
+      Ludo.mount(app);
+    });
     window.scrollTo(0, 0);
   }
 

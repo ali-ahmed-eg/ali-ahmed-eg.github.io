@@ -369,6 +369,37 @@
         .catch(function () { throw new Error('مش قادر أحفظ تقييمك، جرب تاني'); });
     },
 
+    /* ---------- استراحة · لودو: النتيجة بتتجمع على اليوم (جولات مكسوبة + نقط) ---------- */
+    ludoDay: function () {
+      var d = new Date();
+      var m = d.getMonth() + 1, dd = d.getDate();
+      return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (dd < 10 ? '0' : '') + dd;
+    },
+
+    ludoSubmit: function (points, won) {
+      if (!session) return fail('ادخل بحسابك الأول عشان نتيجتك تتحفظ');
+      var pts = Math.max(0, Math.round(Number(points) || 0));
+      return sb().rpc('ludo_submit', { p_day: Store.ludoDay(), p_points: pts, p_won: !!won }).then(function (r) {
+        if (r.error) throw new Error('مش قادر أحفظ النتيجة، جرب تاني');
+        var res = r.data || {};
+        if (!res.ok) {
+          if (res.err === 'no_auth') throw new Error('ادخل بحسابك الأول');
+          throw new Error('مش قادر أحفظ النتيجة');
+        }
+        return res.row || null;
+      });
+    },
+
+    ludoTop: function () {
+      if (!session) return Promise.resolve([]);
+      return sb().rpc('ludo_top', { p_day: Store.ludoDay() }).then(function (r) {
+        if (r.error) throw new Error('مش قادر أجيب اللوحة');
+        return (r.data || []).map(function (x) {
+          return { rank: x.rank, name: x.name, points: x.points, wins: x.wins, is_me: x.is_me };
+        });
+      });
+    },
+
     setProgress: function (db) {
       if (!session) return Promise.resolve();
       progress = db || {};

@@ -320,3 +320,45 @@ body.theme-exam .nextbar{position:fixed;inset-inline:0;bottom:0;z-index:6;margin
 .wa-btn:active{transform:translateY(1px);box-shadow:0 3px 10px rgba(37,211,102,.28)}
 .wa-btn .wa-ic{font-size:17px;line-height:1}
 .land-in.login .wa-btn{max-width:340px;margin-left:auto;margin-right:auto}
+
+
+/* ================= ٩ استراحة · لودو ================= */
+.ludo-page{padding-bottom:28px}
+.ludo-top{display:flex;gap:8px;justify-content:center;margin:14px 16px 0;flex-wrap:wrap}
+.lp-pill{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800}
+.lp-pill b{font-size:14.5px}
+.lp-pill .dot{width:9px;height:9px;border-radius:50%;display:block}
+.dot.gold{background:#e0a52a}
+.dot.violet{background:#8b5cf6}
+.ludo-turn{margin:10px 16px 0;text-align:center;font-size:13px;font-weight:900;color:rgba(255,255,255,.6)}
+.ludo-turn.you{color:#ffd98a}
+.ludo-turn.cpu{color:#c3aaff}
+.ludo-turn.done{color:#4bf7a1}
+.ludo-stage{position:relative;margin:12px 16px 0;display:flex;justify-content:center}
+#ludo-canvas{border-radius:22px;background:#fff;box-shadow:0 26px 46px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.06);display:block;touch-action:manipulation}
+.ludo-actions{display:flex;align-items:center;gap:12px;margin:14px 16px 0}
+.ludo-roll{flex:1;padding:14px}
+.ludo-roll[disabled]{opacity:.45;box-shadow:none}
+.die{width:58px;height:58px;flex:0 0 58px;border-radius:16px;background:linear-gradient(160deg,#fff,#f1ecff);color:#2b1450;font-weight:900;font-size:24px;display:grid;place-items:center;box-shadow:0 14px 24px -16px rgba(0,0,0,.9),inset 0 -3px 0 rgba(20,11,49,.08);border:1px solid rgba(20,11,49,.08)}
+.die.rolling{animation:dieroll .42s ease-in-out}
+@keyframes dieroll{0%{transform:rotate(0) scale(1)}35%{transform:rotate(-14deg) scale(1.08)}70%{transform:rotate(10deg) scale(1.02)}100%{transform:rotate(0) scale(1)}}
+.ludo-msg{margin:12px 18px 0;text-align:center;font-size:12.5px;line-height:1.8;color:rgba(255,255,255,.62);min-height:22px}
+.ludo-board-card{margin:16px 16px 0;background:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 16px 34px -26px rgba(0,0,0,.8)}
+.lb-h{font-size:12.5px;font-weight:900;color:#6b6480;margin-bottom:8px}
+.lb-body{display:grid;gap:2px}
+.lb-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f1edf8;color:#1a1030;font-size:13px;font-weight:800}
+.lb-row:last-child{border-bottom:0}
+.lb-row.me{color:#8a6a12}
+.lb-r{width:20px;color:#9a90b5;font-weight:900}
+.lb-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-w{font-size:11.5px;color:#6b6480;font-weight:800}
+.lb-p{font-size:14px;font-weight:900;color:#5b21b6;min-width:34px;text-align:left}
+.lb-row.me .lb-p{color:#8a6a12}
+.lb-empty{font-size:12.5px;color:#6b6480;line-height:1.8;padding:6px 0}
+.ludo-over{position:absolute;inset:0;display:grid;place-items:center;background:rgba(15,8,35,.72);backdrop-filter:blur(3px);border-radius:22px;z-index:3;padding:18px}
+.ludo-over[hidden]{display:none}
+.lo-card{background:#fff;border-radius:20px;padding:18px;text-align:center;width:100%;max-width:280px;box-shadow:0 30px 60px -30px rgba(0,0,0,.9);animation:pop .35s ease both}
+.lo-t{font-size:20px;font-weight:900;color:#1a1030}
+.lo-s{font-size:12.5px;color:#4a4463;margin-top:6px;line-height:1.8}
+.lo-save{font-size:12px;color:#5b21b6;font-weight:800;margin:10px 0 12px;line-height:1.7}
+.lo-card .btn-yellow{width:100%;padding:13px}
