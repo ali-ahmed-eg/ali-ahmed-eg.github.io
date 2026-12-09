@@ -1507,3 +1507,174 @@ window.CONTENT.english[25] = {
   ]
  }
 };
+
+/* الوحدة ٢ · الدرس ٤ — Our Machine-Driven World */
+window.CONTENT.english[26] = {
+ "exam": {
+  "label": "امتحان الدرس",
+  "minutes": 14,
+  "shuffle": true,
+  "questions": [
+   {
+    "q": "\"Household\" relates to ..............",
+    "o": [
+     "a school",
+     "a home",
+     "a factory",
+     "a street"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Washing machines and fridges are common household ..............",
+    "o": [
+     "chores",
+     "drivers",
+     "appliances",
+     "cables"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Small jobs at home, like cleaning and washing, are called ..............",
+    "o": [
+     "chores",
+     "tracks",
+     "standstills",
+     "efficiency"
+    ],
+    "c": 0
+   },
+   {
+    "q": "An .............. system works with very little human help.",
+    "o": [
+     "ancient",
+     "offline",
+     "urgent",
+     "automated"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Smartwatches .............. our heart rate, our steps and our sleep.",
+    "o": [
+     "warn",
+     "track",
+     "replace",
+     "pack"
+    ],
+    "c": 1
+   },
+   {
+    "q": "If technology fails, life could come to a ..............",
+    "o": [
+     "track",
+     "version",
+     "standstill",
+     "appliance"
+    ],
+    "c": 2
+   },
+   {
+    "q": ".............. means working well without wasting time or energy.",
+    "o": [
+     "Efficiency",
+     "Responsibility",
+     "Urgency",
+     "Household"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Which word means \"to take the place of something or someone\"?",
+    "o": [
+     "warn",
+     "track",
+     "serve",
+     "replace"
+    ],
+    "c": 3
+   },
+   {
+    "q": "What is the passage mainly about?",
+    "o": [
+     "How to repair household machines",
+     "The history of the first machines",
+     "Machines in daily life, and why we must stay in control of them",
+     "Why factories should stop using robots"
+    ],
+    "c": 2
+   },
+   {
+    "q": "According to the study in the passage, most people use .............. machines every single day.",
+    "o": [
+     "fewer than three",
+     "more than five",
+     "exactly ten",
+     "no more than two"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Which machine is NOT mentioned in the home section?",
+    "o": [
+     "Washing machine",
+     "Microwave",
+     "Vacuum cleaner",
+     "Smartwatch"
+    ],
+    "c": 3
+   },
+   {
+    "q": "In factories, robots ..............",
+    "o": [
+     "build cars, pack products and carry heavy items",
+     "write emails and prepare documents",
+     "check patients' temperature",
+     "correct students' homework"
+    ],
+    "c": 0
+   },
+   {
+    "q": "What did the factory manager say about automated systems?",
+    "o": [
+     "They are too expensive to repair.",
+     "They made the workers slower.",
+     "Their production has doubled since they started using them.",
+     "They stopped working after a week."
+    ],
+    "c": 2
+   },
+   {
+    "q": "Why do some people worry about machines?",
+    "o": [
+     "Because machines are too slow.",
+     "Because we rely on them too much, and life could stop if technology fails.",
+     "Because machines cost too much money.",
+     "Because machines cannot work at night."
+    ],
+    "c": 1
+   },
+   {
+    "q": "What example does the teacher give of students depending on machines?",
+    "o": [
+     "They cannot read without a screen.",
+     "They use machines to travel to school.",
+     "They only study at night.",
+     "They struggle to write without spellcheck or grammar tools."
+    ],
+    "c": 3
+   },
+   {
+    "q": "What is the writer's conclusion?",
+    "o": [
+     "Technology should serve us, not rule us.",
+     "Machines should replace teachers and doctors.",
+     "We should stop using machines at home.",
+     "Machines will control people in the future. ---"
+    ],
+    "c": 0
+   }
+  ]
+ }
+};

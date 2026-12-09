@@ -619,6 +619,13 @@ window.SUBJECTS = [
             "file": "videos/en-2-3.mp4",
             "poster": "videos/en-2-3-shot.jpg",
             "exam": 25
+          },
+          {
+            "t": "Our Machine-Driven World",
+            "dur": "7:09",
+            "file": "videos/en-2-4.mp4",
+            "poster": "videos/en-2-4-shot.jpg",
+            "exam": 26
           }
         ]
       },
