@@ -1,15 +1,15 @@
 /* منصة على احمد صلاح — شبكة الأول: البيلد الجديد مايتخباش ورا كاش قديم */
-var CACHE = 'alowa-v159';
+var CACHE = 'alowa-v160';
 var SHELL = [
   'index.html',
-  'app.css?v=159',
-  'app.js?v=159',
-  'store.js?v=159',
-  'data/publish-dates.js?v=159',
-  'data/subjects.js?v=159',
-  'data/content-ar.js?v=159',
-  'data/content-bio.js?v=159',
-  'data/content-exams.js?v=159',
+  'app.css?v=160',
+  'app.js?v=160',
+  'store.js?v=160',
+  'data/publish-dates.js?v=160',
+  'data/subjects.js?v=160',
+  'data/content-ar.js?v=160',
+  'data/content-bio.js?v=160',
+  'data/content-exams.js?v=160',
   'assets/fonts/cairo-arabic.woff2',
   'assets/fonts/cairo-latin.woff2'
 ];
@@ -61,7 +61,8 @@ self.addEventListener('fetch', function (e) {
   if (req.mode === 'navigate') { e.respondWith(networkFirst(req, 'index.html')); return; }
   /* فيديوهات المنصة: سيبها للمتصفح — الكاش بيكسر التقديم والتقطيع */
   if (req.destination === 'video' || /\.(mp4|webm|m4v|mov)$/i.test(url.pathname) || req.headers.get('range')) return;
-  if (url.origin !== location.origin) { e.respondWith(cacheFirst(req)); return; }
+  /* طلبات السيرفر (سوبابيز) ماتتخزنش في الكاش — بيانات الطالب لازم تبقى حديثة */
+  if (url.origin !== location.origin) return;
 
   if (/\.(js|css|html)$/.test(url.pathname)) { e.respondWith(networkFirst(req)); return; }
   if (/\.(woff2?|png|jpg|jpeg|webp|svg|ico)$/.test(url.pathname)) { e.respondWith(cacheFirst(req)); return; }

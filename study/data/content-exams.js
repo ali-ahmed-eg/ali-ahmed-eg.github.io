@@ -1336,3 +1336,174 @@ window.CONTENT = window.CONTENT || {};
     }
 ] } };
 })();
+
+/* الوحدة ٢ · الدرس ٣ — The Role of Machines */
+window.CONTENT.english[25] = {
+ "exam": {
+  "label": "امتحان الدرس",
+  "minutes": 14,
+  "shuffle": true,
+  "questions": [
+   {
+    "q": "The engineer said that they .............. solar energy.",
+    "o": [
+     "use",
+     "used",
+     "will use",
+     "are using"
+    ],
+    "c": 1
+   },
+   {
+    "q": "The teacher said that ancient Egyptians .............. the pyramids.",
+    "o": [
+     "built",
+     "have built",
+     "had built",
+     "will build"
+    ],
+    "c": 2
+   },
+   {
+    "q": "The historian said that they .............. a 3D model of the temple.",
+    "o": [
+     "have made",
+     "made",
+     "would make",
+     "had made"
+    ],
+    "c": 3
+   },
+   {
+    "q": "He said that they .............. the museum the next day.",
+    "o": [
+     "would visit",
+     "will visit",
+     "visited",
+     "had visited"
+    ],
+    "c": 0
+   },
+   {
+    "q": "She said that she .............. tired.",
+    "o": [
+     "is",
+     "was",
+     "were",
+     "has been"
+    ],
+    "c": 1
+   },
+   {
+    "q": "The teacher asked us .............. our names.",
+    "o": [
+     "write",
+     "writing",
+     "to write",
+     "wrote"
+    ],
+    "c": 2
+   },
+   {
+    "q": "The guide warned us .............. the ancient statue.",
+    "o": [
+     "not to touch",
+     "to not touch",
+     "don't touch",
+     "not touching"
+    ],
+    "c": 0
+   },
+   {
+    "q": "He told me .............. off the lights.",
+    "o": [
+     "turn",
+     "turning",
+     "turned",
+     "to turn"
+    ],
+    "c": 3
+   },
+   {
+    "q": "The doctor told me .............. that medicine twice a day.",
+    "o": [
+     "take",
+     "taking",
+     "to take",
+     "took"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Machines can .............. workers in dangerous jobs.",
+    "o": [
+     "warn",
+     "replace",
+     "track",
+     "pack"
+    ],
+    "c": 1
+   },
+   {
+    "q": "I must .............. you that the machine is very hot.",
+    "o": [
+     "warn",
+     "replace",
+     "track",
+     "serve"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Looking after the machine is my .............., so I check it every morning.",
+    "o": [
+     "efficiency",
+     "standstill",
+     "appliance",
+     "responsibility"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Washing machines and fridges are common .............. in most homes.",
+    "o": [
+     "chores",
+     "drivers",
+     "appliances",
+     "cables"
+    ],
+    "c": 2
+   },
+   {
+    "q": "In an .............. factory, robots pack the products without human help.",
+    "o": [
+     "offline",
+     "automated",
+     "ancient",
+     "urgent"
+    ],
+    "c": 1
+   },
+   {
+    "q": "My brother helps with the .............. at home, like cleaning and washing.",
+    "o": [
+     "chores",
+     "tracks",
+     "efficiency",
+     "households"
+    ],
+    "c": 0
+   },
+   {
+    "q": "When the power failed, the whole production line came to a .............. .",
+    "o": [
+     "track",
+     "version",
+     "appliance",
+     "standstill"
+    ],
+    "c": 3
+   }
+  ]
+ }
+};

@@ -58,10 +58,10 @@
   }
 
   function profile(uid, fallbackName) {
-    return sb().from('students').select('display_name, student_code, track').eq('id', uid).maybeSingle().then(function (r) {
+    return sb().from('students').select('display_name, student_code, track, phone').eq('id', uid).maybeSingle().then(function (r) {
       if (r.error) throw new Error('مش قادر أقرا بيانات الحساب، جرب تاني');
-      if (r.data) return { id: uid, name: norm(r.data.display_name), code: r.data.student_code || '', track: r.data.track || '' };
-      return { id: uid, name: norm(fallbackName), code: '', track: '' };
+      if (r.data) return { id: uid, name: norm(r.data.display_name), code: r.data.student_code || '', track: r.data.track || '', phone: r.data.phone || '' };
+      return { id: uid, name: norm(fallbackName), code: '', track: '', phone: '' };
     });
   }
 
@@ -155,7 +155,7 @@
         var meta = (s.user && s.user.user_metadata) || {};
         return profile(s.user.id, meta.name).then(function (pr) {
           pr.email = (s.user && s.user.email) || '';
-          pr.phone = normPhone(String(pr.email).split('@')[0]);
+          if (!pr.phone) pr.phone = normPhone(String(pr.email).split('@')[0]);
           session = pr;
           return loadProgress();
         }).then(function () { return session; });

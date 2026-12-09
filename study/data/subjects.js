@@ -593,6 +593,13 @@ window.SUBJECTS = [
             "file": "videos/en-2-2.mp4",
             "poster": "videos/en-2-2-shot.jpg",
             "exam": 24
+          },
+          {
+            "t": "The Role of Machines",
+            "dur": "11:14",
+            "file": "videos/en-2-3.mp4",
+            "poster": "videos/en-2-3-shot.jpg",
+            "exam": 25
           }
         ]
       },
