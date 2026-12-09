@@ -491,6 +491,12 @@ window.SUBJECTS = [
             "dur": "12:50",
             "file": "videos/phys-2-1.mp4",
             "poster": "videos/phys-2-1-shot.png"
+          },
+          {
+            "t": "القوة التي يؤثر بها مجال مغناطيسي على السلك",
+            "dur": "10:04",
+            "file": "videos/phys-2-2.mp4",
+            "poster": "videos/phys-2-2-shot.png"
           }
         ]
       },
