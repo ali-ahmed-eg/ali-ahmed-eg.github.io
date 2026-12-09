@@ -95,7 +95,22 @@ def measure(snippets):
 def lesson_blocks(i, l, figset):
     blocks = []   # (html, kind)
     if l.get('summary'):
-        blocks.append(('<div class="sum">%s</div>' % ''.join('<p>%s</p>' % B.esc(t) for t in l['summary']), 'body'))
+        # نقسم الملخص لكروت صغيرة (كل واحدة <= 105 مم) عشان مفيش كارت أطول من صفحة
+        paras = ['<p>%s</p>' % B.esc(t) for t in l['summary']]
+        whole = '<div class="sum">%s</div>' % ''.join(paras)
+        if measure([whole])[0] <= 175:
+            blocks.append((whole, 'body'))
+        else:
+            ph = measure(['<div class="sum">%s</div>' % x for x in paras])
+            group, gh = [], 0.0
+            for para, h in zip(paras, ph):
+                if group and gh + h > 105:
+                    blocks.append(('<div class="sum">%s</div>' % ''.join(group), 'body'))
+                    group, gh = [], 0.0
+                group.append(para)
+                gh += h
+            if group:
+                blocks.append(('<div class="sum">%s</div>' % ''.join(group), 'body'))
     fkey = l.get('fig')
     if fkey and fkey in FIGS3:
         blocks.append(('<div class="fig">%s<div class="cap">%s</div></div>' % (FIGS3[fkey](), CAPS3[fkey]), 'body'))
@@ -133,6 +148,8 @@ def paginate(items, heads):
     pages, cur, used, first = [], [], 0.0, True
     budget = BUDGET - heads[0]
     for html, h, kind in items:
+        if h > BUDGET - heads[1]:
+            print('WARN: block taller than page: %.1fmm' % h)
         if cur and used + h > budget:
             carry = []
             if kind == 'head' and cur[-1][2] == 'head':
