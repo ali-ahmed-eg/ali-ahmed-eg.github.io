@@ -531,6 +531,12 @@ window.SUBJECTS = [
             "dur": "9:59",
             "file": "videos/phys-3-2.mp4",
             "poster": "videos/phys-3-2-shot.png"
+          },
+          {
+            "t": "المحول الكهربي",
+            "dur": "9:20",
+            "file": "videos/phys-3-3.mp4",
+            "poster": "videos/phys-3-3-shot.png"
           }
         ]
       },
