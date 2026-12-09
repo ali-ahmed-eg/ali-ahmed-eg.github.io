@@ -644,9 +644,17 @@ window.SUBJECTS = [
       },
       {
         "n": 3,
-        "hidden": true,
         "name": "Unit 3",
         "exam": 3,
+        "parts": [
+          {
+            "t": "Global Climate Justice and Activism",
+            "dur": "7:18",
+            "file": "videos/en-3-1.mp4",
+            "poster": "videos/en-3-1-shot.jpg",
+            "exam": 28
+          }
+        ],
         "pdf": {
           "t": "ملزمة الوحدة التالتة",
           "url": "https://cdn1.mrenglishawy.com/tafwila/Tafwila-U3.pdf"

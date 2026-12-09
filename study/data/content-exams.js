@@ -1849,3 +1849,174 @@ window.CONTENT.english[27] = {
   ]
  }
 };
+
+/* الوحدة ٣ · الدرس ١ — Global Climate Justice and Activism */
+window.CONTENT.english[28] = {
+ "exam": {
+  "label": "امتحان الدرس",
+  "minutes": 14,
+  "shuffle": true,
+  "questions": [
+   {
+    "q": "Climate change is described in the text as ..............",
+    "o": [
+     "only an environmental crisis",
+     "an environmental crisis and an issue of global justice",
+     "a problem only for rich countries",
+     "a problem that scientists cannot explain"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Who is largely responsible for most greenhouse gas emissions?",
+    "o": [
+     "low-income communities",
+     "young people",
+     "industrialized nations",
+     "small island states"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Which communities bear the brunt of climate change?",
+    "o": [
+     "industrialized nations",
+     "international companies",
+     "national governments",
+     "low-income and marginalized communities"
+    ],
+    "c": 3
+   },
+   {
+    "q": "\"Bear the brunt\" means ..............",
+    "o": [
+     "to suffer the worst part of something",
+     "to avoid responsibility",
+     "to create a solution",
+     "to pay money"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Which of these is NOT mentioned as an effect on these populations?",
+    "o": [
+     "rising sea levels",
+     "higher school fees",
+     "long droughts",
+     "food shortage"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Climate justice calls for ..............",
+    "o": [
+     "more emissions from industry",
+     "stopping all industry",
+     "fair policies, shared decisions and cooperation",
+     "moving people to other countries"
+    ],
+    "c": 2
+   },
+   {
+    "q": "Complete: \"People who cause the least damage must not ............ .\"",
+    "o": [
+     "be heard",
+     "work together",
+     "be responsible",
+     "suffer the most"
+    ],
+    "c": 3
+   },
+   {
+    "q": "What is the \"Youth Climate Lab\"?",
+    "o": [
+     "an initiative that helps young innovators find climate solutions",
+     "a science book for schools",
+     "a weather station in the desert",
+     "a recycling company"
+    ],
+    "c": 0
+   },
+   {
+    "q": "Which example of tangible change is mentioned in the text?",
+    "o": [
+     "new airports",
+     "bigger factories",
+     "community solar projects",
+     "longer school days"
+    ],
+    "c": 2
+   },
+   {
+    "q": "At its core, climate justice is about ..............",
+    "o": [
+     "building more roads",
+     "equity, responsibility, and giving a voice to the unheard",
+     "selling energy to other countries",
+     "travel and tourism"
+    ],
+    "c": 1
+   },
+   {
+    "q": "\"Take the heat\" means ..............",
+    "o": [
+     "to cook food",
+     "to suffer from hot weather",
+     "to take a rest",
+     "to accept criticism or blame"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Which idiom is formal and means \"to take responsibility for something difficult\"?",
+    "o": [
+     "shoulder the burden",
+     "face the music",
+     "take the heat",
+     "bear the brunt"
+    ],
+    "c": 0
+   },
+   {
+    "q": "\"Face the music\" means ..............",
+    "o": [
+     "to listen to songs",
+     "to enjoy a concert",
+     "to accept the unpleasant results of your actions",
+     "to avoid a problem"
+    ],
+    "c": 2
+   },
+   {
+    "q": "\"Greenhouse gas emissions\" are ..............",
+    "o": [
+     "gases that cool the air",
+     "pollution that traps heat in the Earth's atmosphere",
+     "groups with little power or resources",
+     "fairness and equal treatment"
+    ],
+    "c": 1
+   },
+   {
+    "q": "Which one is a compound noun made of two nouns?",
+    "o": [
+     "very hot",
+     "quickly run",
+     "happily sing",
+     "climate change"
+    ],
+    "c": 3
+   },
+   {
+    "q": "Which connector shows a cause-and-effect relationship?",
+    "o": [
+     "as a result",
+     "however",
+     "in my opinion",
+     "for example ---"
+    ],
+    "c": 0
+   }
+  ]
+ }
+};
