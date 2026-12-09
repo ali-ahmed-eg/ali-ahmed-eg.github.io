@@ -415,7 +415,7 @@
   function loadLudo(cb) {
     if (window.Ludo) return cb(null);
     var s = document.createElement('script');
-    s.src = 'ludo.js?v=202';
+    s.src = 'ludo.js?v=203';
     s.onload = function () { cb(null); };
     s.onerror = function () { cb(new Error('load')); };
     document.head.appendChild(s);
@@ -1089,7 +1089,8 @@
     h += '</div>';
     app.innerHTML = h;
     wirePlayers();
-    wireFeedback(sid, 'c' + c.n);
+    var _chList = shownChapters(s);
+    wireFeedback(sid, 'c' + (_chList.length ? _chList[_chList.length - 1].n : 0));
     window.scrollTo(0, 0);
   }
 
@@ -1257,7 +1258,22 @@
   /* ---------- امتحان ---------- */
   function renderExam(sid, n) {
     var s = subj(sid), c = content(sid, n), p = part(sid, n);
-    if (!s || !c) return renderChapters(sid);
+    if (!s) return renderSubjects();
+    if (!c || !((c.exam || {}).questions || []).length) {
+      setTheme('theme-light');
+      var backCh = 1, backName = s.name;
+      (s.chapters || []).forEach(function (x) {
+        if (x.exam === n) { backCh = x.n; backName = x.name; }
+        (x.parts || []).forEach(function (pt) { if (pt.exam === n) { backCh = x.n; backName = x.name; } });
+      });
+      app.innerHTML = '<div class="light">' + crumbs(s.name) +
+        '<div class="lhead"><div class="lhi"><b>' + esc((p && p.t) || backName) + '</b><span>الامتحان ده لسه مش جاهز</span></div></div>' +
+        '<div class="soon"><span>قريب</span></div>' +
+        '<div class="nextbar"><a class="btn" href="#/s/' + sid + '/c/' + backCh + '">ارجع للباب</a></div>' +
+        '</div>';
+      window.scrollTo(0, 0);
+      return;
+    }
     setTheme('theme-exam');
     var ex = c.exam || {}, qs = ex.questions || [];
     var ch = null; (s.chapters || []).forEach(function (x) { if (x.exam === n) ch = x; });
@@ -1426,4 +1442,33 @@
     DB = {};
     route();
   });
+
+  /* لو الجهاز لسه شغال على نسخة قديمة محفوظة في الكاش: ننضّف ونحمّل النسخة الجديدة */
+  (function versionGuard() {
+    try {
+      var src = (document.querySelector('script[src*="app.js?v="]') || {}).src || '';
+      var cur = parseInt((src.match(/v=(\d+)/) || [])[1], 10);
+      if (!cur) return;
+      fetch('sw.js?x=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
+        var mm = t.match(/alowa-v(\d+)/);
+        if (!mm) return;
+        var srv = parseInt(mm[1], 10);
+        if (!(srv > cur)) return;
+        var key = 'alowa-fix-' + srv;
+        if (sessionStorage.getItem(key)) return;
+        sessionStorage.setItem(key, '1');
+        var clean = Promise.resolve();
+        if (navigator.serviceWorker) {
+          clean = navigator.serviceWorker.getRegistrations().then(function (rs) {
+            return Promise.all(rs.map(function (r) { return r.unregister(); }));
+          }).catch(function () {});
+        }
+        clean.then(function () {
+          return window.caches ? caches.keys().then(function (ks) {
+            return Promise.all(ks.map(function (k) { return caches.delete(k); }));
+          }) : null;
+        }).catch(function () {}).then(function () { location.reload(); });
+      }).catch(function () {});
+    } catch (e) {}
+  })();
 })();
