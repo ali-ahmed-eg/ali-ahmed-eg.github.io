@@ -514,9 +514,16 @@ window.SUBJECTS = [
       },
       {
         "n": 5,
-        "hidden": true,
         "name": "الباب الخامس: الكيمياء العضوية",
-        "exam": 5
+        "exam": 5,
+        "parts": [
+          {
+            "t": "مقدمة وتأسيس الكيمياء العضوية",
+            "dur": "9:27",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-1.mp4",
+            "poster": "videos/chem-5-1-shot.jpg"
+          }
+        ]
       }
     ]
   },
