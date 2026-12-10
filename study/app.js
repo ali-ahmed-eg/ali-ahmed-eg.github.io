@@ -993,11 +993,15 @@
   /* ---------- أدوات الفيديوهات ---------- */
   function plist(p) { return (p.files && p.files.length) ? p.files : (p.file ? [p.file] : []); }
   function vlistHTML(parts, sid) {
-    var h = '<div class="vlist">';
+    var h = '<div class="vlist">', lastU = '';
     (parts || []).forEach(function (p) {
+      if (p.u && p.u !== lastU) {
+        lastU = p.u;
+        h += '<div class="vunit">' + esc(p.u) + '</div>';
+      }
       if (!p.file && !p.vid && !plist(p).length) {
-        h += '<div class="vpart vsoon"><span class="vthumb vfile"><span class="vp"></span></span>' +
-          '<span class="vinfo"><span class="vname">' + esc(p.t) + '</span><span class="vmeta">' + (p.dur ? '\u23f1 ' + esc(p.dur) : '\u0628\u064a\u062a\u062c\u0647\u0632') + '</span></span>' +
+        h += '<div class="vpart vsoon">' +
+          '<span class="vinfo"><span class="vname">' + esc(p.t) + '</span><span class="vmeta">' + (p.code ? esc(p.code) + ' \u00b7 ' : '') + (p.dur ? '\u23f1 ' + esc(p.dur) : '\u0628\u064a\u062a\u062c\u0647\u0632') + '</span></span>' +
           '<span class="chip">\u0642\u0631\u064a\u0628\u064b\u0627</span></div>';
         return;
       }
@@ -1016,7 +1020,7 @@
       h += '<div class="vpart">' + th +
         '<span class="vinfo"><span class="vname">' + esc(p.t) + '</span><span class="vmeta">' + (seen ? '\u0634\u0648\u0641\u062a \u00b7 ' : '') + (p.dur ? '\u23f1 ' + esc(p.dur) : '') + '</span></span>' +
         btn + '</div>';
-      if (p.exam != null && sid) {
+      if (p.exam != null && sid && (p.file || plist(p).length)) {
         var pc = (content(sid, p.exam) || {}).exam || {}, pq = (pc.questions || []).length, pst = P(sid, p.exam).exam;
         if (pq) {
           h += '<a class="task" href="#/s/' + sid + '/p/' + p.exam + '/exam">' +
@@ -1217,7 +1221,7 @@
     var exMeta = ex ? ((ex.exam || {}).questions || []).length : 0;
     var st = c.exam != null ? P(sid, c.exam).exam : null;
     var pct = examPct(sid, c);
-    var parts = (c.parts || []).filter(hasFilm), total = parts.length;
+    var partsAll = (c.parts || []), parts = partsAll.filter(hasFilm), total = parts.length;
     var chip = total ? '<span class="badge-hero">' + total + ' فيديو</span>' : (exMeta ? '<span class="badge-hero">' + exMeta + ' سؤال</span>' : '');
     var h = '<div class="light">' + crumbs(s.name) +
       '<div class="lhead"><div class="lhi"><b>' + esc(c.name) + '</b>' +
@@ -1235,13 +1239,13 @@
         }
       });
     }
-    if (total) {
-      h += '<h2 class="sec-t">الفيديوهات (' + total + ')</h2>' +
+    if (partsAll.length) {
+      h += '<h2 class="sec-t">' + (total === partsAll.length ? 'الفيديوهات (' + total + ')' : 'الدروس (' + partsAll.length + ')') + '</h2>' +
         (c.vsrc ? '<div class="srcnote">' + esc(c.vsrc) + '</div>' : '') +
-        vlistHTML(parts, sid) + '<div class="vwrap"></div>';
+        vlistHTML(partsAll, sid) + '<div class="vwrap"></div>';
     }
     /* الفرع اللي لسه مفيهوش فيلم: بنعرض وحداته ودروسه بترتيب كتاب الوزارة، من غير أي درس فاضي */
-    if (c.units && c.units.length) {
+    if (c.units && c.units.length && !partsAll.length) {
       h += '<h2 class="sec-t">وحدات الفرع (' + c.units.length + ')</h2>' +
         '<div class="srcnote">الوحدات والدروس بترتيب كتاب الوزارة. الدرس بيتفتح هنا أول ما فيلمه يخلص.</div>' +
         '<div style="background:#fff;border-radius:18px;padding:6px 16px;margin:10px 0;box-shadow:0 6px 20px rgba(60,20,120,.08)">' +
