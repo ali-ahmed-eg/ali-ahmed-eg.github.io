@@ -1,4 +1,4 @@
-/* منصة على احمد صلاح — حساب ← ترحيب ← لوحة ← فصول ← باب ← امتحان */
+/* ذاكرلي — حساب ← ترحيب ← لوحة ← فصول ← باب ← امتحان */
 (function () {
   'use strict';
   /* كل حساب وليه تقدمه، والمخزن كله في store.js */
@@ -163,11 +163,11 @@
       '<div class="land">' +
         '<div class="glow g1"></div><div class="glow g2"></div>' +
         '<a class="burger" href="#/login" aria-label="القائمة">☰</a>' +
-        '<div class="brand"><span class="mark">ع</span><span>منصة على احمد صلاح</span></div>' +
+        '<div class="brand"><span class="mark">ذ</span><span>ذاكرلي</span></div>' +
         '<div class="land-in">' +
           '<span class="kicker">تالتة ثانوي · ' + st.subjects + ' مواد · ' + st.total + ' باب</span>' +
           '<img class="land-photo" src="img/ali.jpg" alt="على احمد صلاح" width="630" height="786">' +
-          '<h1>منصة <em>على احمد صلاح</em></h1>' +
+          '<h1><em>ذاكرلي</em></h1>' +
           '<p class="land-sub">مرحباً بك. تالتة ثانوي: امتحان بعد كل باب، ودرجتك على طول.</p>' +
           '<div class="feat">' +
             '<div class="fc"><span class="fi">' + IC.book + '</span><span><b>المنهج كامل</b><span>' + st.total + ' باب بالترتيب</span></span></div>' +
@@ -225,7 +225,7 @@
     var govs = GOVS.map(function (g) { return '<option value="' + g + '">' + g + '</option>'; }).join('');
     app.innerHTML =
       '<div class="land"><div class="glow g1"></div><div class="glow g2"></div>' +
-        '<div class="brand"><span class="mark">ع</span><span>منصة على احمد صلاح</span></div>' +
+        '<div class="brand"><span class="mark">ذ</span><span>ذاكرلي</span></div>' +
         '<div class="land-in login">' +
         '<h1>اعمل حسابك</h1>' +
         '<div class="fld"><span>الاسم</span>' +
@@ -324,7 +324,7 @@
     setTheme('theme-landing');
     app.innerHTML =
       '<div class="land"><div class="glow g1"></div><div class="glow g2"></div>' +
-        '<div class="brand"><span class="mark">ع</span><span>منصة على احمد صلاح</span></div>' +
+        '<div class="brand"><span class="mark">ذ</span><span>ذاكرلي</span></div>' +
         '<div class="land-in login">' +
         '<h1>حسابك جاهز يا ' + esc(u.name) + '</h1>' +
         '<p class="hint">بتدخل المنصة برقم تليفونك والباسورد. وده كودك في المنصة، بيظهر في الداشبورد.</p>' +
@@ -344,7 +344,7 @@
     setTheme('theme-landing');
     app.innerHTML =
       '<div class="land"><div class="glow g1"></div><div class="glow g2"></div>' +
-        '<div class="brand"><span class="mark">ع</span><span>منصة على احمد صلاح</span></div>' +
+        '<div class="brand"><span class="mark">ذ</span><span>ذاكرلي</span></div>' +
         '<div class="land-in login">' +
         '<h1>ادخل بحسابك</h1>' +
         '<div class="fld"><span>رقم التليفون</span>' +
@@ -397,7 +397,7 @@
     setTheme('theme-dash');
     var st = allStats();
     app.innerHTML = '<div class="dash">' +
-      '<div class="strip"><span class="strip-brand"><span class="mark">ع</span>لوحة الطالب</span><span style="display:flex;gap:8px">' + bellHtml() + '<button class="ic" id="out" aria-label="خروج">⎋</button></span></div>' +
+      '<div class="strip"><span class="strip-brand"><span class="mark">ذ</span>لوحة الطالب</span><span style="display:flex;gap:8px">' + bellHtml() + '<button class="ic" id="out" aria-label="خروج">⎋</button></span></div>' +
       '<h1 class="dash-h">' + hello() + '</h1>' +
       '<div class="dcode"><span>كودك في المنصة</span><b>' + esc(((window.Store && Store.currentUser()) || {}).code || '') + '</b></div>' +
       '<div class="achievements">' +
@@ -427,7 +427,7 @@
   function loadLudo(cb) {
     if (window.Ludo) return cb(null);
     var s = document.createElement('script');
-    s.src = 'ludo.js?v=207';
+    s.src = 'ludo.js?v=208';
     s.onload = function () { cb(null); };
     s.onerror = function () { cb(new Error('load')); };
     document.head.appendChild(s);

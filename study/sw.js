@@ -1,16 +1,16 @@
-/* منصة على احمد صلاح — شبكة الأول: البيلد الجديد مايتخباش ورا كاش قديم */
-var CACHE = 'alowa-v207';
+/* ذاكرلي — شبكة الأول: البيلد الجديد مايتخباش ورا كاش قديم */
+var CACHE = 'alowa-v208';
 var SHELL = [
   'index.html',
-  'app.css?v=207',
-  'app.js?v=207',
-  'store.js?v=207',
-  'ludo.js?v=207',
-  'data/publish-dates.js?v=207',
-  'data/subjects.js?v=207',
-  'data/content-ar.js?v=207',
-  'data/content-bio.js?v=207',
-  'data/content-exams.js?v=207',
+  'app.css?v=208',
+  'app.js?v=208',
+  'store.js?v=208',
+  'ludo.js?v=208',
+  'data/publish-dates.js?v=208',
+  'data/subjects.js?v=208',
+  'data/content-ar.js?v=208',
+  'data/content-bio.js?v=208',
+  'data/content-exams.js?v=208',
   'assets/fonts/cairo-arabic.woff2',
   'assets/fonts/cairo-latin.woff2',
   'img/icon-192.png'
@@ -75,8 +75,8 @@ self.addEventListener('fetch', function (e) {
 /* إشعارات الدروس الجديدة (Web Push) */
 self.addEventListener('push', function (e) {
   var d = {};
-  try { d = e.data ? e.data.json() : {}; } catch (err) { d = { title: 'منصة على احمد صلاح', body: e.data ? e.data.text() : '' }; }
-  e.waitUntil(self.registration.showNotification(d.title || 'منصة على احمد صلاح', {
+  try { d = e.data ? e.data.json() : {}; } catch (err) { d = { title: 'ذاكرلي', body: e.data ? e.data.text() : '' }; }
+  e.waitUntil(self.registration.showNotification(d.title || 'ذاكرلي', {
     body: d.body || '', icon: 'img/icon-192.png', badge: 'img/icon-192.png', tag: d.tag || undefined, dir: 'rtl', lang: 'ar',
     data: { url: d.url || './#/notifs' }
   }));
