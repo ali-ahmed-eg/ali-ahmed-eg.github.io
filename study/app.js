@@ -166,7 +166,6 @@
         '<div class="brand"><span class="mark">ذ</span><span>ذاكرلي</span></div>' +
         '<div class="land-in">' +
           '<span class="kicker">تالتة ثانوي · ' + st.subjects + ' مواد · ' + st.total + ' باب</span>' +
-          '<img class="land-photo" src="img/ali.jpg" alt="على احمد صلاح" width="630" height="786">' +
           '<h1><em>ذاكرلي</em></h1>' +
           '<p class="land-sub">مرحباً بك. تالتة ثانوي: امتحان بعد كل باب، ودرجتك على طول.</p>' +
           '<div class="feat">' +
@@ -176,6 +175,12 @@
           '</div>' +
           '<a class="btn-yellow" href="#/login">سجل دخولك</a>' +
           '<a class="btn-outline" href="#/login">ابدأ الآن</a>' +
+          '<div class="who">' +
+            '<h2>مين ورا ذاكرلي</h2>' +
+            '<img class="who-photo" src="img/ali.jpg" alt="على احمد صلاح" width="630" height="786">' +
+            '<p>أنا علي، طالب في تالتة ثانوي. عملت ذاكرلي عشان ألمّ المنهج في مكان واحد وأذاكر بترتيب.</p>' +
+            '<p>مش مدرس ومش ببيع حاجة. دي حاجة عملتها لنفسي وحبيت أسيبها مفتوحة لأي حد محتاجها.</p>' +
+          '</div>' +
         '</div>' +
         '<div class="landstats">' +
           '<div><b>' + st.total + '</b><span>باب</span></div>' +
@@ -427,7 +432,7 @@
   function loadLudo(cb) {
     if (window.Ludo) return cb(null);
     var s = document.createElement('script');
-    s.src = 'ludo.js?v=208';
+    s.src = 'ludo.js?v=209';
     s.onload = function () { cb(null); };
     s.onerror = function () { cb(new Error('load')); };
     document.head.appendChild(s);
