@@ -1032,8 +1032,8 @@ window.SUBJECTS = [
                   "u": "الوحدة الأولى: نظرية ذات الحدين",
                   "code": "١-١",
                   "exam": 50,
-                  "dur": "14:42",
-                  "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/math-1-1.mp4",
+                  "dur": "14:46",
+                  "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/math-1-1-v2.mp4",
                   "poster": "videos/math-1-1-shot.jpg"
             },
             {
