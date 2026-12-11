@@ -37,7 +37,7 @@
   function hasFilm(p) { return !!(p && (p.file || p.vid || (p.files && p.files.length))); }
   function chQ(sid, c) { return c.exam != null ? ((((content(sid, c.exam) || {}).exam) || {}).questions || []).length : 0; }
   function anyFilm(x) { return Array.isArray(x) ? x.some(hasFilm) : hasFilm(x); }
-  function chapShown(sid, c) { return c.map === true || chQ(sid, c) > 0 || (c.parts || []).some(hasFilm) || anyFilm(c.review); }
+  function chapShown(sid, c) { return c.map === true || chQ(sid, c) > 0 || (c.parts || []).some(hasFilm) || anyFilm(c.review) || (c.probs || []).some(hasFilm); }
   function shownChapters(s) { return (s.chapters || []).filter(function (c) { return !c.hidden && chapShown(s.id, c); }); }
   function subjShown(s) { return shownChapters(s).length > 0; }
   function shownSubjects() { return (window.SUBJECTS || []).filter(function (s) { return trackOk(s) && subjShown(s); }); }
@@ -1243,6 +1243,14 @@
       h += '<h2 class="sec-t">' + (total === partsAll.length ? 'الفيديوهات (' + total + ')' : 'الدروس (' + partsAll.length + ')') + '</h2>' +
         (c.vsrc ? '<div class="srcnote">' + esc(c.vsrc) + '</div>' : '') +
         vlistHTML(partsAll, sid) + '<div class="vwrap"></div>';
+    }
+    if ((c.probs || []).length) {
+      var probs = c.probs.filter(hasFilm);
+      if (probs.length) {
+        h += '<h2 class="sec-t">مسائل محلولة (' + probs.length + ')</h2>' +
+          '<div class="srcnote">حل أسئلة الباب خطوة بخطوة، جزء ورا جزء.</div>' +
+          vlistHTML(probs, sid) + '<div class="vwrap"></div>';
+      }
     }
     /* الفرع اللي لسه مفيهوش فيلم: بنعرض وحداته ودروسه بترتيب كتاب الوزارة، من غير أي درس فاضي */
     if (c.units && c.units.length && !partsAll.length) {
