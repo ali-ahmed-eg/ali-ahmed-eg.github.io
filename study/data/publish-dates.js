@@ -1,5 +1,10 @@
 /* تاريخ نشر كل فيلم، مأخوذ من تاريخ أول كوميت ضاف الملف نفسه - مش تخمين */
 window.PUBLISH_DATES = {
+  "ar-balagha-prob1.mp4": "2026-12-11",
+  "ar-balagha-prob2.mp4": "2026-12-11",
+  "ar-balagha-prob3.mp4": "2026-12-11",
+  "ar-balagha-prob4.mp4": "2026-12-11",
+  "ar-balagha-prob5.mp4": "2026-12-11",
   "phys-1-prob1.mp4": "2026-12-11",
   "phys-1-prob2.mp4": "2026-12-11",
   "phys-1-prob3.mp4": "2026-12-11",
