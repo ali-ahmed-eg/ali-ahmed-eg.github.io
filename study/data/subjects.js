@@ -319,6 +319,13 @@ window.SUBJECTS = [
         ]
       },
       {
+        "probs": [
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:01", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-3-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "1:43", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-3-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:04", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-3-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:33", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-3-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "3:01", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-3-prob5.mp4" }
+        ],
         "n": 3,
         "name": "الباب الثالث: التكاثر",
         "exam": 4,
