@@ -207,6 +207,13 @@ window.SUBJECTS = [
     "tracks": ["science"],
     "chapters": [
       {
+        "probs": [
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:37", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:28", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:14", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:37", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:29", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-prob5.mp4" }
+        ],
         "n": 1,
         "name": "الباب الأول: الدعامة والحركة",
         "pdf": {
