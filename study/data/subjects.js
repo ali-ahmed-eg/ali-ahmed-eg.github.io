@@ -855,8 +855,8 @@ window.SUBJECTS = [
           },
           {
             "t": "Ocean Legends and Storytelling",
-            "dur": "9:51",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-4-5.mp4",
+            "dur": "10:00",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-4-5-v2.mp4",
             "poster": "videos/en-4-5-shot.jpg",
             "exam": 39
           }
@@ -869,36 +869,36 @@ window.SUBJECTS = [
         "parts": [
           {
             "t": "Discover Your Future!",
-            "dur": "10:49",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-5-1.mp4",
+            "dur": "11:04",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-5-1-v2.mp4",
             "poster": "videos/en-5-1-shot.jpg",
             "exam": 40
           },
           {
             "t": "Skills for the Future",
-            "dur": "7:19",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-5-2.mp4",
+            "dur": "7:41",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-5-2-v2.mp4",
             "poster": "videos/en-5-2-shot.jpg",
             "exam": 41
           },
           {
             "t": "The Rapid Change in Technology",
-            "dur": "10:41",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-5-3.mp4",
+            "dur": "11:05",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-5-3-v2.mp4",
             "poster": "videos/en-5-3-shot.jpg",
             "exam": 42
           },
           {
             "t": "The Power of Human Connection",
-            "dur": "9:41",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-5-4.mp4",
+            "dur": "10:00",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-5-4-v2.mp4",
             "poster": "videos/en-5-4-shot.jpg",
             "exam": 43
           },
           {
             "t": "Life in the Year 2050: My AI Assistant",
-            "dur": "7:07",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-5-5.mp4",
+            "dur": "7:17",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-5-5-v2.mp4",
             "poster": "videos/en-5-5-shot.jpg",
             "exam": 44
           }
@@ -911,36 +911,36 @@ window.SUBJECTS = [
         "parts": [
           {
             "t": "An Embarrassing Moment",
-            "dur": "10:05",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-6-1.mp4",
+            "dur": "10:27",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-6-1-v2.mp4",
             "poster": "videos/en-6-1-shot.jpg",
             "exam": 45
           },
           {
             "t": "The Power of Socializing",
-            "dur": "8:35",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-6-2.mp4",
+            "dur": "8:56",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-6-2-v2.mp4",
             "poster": "videos/en-6-2-shot.jpg",
             "exam": 46
           },
           {
             "t": "A Beautiful Day with Friends",
-            "dur": "8:05",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-6-3.mp4",
+            "dur": "8:26",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-6-3-v2.mp4",
             "poster": "videos/en-6-3-shot.jpg",
             "exam": 47
           },
           {
             "t": "Why Hanging Out Matters",
-            "dur": "9:26",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-6-4.mp4",
+            "dur": "9:54",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-6-4-v2.mp4",
             "poster": "videos/en-6-4-shot.jpg",
             "exam": 48
           },
           {
             "t": "Tell the World What You Saw!",
-            "dur": "7:25",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-6-5.mp4",
+            "dur": "7:49",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-6-5-v2.mp4",
             "poster": "videos/en-6-5-shot.jpg",
             "exam": 49
           }
