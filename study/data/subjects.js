@@ -808,8 +808,15 @@ window.SUBJECTS = [
         "exam": 4
       },
       {
+        "probs": [
+          { "t": "مسائل محلولة — جزء ١", "dur": "3:00", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-5-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:33", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-5-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:42", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-5-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:40", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-5-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:49", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-5-prob5.mp4" }
+        ],
         "n": 5,
-        "hidden": true,
+        "hidden": false,
         "name": "الوحدة الثانية: الفيزياء الحديثة",
         "exam": 5
       }
