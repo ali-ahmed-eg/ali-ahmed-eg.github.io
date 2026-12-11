@@ -6,6 +6,13 @@ window.SUBJECTS = [
     "name": "اللغة العربية",
     "chapters": [
       {
+        "probs": [
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:17", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-nahw-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:17", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-nahw-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:17", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-nahw-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:17", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-nahw-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:17", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-nahw-prob5.mp4" }
+        ],
         "n": 1,
         "name": "النحو",
         "exam": 1,
@@ -366,6 +373,13 @@ window.SUBJECTS = [
     "tracks": ["science", "math"],
     "chapters": [
       {
+        "probs": [
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:31", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:31", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:31", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:31", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:31", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-prob5.mp4" }
+        ],
         "n": 1,
         "name": "الباب الأول: العناصر الانتقالية",
         "exam": 1,
@@ -426,6 +440,13 @@ window.SUBJECTS = [
         ]
       },
       {
+        "probs": [
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-prob5.mp4" }
+        ],
         "n": 2,
         "name": "الباب الثاني: التحليل الكيميائي",
         "exam": 2,
@@ -484,6 +505,13 @@ window.SUBJECTS = [
         ]
       },
       {
+        "probs": [
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:23", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:23", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:23", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:23", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:23", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-prob5.mp4" }
+        ],
         "n": 3,
         "name": "الباب الثالث: الاتزان الكيميائي",
         "exam": 3,
@@ -513,6 +541,13 @@ window.SUBJECTS = [
         "exam": 4
       },
       {
+        "probs": [
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:13", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:13", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:13", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:13", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:13", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-prob5.mp4" }
+        ],
         "n": 5,
         "name": "الباب الخامس: الكيمياء العضوية",
         "exam": 5,
@@ -534,6 +569,13 @@ window.SUBJECTS = [
     "tracks": ["science", "math"],
     "chapters": [
       {
+        "probs": [
+          { "t": "مسائل محلولة — جزء ١", "dur": "3:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "3:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "3:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "3:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "3:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-prob5.mp4" }
+        ],
         "n": 1,
         "name": "الباب الأول: التيار الكهربي وقانون أوم",
         "exam": 1,
@@ -583,6 +625,13 @@ window.SUBJECTS = [
         ]
       },
       {
+        "probs": [
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:35", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-2-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:35", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-2-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:35", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-2-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:35", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-2-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:35", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-2-prob5.mp4" }
+        ],
         "n": 2,
         "name": "الباب الثاني: التأثير المغناطيسي للتيار الكهربي",
         "exam": 2,
@@ -608,6 +657,13 @@ window.SUBJECTS = [
         ]
       },
       {
+        "probs": [
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:21", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-3-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:21", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-3-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:21", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-3-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:21", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-3-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:21", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-3-prob5.mp4" }
+        ],
         "n": 3,
         "name": "الباب الثالث: الحث الكهرومغناطيسي",
         "exam": 3,
