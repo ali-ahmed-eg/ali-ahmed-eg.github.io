@@ -1033,7 +1033,7 @@ window.SUBJECTS = [
                   "code": "١-١",
                   "exam": 50,
                   "dur": "14:46",
-                  "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/math-1-1-v2.mp4",
+                  "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/math-1-1-v3.mp4",
                   "poster": "videos/math-1-1-shot.jpg"
             },
             {
