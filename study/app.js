@@ -1248,7 +1248,7 @@
       var probs = c.probs.filter(hasFilm);
       if (probs.length) {
         h += '<h2 class="sec-t">مسائل محلولة (' + probs.length + ')</h2>' +
-          '<div class="srcnote">حل أسئلة الباب خطوة بخطوة، جزء ورا جزء.</div>' +
+          '<div class="srcnote">' + (partsAll.length ? 'حل أسئلة الباب خطوة بخطوة، جزء ورا جزء.' : 'فيلم الشرح لسه بينزل — اللي تحت ده حل الأسئلة على مستوى الامتحان.') + '</div>' +
           vlistHTML(probs, sid) + '<div class="vwrap"></div>';
       }
     }

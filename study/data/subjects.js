@@ -182,13 +182,13 @@ window.SUBJECTS = [
           { "t": "مسائل محلولة — جزء ٥", "dur": "2:29", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-nosos-prob5.mp4" }
         ],
         "n": 4,
-        "hidden": true,
+        "hidden": false,
         "name": "النصوص",
         "exam": 4
       },
       {
         "n": 5,
-        "hidden": true,
+        "hidden": false,
         "name": "القراءة",
         "exam": 5
       },
