@@ -809,6 +809,13 @@ window.SUBJECTS = [
         ]
       },
       {
+        "probs": [
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:02", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/eng-u2-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:02", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/eng-u2-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:02", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/eng-u2-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:02", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/eng-u2-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:02", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/eng-u2-prob5.mp4" }
+        ],
         "n": 2,
         "name": "Unit 2",
         "pdf": {
