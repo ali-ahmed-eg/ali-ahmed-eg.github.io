@@ -919,6 +919,13 @@ window.SUBJECTS = [
         "exam": 33
       },
       {
+        "probs": [
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:02", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/eng-u4-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:02", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/eng-u4-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:02", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/eng-u4-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:02", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/eng-u4-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:01", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/eng-u4-prob5.mp4" }
+        ],
         "n": 4,
         "name": "Unit 4: Marine life",
         "exam": 4,
