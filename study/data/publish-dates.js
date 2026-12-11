@@ -1,5 +1,10 @@
 /* تاريخ نشر كل فيلم، مأخوذ من تاريخ أول كوميت ضاف الملف نفسه - مش تخمين */
 window.PUBLISH_DATES = {
+  "ar-nosos-prob1.mp4": "2026-12-11",
+  "ar-nosos-prob2.mp4": "2026-12-11",
+  "ar-nosos-prob3.mp4": "2026-12-11",
+  "ar-nosos-prob4.mp4": "2026-12-11",
+  "ar-nosos-prob5.mp4": "2026-12-11",
   "ar-adab-prob1.mp4": "2026-12-11",
   "ar-adab-prob2.mp4": "2026-12-11",
   "ar-adab-prob3.mp4": "2026-12-11",

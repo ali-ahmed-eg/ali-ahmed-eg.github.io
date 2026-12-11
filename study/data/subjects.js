@@ -174,6 +174,13 @@ window.SUBJECTS = [
         ]
       },
       {
+        "probs": [
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-nosos-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-nosos-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-nosos-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-nosos-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:29", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-nosos-prob5.mp4" }
+        ],
         "n": 4,
         "hidden": true,
         "name": "النصوص",
