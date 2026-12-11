@@ -367,6 +367,13 @@ window.SUBJECTS = [
         "exam": 7
       },
       {
+        "probs": [
+          { "t": "مسائل محلولة — جزء ١", "dur": "1:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/geo-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "1:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/geo-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "1:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/geo-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "1:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/geo-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "1:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/geo-prob5.mp4" }
+        ],
         "n": 7,
         "name": "الباب السابع: الأحياء وعلوم الأرض",
         "exam": 8,
