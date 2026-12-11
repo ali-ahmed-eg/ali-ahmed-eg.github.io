@@ -365,6 +365,13 @@ window.SUBJECTS = [
         ]
       },
       {
+        "probs": [
+          { "t": "مسائل محلولة — جزء ١", "dur": "1:19", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-4-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "0:56", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-4-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "0:46", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-4-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "0:45", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-4-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "1:08", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-4-prob5.mp4" }
+        ],
         "n": 4,
         "name": "الباب الرابع: المناعة",
         "exam": 5,
