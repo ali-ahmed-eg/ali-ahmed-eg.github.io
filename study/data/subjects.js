@@ -758,6 +758,13 @@ window.SUBJECTS = [
     "name": "English",
     "chapters": [
       {
+        "probs": [
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:00", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/eng-u1-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:00", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/eng-u1-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:00", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/eng-u1-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:00", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/eng-u1-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:00", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/eng-u1-prob5.mp4" }
+        ],
         "n": 1,
         "name": "Unit 1",
         "exam": 1,
