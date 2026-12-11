@@ -968,6 +968,13 @@ window.SUBJECTS = [
         ]
       },
       {
+        "probs": [
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:03", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/eng-u5-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:03", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/eng-u5-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:03", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/eng-u5-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:03", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/eng-u5-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:03", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/eng-u5-prob5.mp4" }
+        ],
         "n": 5,
         "name": "Unit 5: From muscles to mindset",
         "exam": 5,
