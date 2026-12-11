@@ -322,8 +322,8 @@ window.SUBJECTS = [
         "parts": [
           {
             "t": "مقدمة المناعة والمناعة في النبات",
-            "dur": "9:53",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-4-1.mp4",
+            "dur": "11:45",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-4-1-v2.mp4",
             "poster": "videos/bio-4-1-shot.jpg"
           }
         ]
