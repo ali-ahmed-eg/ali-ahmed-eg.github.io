@@ -1017,6 +1017,13 @@ window.SUBJECTS = [
         ]
       },
       {
+        "probs": [
+          { "t": "مسائل محلولة — جزء ١", "dur": "1:59", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/eng-u6-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "1:59", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/eng-u6-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "1:59", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/eng-u6-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "1:59", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/eng-u6-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "1:58", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/eng-u6-prob5.mp4" }
+        ],
         "n": 6,
         "name": "Unit 6: Let’s hang out",
         "exam": 6,
