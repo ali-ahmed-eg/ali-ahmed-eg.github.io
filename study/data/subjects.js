@@ -193,8 +193,28 @@ window.SUBJECTS = [
         "exam": 5
       },
       {
+        "parts": [
+          {
+            "t": "الأيام — الجزء ١",
+            "dur": "9:32",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-6-1.mp4",
+            "poster": "videos/ar-6-1-shot.jpg"
+          },
+          {
+            "t": "الأيام — الجزء ٢",
+            "dur": "7:29",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-6-2.mp4",
+            "poster": "videos/ar-6-2-shot.jpg"
+          },
+          {
+            "t": "الأيام — الجزء ٣",
+            "dur": "11:37",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-6-3.mp4",
+            "poster": "videos/ar-6-3-shot.jpg"
+          }
+        ],
         "n": 6,
-        "hidden": true,
+        "hidden": false,
         "name": "القصة: الأيام لطه حسين",
         "exam": 6
       }
