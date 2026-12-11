@@ -280,6 +280,13 @@ window.SUBJECTS = [
         ]
       },
       {
+        "probs": [
+          { "t": "مسائل محلولة — جزء ١", "dur": "1:59", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-2-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:56", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-2-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:55", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-2-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "3:10", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-2-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:50", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-2-prob5.mp4" }
+        ],
         "n": 2,
         "name": "الباب الثاني: التنسيق الهرموني",
         "exam": 3,
