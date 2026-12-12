@@ -462,9 +462,14 @@
       if (p1 !== p2) return fieldErr('fpw2', 'الكلمتين مش زي بعض');
       b.disabled = true; b.textContent = 'بنحفظ…';
       Store.resetPassword(ident, a, p1).then(function () {
+        var pfld = document.getElementById('fid');
+        if (pfld && pfld.closest('.fld')) pfld.closest('.fld').style.display = 'none';
         box.innerHTML =
-          '<div class="newcode" style="margin-top:14px"><b>تم ✅</b></div>' +
-          '<p class="hint">كلمة السر اتغيرت. ادخل بيها دلوقتي.</p>' +
+          '<div style="background:#e9f9ef;border:1.5px solid #b7e4c7;border-radius:18px;padding:18px 14px;text-align:center;margin:16px 0">' +
+            '<div style="font-size:34px;line-height:1">✅</div>' +
+            '<b style="display:block;margin-top:8px;font-size:19px;color:#0f5132">كلمة السر اتغيرت</b>' +
+            '<span style="display:block;margin-top:4px;font-size:13.5px;color:#3d6b52">ادخل بكلمة السر الجديدة دلوقتي</span>' +
+          '</div>' +
           '<a class="btn-yellow" href="#/login" style="display:block;text-align:center;text-decoration:none;line-height:44px">دخول</a>';
         window.scrollTo(0, 0);
       }, function (e) {
