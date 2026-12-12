@@ -994,12 +994,13 @@
   }
   function pushCardHtml() {
     var st = pushState();
-    if (st === 'unsupported' || st === 'denied') return '';
     var box = 'background:#fff;border-radius:18px;padding:14px 16px;margin:0 0 14px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030';
+    if (st === 'unsupported') return '';
+    if (st === 'denied') return '<div style="' + box + '"><b>الإشعارات مقفولة على الجهاز ده</b><p style="margin:6px 0 0;font-size:13px;line-height:1.7;color:#6b6480">لو قفلتها بالغلط: على كروم اضغط علامة القفل اللي جنب اسم الموقع فوق، واختار «الإشعارات» ← «السماح»، وبعدين اعمل تحديث للصفحة. على الآيفون: الإعدادات ← الإشعارات ← ذاكرلي ← اسمح.</p></div>';
     if (st === 'ios-install') return '<div style="' + box + '"><b>إشعارات الدروس الجديدة</b><p style="margin:6px 0 0;font-size:13px;line-height:1.7;color:#6b6480">على الآيفون: افتح المنصة من Safari، اضغط زر المشاركة، واختار «إضافة إلى الشاشة الرئيسية»، وافتحها من هناك وفعّل الإشعارات.</p></div>';
     if (st === 'granted') return '<div style="' + box + '"><b>إشعارات الدروس الجديدة</b><p id="pushmsg" style="margin:6px 0 0;font-size:13px;color:#6b6480">مفعّلة على الجهاز ده.</p></div>';
     if (!usedEnough()) return '';
-    return '<div style="' + box + '"><b>عايز تعرف أول ما ينزل درس جديد؟</b><p id="pushmsg" style="margin:6px 0 10px;font-size:13px;line-height:1.7;color:#6b6480">فعّل الإشعارات وهيجيلك تنبيه على الجهاز لما درس ينزل. وتقدر توقفها في أي وقت.</p><button class="btn-blue" id="pushon" type="button">فعّل الإشعارات</button></div>';
+    return '<div style="' + box + '"><b>عايز تعرف أول ما ينزل درس جديد؟</b><p id="pushmsg" style="margin:6px 0 10px;font-size:13px;line-height:1.7;color:#6b6480">فعّل الإشعارات وهيجيلك تنبيه على الجهاز لما درس ينزل. وتقدر توقفها في أي وقت.<br>لو فاتح المنصة من جوه فيسبوك أو واتساب، افتحها الأول من كروم أو سفاري عشان الإشعارات تشتغل.</p><button class="btn-blue" id="pushon" type="button">فعّل الإشعارات</button></div>';
   }
   function wirePush() {
     var b = document.getElementById('pushon');
