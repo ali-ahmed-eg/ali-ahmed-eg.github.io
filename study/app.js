@@ -118,7 +118,7 @@
     return { total: total, done: done, exams: exams, videos: videos, best: best, subjects: shownSubjects().length };
   }
 
-  document.documentElement.setAttribute('data-build', 'v18');
+  document.documentElement.setAttribute('data-build', 'v19');
   var app = document.getElementById('app');
   var examTimer = null;
   function go(h) { location.hash = h; }
@@ -135,6 +135,7 @@
     if (!seg.length) { if (authed()) { go('#/home'); return; } return renderLanding(); }
     if (seg[0] === 'login') return renderLogin();
     if (seg[0] === 'signup') return renderSignup();
+    if (seg[0] === 'forgot') return renderForgot();
     /* لودو مع صاحبك: الرابط بالكود بيفتح من غير حساب — صاحبك مش لازم يعمل حساب عشان يلعب */
     if (seg[0] === 'break') return renderBreak(seg[1] || '');
     if (!authed()) { go('#/'); return; }
@@ -361,8 +362,9 @@
           '<em class="fmsg" id="e_pw"></em></div>' +
         '<button class="btn-yellow" id="go">دخول</button>' +
         '<p class="hint">عندك كود من الأول؟ اكتبه مكان الرقم.</p>' +
-        '<a class="wa-btn" href="' + waLink('نسيت باسورد حسابي على المنصة') + '" target="_blank" rel="noopener">' +
-          '<span class="wa-ic">✆</span> نسيت الباسورد؟ كلم مستر علي على واتساب</a>' +
+        '<a class="wa-btn" href="#/forgot">' +
+          '<span class="wa-ic">✆</span> نسيت الباسورد؟ اعمل واحد جديد</a>' +
+        '<p class="hint" style="margin-top:8px">مش لاقي حسابك؟ <a href="' + waLink('محتاج مساعدة في حسابي على المنصة') + '" target="_blank" rel="noopener">كلم مستر علي على واتساب</a></p>' +
         '<a class="alt" href="#/signup">معندكش حساب؟ <b>اعمل حساب</b></a>' +
       '</div></div>';
     eyeToggle();
@@ -388,7 +390,93 @@
     window.scrollTo(0, 0);
   }
 
+  /* ---------- ١ب استعادة كلمة السر بسؤال الأمان ---------- */
+  var REC_Q = [
+    'اسم مدرستك الابتدائية؟',
+    'اسم أول صاحب ليك في المدرسة؟',
+    'اسم الشارع اللي ساكن فيه؟',
+    'اسم مدرسك المفضل؟',
+    'اسم أول لعبة كنت بتحبها؟'
+  ];
+
+  function forgotScreen() {
+    setTheme('theme-landing');
+    app.innerHTML =
+      '<div class="land"><div class="glow g1"></div><div class="glow g2"></div>' +
+        '<div class="brand"><span class="mark">ذ</span><span>ذاكرلي</span></div>' +
+        '<div class="land-in login">' +
+        '<h1>استعادة كلمة السر</h1>' +
+        '<p class="hint">اكتب رقم تليفونك (أو كودك)، وهنسألك سؤال الأمان اللي اخترته، وبعدها تحط كلمة سر جديدة.</p>' +
+        '<div class="fld"><span>رقم التليفون أو الكود</span>' +
+          '<input id="fid" class="codein txt" type="tel" inputmode="tel" dir="ltr" autocomplete="username" placeholder="01xxxxxxxxx">' +
+          '<em class="fmsg" id="e_fid"></em></div>' +
+        '<button class="btn-yellow" id="fgo">التالي</button>' +
+        '<div id="fstep2"></div>' +
+        '<a class="alt" href="#/login">رجعت أفتكرها؟ <b>دخول</b></a>' +
+        '<a class="wa-btn" href="' + waLink('محتاج مساعدة في استعادة باسورد حسابي على المنصة') + '" target="_blank" rel="noopener">' +
+          '<span class="wa-ic">✆</span> مش لاقي حسابك؟ كلم مستر علي على واتساب</a>' +
+      '</div></div>';
+    window.scrollTo(0, 0);
+    var btn = document.getElementById('fgo');
+    btn.addEventListener('click', function () {
+      var id = document.getElementById('fid').value;
+      fieldErr('fid', '');
+      if (!String(id).trim()) { fieldErr('fid', 'اكتب رقمك'); return; }
+      btn.disabled = true; btn.textContent = 'بندور…';
+      Store.recoveryQuestion(id).then(function (q) {
+        btn.disabled = false; btn.textContent = 'التالي';
+        if (!q) {
+          document.getElementById('fstep2').innerHTML = '<p class="hint" style="color:#b42318;line-height:1.8">الحساب ده لسه ملوش سؤال أمان. كلم مستر علي على واتساب وهو يساعدك، وبعد ما تدخل حط سؤال أمان من صفحة «خاص بي» عشان المرة الجاية تعملها لوحدك.</p>';
+          return;
+        }
+        forgotStep2(id, q);
+      }, function (e) {
+        btn.disabled = false; btn.textContent = 'التالي';
+        fieldErr('fid', (e && e.message) || 'حصلت مشكلة، جرب تاني');
+      });
+    });
+    document.getElementById('fid').addEventListener('keydown', function (e) { if (e.key === 'Enter') btn.click(); });
+  }
+
+  function forgotStep2(ident, q) {
+    var box = document.getElementById('fstep2');
+    box.innerHTML =
+      '<div class="fld"><span>سؤال الأمان بتاعك</span>' +
+        '<div class="codein txt" style="background:#f6f2ff;border:1.5px solid #ddd6ee;font-weight:700">' + esc(q) + '</div></div>' +
+      '<div class="fld"><span>الإجابة</span><input id="fans" class="codein txt" autocomplete="off" placeholder="اكتب إجابتك"><em class="fmsg" id="e_fans"></em></div>' +
+      '<div class="fld"><span>كلمة السر الجديدة</span><input id="fpw1" class="codein txt" type="password" autocomplete="new-password" placeholder="٨ حروف على الأقل"><em class="fmsg" id="e_fpw1"></em></div>' +
+      '<div class="fld"><span>الجديدة تاني</span><input id="fpw2" class="codein txt" type="password" autocomplete="new-password"><em class="fmsg" id="e_fpw2"></em></div>' +
+      '<button class="btn-yellow" id="freset" style="width:100%">حط كلمة السر الجديدة</button>';
+    var first = document.getElementById('fgo');
+    if (first) first.style.display = 'none';
+    var idf = document.getElementById('fid');
+    if (idf) idf.readOnly = true;
+    var b = document.getElementById('freset');
+    b.addEventListener('click', function () {
+      var a = document.getElementById('fans').value;
+      var p1 = document.getElementById('fpw1').value;
+      var p2 = document.getElementById('fpw2').value;
+      fieldErr('fans', ''); fieldErr('fpw1', ''); fieldErr('fpw2', '');
+      if (!String(a).trim()) return fieldErr('fans', 'اكتب إجابتك');
+      if (String(p1).length < 8) return fieldErr('fpw1', 'كلمة السر ٨ حروف على الأقل');
+      if (p1 !== p2) return fieldErr('fpw2', 'الكلمتين مش زي بعض');
+      b.disabled = true; b.textContent = 'بنحفظ…';
+      Store.resetPassword(ident, a, p1).then(function () {
+        box.innerHTML =
+          '<div class="newcode" style="margin-top:14px"><b>تم ✅</b></div>' +
+          '<p class="hint">كلمة السر اتغيرت. ادخل بيها دلوقتي.</p>' +
+          '<a class="btn-yellow" href="#/login" style="display:block;text-align:center;text-decoration:none;line-height:44px">دخول</a>';
+        window.scrollTo(0, 0);
+      }, function (e) {
+        b.disabled = false; b.textContent = 'حط كلمة السر الجديدة';
+        var m = String((e && e.message) || 'حصلت مشكلة، جرب تاني');
+        if (/الإجابة/.test(m)) fieldErr('fans', m); else fieldErr('fpw1', m);
+      });
+    });
+  }
+
   function renderLogin() { loginScreen(); }
+  function renderForgot() { forgotScreen(); }
   function renderSignup() { signupScreen(); }
 
   /* ---------- ٢ لوحة الطالب ---------- */
@@ -521,8 +609,17 @@
         '<div class="fld"><span style="color:#6b6480">الجديدة تاني</span><input id="npw2" class="codein txt" style="border:1.5px solid #ddd6ee;background:#faf8ff" type="password" autocomplete="new-password"><em class="fmsg" id="e_npw2"></em></div>' +
         '<button class="btn-yellow" id="pwgo" style="width:100%">احفظ كلمة السر</button>' +
       '</div>' +
+      '<h2 style="font-size:17px;margin:20px 4px 8px;color:#fff">سؤال الأمان</h2>' +
+      '<div style="background:#fff;border-radius:18px;padding:14px 16px 18px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030">' +
+        '<p id="reqst" style="font-size:13.5px;color:#6b6480;line-height:1.8;margin:0 0 10px">…</p>' +
+        '<div class="fld"><span style="color:#6b6480">اختار سؤال</span>' +
+          '<select id="rq" class="codein txt" style="border:1.5px solid #ddd6ee;background:#faf8ff;border-radius:10px;padding:9px 8px;font-size:14px"></select></div>' +
+        '<div class="fld"><span style="color:#6b6480">الإجابة</span>' +
+          '<input id="ra" class="codein txt" style="border:1.5px solid #ddd6ee;background:#faf8ff" autocomplete="off" placeholder="اكتب إجابتك"><em class="fmsg" id="e_ra"></em></div>' +
+        '<button class="btn-yellow" id="rgo" style="width:100%">احفظ سؤال الأمان</button>' +
+      '</div>' +
       '<a class="wa-btn" id="wahelp" href="' + esc(waHelp()) + '" target="_blank" rel="noopener">' +
-        '<span class="wa-ic">✆</span> نسيت الباسورد؟ كلم مستر علي على واتساب</a>' +
+        '<span class="wa-ic">✆</span> مش لاقي حسابك؟ كلم مستر علي على واتساب</a>' +
     '</div>';
     app.innerHTML = h;
     window.scrollTo(0, 0);
@@ -593,6 +690,42 @@
         if (/الحالية/.test(m)) fieldErr('opw', m); else toast(m);
       });
     });
+
+    /* سؤال الأمان: بيتحفظ عشان لو نسيت الباسورد تعمل واحد جديد لوحدك */
+    var rqSel = document.getElementById('rq');
+    if (rqSel) {
+      REC_Q.forEach(function (q) {
+        var o = document.createElement('option');
+        o.value = q; o.textContent = q; rqSel.appendChild(o);
+      });
+      Store.myRecovery().then(function (q) {
+        var el = document.getElementById('reqst');
+        if (!el) return;
+        if (q) {
+          el.textContent = 'سؤالك الحالي: ' + q + ' — تقدر تغيّره من هنا في أي وقت.';
+          rqSel.value = q;
+        } else {
+          el.innerHTML = '<b style="color:#b42318">لسه ملوش سؤال أمان.</b> حطه دلوقتي عشان لو نسيت كلمة السر تعمل واحدة جديدة لوحدك من غير ما تكلم حد.';
+        }
+      });
+      document.getElementById('rgo').addEventListener('click', function () {
+        var q = rqSel.value, a = document.getElementById('ra').value;
+        fieldErr('ra', '');
+        if (!String(a).trim()) return fieldErr('ra', 'اكتب إجابة سؤال الأمان');
+        var b = document.getElementById('rgo');
+        b.disabled = true; b.textContent = 'بيتحفظ…';
+        Store.setRecovery(q, a).then(function () {
+          b.disabled = false; b.textContent = 'احفظ سؤال الأمان';
+          document.getElementById('ra').value = '';
+          var el = document.getElementById('reqst');
+          if (el) el.textContent = 'سؤالك الحالي: ' + q + ' — تقدر تغيّره من هنا في أي وقت.';
+          toast('سؤال الأمان اتحفظ');
+        }, function (e) {
+          b.disabled = false; b.textContent = 'احفظ سؤال الأمان';
+          fieldErr('ra', (e && e.message) || 'مش قادر أحفظ سؤال الأمان، جرب تاني');
+        });
+      });
+    }
   }
 
 
