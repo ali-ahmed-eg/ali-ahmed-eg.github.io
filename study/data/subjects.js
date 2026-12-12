@@ -819,6 +819,7 @@ window.SUBJECTS = [
           {
             "t": "الدرس الأول: دوائر التيار المتردد",
             "dur": "22:12",
+            "exam": 20,
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-1.mp4",
             "poster": "videos/phys-4-1-shot.jpg"
           }
