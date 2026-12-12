@@ -815,6 +815,14 @@ window.SUBJECTS = [
         ]
       },
       {
+        "parts": [
+          {
+            "t": "الدرس الأول: دوائر التيار المتردد",
+            "dur": "22:12",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-1.mp4",
+            "poster": "videos/phys-4-1-shot.jpg"
+          }
+        ],
         "probs": [
           { "t": "مسائل محلولة — جزء ١", "dur": "2:39", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-prob1.mp4" },
           { "t": "مسائل محلولة — جزء ٢", "dur": "2:31", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-prob2.mp4" },
