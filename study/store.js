@@ -291,6 +291,58 @@
       });
     },
 
+    /* استعادة الباسورد بسؤال الأمان: مفيش إيميل حقيقي ولا رسايل، فالطالب بيثبت نفسه بالإجابة */
+    recoveryQuestion: function (ident) {
+      var raw = norm(ident);
+      if (!raw) return fail('اكتب رقم تليفونك');
+      return sb().rpc('recovery_question', { p_ident: raw }).then(function (r) {
+        if (r.error) throw new Error('مش قادر أجيب سؤال الأمان، جرب تاني');
+        return String(r.data == null ? '' : r.data);
+      });
+    },
+
+    resetPassword: function (ident, answer, newPw) {
+      var raw = norm(ident), np = String(newPw == null ? '' : newPw);
+      if (!raw) return fail('اكتب رقم تليفونك');
+      if (!String(answer == null ? '' : answer).trim()) return fail('اكتب إجابة سؤال الأمان');
+      if (np.length < 8) return fail('كلمة السر الجديدة ٨ حروف على الأقل');
+      return sb().rpc('reset_with_answer', { p_ident: raw, p_answer: String(answer), p_new_password: np }).then(function (r) {
+        if (r.error) throw new Error('مش قادر أغيّر كلمة السر، جرب تاني');
+        var res = String(r.data == null ? '' : r.data);
+        if (res === 'ok') return true;
+        if (res === 'wrong') return fail('الإجابة غلط، جرب تاني');
+        if (res === 'locked') return fail('جربت كتير غلط. استنى ربع ساعة وجرب تاني');
+        if (res === 'noq') return fail('الحساب ده ملوش سؤال أمان، كلم مستر علي');
+        if (res === 'nouser') return fail('مفيش حساب بالرقم أو الكود ده');
+        if (res === 'weak') return fail('كلمة السر الجديدة ٨ حروف على الأقل');
+        return fail('مش قادر أغيّر كلمة السر، جرب تاني');
+      });
+    },
+
+    myRecovery: function () {
+      if (!session) return Promise.resolve('');
+      return sb().rpc('my_recovery', {}).then(function (r) {
+        if (r.error) return '';
+        return String(r.data == null ? '' : r.data);
+      }).catch(function () { return ''; });
+    },
+
+    setRecovery: function (question, answer) {
+      if (!session) return fail('ادخل الأول');
+      var q = String(question == null ? '' : question).trim();
+      var a = String(answer == null ? '' : answer);
+      if (q.length < 3) return fail('اختار سؤال الأمان');
+      if (a.trim().length < 3) return fail('اكتب إجابة سؤال الأمان');
+      return sb().rpc('set_recovery', { p_question: q, p_answer: a }).then(function (r) {
+        if (r.error) throw new Error('مش قادر أحفظ سؤال الأمان، جرب تاني');
+        var res = String(r.data == null ? '' : r.data);
+        if (res === 'ok') return true;
+        if (res === 'bad_a') return fail('الإجابة قصيرة، اكتب كلمة أوضح');
+        if (res === 'bad_q') return fail('اختار سؤال الأمان');
+        return fail('مش قادر أحفظ سؤال الأمان، جرب تاني');
+      });
+    },
+
     signOut: function () {
       session = null; progress = null;
       try { return sb().auth.signOut().catch(function () {}); } catch (e) { return Promise.resolve(); }
