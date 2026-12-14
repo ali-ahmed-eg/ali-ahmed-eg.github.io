@@ -1146,6 +1146,10 @@ window.SUBJECTS = [
         ],
         "n": 6,
         "name": "Unit 6: Let’s hang out",
+        "pdf": {
+          "t": "ملزمة الوحدة السادسة — Let’s Hang Out!",
+          "url": "files/english-u6-booklet.pdf"
+        },
         "exam": 6,
         "parts": [
           {
