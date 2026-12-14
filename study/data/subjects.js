@@ -1040,6 +1040,10 @@ window.SUBJECTS = [
         ],
         "n": 4,
         "name": "Unit 4: Marine life",
+        "pdf": {
+          "t": "ملزمة الوحدة الرابعة — Marine Life",
+          "url": "files/english-u4-booklet.pdf"
+        },
         "exam": 4,
         "parts": [
           {
