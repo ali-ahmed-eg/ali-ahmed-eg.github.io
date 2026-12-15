@@ -418,7 +418,8 @@ window.SUBJECTS = [
         ],
         "n": 5,
         "name": "الباب الخامس: الحمض النووي DNA",
-        "exam": 6
+        "exam": 6,
+        "pdf": { "t": "ملزمة الباب الخامس: الحمض النووي DNA", "url": "files/biology-ch5-booklet.pdf" },
       },
       {
         "probs": [
