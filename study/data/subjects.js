@@ -410,10 +410,10 @@ window.SUBJECTS = [
       },
       {
         "probs": [
-          { "t": "مسائل محلولة — جزء ١", "dur": "1:18", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-5-prob1.mp4" },
-          { "t": "مسائل محلولة — جزء ٢", "dur": "0:38", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-5-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ١", "dur": "1:19", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-5-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "0:39", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-5-prob2.mp4" },
           { "t": "مسائل محلولة — جزء ٣", "dur": "0:40", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-5-prob3.mp4" },
-          { "t": "مسائل محلولة — جزء ٤", "dur": "0:49", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-5-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "0:50", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-5-prob4.mp4" },
           { "t": "مسائل محلولة — جزء ٥", "dur": "1:04", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-5-prob5.mp4" }
         ],
         "n": 5,
