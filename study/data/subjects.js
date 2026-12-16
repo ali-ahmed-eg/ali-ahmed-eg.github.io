@@ -766,7 +766,11 @@ window.SUBJECTS = [
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-2-3.mp4",
             "poster": "videos/phys-2-3-shot.png"
           }
-        ]
+        ],
+        "pdf": {
+          "t": "ملزمة الباب الثاني: التأثير المغناطيسي للتيار الكهربي وأجهزة القياس",
+          "url": "files/physics-ch2-booklet.pdf"
+        }
       },
       {
         "probs": [
@@ -774,12 +778,7 @@ window.SUBJECTS = [
           { "t": "مسائل محلولة — جزء ٢", "dur": "2:21", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-3-prob2.mp4" },
           { "t": "مسائل محلولة — جزء ٣", "dur": "2:21", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-3-prob3.mp4" },
           { "t": "مسائل محلولة — جزء ٤", "dur": "2:21", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-3-prob4.mp4" },
-          { "t": "مسائل محلولة — جزء ٥", "dur": "2:21", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-3-prob5.mp4" ,
-        "pdf": {
-          "t": "ملزمة الباب الثاني: التأثير المغناطيسي للتيار الكهربي وأجهزة القياس",
-          "url": "files/physics-ch2-booklet.pdf"
-        }
-      }
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:21", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-3-prob5.mp4" }
         ],
         "n": 3,
         "name": "الباب الثالث: الحث الكهرومغناطيسي",
