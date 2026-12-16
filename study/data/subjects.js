@@ -857,7 +857,8 @@ window.SUBJECTS = [
         "n": 4,
         "hidden": false,
         "name": "الباب الرابع: دوائر التيار المتردد",
-        "exam": 4
+        "exam": 4,
+        "pdf": { "t": "ملزمة الباب الرابع: دوائر التيار المتردد", "url": "files/physics-ch4-booklet.pdf" }
       },
       {
         "probs": [
