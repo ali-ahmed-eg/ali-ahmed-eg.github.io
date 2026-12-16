@@ -871,7 +871,8 @@ window.SUBJECTS = [
         "n": 5,
         "hidden": false,
         "name": "الوحدة الثانية: الفيزياء الحديثة",
-        "exam": 5
+        "exam": 5,
+        "pdf": { "t": "ملزمة الوحدة الثانية: الفيزياء الحديثة", "url": "files/physics-u2-modern-booklet.pdf" }
       }
     ]
   },
