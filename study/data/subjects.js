@@ -642,7 +642,11 @@ window.SUBJECTS = [
         "n": 4,
         "hidden": false,
         "name": "الباب الرابع: الكيمياء الكهربية",
-        "exam": 4
+        "exam": 4,
+        "pdf": {
+          "t": "ملزمة الباب الرابع: الكيمياء الكهربية",
+          "url": "files/chemistry-ch4-booklet.pdf"
+        }
       },
       {
         "probs": [
