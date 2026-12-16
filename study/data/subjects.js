@@ -897,7 +897,7 @@ window.SUBJECTS = [
         "exam": 1,
         "pdf": {
           "t": "ملزمة الوحدة الأولى",
-          "url": "https://cdn1.mrenglishawy.com/tafwila/TafwilaUnitOne.pdf"
+          "url": "files/english-u1-booklet.pdf"
         },
         "parts": [
           {
