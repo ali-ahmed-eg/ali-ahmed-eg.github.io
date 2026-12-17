@@ -762,7 +762,11 @@ window.SUBJECTS = [
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-3.mp4",
             "poster": "videos/phys-1-3-shot.png"
           }
-        ]
+        ],
+        "pdf": {
+          "t": "ملزمة الباب الأول: التيار الكهربي وقانون أوم",
+          "url": "files/physics-ch1-booklet.pdf"
+        }
       },
       {
         "probs": [
