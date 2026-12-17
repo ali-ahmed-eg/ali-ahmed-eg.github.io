@@ -1540,7 +1540,11 @@ window.SUBJECTS = [
                   "code": "٤-٣",
                   "exam": 72
             }
-      ]
+      ],
+        "pdf": {
+          "t": "ملزمة التفاضل والتكامل — الفرع كامل",
+          "url": "files/math-ch2-booklet.pdf"
+        }
       },
       {
         "n": 3,
