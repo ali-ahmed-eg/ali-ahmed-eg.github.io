@@ -206,7 +206,11 @@ window.SUBJECTS = [
         "n": 5,
         "hidden": false,
         "name": "القراءة",
-        "exam": 5
+        "exam": 5,
+        "pdf": {
+          "t": "ملزمة القراءة — الباب كامل",
+          "url": "files/arabic-ch5-booklet.pdf"
+        }
       },
       {
         "parts": [
