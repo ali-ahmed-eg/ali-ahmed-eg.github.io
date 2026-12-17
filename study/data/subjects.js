@@ -196,7 +196,11 @@ window.SUBJECTS = [
         "n": 4,
         "hidden": false,
         "name": "النصوص",
-        "exam": 4
+        "exam": 4,
+        "pdf": {
+          "t": "ملزمة النصوص — الباب كامل",
+          "url": "files/arabic-ch4-booklet.pdf"
+        }
       },
       {
         "n": 5,
@@ -361,6 +365,10 @@ window.SUBJECTS = [
         "n": 3,
         "name": "الباب الثالث: التكاثر",
         "exam": 4,
+        "pdf": {
+          "t": "ملزمة النصوص — الباب كامل",
+          "url": "files/arabic-ch4-booklet.pdf"
+        },
         "pdf": {
           "t": "ملزمة الفصل الثالث: التكاثر",
           "url": "files/biology-ch3-booklet.pdf"
