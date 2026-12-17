@@ -1618,7 +1618,11 @@ window.SUBJECTS = [
                   "code": "٢-٣",
                   "exam": 77
             }
-      ]
+      ],
+        "pdf": {
+          "t": "ملزمة الاستاتيكا — الفرع كامل",
+          "url": "files/math-ch3-booklet.pdf"
+        }
       },
       {
         "n": 4,
