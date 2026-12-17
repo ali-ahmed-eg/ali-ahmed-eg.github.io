@@ -16,6 +16,10 @@ window.SUBJECTS = [
         "n": 1,
         "name": "النحو",
         "exam": 1,
+        "pdf": {
+          "t": "ملزمة النحو — الباب كامل",
+          "url": "files/arabic-ch1-booklet.pdf"
+        },
         "parts": [
           {
             "t": "همزة الوصل وهمزة القطع",
