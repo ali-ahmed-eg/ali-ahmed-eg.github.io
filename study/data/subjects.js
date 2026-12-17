@@ -94,6 +94,10 @@ window.SUBJECTS = [
         "n": 2,
         "name": "البلاغة",
         "exam": 2,
+        "pdf": {
+          "t": "ملزمة البلاغة — الباب كامل",
+          "url": "files/arabic-ch2-booklet.pdf"
+        },
         "parts": [
           {
             "t": "التجربة الشعرية والوحدة الفنية",
