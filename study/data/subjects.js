@@ -236,7 +236,11 @@ window.SUBJECTS = [
         "n": 6,
         "hidden": false,
         "name": "القصة: الأيام لطه حسين",
-        "exam": 6
+        "exam": 6,
+        "pdf": {
+          "t": "ملزمة القصة (الأيام) — الباب كامل",
+          "url": "files/arabic-ch6-booklet.pdf"
+        }
       }
     ]
   },
