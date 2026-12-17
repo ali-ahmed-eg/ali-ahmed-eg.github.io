@@ -1392,7 +1392,11 @@ window.SUBJECTS = [
                   "code": "٢-٤",
                   "exam": 60
             }
-      ]
+      ],
+        "pdf": {
+          "t": "ملزمة الجبر والهندسة الفراغية — الفرع كامل",
+          "url": "files/math-ch1-booklet.pdf"
+        }
       },
       {
         "n": 2,
