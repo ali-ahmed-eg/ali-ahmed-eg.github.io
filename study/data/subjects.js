@@ -1716,7 +1716,11 @@ window.SUBJECTS = [
                   "code": "٣-٣",
                   "exam": 84
             }
-      ]
+      ],
+        "pdf": {
+          "t": "ملزمة الديناميكا — الفرع كامل",
+          "url": "files/math-ch4-booklet.pdf"
+        }
       }
     ]
   }
