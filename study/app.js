@@ -406,7 +406,7 @@
         '<div class="brand"><span class="mark">ذ</span><span>ذاكرلي</span></div>' +
         '<div class="land-in login">' +
         '<h1>استعادة كلمة السر</h1>' +
-        '<p class="hint">اكتب رقم تليفونك (أو كودك)، وهنسألك سؤال الأمان اللي اخترته، وبعدها تحط كلمة سر جديدة.</p>' +
+        '<p class="hint">اكتب رقم تليفونك (أو كودك)، وبعدها سؤال الأمان أو كود من الدعم، وتحط كلمة سر جديدة.</p>' +
         '<div class="fld"><span>رقم التليفون أو الكود</span>' +
           '<input id="fid" class="codein txt" type="tel" inputmode="tel" dir="ltr" autocomplete="username" placeholder="01xxxxxxxxx">' +
           '<em class="fmsg" id="e_fid"></em></div>' +
@@ -425,10 +425,7 @@
       btn.disabled = true; btn.textContent = 'بندور…';
       Store.recoveryQuestion(id).then(function (q) {
         btn.disabled = false; btn.textContent = 'التالي';
-        if (!q) {
-          document.getElementById('fstep2').innerHTML = '<p class="hint" style="color:#b42318;line-height:1.8">الحساب ده لسه ملوش سؤال أمان. كلم مستر علي على واتساب وهو يساعدك، وبعد ما تدخل حط سؤال أمان من صفحة «خاص بي» عشان المرة الجاية تعملها لوحدك.</p>';
-          return;
-        }
+        if (!q) { forgotStepCode(id); return; }
         forgotStep2(id, q);
       }, function (e) {
         btn.disabled = false; btn.textContent = 'التالي';
@@ -436,6 +433,50 @@
       });
     });
     document.getElementById('fid').addEventListener('keydown', function (e) { if (e.key === 'Enter') btn.click(); });
+  }
+
+  /* الحساب اللي ملوش سؤال أمان: كود استرجاع من الدعم، والطالب بيختار باسورده بنفسه */
+  function forgotStepCode(ident) {
+    var box = document.getElementById('fstep2');
+    box.innerHTML =
+      '<div style="background:#fff8e6;border:1.5px solid #ffe1a1;border-radius:14px;padding:12px 14px;margin:0 0 14px;text-align:right">' +
+        '<div style="font-size:13px;color:#7a5a00;line-height:1.8">الحساب ده ملوش سؤال أمان، فمحتاج كود استرجاع من الدعم.</div></div>' +
+      '<div class="fld"><span>كود الاسترجاع</span>' +
+        '<input id="fcode" class="codein txt" dir="ltr" autocomplete="one-time-code" placeholder="XXXX-XXXX" style="text-align:center;letter-spacing:2px;font-weight:900"><em class="fmsg" id="e_fcode"></em></div>' +
+      '<div class="fld"><span>كلمة السر الجديدة</span><input id="cpw1" class="codein txt" type="password" autocomplete="new-password" placeholder="٨ حروف على الأقل"><em class="fmsg" id="e_cpw1"></em></div>' +
+      '<div class="fld"><span>الجديدة تاني</span><input id="cpw2" class="codein txt" type="password" autocomplete="new-password"><em class="fmsg" id="e_cpw2"></em></div>' +
+      '<button class="btn-yellow" id="creset" style="width:100%">حط كلمة السر الجديدة</button>';
+    var first = document.getElementById('fgo');
+    if (first) first.style.display = 'none';
+    var idf = document.getElementById('fid');
+    if (idf) idf.readOnly = true;
+    var b = document.getElementById('creset');
+    b.addEventListener('click', function () {
+      var c = document.getElementById('fcode').value;
+      var p1 = document.getElementById('cpw1').value;
+      var p2 = document.getElementById('cpw2').value;
+      fieldErr('fcode', ''); fieldErr('cpw1', ''); fieldErr('cpw2', '');
+      if (!String(c).trim()) return fieldErr('fcode', 'اكتب كود الاسترجاع');
+      if (String(p1).length < 8) return fieldErr('cpw1', 'كلمة السر ٨ حروف على الأقل');
+      if (p1 !== p2) return fieldErr('cpw2', 'الكلمتين مش زي بعض');
+      b.disabled = true; b.textContent = 'بنحفظ…';
+      Store.resetWithCode(ident, c, p1).then(function () {
+        var pf = document.getElementById('fid');
+        if (pf && pf.closest('.fld')) pf.closest('.fld').style.display = 'none';
+        box.innerHTML =
+          '<div style="background:#e9f9ef;border:1.5px solid #b7e4c7;border-radius:18px;padding:18px 14px;text-align:center;margin:16px 0">' +
+            '<div style="font-size:34px;line-height:1">✅</div>' +
+            '<b style="display:block;margin-top:8px;font-size:19px;color:#0f5132">كلمة السر اتغيرت</b>' +
+            '<span style="display:block;margin-top:4px;font-size:13.5px;color:#3d6b52">ادخل بكلمة السر الجديدة دلوقتي</span>' +
+          '</div>' +
+          '<a class="btn-yellow" href="#/login" style="display:block;text-align:center;text-decoration:none;line-height:44px">دخول</a>';
+        window.scrollTo(0, 0);
+      }, function (e) {
+        b.disabled = false; b.textContent = 'حط كلمة السر الجديدة';
+        var m = String((e && e.message) || 'حصلت مشكلة، جرب تاني');
+        if (/الكود|كود/.test(m)) fieldErr('fcode', m); else fieldErr('cpw1', m);
+      });
+    });
   }
 
   function forgotStep2(ident, q) {
