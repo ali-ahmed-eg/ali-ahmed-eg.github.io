@@ -343,6 +343,28 @@
       });
     },
 
+    /* كود استرجاع من الدعم: بيتحقق على السيرفر، لمرة واحدة، وبينتهي بعد نص ساعة */
+    resetWithCode: function (ident, code, newPw) {
+      var raw = norm(ident), np = String(newPw == null ? '' : newPw);
+      var c = String(code == null ? '' : code).trim();
+      if (!raw) return fail('اكتب رقم تليفونك');
+      if (!c) return fail('اكتب كود الاسترجاع');
+      if (np.length < 8) return fail('كلمة السر الجديدة ٨ حروف على الأقل');
+      return sb().rpc('reset_with_code', { p_ident: raw, p_code: c, p_new_password: np }).then(function (r) {
+        if (r.error) throw new Error('مش قادر أغيّر كلمة السر، جرب تاني');
+        var res = String(r.data == null ? '' : r.data);
+        if (res === 'ok') return true;
+        if (res === 'wrong') return fail('الكود غلط، راجع الكود اللي وصلك');
+        if (res === 'used') return fail('الكود ده استخدم قبل كده، اطلب كود جديد');
+        if (res === 'expired') return fail('الكود خلصت مدته، اطلب كود جديد');
+        if (res === 'locked') return fail('جربت كتير غلط على الكود ده، اطلب كود جديد');
+        if (res === 'nocode') return fail('مفيش كود شغال للحساب ده، اطلب كود من الدعم');
+        if (res === 'nouser') return fail('مفيش حساب بالرقم أو الكود ده');
+        if (res === 'weak') return fail('كلمة السر الجديدة ٨ حروف على الأقل');
+        return fail('مش قادر أغيّر كلمة السر، جرب تاني');
+      });
+    },
+
     signOut: function () {
       session = null; progress = null;
       try { return sb().auth.signOut().catch(function () {}); } catch (e) { return Promise.resolve(); }
