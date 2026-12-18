@@ -425,7 +425,11 @@
       btn.disabled = true; btn.textContent = 'بندور…';
       Store.recoveryQuestion(id).then(function (q) {
         btn.disabled = false; btn.textContent = 'التالي';
-        if (!q) { forgotStepCode(id); return; }
+        if (q === 'NOUSER') {
+          document.getElementById('fstep2').innerHTML = '<p class="hint" style="color:#b42318;line-height:1.8">مفيش حساب بالرقم أو الكود ده. راجع الرقم اللي سجلت بيه، أو كلم مستر علي على واتساب.</p>';
+          return;
+        }
+        if (q === 'NOQ' || !q) { forgotStepCode(id); return; }
         forgotStep2(id, q);
       }, function (e) {
         btn.disabled = false; btn.textContent = 'التالي';
