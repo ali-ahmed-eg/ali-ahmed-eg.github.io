@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>إحصائيات ذاكرلي</title>
+<link rel="stylesheet" href="app.css">
+<style>
+body{font-family:Cairo,system-ui,sans-serif;background:#150a2e;margin:0}
+.wrap{max-width:620px;margin:0 auto;padding:22px}
+.strip{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.ttl{font-size:17px;font-weight:900;color:#fff}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(75,247,161,.14);color:#8dffc4;border:1px solid rgba(75,247,161,.35);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:800}
+.cards{display:flex;gap:8px;margin:0 0 14px}
+.card{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px 8px;text-align:center;color:#fff}
+.card b{display:block;font-size:19px;font-weight:900;color:#ffd23f}
+.card span{font-size:11px;color:rgba(255,255,255,.7)}
+.wcard{background:#fff;border-radius:18px;padding:6px 14px;color:#1a1030;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.srow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f1edf8}
+.srow:last-child{border-bottom:0}
+.nm{flex:1;min-width:0}
+.nm b{display:block;font-size:14px}
+.nm span{font-size:11.5px;color:#6b6480;display:block}
+.cbtn{background:#f6f2ff;color:#5b21b6;border:1.5px solid #e2d8ff;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:900;font-family:inherit;cursor:pointer;flex-shrink:0}
+.search{width:100%;box-sizing:border-box;border:1.5px solid #e6e1f3;border-radius:12px;padding:11px 13px;font-family:inherit;font-size:14px;margin:10px 0 4px;background:#faf8ff;color:#1a1030}
+.sheet{background:#fff;border-radius:18px;padding:16px;margin-top:16px;color:#1a1030}
+.newcode{background:#f4f1fb;border-radius:16px;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;margin:10px 0}
+.newcode b{font-size:23px;letter-spacing:2px;direction:ltr;color:#2b1450}
+.newcode button{background:linear-gradient(160deg,#ffe487,#ffd23f);border:0;border-radius:999px;padding:9px 16px;font-family:inherit;font-weight:900;color:#2b1450;font-size:13px;cursor:pointer}
+.wrow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f1edf8;font-size:13.5px}
+.wrow:last-child{border-bottom:0}
+.wrow span{color:#6b6480}
+.bubble{background:#dcf8c6;border-radius:14px 14px 4px 14px;padding:11px 13px;font-size:13.5px;line-height:1.9;color:#10241a}
+.tag{display:inline-block;background:#f6f2ff;color:#5b21b6;border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:800}
+.note{font-size:12px;color:rgba(255,255,255,.6);text-align:center;margin-top:12px;line-height:1.8}
+.loginbox{max-width:420px;margin:40px auto}
+.btn{width:100%;border:0;border-radius:999px;padding:14px;font-family:inherit;font-size:16px;font-weight:900;color:#2b1450;background:linear-gradient(160deg,#ffe487,#ffd23f);cursor:pointer}
+.err{color:#b42318;font-size:13px;margin-top:10px;font-weight:700}
+.ic{background:none;border:0;color:#fff;font-size:19px;cursor:pointer}
+</style></head>
+<body><div class="wrap" id="app"><div class="note">بيتحمّل…</div></div>
+<script>
+var ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdsbHpsbXFkbmVtZnhrZmlic3RxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3Mzk0MTgsImV4cCI6MjExMjMxNTQxOH0.mEMqYyU_Ur4VBTxl55ZdpzOYC2QkGLYj-oz1eG0NSkU';
+var BASE='https://gllzlmqdnemfxkfibstq.supabase.co';
+var app=document.getElementById('app');
+function S(){ try { return JSON.parse(sessionStorage.getItem('owner_sess')||'null'); } catch(e){ return null; } }
+function setS(v){ if(v) sessionStorage.setItem('owner_sess', JSON.stringify(v)); else sessionStorage.removeItem('owner_sess'); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];}); }
+function rpc(fn, body, token){
+  return fetch(BASE+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':ANON,'Content-Type':'application/json','Authorization':'Bearer '+(token||ANON)},body:JSON.stringify(body||{})}).then(function(r){ return r.json().then(function(j){ return {ok:r.ok, status:r.status, body:j}; }); });
+}
+function login(){
+  app.innerHTML='<div class="loginbox"><div class="strip"><span class="ttl">إحصائيات المنصة</span><span class="badge">محمية</span></div>'+
+    '<div class="wcard" style="padding:16px">'+
+      '<div style="color:#6b6480;font-size:12.5px;font-weight:800;margin-bottom:6px">رقم صاحب المنصة</div>'+
+      '<input class="search" id="ph" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx">'+
+      '<div style="color:#6b6480;font-size:12.5px;font-weight:800;margin:10px 0 6px">كلمة السر</div>'+
+      '<input class="search" id="pw" type="password" autocomplete="current-password">'+
+      '<button class="btn" id="go" style="margin-top:14px">دخول</button><div class="err" id="e"></div>'+
+    '</div><p class="note">مفيش بيانات طلبة بتظهر قبل الدخول.</p></div>';
+  document.getElementById('go').addEventListener('click', function(){
+    var ph=document.getElementById('ph').value.trim(), pw=document.getElementById('pw').value, e=document.getElementById('e');
+    e.textContent='';
+    if(!ph||!pw){ e.textContent='اكتب الرقم وكلمة السر'; return; }
+    var b=document.getElementById('go'); b.disabled=true; b.textContent='بندخل…';
+    fetch(BASE+'/auth/v1/token?grant_type=password',{method:'POST',headers:{'apikey':ANON,'Content-Type':'application/json'},body:JSON.stringify({email:ph.replace(/^0/,'20')+'@students.alowa.local',password:pw})})
+      .then(function(r){return r.json();})
+      .then(function(j){
+        if(!j.access_token){ b.disabled=false; b.textContent='دخول'; e.textContent='الرقم أو كلمة السر غلط'; return; }
+        setS({at:j.access_token, rt:j.refresh_token});
+        load();
+      }).catch(function(){ b.disabled=false; b.textContent='دخول'; e.textContent='مش قادر أدخل دلوقتي'; });
+  });
+}
+function denied(msg){
+  app.innerHTML='<div class="strip"><span class="ttl">إحصائيات المنصة</span><span class="badge" style="background:rgba(255,99,99,.14);color:#ffb3b3;border-color:rgba(255,99,99,.35)">مقفولة</span></div>'+
+    '<div class="wcard" style="padding:20px;text-align:center"><b style="color:#b42318;font-size:17px;display:block;margin-bottom:6px">مفيش صلاحية</b>'+
+    '<div style="font-size:13.5px;color:#6b6480;line-height:1.9">'+esc(msg||'الحساب ده مش صاحب المنصة.')+'</div></div>'+
+    '<p class="note"><button class="ic" onclick="out()">⎋ خروج</button></p>';
+}
+function out(){ setS(null); login(); }
+window.out=out;
+var ROWS=[];
+function load(){
+  var s=S(); if(!s){ login(); return; }
+  app.innerHTML='<div class="note">بيتحمّل…</div>';
+  rpc('owner_roster',{},s.at).then(function(r){
+    if(r.status===401||r.status===403||(r.body&&r.body.code==='42501')){ denied(); return; }
+    if(!Array.isArray(r.body)){ denied('مش قادر أقرا البيانات.'); return; }
+    ROWS=r.body;
+    var total=ROWS.length, withPhone=ROWS.filter(function(x){return x.phone;}).length;
+    app.innerHTML='<div class="strip"><span class="ttl">إحصائيات المنصة</span><span style="display:flex;gap:8px;align-items:center;flex-shrink:0"><span class="badge">محمية · صاحب المنصة</span><button class="ic" onclick="out()">⎋</button></span></div>'+
+      '<div class="cards"><div class="card"><b>'+total+'</b><span>طالب</span></div><div class="card"><b>'+withPhone+'</b><span>عندهم رقم</span></div></div>'+
+      '<div class="wcard"><input class="search" id="q" placeholder="دوّر بالاسم أو الرقم أو الكود"><div id="list"></div></div>'+
+      '<div id="sheet"></div><p class="note">البيانات دي لصاحب المنصة بس.</p>';
+    render(ROWS);
+    document.getElementById('q').addEventListener('input', function(){ var v=this.value.trim(); render(ROWS.filter(function(x){ return !v || (x.display_name||'').indexOf(v)>=0 || (x.phone||'').indexOf(v)>=0 || (x.student_code||'').indexOf(v)>=0; })); });
+  }).catch(function(){ denied('مش قادر أوصل للسيرفر.'); });
+}
+function render(rows){
+  document.getElementById('list').innerHTML = rows.length ? rows.map(function(r){
+    return '<div class="srow"><span class="nm"><b>'+esc(r.display_name)+'</b><span dir="ltr">'+esc(r.phone||'—')+' · '+esc(r.student_code||'')+'</span></span>'+
+      '<button class="cbtn" onclick="code(\''+esc(r.student_code)+'\',\''+esc(r.display_name)+'\')">طلّع كود</button></div>';
+  }).join('') : '<div style="padding:16px 0;text-align:center;color:#6b6480">مفيش نتائج</div>';
+}
+function code(sc, name){
+  var s=S(); if(!s){ login(); return; }
+  rpc('owner_issue_code',{p_ident:sc,p_minutes:30},s.at).then(function(r){
+    var box=document.getElementById('sheet');
+    if(r.status===403||(r.body&&r.body.code==='42501')){ box.innerHTML='<div class="sheet"><b style="color:#b42318">مفيش صلاحية</b></div>'; return; }
+    var v=r.body;
+    if(typeof v!=='string'){ box.innerHTML='<div class="sheet"><b style="color:#b42318">مش قادر أطلّع كود</b></div>'; return; }
+    if(v==='nouser'){ box.innerHTML='<div class="sheet"><b style="color:#b42318">مفيش حساب بالكود ده</b></div>'; return; }
+    var p=v.split('|'), c=p[0], exp=p[2]||'';
+    box.innerHTML='<div class="sheet"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">'+
+      '<span class="tag">كود استرجاع · '+esc(name)+' · '+esc(sc)+'</span><span style="color:#b9b3cc;font-size:18px;cursor:pointer" onclick="document.getElementById(\'sheet\').innerHTML=\'\'">✕</span></div>'+
+      '<div class="newcode"><b>'+esc(c)+'</b><button onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+esc(c)+'\')">انسخ</button></div>'+
+      '<div class="wrow"><span>صالح لحد</span><b>'+esc(exp)+'</b></div>'+
+      '<div class="wrow"><span>الاستخدام</span><b>مرة واحدة بس</b></div>'+
+      '<div class="wrow"><span>باسورد الطالب</span><b>مش بيتعرض ولا بيتحفظ</b></div>'+
+      '<div class="tag" style="margin:12px 0 6px">الرسالة اللي تبعتها له</div>'+
+      '<div class="bubble">كود استرجاع حسابك على ذاكرلي: <b>'+esc(c)+'</b><br>افتح ali-ahmed-eg.github.io/study/#/forgot واكتب رقمك والكود، وبعدها اختار كلمة سر جديدة. الكود صالح نص ساعة ولمرة واحدة.</div></div>';
+  });
+}
+window.code=code;
+load();
+</script></body></html>
