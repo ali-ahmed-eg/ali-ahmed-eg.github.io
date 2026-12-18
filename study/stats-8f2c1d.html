@@ -10,16 +10,21 @@ body{font-family:Cairo,system-ui,sans-serif;background:#150a2e;margin:0}
 .strip{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .ttl{font-size:17px;font-weight:900;color:#fff}
 .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(75,247,161,.14);color:#8dffc4;border:1px solid rgba(75,247,161,.35);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:800}
-.cards{display:flex;gap:8px;margin:0 0 14px}
-.card{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px 8px;text-align:center;color:#fff}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:11px 8px;text-align:center;color:#fff}
 .card b{display:block;font-size:19px;font-weight:900;color:#ffd23f}
-.card span{font-size:11px;color:rgba(255,255,255,.7)}
-.wcard{background:#fff;border-radius:18px;padding:6px 14px;color:#1a1030;box-shadow:0 10px 26px rgba(0,0,0,.25)}
-.srow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f1edf8}
+.card span{font-size:10.5px;color:rgba(255,255,255,.7)}
+.wcard{background:#fff;border-radius:18px;padding:6px 13px;color:#1a1030;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.srow{padding:11px 0;border-bottom:1px solid #f1edf8}
 .srow:last-child{border-bottom:0}
+.shdr{display:flex;align-items:center;gap:8px}
 .nm{flex:1;min-width:0}
-.nm b{display:block;font-size:14px}
-.nm span{font-size:11.5px;color:#6b6480;display:block}
+.nm b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm span{font-size:11px;color:#8a83a0;direction:ltr;display:block;text-align:right}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;margin-top:8px;background:#faf8ff;border-radius:12px;padding:9px 11px}
+.meta div{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;min-width:0}
+.meta span{color:#8a83a0;flex-shrink:0}
+.meta b{color:#2b1450;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
 .cbtn{background:#f6f2ff;color:#5b21b6;border:1.5px solid #e2d8ff;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:900;font-family:inherit;cursor:pointer;flex-shrink:0}
 .search{width:100%;box-sizing:border-box;border:1.5px solid #e6e1f3;border-radius:12px;padding:11px 13px;font-family:inherit;font-size:14px;margin:10px 0 4px;background:#faf8ff;color:#1a1030}
 .sheet{background:#fff;border-radius:18px;padding:16px;margin-top:16px;color:#1a1030}
@@ -45,6 +50,23 @@ var app=document.getElementById('app');
 function S(){ try { return JSON.parse(sessionStorage.getItem('owner_sess')||'null'); } catch(e){ return null; } }
 function setS(v){ if(v) sessionStorage.setItem('owner_sess', JSON.stringify(v)); else sessionStorage.removeItem('owner_sess'); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];}); }
+var TZ='Africa/Cairo';
+function d2(s){ if(!s) return null; var d=new Date(s); return isNaN(d.getTime())?null:d; }
+function dayKey(d){ return d.toLocaleDateString('en-CA',{timeZone:TZ}); }
+function fmtDate(d){ if(!d) return '—'; return d.toLocaleDateString('ar-EG',{day:'numeric',month:'long',timeZone:TZ}); }
+function ago(d){
+  if(!d) return '—';
+  var diff=(Date.now()-d.getTime())/1000; if(diff<0) diff=0;
+  if(diff<90) return 'دلوقتي';
+  if(diff<3600) return 'من '+Math.floor(diff/60)+' دقيقة';
+  if(diff<86400) return 'من '+Math.floor(diff/3600)+' ساعة';
+  var days=Math.round((new Date(dayKey(new Date())).getTime()-new Date(dayKey(d)).getTime())/86400000);
+  if(days<=1) return 'امبارح';
+  if(days<30) return 'من '+days+' يوم';
+  if(days<365) return 'من '+Math.round(days/30)+' شهر';
+  return 'من '+Math.round(days/365)+' سنة';
+}
+function isToday(d){ return d ? dayKey(d)===dayKey(new Date()) : false; }
 function rpc(fn, body, token){
   return fetch(BASE+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':ANON,'Content-Type':'application/json','Authorization':'Bearer '+(token||ANON)},body:JSON.stringify(body||{})}).then(function(r){ return r.json().then(function(j){ return {ok:r.ok, status:r.status, body:j}; }); });
 }
@@ -88,18 +110,33 @@ function load(){
     if(!Array.isArray(r.body)){ denied('مش قادر أقرا البيانات.'); return; }
     ROWS=r.body;
     var total=ROWS.length, withPhone=ROWS.filter(function(x){return x.phone;}).length;
+    var today=ROWS.filter(function(x){ return isToday(d2(x.last_seen)); }).length;
     app.innerHTML='<div class="strip"><span class="ttl">إحصائيات المنصة</span><span style="display:flex;gap:8px;align-items:center;flex-shrink:0"><span class="badge">محمية · صاحب المنصة</span><button class="ic" onclick="out()">⎋</button></span></div>'+
-      '<div class="cards"><div class="card"><b>'+total+'</b><span>طالب</span></div><div class="card"><b>'+withPhone+'</b><span>عندهم رقم</span></div></div>'+
+      '<div class="cards"><div class="card"><b>'+total+'</b><span>طالب</span></div><div class="card"><b>'+withPhone+'</b><span>عندهم رقم</span></div>'+
+      '<div class="card"><b>'+today+'</b><span>دخلوا النهاردة</span></div><div class="card"><b id="visits">—</b><span>زيارات النهاردة</span></div></div>'+
       '<div class="wcard"><input class="search" id="q" placeholder="دوّر بالاسم أو الرقم أو الكود"><div id="list"></div></div>'+
       '<div id="sheet"></div><p class="note">البيانات دي لصاحب المنصة بس.</p>';
     render(ROWS);
+    rpc('owner_visits',{},s.at).then(function(v){
+      var el=document.getElementById('visits'); if(!el) return;
+      if(v.ok && Array.isArray(v.body) && v.body[0]) el.textContent = v.body[0].today_visitors;
+    }).catch(function(){});
     document.getElementById('q').addEventListener('input', function(){ var v=this.value.trim(); render(ROWS.filter(function(x){ return !v || (x.display_name||'').indexOf(v)>=0 || (x.phone||'').indexOf(v)>=0 || (x.student_code||'').indexOf(v)>=0; })); });
   }).catch(function(){ denied('مش قادر أوصل للسيرفر.'); });
 }
 function render(rows){
   document.getElementById('list').innerHTML = rows.length ? rows.map(function(r){
-    return '<div class="srow"><span class="nm"><b>'+esc(r.display_name)+'</b><span dir="ltr">'+esc(r.phone||'—')+' · '+esc(r.student_code||'')+'</span></span>'+
-      '<button class="cbtn" onclick="code(\''+esc(r.student_code)+'\',\''+esc(r.display_name)+'\')">طلّع كود</button></div>';
+    var ls=d2(r.last_seen), su=d2(r.signed_up);
+    return '<div class="srow"><div class="shdr"><span class="nm"><b>'+esc(r.display_name)+'</b><span>'+esc(r.student_code||'')+'</span></span>'+
+      '<button class="cbtn" onclick="code(\''+esc(r.student_code)+'\',\''+esc(r.display_name)+'\')">طلّع كود</button></div>'+
+      '<div class="meta">'+
+        '<div><span>التليفون</span><b dir="ltr">'+esc(r.phone||'مفيش')+'</b></div>'+
+        '<div><span>المحافظة</span><b>'+esc(r.governorate||'—')+'</b></div>'+
+        '<div><span>سجّل</span><b>'+esc(fmtDate(su))+'</b></div>'+
+        '<div><span>آخر دخول</span><b>'+esc(ago(ls))+'</b></div>'+
+        '<div><span>دروس اتفتحت</span><b>'+esc(r.lessons_opened==null?0:r.lessons_opened)+'</b></div>'+
+        '<div><span>آخر درس</span><b>'+esc(r.last_lesson||'—')+'</b></div>'+
+      '</div></div>';
   }).join('') : '<div style="padding:16px 0;text-align:center;color:#6b6480">مفيش نتائج</div>';
 }
 function code(sc, name){
