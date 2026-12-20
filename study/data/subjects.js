@@ -498,6 +498,13 @@ window.SUBJECTS = [
     "tracks": ["science", "math"],
     "chapters": [
       {
+        "review": {
+          "label": "إزاي تحل مسائل الكيمياء عمومًا",
+          "t": "إزاي تحل مسائل الكيمياء عمومًا — ابدأ من هنا",
+          "dur": "11:01",
+          "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-solve-how-to.mp4",
+          "poster": "videos/chem-solve-how-to-shot.jpg"
+        },
         "probs": [
           { "t": "مسائل محلولة — جزء ١", "dur": "2:31", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-prob1.mp4" },
           { "t": "مسائل محلولة — جزء ٢", "dur": "2:31", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-prob2.mp4" },
