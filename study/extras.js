@@ -121,7 +121,7 @@
       });
     }).catch(function () { HYDRATED = false; ONLINE = false; return false; });
   }
-  function push(q) { try { if (q && q.catch) q.catch(function () {}); } catch (e) {} }
+  function push(q) { try { if (q && q.then) q.then(function (r) { if (r && r.error) { (window.__pushErr = window.__pushErr || []).push(String(r.error.code) + ':' + String(r.error.message) + ':' + String(r.error.details || '')); } }); if (q && q.catch) q.catch(function (e) { (window.__pushErr = window.__pushErr || []).push('throw:' + String(e && e.message)); }); } catch (e) {} }
 
 
   function me() {
