@@ -337,15 +337,24 @@
     };
   }
   function sprintBest() { return (db().sprint || {}).best || 0; }
+  function wkKey() {
+    var d = new Date(); var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var dn = (t.getUTCDay() + 6) % 7; t.setUTCDate(t.getUTCDate() - dn + 3);
+    var f = new Date(Date.UTC(t.getUTCFullYear(), 0, 4));
+    var fn = (f.getUTCDay() + 6) % 7; f.setUTCDate(f.getUTCDate() - fn + 3);
+    var w = 1 + Math.round((t - f) / 604800000);
+    return t.getUTCFullYear() + '-W' + (w < 10 ? '0' : '') + w;
+  }
+
   function setSprint(score) {
     db().sprint = db().sprint || { best: 0, games: 0 };
     db().sprint.games = (db().sprint.games || 0) + 1;
     if (score > (db().sprint.best || 0)) db().sprint.best = score;
     save();
     if (ONLINE) push(sb().from('game_scores').upsert({
-      student_id: me().id, game: 'sprint', day: new Date().toISOString().slice(0, 10),
+      student_id: me().id, game: 'sprint', week: wkKey(),
       score: db().sprint.best || 0, plays: db().sprint.games || 1, updated_at: new Date().toISOString()
-    }, { onConflict: 'student_id,game,day' }));
+    }, { onConflict: 'student_id,game,week' }));
   }
 
   window.Extras = {
