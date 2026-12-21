@@ -910,7 +910,7 @@
       var st = subjStats(s), pct = st.total ? Math.round(st.done / st.total * 100) : 0;
       h += '<a href="#/s/' + s.id + '" style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:2px solid var(--butter);text-decoration:none;color:inherit">' +
         '<span style="flex:1;min-width:0"><b style="display:block;font-size:14px">' + esc(s.name) + '</b>' +
-        '<span style="font-size:12px;color:var(--muted)">خلّصت ' + st.done + ' من ' + st.total + ' باب</span></span>' +
+        '<span style="font-size:12px;color:var(--muted)">خلّصت ' + ar(st.done) + ' من ' + ar(st.total) + ' باب</span></span>' +
         '<span style="font-size:14px;font-weight:900;color:var(--cobalt-d)">' + pct + '%</span></a>';
     });
     h += '</div></div>';
@@ -994,7 +994,7 @@
         return '<button class="' + cls + '" data-k="' + k + '"><span class="kbd">' + letters[k] + '</span><span>' + o + '</span></button>';
       }).join('');
       wrap.innerHTML = '<div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:8px">' +
-          '<span>سؤال ' + (i + 1) + ' من ' + total + '</span><span>صح: ' + score + '</span></div>' +
+          '<span>سؤال ' + ar(i + 1) + ' من ' + ar(total) + '</span><span>صح: ' + ar(score) + '</span></div>' +
         '<p style="font-size:16px;font-weight:800;margin:6px 0 12px">' + q.q + '</p>' +
         '<div class="opts">' + opts + '</div>' +
         '<div id="fb" style="min-height:26px;font-size:13px;font-weight:800;margin:10px 2px"></div>' +
@@ -1310,7 +1310,7 @@
         '<div class="sc-bar"><i style="width:' + pct + '%"></i></div>' +
         '<div class="sc-meta">' +
           '<span class="chip' + (pct ? ' lime' : '') + '">' + (pct ? 'خلّصت ' + pct + '%' : 'لسه ما بدأتش') + '</span>' +
-          (sst.done ? '<span class="chip grey">' + sst.done + ' من ' + sst.total + ' خلصوا</span>' : '') +
+          (sst.done ? '<span class="chip grey">' + ar(sst.done) + ' من ' + ar(sst.total) + ' خلصوا</span>' : '') +
         '</div></a>';
     });
     h += '</div></div>';
@@ -1678,7 +1678,7 @@
     var body = document.getElementById('body');
     body.innerHTML = '<div class="exintro"><div class="exam-intro">' +
         '<h2>جاهز تبدأ؟</h2>' +
-        '<p>' + (st && st.best != null ? 'أحسن نتيجة ليك ' + st.best + ' من ' + st.total + '. تقدر تعيده في أي وقت.' : 'اقرا السؤال كويس واختار الإجابة الصح. الوقت بيبدأ أول ما تدوس ابدأ.') + '</p>' +
+        '<p>' + (st && st.best != null ? 'أحسن نتيجة ليك ' + ar(st.best) + ' من ' + ar(st.total) + '. تقدر تعيده في أي وقت.' : 'اقرا السؤال كويس واختار الإجابة الصح. الوقت بيبدأ أول ما تدوس ابدأ.') + '</p>' +
         '<div class="exstats">' +
           '<div><b>' + qs.length + '</b><span>سؤال</span></div>' +
           '<div><b>' + (ex.minutes || 15) + '</b><span>دقيقة</span></div>' +
@@ -1709,8 +1709,8 @@
   function runExam(body, sid, n, qs, ex) {
     var total = qs.length, mins = ex.minutes || 15, i = 0, ans = new Array(total).fill(-1), left = mins * 60;
     var letters = ['أ', 'ب', 'ج', 'د', 'هـ', 'و', 'ز', 'ح', 'ط', 'ي'];
-    body.innerHTML = '<div class="exam-hd"><span class="timer" id="tmrw"><span class="dot"></span><span id="tmr">' + fmtTime(left) + '</span></span>' +
-      '<span class="qcnt"><b id="cntn">1</b> من ' + total + '</span></div>' +
+    body.innerHTML = '<div class="exam-hd"><span class="timer" id="tmrw"><span class="dot"></span><span id="tmr">' + ar(fmtTime(left)) + '</span></span>' +
+      '<span class="qcnt"><b id="cntn">' + ar(1) + '</b> من ' + ar(total) + '</span></div>' +
       '<div class="qprog"><i id="qp" style="width:' + (100 / total).toFixed(2) + '%"></i></div>' +
       '<p class="qtext" id="qt"></p><div class="opts" id="op"></div>' +
       '<div class="nextbar"><button class="btn" id="nx">التالي</button></div>';
@@ -1722,7 +1722,7 @@
     }, 1000);
 
     function draw() {
-      document.getElementById('cntn').textContent = (i + 1);
+      document.getElementById('cntn').textContent = ar(i + 1);
       document.getElementById('qp').style.width = Math.round((i + 1) / total * 100) + '%';
       document.getElementById('qt').innerHTML = qs[i].q;
       document.getElementById('op').innerHTML = qs[i].o.map(function (o, k) {
@@ -1732,6 +1732,7 @@
         b.addEventListener('click', function () { ans[i] = parseInt(b.getAttribute('data-k'), 10); draw(); });
       });
       document.getElementById('nx').textContent = i === total - 1 ? 'سلّم' : 'التالي';
+      arFix(document.getElementById('app') || document.body);
     }
     document.getElementById('nx').addEventListener('click', function () {
       if (i < total - 1) { i++; draw(); return; }
@@ -1756,7 +1757,7 @@
           '<circle cx="86" cy="86" r="' + r + '" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="12"/>' +
           '<circle cx="86" cy="86" r="' + r + '" fill="none" stroke="url(#g1)" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + c2.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/>' +
           '<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#4bf7a1"/></linearGradient></defs>' +
-        '</svg><div class="rt"><b>' + score + '/' + total + '</b><span>' + pct + '%</span></div></div>' +
+        '</svg><div class="rt"><b>' + ar(score) + '/' + ar(total) + '</b><span>' + ar(pct) + '٪</span></div></div>' +
         '<div class="resline">' + (pct >= 80 ? 'ممتاز، كمّل كده' : pct >= 50 ? 'كويس، راجع اللي غلط' : 'راجع الباب تاني') + '</div>' +
         '<div class="pts">★ +' + (score * 10) + ' نقطة</div>' +
       '</div>';
