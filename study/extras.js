@@ -54,11 +54,81 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function db() { if (!S) S = load(); return S; }
 
+  /* ---------- Supabase: البيانات الحقيقية ---------- */
+  var SB = null, ONLINE = false, HYDRATED = false, NAME = {};
+  function sb() {
+    if (SB) return SB;
+    if (!window.supabase || !window.SUPABASE_URL || !window.SUPABASE_ANON_KEY) return null;
+    try {
+      SB = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+      });
+    } catch (e) { SB = null; }
+    return SB;
+  }
+  function newId() {
+    try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+      var r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8); return v.toString(16);
+    });
+  }
+  function hydrate() {
+    var c = sb();
+    if (!c || HYDRATED) return Promise.resolve(ONLINE);
+    HYDRATED = true;
+    var uid = me().id;
+    if (!uid || uid === 'me') { HYDRATED = false; return Promise.resolve(false); }
+    return c.auth.getSession().then(function (r) {
+      var u = r && r.data && r.data.session && r.data.session.user;
+      if (!u) { HYDRATED = false; return false; }
+      return Promise.all([
+        c.from('student_public').select('id, display_name').limit(500),
+        c.from('board_posts').select('*').order('created_at', { ascending: false }).limit(200),
+        c.from('board_replies').select('*').order('created_at', { ascending: true }).limit(500),
+        c.from('board_reactions').select('*').limit(4000),
+        c.from('game_scores').select('*').eq('student_id', uid),
+        c.from('progress').select('item_key').eq('student_id', uid).eq('kind', 'study')
+      ]).then(function (res) {
+        if (res[1].error || res[2].error) return false;
+        (res[0].data || []).forEach(function (x) { NAME[x.id] = x.display_name; });
+        var rx = res[3].data || [];
+        var likes = {}, saves = {};
+        rx.forEach(function (x) {
+          var m = x.kind === 'save' ? saves : likes;
+          (m[x.post_id] = m[x.post_id] || []).push(x.student_id);
+        });
+        var posts = (res[1].data || []).map(function (x) {
+          return {
+            id: x.id, kind: x.kind, by: x.student_id, subject: x.subject || '', chapter: x.chapter || '',
+            title: x.title, summary: x.summary || '', points: x.key_points || [], video: x.youtube_id || '',
+            views: x.views || 0, likes: likes[x.id] || [], saves: saves[x.id] || [],
+            solved: !!x.solved_at, at: new Date(x.created_at).getTime()
+          };
+        });
+        var replies = (res[2].data || []).map(function (x) {
+          return {
+            id: x.id, post: x.post_id, by: x.student_id, body: x.body || '', video: x.video_url || '',
+            parent: x.parent_id || null, helpful: !!x.helpful, at: new Date(x.created_at).getTime()
+          };
+        });
+        var stations = {};
+        (res[5].data || []).forEach(function (x) { stations[x.item_key] = 1; });
+        var best = 0;
+        (res[4].data || []).forEach(function (x) { if ((x.score || 0) > best) best = x.score; });
+        S = { v: 1, posts: posts, replies: replies, stations: stations, sprint: { best: best, games: 0 }, me: me() };
+        ONLINE = true;
+        return true;
+      });
+    }).catch(function () { HYDRATED = false; ONLINE = false; return false; });
+  }
+  function push(q) { try { if (q && q.catch) q.catch(function () {}); } catch (e) {} }
+
+
   function me() {
     var u = (window.Store && window.Store.currentUser && window.Store.currentUser()) || null;
     return { id: (u && u.id) || 'me', name: (u && u.name) || 'علي أحمد' };
   }
-  function disp(id) { return id === me().id ? me().name : (NAMES()[id] || 'طالب من المنصة'); }
+  function disp(id) { return id === me().id ? me().name : (NAME[id] || NAMES()[id] || 'طالب من المنصة'); }
 
   function timeAgo(ts) {
     var m = Math.round((now() - ts) / 60000);
@@ -99,29 +169,60 @@
     return l;
   }
   function add(o) {
+    var c = ONLINE ? sb() : null;
     var p = {
-      id: uid('p'), kind: o.kind === 'request' ? 'request' : 'lesson', by: me().id,
+      id: c ? newId() : uid('p'), kind: o.kind === 'request' ? 'request' : 'lesson', by: me().id,
       subject: o.subject || '', chapter: o.chapter || '', title: o.title || '', summary: o.summary || '',
       points: (o.points || []).filter(Boolean), video: o.video || '', views: 0, likes: [], saves: [],
       solved: false, at: now()
     };
-    db().posts.unshift(p); save(); return p.id;
+    db().posts.unshift(p); save();
+    if (c) push(c.from('board_posts').insert({
+      id: p.id, student_id: me().id, kind: p.kind, title: p.title, summary: p.summary,
+      key_points: p.points || [], youtube_id: p.video || null, subject: p.subject || null, chapter: p.chapter || null
+    }));
+    return p.id;
   }
   function toggle(kind, id) {
     var p = db().posts.filter(function (x) { return x.id === id; })[0]; if (!p) return false;
     var arr = kind === 'save' ? (p.saves = p.saves || []) : (p.likes = p.likes || []);
     var i = arr.indexOf(me().id);
     if (i > -1) arr.splice(i, 1); else arr.push(me().id);
-    save(); return i === -1;
+    save();
+    if (ONLINE) {
+      var t = kind === 'save' ? 'save' : 'like', c = sb();
+      if (i === -1) push(c.from('board_reactions').insert({ post_id: id, student_id: me().id, kind: t }));
+      else push(c.from('board_reactions').delete().match({ post_id: id, student_id: me().id, kind: t }));
+    }
+    return i === -1;
   }
   function reply(postId, body, video, parentId) {
     if (!String(body || '').trim() && !video) return null;
-    var r = { id: uid('r'), post: postId, by: me().id, body: String(body || '').trim(), video: video || '', parent: parentId || null, helpful: false, at: now() };
-    db().replies.push(r); save(); return r.id;
+    var c = ONLINE ? sb() : null;
+    var r = { id: c ? newId() : uid('r'), post: postId, by: me().id, body: String(body || '').trim(), video: video || '', parent: parentId || null, helpful: false, at: now() };
+    db().replies.push(r); save();
+    if (c) push(c.from('board_replies').insert({
+      id: r.id, post_id: postId, student_id: me().id, body: r.body, video_url: r.video || null, parent_id: r.parent || null
+    }));
+    return r.id;
   }
-  function helpful(replyId) { db().replies.forEach(function (r) { if (r.id === replyId) r.helpful = !r.helpful; }); save(); }
-  function solve(id) { db().posts.forEach(function (p) { if (p.id === id) p.solved = !p.solved; }); save(); }
-  function view(id) { db().posts.forEach(function (p) { if (p.id === id) p.views = (p.views || 0) + 1; }); save(); }
+  function helpful(replyId) {
+    var on = false;
+    db().replies.forEach(function (r) { if (r.id === replyId) { r.helpful = !r.helpful; on = r.helpful; } });
+    save();
+    if (ONLINE) push(sb().from('board_replies').update({ helpful: on }).eq('id', replyId));
+  }
+  function solve(id) {
+    var on = false;
+    db().posts.forEach(function (p) { if (p.id === id) { p.solved = !p.solved; on = p.solved; } });
+    save();
+    if (ONLINE) push(sb().from('board_posts').update({ solved_at: on ? new Date().toISOString() : null }).eq('id', id));
+  }
+  function view(id) {
+    db().posts.forEach(function (p) { if (p.id === id) p.views = (p.views || 0) + 1; });
+    save();
+    if (ONLINE) push(sb().rpc('board_view', { p_post: id }));
+  }
   function stats() {
     var p = db().posts, r = db().replies, st = {};
     p.forEach(function (x) { st[x.by] = 1; }); r.forEach(function (x) { st[x.by] = 1; });
@@ -208,6 +309,11 @@
     db().stations = db().stations || {};
     if (on) db().stations[key] = 1; else delete db().stations[key];
     save();
+    if (ONLINE) {
+      var c = sb();
+      if (on) push(c.from('progress').upsert({ student_id: me().id, kind: 'study', item_key: key, score: 1, total: 1, best_score: 1, completed_at: new Date().toISOString(), updated_at: new Date().toISOString() }, { onConflict: 'student_id,kind,item_key' }));
+      else push(c.from('progress').delete().match({ student_id: me().id, kind: 'study', item_key: key }));
+    }
   }
   function pathProgress(p) {
     var done = p.stations.filter(function (s) { return stationDone(s.key); }).length;
@@ -236,12 +342,16 @@
     db().sprint.games = (db().sprint.games || 0) + 1;
     if (score > (db().sprint.best || 0)) db().sprint.best = score;
     save();
+    if (ONLINE) push(sb().from('game_scores').upsert({
+      student_id: me().id, game: 'sprint', day: new Date().toISOString().slice(0, 10),
+      score: db().sprint.best || 0, plays: db().sprint.games || 1, updated_at: new Date().toISOString()
+    }, { onConflict: 'student_id,game,day' }));
   }
 
   window.Extras = {
     me: me, list: list, get: get, add: add, toggle: toggle, reply: reply, helpful: helpful, solve: solve, view: view,
     stats: stats, points: points, badges: badges, weekTop: weekTop, disp: disp, timeAgo: timeAgo,
     paths: paths, stationDone: stationDone, setStation: setStation, pathProgress: pathProgress, plan: plan,
-    sprintBest: sprintBest, setSprint: setSprint, steps: STEPS
+    sprintBest: sprintBest, setSprint: setSprint, steps: STEPS, hydrate: hydrate, online: function () { return ONLINE; }
   };
 })();

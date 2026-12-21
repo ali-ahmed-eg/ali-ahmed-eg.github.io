@@ -166,6 +166,11 @@
     /* لودو مع صاحبك: الرابط بالكود بيفتح من غير حساب — صاحبك مش لازم يعمل حساب عشان يلعب */
     if (seg[0] === 'break') return renderBreak(seg[1] || '');
     if (!authed()) { go('#/'); return; }
+    /* أول مرة بعد الدخول: بنجيب بيانات لوحة الطلبة والنقاط من السيرفر وبعدين نرسم تاني */
+    if (!window.__xhyd && window.Extras && window.Extras.hydrate) {
+      window.__xhyd = 1;
+      window.Extras.hydrate().then(function (ok) { if (ok) { route(); arFix(app); } });
+    }
     if (seg[0] === 'home') return renderDash();
     if (seg[0] === 'subjects') return renderSubjects();
     if (seg[0] === 'soon') return renderSoon(seg[1] || '');
