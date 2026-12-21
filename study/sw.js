@@ -1,19 +1,21 @@
 /* ذاكرلي — شبكة الأول: البيلد الجديد مايتخباش ورا كاش قديم */
-var CACHE = 'alowa-v290';
+var CACHE = 'alowa-v291';
 var SHELL = [
   'index.html',
-  'app.css?v=241',
-  'app.js?v=241',
-  'store.js?v=241',
-  'ludo.js?v=241',
-  'data/publish-dates.js?v=241',
-  'data/subjects.js?v=241',
-  'data/content-ar.js?v=241',
-  'data/content-bio.js?v=241',
-  'data/content-exams.js?v=241',
+  'app.css?v=291',
+  'app.js?v=291',
+  'store.js?v=291',
+  'extras.js?v=291',
+  'ludo.js?v=291',
+  'data/publish-dates.js?v=291',
+  'data/subjects.js?v=291',
+  'data/content-ar.js?v=291',
+  'data/content-bio.js?v=291',
+  'data/content-exams.js?v=291',
   'assets/fonts/cairo-arabic.woff2',
   'assets/fonts/cairo-latin.woff2',
-  'img/icon-192.png'
+  'img/icon-192.png',
+  'icons/logo-72.png'
 ];
 
 self.addEventListener('install', function (e) {

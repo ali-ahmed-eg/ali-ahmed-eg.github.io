@@ -88,6 +88,29 @@
     next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>',
     back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>'
   };
+  var PI = {
+    home: '<i class="pi pi-home"></i>', board: '<i class="pi pi-board"></i>', study: '<i class="pi pi-study"></i>',
+    sprint: '<i class="pi pi-sprint"></i>', subjects: '<i class="pi pi-subjects"></i>', bell: '<i class="pi pi-bell"></i>',
+    calendar: '<i class="pi pi-calendar"></i>', card: '<i class="pi pi-card"></i>', user: '<i class="pi pi-user"></i>',
+    back: '<i class="pi pi-back"></i>', search: '<i class="pi pi-search"></i>', login: '<i class="pi pi-login"></i>',
+    logout: '<i class="pi pi-logout"></i>', menu: '<i class="pi pi-menu"></i>', close: '<i class="pi pi-close"></i>',
+    play: '<i class="pi pi-play"></i>', exam: '<i class="pi pi-exam"></i>', medal: '<i class="pi pi-medal"></i>'
+  };
+  /* تحويل الأرقام اللاتينية لعربية-هندية في النصوص الظاهرة (بنسيب الأكواد والحقول الإنجليزية) */
+  function arFix(root) {
+    if (!root) return;
+    var skip = 'input,textarea,select,script,style,iframe,code,pre,.code,[dir="ltr"],.ucode,.dh-code,.ltr';
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var n, list = [];
+    while ((n = walker.nextNode())) list.push(n);
+    list.forEach(function (t) {
+      if (!/[0-9]/.test(t.nodeValue)) return;
+      if (/[A-Za-z]/.test(t.nodeValue)) return;   /* أكواد وروابط وكلام إنجليزي زي ما هو */
+      var el = t.parentElement;
+      if (!el || el.closest(skip)) return;
+      t.nodeValue = ar(t.nodeValue);
+    });
+  }
   function ring(pct, size, stroke, cls, track) {
     var r = (size - stroke) / 2, c = 2 * Math.PI * r, off = c * (1 - Math.max(0, Math.min(100, pct)) / 100), m = size / 2;
     return '<svg class="ring ' + (cls || '') + '" width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '" aria-hidden="true">' +
@@ -122,11 +145,15 @@
   var app = document.getElementById('app');
   var examTimer = null;
   function go(h) { location.hash = h; }
+  /* بالِت الألوان: ?pal=1 / 2 / 3 (بيتغير من غير ما يتلمس أي حاجة تانية) */
+  try { var _pm = (location.search || '').match(/[?&]pal=(\d)/); if (_pm) document.documentElement.className = 'pal-' + _pm[1]; } catch (e) {}
+
   function setTheme(c) { document.body.className = c; document.documentElement.setAttribute('data-theme', c); }
-  window.addEventListener('hashchange', route);
+  window.addEventListener('hashchange', function () { route(); arFix(app); });
 
   function route() {
     if (examTimer) { clearInterval(examTimer); examTimer = null; }
+    if (window.__sprintStop) { try { window.__sprintStop(); } catch (e) {} window.__sprintStop = null; }
     setTheme('');
     var seg = (location.hash || '#/').replace(/^#/, '').split('/').filter(Boolean);
     /* الجيولوجيا اتشالت مادة في ٢٠٢٧ ومحتواها بقى الباب السابع في الأحياء:
@@ -148,6 +175,10 @@
     if (seg[0] === 'notes') return renderNotes();
     if (seg[0] === 'interactive') return renderInteractive(seg[1] || '', parseInt(seg[2] || '', 10));
     if (seg[0] === 'subs') return renderSubs();
+    if (seg[0] === 'board') { if (seg[1] === 'p' && seg[2]) return renderPost(seg[2]); return renderBoard(); }
+    if (seg[0] === 'honor') return renderHonor();
+    if (seg[0] === 'study') return renderStudy();
+    if (seg[0] === 'sprint') return renderSprint();
     if (seg[0] === 's' && seg[1]) {
       if (seg[2] === 'c' && seg[3]) return renderChapter(seg[1], parseInt(seg[3], 10));
       if (seg[2] === 'p' && seg[3] && seg[4] === 'exam') return renderExam(seg[1], parseInt(seg[3], 10));
@@ -160,33 +191,103 @@
   function renderLanding() {
     setTheme('theme-landing');
     var st = allStats();
+    var subs = (window.SUBJECTS || []).filter(function (s) { return trackOk(s) && subjShown(s); });
+    var mq = subs.map(function (s) { return '<span>' + esc(s.name) + '</span>'; }).join('') +
+             subs.map(function (s) { return '<span>' + esc(s.name) + '</span>'; }).join('');
     app.innerHTML =
+      '<header class="topbar">' +
+        '<a class="brand" href="#/"><span class="mk mkp"></span><span>ذاكرلي</span></a>' +
+        '<a class="btn btn-sm btn-cobalt" href="#/login">' + PI.login + ' سجل دخولك</a>' +
+      '</header>' +
       '<div class="land">' +
-        '<div class="glow g1"></div><div class="glow g2"></div>' +
-        '<a class="burger" href="#/login" aria-label="القائمة">☰</a>' +
-        '<div class="brand"><span class="mark">ذ</span><span>ذاكرلي</span></div>' +
-        '<div class="land-in">' +
-          '<span class="kicker">تالتة ثانوي · ' + st.subjects + ' مواد · ' + st.total + ' باب</span>' +
-          '<h1><em>ذاكرلي</em></h1>' +
-          '<p class="land-sub">مرحباً بك. تالتة ثانوي: امتحان بعد كل باب، ودرجتك على طول.</p>' +
-          '<div class="feat">' +
-            '<div class="fc"><span class="fi">' + IC.book + '</span><span><b>المنهج كامل</b><span>' + st.total + ' باب بالترتيب</span></span></div>' +
-            '<div class="fc"><span class="fi">' + IC.chart + '</span><span><b>متابعة مستمرة</b><span>امتحان بعد كل باب</span></span></div>' +
-            '<div class="fc"><span class="fi">' + IC.medal + '</span><span><b>نتائج مميزة</b><span>درجة وكود تسليم</span></span></div>' +
+        '<section class="hero">' +
+          '<div class="hero-txt">' +
+            '<span class="kicker">✧ تالتة ثانوي · ' + st.subjects + ' مواد · ' + st.total + ' باب</span>' +
+            '<h1 class="display">ذاكرلي <span class="hl">المنهج كله</span><br>في مكان واحد</h1>' +
+            '<p class="tagline">افهم · حل · امتحن · واعرف درجتك</p>' +
+            '<p class="lede">مرحباً بك. تالتة ثانوي: امتحان بعد كل باب، ودرجتك على طول.</p>' +
+            '<div class="cta-row">' +
+              '<a class="btn btn-cobalt btn-lg" href="#/login">سجل دخولك <b>←</b></a>' +
+              '<a class="btn btn-lime btn-lg" href="#/login">ابدأ الآن</a>' +
+            '</div>' +
+            '<div class="stat-grid">' +
+              '<div class="scard"><b>' + st.subjects + '</b><span>مواد</span></div>' +
+              '<div class="scard"><b>' + st.total + '</b><span>باب</span></div>' +
+              '<div class="scard"><b>' + st.exams + '</b><span>امتحان</span></div>' +
+              '<div class="scard"><b>' + st.videos + '</b><span>فيديو</span></div>' +
+            '</div>' +
           '</div>' +
-          '<a class="btn-yellow" href="#/login">سجل دخولك</a>' +
-          '<a class="btn-outline" href="#/login">ابدأ الآن</a>' +
+          '<div class="hero-art">' +
+            '<div class="art-frame">' +
+              '<span class="art-tag">منصة من طالب</span>' +
+              '<span class="art-badge mkp"></span>' +
+              '<div class="art-screen">' +
+                '<div class="art-bar"><i></i><i></i><i></i></div>' +
+                '<div class="art-video"><span class="art-play">▶</span></div>' +
+                '<div class="art-lines"><span></span><span></span></div>' +
+              '</div>' +
+              '<span class="art-pill cobalt">ذاكرلي</span>' +
+              '<span class="art-pill verm">امتحان بعد كل باب</span>' +
+            '</div>' +
+          '</div>' +
+        '</section>' +
+
+        '<div class="marquee"><div class="mq-track">' + mq + '</div></div>' +
+
+        '<section class="sec">' +
+          '<div class="sec-head">' +
+            '<span class="kicker tang">الخدمات</span>' +
+            '<h2 class="display">إيه اللي في ذاكرلي؟</h2>' +
+            '<p>كل حاجة محتاجها للمنهج في مكان واحد: شرح، مسائل محلولة، ملازم، وامتحان بعد كل باب.</p>' +
+          '</div>' +
+          '<div class="fgrid">' +
+            '<article class="fcard"><span class="fnum">01</span><span class="fic cobalt">' + IC.video + '</span>' +
+              '<h3>فيديو شرح لكل درس</h3><p>المنهج مقسّم أبواب ودروس بالترتيب، وكل درس وراه فيديو شرح.</p></article>' +
+            '<article class="fcard"><span class="fnum">02</span><span class="fic verm">' + IC.book + '</span>' +
+              '<h3>مسائل محلولة</h3><p>فيديو حل أهم الأسئلة وأسئلة الثانوية العامة اللي فاتت بعد كل باب.</p></article>' +
+            '<article class="fcard"><span class="fnum">03</span><span class="fic lime">' + IC.card + '</span>' +
+              '<h3>ملازم PDF لكل باب</h3><p>ملزمة تحت فيديوهات الباب تفتحها من الموبايل في أي وقت.</p></article>' +
+            '<article class="fcard"><span class="fnum">04</span><span class="fic tang">' + IC.exam + '</span>' +
+              '<h3>امتحان ودرجة على طول</h3><p>امتحان بعد كل باب وكل درس، ودرجتك وكود التسليم بيظهروا فورًا.</p></article>' +
+            '<article class="fcard"><span class="fnum">05</span><span class="fic cobalt">' + IC.chart + '</span>' +
+              '<h3>متابعة تقدمك</h3><p>كل باب خلصته ودرجتك محفوظين في حسابك، وتشوفهم في أي وقت.</p></article>' +
+            '<article class="fcard"><span class="fnum">06</span><span class="fic lime">' + IC.bell + '</span>' +
+              '<h3>دعم على واتساب</h3><p>لو وقفت في حاجة، كلمنا على واتساب من جوه المنصة على طول.</p></article>' +
+          '</div>' +
+        '</section>' +
+
+        '<section class="sec">' +
+          '<div class="sec-head">' +
+            '<span class="kicker cobalt">إزاي تبدأ</span>' +
+            '<h2 class="display">تلات خطوات وتبدأ</h2>' +
+          '</div>' +
+          '<div class="steps">' +
+            '<div class="step"><span class="snum">١</span><div><b>اعمل حسابك</b><span>اسمك ورقمك ومحافظتك ومسارك (علوم ولا رياضة).</span></div></div>' +
+            '<div class="step"><span class="snum">٢</span><div><b>اختار مادتك</b><span>الأبواب مرتّبة زي الكتاب، ادخل الباب اللي إنت فيه.</span></div></div>' +
+            '<div class="step"><span class="snum">٣</span><div><b>شوف وامتحن</b><span>شوف الفيديو، نزّل الملزمة، وامتحن وشوف درجتك.</span></div></div>' +
+          '</div>' +
+        '</section>' +
+
+        '<section class="sec">' +
           '<div class="who">' +
-            '<h2>مين ورا ذاكرلي</h2>' +
-            '<img class="who-photo" src="img/ali.jpg" alt="على احمد صلاح" width="630" height="786">' +
-            '<p>أنا علي، طالب في تالتة ثانوي. عملت ذاكرلي عشان ألمّ المنهج في مكان واحد وأذاكر بترتيب.</p>' +
-            '<p>مش مدرس ومش ببيع حاجة. دي حاجة عملتها لنفسي وحبيت أسيبها مفتوحة لأي حد محتاجها.</p>' +
+            '<img class="who-photo" src="img/ali.jpg" alt="على احمد صلاح" width="630" height="786" loading="lazy">' +
+            '<div class="who-txt">' +
+              '<h2 class="display">مين ورا ذاكرلي</h2>' +
+              '<p>أنا علي، طالب في تالتة ثانوي. عملت ذاكرلي عشان ألمّ المنهج في مكان واحد وأذاكر بترتيب.</p>' +
+              '<p>مش مدرس ومش ببيع حاجة. دي حاجة عملتها لنفسي وحبيت أسيبها مفتوحة لأي حد محتاجها.</p>' +
+            '</div>' +
           '</div>' +
-        '</div>' +
-        '<div class="landstats">' +
-          '<div><b>' + st.total + '</b><span>باب</span></div>' +
-          '<div><b>' + st.exams + '</b><span>امتحان</span></div>' +
-          '<div><b>' + st.subjects + '</b><span>مواد</span></div>' +
+        '</section>' +
+
+        '<section class="cta-band">' +
+          '<h2 class="display">ابدأ مذاكرتك دلوقتي</h2>' +
+          '<p>الحساب مجاني، وبيدخل برقم تليفونك.</p>' +
+          '<a class="btn btn-lg" href="#/login">سجل دخولك</a>' +
+        '</section>' +
+
+        '<div class="land-foot">' +
+          '<a class="btn" href="' + waLink('محتاج مساعدة في منصة ذاكرلي') + '" target="_blank" rel="noopener">✆ كلمنا على واتساب</a>' +
+          '<p>ذاكرلي — تالتة ثانوي ٢٠٢٧ · كل المواد</p>' +
         '</div>' +
       '</div>';
     window.scrollTo(0, 0);
@@ -231,7 +332,7 @@
     var govs = GOVS.map(function (g) { return '<option value="' + g + '">' + g + '</option>'; }).join('');
     app.innerHTML =
       '<div class="land"><div class="glow g1"></div><div class="glow g2"></div>' +
-        '<div class="brand"><span class="mark">ذ</span><span>ذاكرلي</span></div>' +
+        '<div class="brand"><span class="mark mkp"></span><span>ذاكرلي</span></div>' +
         '<div class="land-in login">' +
         '<h1>اعمل حسابك</h1>' +
         '<div class="fld"><span>الاسم</span>' +
@@ -330,7 +431,7 @@
     setTheme('theme-landing');
     app.innerHTML =
       '<div class="land"><div class="glow g1"></div><div class="glow g2"></div>' +
-        '<div class="brand"><span class="mark">ذ</span><span>ذاكرلي</span></div>' +
+        '<div class="brand"><span class="mark mkp"></span><span>ذاكرلي</span></div>' +
         '<div class="land-in login">' +
         '<h1>حسابك جاهز يا ' + esc(u.name) + '</h1>' +
         '<p class="hint">بتدخل المنصة برقم تليفونك والباسورد. وده كودك في المنصة، بيظهر في الداشبورد.</p>' +
@@ -350,7 +451,7 @@
     setTheme('theme-landing');
     app.innerHTML =
       '<div class="land"><div class="glow g1"></div><div class="glow g2"></div>' +
-        '<div class="brand"><span class="mark">ذ</span><span>ذاكرلي</span></div>' +
+        '<div class="brand"><span class="mark mkp"></span><span>ذاكرلي</span></div>' +
         '<div class="land-in login">' +
         '<h1>ادخل بحسابك</h1>' +
         '<div class="fld"><span>رقم التليفون</span>' +
@@ -362,8 +463,7 @@
           '<em class="fmsg" id="e_pw"></em></div>' +
         '<button class="btn-yellow" id="go">دخول</button>' +
         '<p class="hint">عندك كود من الأول؟ اكتبه مكان الرقم.</p>' +
-        '<a class="wa-btn" href="#/forgot">' +
-          '<span class="wa-ic">✆</span> نسيت الباسورد؟ اعمل واحد جديد</a>' +
+        '<a class="btn btn-block" style="margin-top:12px" href="#/forgot">نسيت الباسورد؟ اعمل واحد جديد</a>' +
         '<p class="hint" style="margin-top:8px">مش لاقي حسابك؟ <a href="' + waLink('محتاج مساعدة في حسابي على المنصة') + '" target="_blank" rel="noopener">كلم مستر علي على واتساب</a></p>' +
         '<a class="alt" href="#/signup">معندكش حساب؟ <b>اعمل حساب</b></a>' +
       '</div></div>';
@@ -403,7 +503,7 @@
     setTheme('theme-landing');
     app.innerHTML =
       '<div class="land"><div class="glow g1"></div><div class="glow g2"></div>' +
-        '<div class="brand"><span class="mark">ذ</span><span>ذاكرلي</span></div>' +
+        '<div class="brand"><span class="mark mkp"></span><span>ذاكرلي</span></div>' +
         '<div class="land-in login">' +
         '<h1>استعادة كلمة السر</h1>' +
         '<p class="hint">اكتب رقم تليفونك (أو كودك)، وبعدها سؤال الأمان أو كود من الدعم، وتحط كلمة سر جديدة.</p>' +
@@ -533,32 +633,49 @@
   function hello() {
     var u = (window.Store && Store.currentUser()) || {};
     var nm = (u.name || '').trim();
-    return nm ? 'أهلاً بيك يا <span class="cy">' + esc(nm) + '</span>' : 'أهلاً بيك';
+    return nm ? 'أهلاً بيك يا <em>' + esc(nm.split(' ')[0]) + '</em>' : 'أهلاً بيك';
   }
 
   function renderDash() {
     setTheme('theme-dash');
     var st = allStats();
-    app.innerHTML = '<div class="dash">' +
-      '<div class="strip"><span class="strip-brand"><span class="mark">ذ</span>لوحة الطالب</span><span style="display:flex;gap:8px">' + bellHtml() + '<button class="ic" id="out" aria-label="خروج">⎋</button></span></div>' +
-      '<h1 class="dash-h">' + hello() + '</h1>' +
-      '<div class="dcode"><span>كودك في المنصة</span><b>' + esc(((window.Store && Store.currentUser()) || {}).code || '') + '</b></div>' +
-      '<div class="achievements">' +
-        '<div class="ach"><span class="spark">★</span><b>' + points() + '</b><span>نقاطك</span></div>' +
-        '<div class="ach"><b>' + st.done + '/' + st.total + '</b><span>فصول خلصتها</span></div>' +
-        '<div class="ach"><b>' + st.best + '%</b><span>أفضل نتيجة</span></div>' +
+    var u = (window.Store && Store.currentUser()) || {};
+    app.innerHTML = '<div class="app">' +
+      '<header class="appbar">' +
+        '<a class="mk mkp" href="#/home" aria-label="ذاكرلي"></a>' +
+        '<span class="appbar-title">لوحة الطالب</span>' +
+        bellHtml() +
+        '<button class="ic" id="out" aria-label="خروج">' + PI.logout + '</button>' +
+      '</header>' +
+      '<section class="dash-hero">' +
+        '<div class="dh-top"><span class="kicker">تالتة ثانوي</span>' +
+          '<span class="dh-code">كودك ' + esc(u.code || '') + '</span></div>' +
+        '<h1 class="display">' + hello() + '</h1>' +
+        '<p>كل حاجة محفوظة في حسابك: الدروس اللي شوفتها، وامتحاناتك ودرجاتك.</p>' +
+        '<div class="dh-stats">' +
+          '<div class="dh-stat hi"><b>' + points() + '</b><span>نقاطك</span></div>' +
+          '<div class="dh-stat"><b>' + st.done + '/' + st.total + '</b><span>فصول خلصتها</span></div>' +
+          '<div class="dh-stat"><b>' + st.best + '%</b><span>أفضل نتيجة</span></div>' +
+        '</div>' +
+      '</section>' +
+      '<h2 class="sec-t">روح فين؟</h2>' +
+      '<div class="qgrid">' +
+        '<a class="qcard wide cobalt" href="#/subjects"><span class="qi">' + PI.subjects + '</span>' +
+          '<b>الدروس والمحاضرات</b><span>' + st.total + ' باب في ' + st.subjects + ' مواد</span></a>' +
+        '<a class="qcard" href="#/interactive"><span class="qi">' + PI.play + '</span><b>المحتوى التفاعلي</b><span>تدريب سريع</span></a>' +
+        '<a class="qcard" href="#/notes"><span class="qi">' + PI.bell + '</span><b>خلي بالك</b><span>اللي فاضل عليك</span></a>' +
+        '<a class="qcard" href="#/schedule"><span class="qi">' + PI.calendar + '</span><b>جدول المحاضرات</b><span>اللي نزل جديد</span></a>' +
+        '<a class="qcard" href="#/me"><span class="qi">' + PI.user + '</span><b>خاص بي</b><span>بياناتك وامتحاناتك</span></a>' +
+        '<a class="qcard" href="#/subs"><span class="qi">' + PI.card + '</span><b>اشتراكاتي</b><span>تقدمك في المواد</span></a>' +
+        '<a class="qcard wide cobalt" href="#/board"><span class="qi">' + PI.board + '</span>' +
+          '<b>لوحة الطلبة</b><span>اشرح · اطلب مساعدة · ساعد غيرك</span></a>' +
+        '<a class="qcard" href="#/study"><span class="qi">' + PI.study + '</span><b>طريقة المذاكرة</b><span>٩ مسارات · ٣٦ محطة</span></a>' +
+        '<a class="qcard" href="#/honor"><span class="qi">' + PI.medal + '</span><b>لوحة الشرف</b><span>نقاطك وشاراتك</span></a>' +
+        '<a class="qcard" href="#/sprint"><span class="qi">' + PI.sprint + '</span><b>سبرنت المذاكرة</b><span>لعبة أوفلاين</span></a>' +
+        '<a class="qcard wide lime" href="#/break"><span class="qi">' + PI.play + '</span>' +
+          '<b>استراحة · لودو</b><span>العب مع الكمبيوتر أو صاحبك</span></a>' +
       '</div>' +
-      '<a class="pill-grey" href="#/subjects">' + IC.book + ' الدخول للمحاضرات الآن</a>' +
-      '<nav class="dmenu">' +
-        '<a class="drow" href="#/subjects"><span class="di">' + IC.book + '</span>الدروس والمحاضرات<i class="chev">' + IC.next + '</i></a>' +
-        '<a class="drow" href="#/interactive"><span class="di">' + IC.spark + '</span>المحتوى التفاعلي<i class="chev">' + IC.next + '</i></a>' +
-        '<a class="drow" href="#/break"><span class="di">' + IC.spark + '</span>استراحة · لودو<i class="chev">' + IC.next + '</i></a>' +
-        '<a class="drow" href="#/notes"><span class="di">' + IC.bell + '</span>خلي بالك<i class="chev">' + IC.next + '</i></a>' +
-        '<a class="drow" href="#/schedule"><span class="di">' + IC.bell + '</span>جدول المحاضرات<i class="chev">' + IC.next + '</i></a>' +
-        '<a class="drow" href="#/me"><span class="di">' + IC.user + '</span>خاص بي<i class="chev">' + IC.next + '</i></a>' +
-        '<a class="drow" href="#/subs"><span class="di">' + IC.card + '</span>اشتراكاتي<i class="chev">' + IC.next + '</i></a>' +
-      '</nav>' +
-      '<button class="btn-red" id="out2">تسجيل خروج</button>' +
+      '<button class="btn-out" id="out2">تسجيل خروج</button>' +
     '</div>';
     var out = function () { Store.signOut(); DB = {}; go('#/'); };
     document.getElementById('out').addEventListener('click', out);
@@ -642,30 +759,30 @@
         '<div class="ach"><b>' + st.done + '/' + st.total + '</b><span>فصول خلصتها</span></div>' +
         '<div class="ach"><b>' + st.best + '%</b><span>أفضل نتيجة</span></div>' +
       '</div>' +
-      '<div id="medet" style="background:#fff;border-radius:18px;padding:14px 16px;margin:12px 0;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030">' +
-        '<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f1edf8"><span style="color:#6b6480">المحافظة</span><b id="megov" style="color:#1a1030">…</b></div>' +
-        '<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f1edf8"><span style="color:#6b6480">النوع</span><b id="megnd" style="color:#1a1030">…</b></div>' +
-        '<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f1edf8"><span style="color:#6b6480">تاريخ الميلاد</span><b id="mebd" style="color:#1a1030">…</b></div>' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0 3px"><span style="color:#6b6480">مسارك</span>' +
-          '<select id="metrk" class="codein txt" style="max-width:62%;border:1.5px solid #ddd6ee;background:#faf8ff;border-radius:10px;padding:6px 8px;font-size:13.5px">' +
+      '<div id="medet" style="background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;padding:14px 16px;margin:12px 0;box-shadow:3px 3px 0 var(--ink);color:var(--ink)">' +
+        '<div class="merow"><span>المحافظة</span><b id="megov" style="color:var(--ink)">…</b></div>' +
+        '<div class="merow"><span>النوع</span><b id="megnd" style="color:var(--ink)">…</b></div>' +
+        '<div class="merow"><span>تاريخ الميلاد</span><b id="mebd" style="color:var(--ink)">…</b></div>' +
+        '<div class="merow"><span>مسارك</span>' +
+          '<select id="metrk" class="codein txt" style="max-width:62%;padding:8px 10px;font-size:13.5px">' +
             '<option value="science">علوم</option><option value="math">رياضة</option></select></div>' +
       '</div>' +
-      '<h2 style="font-size:17px;margin:18px 4px 8px;color:#fff">امتحاناتك</h2>' +
-      '<div id="meex" style="background:#fff;border-radius:18px;padding:6px 14px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030"></div>' +
-      '<h2 style="font-size:17px;margin:20px 4px 8px;color:#fff">تغيير كلمة السر</h2>' +
-      '<div style="background:#fff;border-radius:18px;padding:14px 16px 18px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030">' +
-        '<div class="fld"><span style="color:#6b6480">كلمة السر الحالية</span><input id="opw" class="codein txt" style="border:1.5px solid #ddd6ee;background:#faf8ff" type="password" autocomplete="current-password"><em class="fmsg" id="e_opw"></em></div>' +
-        '<div class="fld"><span style="color:#6b6480">كلمة السر الجديدة</span><input id="npw" class="codein txt" style="border:1.5px solid #ddd6ee;background:#faf8ff" type="password" autocomplete="new-password" placeholder="٨ حروف على الأقل"><em class="fmsg" id="e_npw"></em></div>' +
-        '<div class="fld"><span style="color:#6b6480">الجديدة تاني</span><input id="npw2" class="codein txt" style="border:1.5px solid #ddd6ee;background:#faf8ff" type="password" autocomplete="new-password"><em class="fmsg" id="e_npw2"></em></div>' +
+      '<h2 class="sec-t" style="font-size:17px">امتحاناتك</h2>' +
+      '<div id="meex" style="background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink);color:var(--ink)"></div>' +
+      '<h2 class="sec-t" style="font-size:17px">تغيير كلمة السر</h2>' +
+      '<div style="background:#fff;border-radius:18px;padding:14px 16px 18px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:var(--ink)">' +
+        '<div class="fld"><span>كلمة السر الحالية</span><input id="opw" class="codein txt"  type="password" autocomplete="current-password"><em class="fmsg" id="e_opw"></em></div>' +
+        '<div class="fld"><span>كلمة السر الجديدة</span><input id="npw" class="codein txt"  type="password" autocomplete="new-password" placeholder="٨ حروف على الأقل"><em class="fmsg" id="e_npw"></em></div>' +
+        '<div class="fld"><span>الجديدة تاني</span><input id="npw2" class="codein txt"  type="password" autocomplete="new-password"><em class="fmsg" id="e_npw2"></em></div>' +
         '<button class="btn-yellow" id="pwgo" style="width:100%">احفظ كلمة السر</button>' +
       '</div>' +
-      '<h2 style="font-size:17px;margin:20px 4px 8px;color:#fff">سؤال الأمان</h2>' +
-      '<div style="background:#fff;border-radius:18px;padding:14px 16px 18px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030">' +
-        '<p id="reqst" style="font-size:13.5px;color:#6b6480;line-height:1.8;margin:0 0 10px">…</p>' +
-        '<div class="fld"><span style="color:#6b6480">اختار سؤال</span>' +
-          '<select id="rq" class="codein txt" style="border:1.5px solid #ddd6ee;background:#faf8ff;border-radius:10px;padding:9px 8px;font-size:14px"></select></div>' +
-        '<div class="fld"><span style="color:#6b6480">الإجابة</span>' +
-          '<input id="ra" class="codein txt" style="border:1.5px solid #ddd6ee;background:#faf8ff" autocomplete="off" placeholder="اكتب إجابتك"><em class="fmsg" id="e_ra"></em></div>' +
+      '<h2 class="sec-t" style="font-size:17px">سؤال الأمان</h2>' +
+      '<div style="background:#fff;border-radius:18px;padding:14px 16px 18px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:var(--ink)">' +
+        '<p id="reqst" style="font-size:13.5px;color:var(--muted);line-height:1.8;margin:0 0 10px">…</p>' +
+        '<div class="fld"><span>اختار سؤال</span>' +
+          '<select id="rq" class="codein txt" style="padding:9px 10px;font-size:14px"></select></div>' +
+        '<div class="fld"><span>الإجابة</span>' +
+          '<input id="ra" class="codein txt"  autocomplete="off" placeholder="اكتب إجابتك"><em class="fmsg" id="e_ra"></em></div>' +
         '<button class="btn-yellow" id="rgo" style="width:100%">احفظ سؤال الأمان</button>' +
       '</div>' +
       '<a class="wa-btn" id="wahelp" href="' + esc(waHelp()) + '" target="_blank" rel="noopener">' +
@@ -691,15 +808,15 @@
     /* كل امتحان بدرجته وتاريخه */
     var ex = document.getElementById('meex'), rows = examRows();
     if (!rows.length) {
-      ex.innerHTML = '<div style="padding:16px 0;color:#6b6480;text-align:center">لسه ما عملتش أي امتحان. أول ما تخلّص امتحان، درجتك وتاريخها هيظهروا هنا.</div>';
+      ex.innerHTML = '<div style="padding:16px 0;color:var(--muted);text-align:center">لسه ما عملتش أي امتحان. أول ما تخلّص امتحان، درجتك وتاريخها هيظهروا هنا.</div>';
     } else {
       ex.innerHTML = rows.map(function (r) {
         var pct = r.total ? Math.round(r.best / r.total * 100) : 0;
-        return '<div style="display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f1edf8">' +
+        return '<div style="display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:2px solid var(--butter)">' +
           '<span style="flex:1;min-width:0"><b style="display:block;font-size:14px">' + esc(r.name) + '</b>' +
-          '<span style="font-size:12px;color:#6b6480">' + esc(r.subj) + ' · ' + esc(r.kind) + (r.at ? ' · ' + fmtDate(r.at) : '') + '</span></span>' +
-          '<b style="font-size:15px;color:#5b21b6">' + r.best + '/' + (r.total == null ? '—' : r.total) + '</b>' +
-          '<span style="font-size:12px;color:#6b6480;min-width:34px;text-align:left">' + pct + '%</span></div>';
+          '<span style="font-size:12px;color:var(--muted)">' + esc(r.subj) + ' · ' + esc(r.kind) + (r.at ? ' · ' + fmtDate(r.at) : '') + '</span></span>' +
+          '<b style="font-size:15px;color:var(--cobalt-d)">' + r.best + '/' + (r.total == null ? '—' : r.total) + '</b>' +
+          '<span style="font-size:12px;color:var(--muted);min-width:34px;text-align:left">' + pct + '%</span></div>';
       }).join('');
     }
 
@@ -787,14 +904,14 @@
     setTheme('theme-dash');
     var h = '<div class="dash">' +
       '<div class="strip"><a class="ic" href="#/home">' + IC.back + '</a><span class="strip-brand">اشتراكاتي</span></div>' +
-      '<p style="color:rgba(255,255,255,.78);margin:6px 4px 12px;font-size:13.5px;line-height:1.7">كل حاجة على المنصة مفتوحة ومجانية دلوقتي. مفيش اشتراك ولا فلوس ولا حاجة مقفولة.</p>' +
-      '<div style="background:#fff;border-radius:18px;padding:6px 14px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030">';
+      '<p style="color:var(--muted);margin:6px 4px 12px;font-size:13.5px;line-height:1.7">كل حاجة على المنصة مفتوحة ومجانية دلوقتي. مفيش اشتراك ولا فلوس ولا حاجة مقفولة.</p>' +
+      '<div style="background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink);color:var(--ink)">';
     shownSubjects().forEach(function (s) {
       var st = subjStats(s), pct = st.total ? Math.round(st.done / st.total * 100) : 0;
-      h += '<a href="#/s/' + s.id + '" style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f1edf8;text-decoration:none;color:inherit">' +
+      h += '<a href="#/s/' + s.id + '" style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:2px solid var(--butter);text-decoration:none;color:inherit">' +
         '<span style="flex:1;min-width:0"><b style="display:block;font-size:14px">' + esc(s.name) + '</b>' +
-        '<span style="font-size:12px;color:#6b6480">خلّصت ' + st.done + ' من ' + st.total + ' باب</span></span>' +
-        '<span style="font-size:14px;font-weight:900;color:#5b21b6">' + pct + '%</span></a>';
+        '<span style="font-size:12px;color:var(--muted)">خلّصت ' + st.done + ' من ' + st.total + ' باب</span></span>' +
+        '<span style="font-size:14px;font-weight:900;color:var(--cobalt-d)">' + pct + '%</span></a>';
     });
     h += '</div></div>';
     app.innerHTML = h;
@@ -821,32 +938,32 @@
       var s = subj(sid);
       if (!s) return renderInteractive('', 0);
       var h = '<div class="dash">' + head +
-        '<p style="color:rgba(255,255,255,.72);margin:6px 4px 12px;font-size:13.5px">اختار الباب اللي عايز تتدرب عليه.</p>' +
-        '<div style="background:#fff;border-radius:18px;padding:6px 14px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030">';
+        '<p style="color:var(--muted);margin:6px 4px 12px;font-size:13.5px">اختار الباب اللي عايز تتدرب عليه.</p>' +
+        '<div style="background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink);color:var(--ink)">';
       var any = false;
       shownChapters(s).forEach(function (c) {
         var q = poolFor(sid, c.n);
         if (!q.length) return;
         any = true;
-        h += '<a href="#/interactive/' + sid + '/' + c.n + '" style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #f1edf8;text-decoration:none;color:inherit">' +
+        h += '<a href="#/interactive/' + sid + '/' + c.n + '" style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:2px solid var(--butter);text-decoration:none;color:inherit">' +
           '<span style="flex:1;min-width:0"><b style="display:block;font-size:14px">' + esc(c.name) + '</b>' +
-          '<span style="font-size:12px;color:#6b6480">' + (q.length >= 10 ? '١٠ أسئلة عشوائية' : q.length + ' سؤال') + '</span></span>' +
+          '<span style="font-size:12px;color:var(--muted)">' + (q.length >= 10 ? '١٠ أسئلة عشوائية' : q.length + ' سؤال') + '</span></span>' +
           '<i class="chev">' + IC.next + '</i></a>';
       });
-      if (!any) h += '<div style="padding:16px 0;color:#6b6480;text-align:center">مفيش أسئلة في المادة دي لسه.</div>';
+      if (!any) h += '<div style="padding:16px 0;color:var(--muted);text-align:center">مفيش أسئلة في المادة دي لسه.</div>';
       h += '</div></div>';
       app.innerHTML = h; window.scrollTo(0, 0); return;
     }
     var h2 = '<div class="dash">' + head +
-      '<p style="color:rgba(255,255,255,.72);margin:6px 4px 12px;font-size:13.5px">تدريب سريع: ١٠ أسئلة عشوائية من الباب، وكل سؤال بيقولك صح ولا غلط على طول.</p>' +
-      '<div style="background:#fff;border-radius:18px;padding:6px 14px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030">';
+      '<p style="color:var(--muted);margin:6px 4px 12px;font-size:13.5px">تدريب سريع: ١٠ أسئلة عشوائية من الباب، وكل سؤال بيقولك صح ولا غلط على طول.</p>' +
+      '<div style="background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink);color:var(--ink)">';
     shownSubjects().forEach(function (s) {
       var q = 0;
       shownChapters(s).forEach(function (c) { q += poolFor(s.id, c.n).length; });
       if (!q) return;
-      h2 += '<a href="#/interactive/' + s.id + '" style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #f1edf8;text-decoration:none;color:inherit">' +
+      h2 += '<a href="#/interactive/' + s.id + '" style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:2px solid var(--butter);text-decoration:none;color:inherit">' +
         '<span style="flex:1;min-width:0"><b style="display:block;font-size:14px">' + esc(s.name) + '</b>' +
-        '<span style="font-size:12px;color:#6b6480">' + q + ' سؤال متاح</span></span><i class="chev">' + IC.next + '</i></a>';
+        '<span style="font-size:12px;color:var(--muted)">' + q + ' سؤال متاح</span></span><i class="chev">' + IC.next + '</i></a>';
     });
     h2 += '</div></div>';
     app.innerHTML = h2; window.scrollTo(0, 0);
@@ -860,9 +977,9 @@
     var total = qs.length, i = 0, score = 0, ans = new Array(total).fill(-1);
     var letters = ['أ', 'ب', 'ج', 'د', 'هـ', 'و', 'ز', 'ح', 'ط', 'ي'];
     var h = '<div class="dash">' + head +
-      '<p style="color:rgba(255,255,255,.72);margin:6px 4px 10px;font-size:13px">' + esc(s.name) + ' · ' + esc(c.name) + '</p>' +
-      (pool.length < 10 ? '<p style="color:#ffd23f;margin:0 4px 10px;font-size:13px">الباب ده فيه ' + pool.length + ' سؤال بس، فالتدريب هيكون ' + pool.length + ' أسئلة.</p>' : '') +
-      '<div style="background:#fff;border-radius:18px;padding:16px 14px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030" id="pwrap"></div></div>';
+      '<p style="color:var(--muted);margin:6px 4px 10px;font-size:13px">' + esc(s.name) + ' · ' + esc(c.name) + '</p>' +
+      (pool.length < 10 ? '<p style="color:var(--verm-d);margin:0 4px 10px;font-size:13px">الباب ده فيه ' + pool.length + ' سؤال بس، فالتدريب هيكون ' + pool.length + ' أسئلة.</p>' : '') +
+      '<div style="background:#fff;border-radius:18px;padding:16px 14px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:var(--ink)" id="pwrap"></div></div>';
     app.innerHTML = h;
     var wrap = document.getElementById('pwrap');
 
@@ -876,7 +993,7 @@
         }
         return '<button class="' + cls + '" data-k="' + k + '"><span class="kbd">' + letters[k] + '</span><span>' + o + '</span></button>';
       }).join('');
-      wrap.innerHTML = '<div style="display:flex;justify-content:space-between;font-size:12.5px;color:#6b6480;margin-bottom:8px">' +
+      wrap.innerHTML = '<div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:8px">' +
           '<span>سؤال ' + (i + 1) + ' من ' + total + '</span><span>صح: ' + score + '</span></div>' +
         '<p style="font-size:16px;font-weight:800;margin:6px 0 12px">' + q.q + '</p>' +
         '<div class="opts">' + opts + '</div>' +
@@ -906,11 +1023,11 @@
       save();
       var pct = Math.round(score / total * 100);
       wrap.innerHTML = '<div style="text-align:center;padding:6px 0 4px">' +
-          '<b style="font-size:34px;color:#5b21b6">' + score + '/' + total + '</b>' +
-          '<div style="color:#6b6480;font-size:13px;margin-top:4px">' + pct + '% صح</div></div>' +
+          '<b style="font-size:34px;color:var(--cobalt-d)">' + score + '/' + total + '</b>' +
+          '<div style="color:var(--muted);font-size:13px;margin-top:4px">' + pct + '% صح</div></div>' +
         '<div style="margin-top:14px">' + qs.map(function (q, k) {
           var ok = ans[k] === q.c;
-          return '<div style="padding:8px 0;border-bottom:1px solid #f1edf8;font-size:13px">' +
+          return '<div style="padding:8px 0;border-bottom:2px solid var(--butter);font-size:13px">' +
             '<b>' + (k + 1) + '. ' + q.q + '</b>' +
             '<div style="color:' + (ok ? '#0f9d58' : '#d93025') + ';margin-top:2px">' + (ok ? 'صح' : 'غلط · اخترت: ' + q.o[ans[k]] + ' · الصح: ' + q.o[q.c]) + '</div></div>';
         }).join('') + '</div>' +
@@ -954,20 +1071,20 @@
     groups.forEach(function (g) { g.chapters.forEach(function (c) { total += c.items.length; }); });
     var h = '<div class="dash">' +
       '<div class="strip"><a class="ic" href="#/home">' + IC.back + '</a><span class="strip-brand">خلي بالك</span></div>' +
-      '<p style="color:rgba(255,255,255,.72);margin:6px 4px 12px;font-size:13.5px;line-height:1.6">' +
+      '<p style="color:var(--muted);margin:6px 4px 12px;font-size:13.5px;line-height:1.6">' +
         (total ? 'اللي لسه فاضل عليك، بالترتيب زي الكتاب. كل صف بيفتح امتحانه.' : 'مفيش حاجة فاضلة عليك دلوقتي.') +
       '</p>';
     groups.forEach(function (g) {
-      h += '<h2 style="font-size:16px;margin:16px 4px 8px;color:#fff">' + esc(g.subj) + '</h2>' +
-        '<div style="background:#fff;border-radius:18px;padding:6px 14px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030">';
+      h += '<h2 class="sec-t" style="font-size:17px">' + esc(g.subj) + '</h2>' +
+        '<div style="background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink);color:var(--ink)">';
       g.chapters.forEach(function (c) {
-        h += '<div style="padding:10px 0 2px;border-bottom:1px solid #f1edf8">' +
-          '<b style="display:block;font-size:13.5px;color:#5b21b6;margin-bottom:4px">' + esc(c.chapter) + '</b>';
+        h += '<div style="padding:10px 0 2px;border-bottom:2px solid var(--butter)">' +
+          '<b style="display:block;font-size:13.5px;color:var(--cobalt-d);margin-bottom:4px">' + esc(c.chapter) + '</b>';
         c.items.forEach(function (it) {
           h += '<a href="' + it.href + '" style="display:flex;align-items:center;gap:10px;padding:9px 0;text-decoration:none;color:inherit">' +
             '<span class="ti" style="flex:0 0 auto;opacity:.7">' + IC.exam + '</span>' +
             '<span style="flex:1;min-width:0"><b style="display:block;font-size:13.5px">' + esc(it.name) + '</b>' +
-            '<span style="font-size:11.5px;color:#6b6480">' + esc(it.kind) + ' · ' + it.q + ' سؤال</span></span>' +
+            '<span style="font-size:11.5px;color:var(--muted)">' + esc(it.kind) + ' · ' + it.q + ' سؤال</span></span>' +
             '<i class="chev">' + IC.next + '</i></a>';
         });
         h += '</div>';
@@ -1017,7 +1134,7 @@
   }
   function bellHtml() {
     var u = unreadNotifs().length;
-    return '<a class="ic" id="bell" href="#/notifs" aria-label="الإشعارات" style="position:relative">' + IC.bell +
+    return '<a class="ic" id="bell" href="#/notifs" aria-label="الإشعارات" style="position:relative">' + PI.bell +
       (u ? '<b id="bellc" style="position:absolute;top:-5px;left:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#ef4444;color:#fff;font-size:11px;line-height:18px;text-align:center">' + u + '</b>' : '') + '</a>';
   }
   var VAPID_PUBLIC = (window.VAPID_PUBLIC_KEY || 'BEc-UkK5sPukwqGHgreFD3kQQD_WwUYCRaQplNJ6-s6y-7sQf1-0qcmUF0TT8Tjum7zxcwmrPKEv__-mISQQIJg');
@@ -1039,13 +1156,13 @@
   }
   function pushCardHtml() {
     var st = pushState();
-    var box = 'background:#fff;border-radius:18px;padding:14px 16px;margin:0 0 14px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030';
+    var box = 'background:#fff;border-radius:18px;padding:14px 16px;margin:0 0 14px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:var(--ink)';
     if (st === 'unsupported') return '';
-    if (st === 'denied') return '<div style="' + box + '"><b>الإشعارات مقفولة على الجهاز ده</b><p style="margin:6px 0 0;font-size:13px;line-height:1.7;color:#6b6480">لو قفلتها بالغلط: على كروم اضغط علامة القفل اللي جنب اسم الموقع فوق، واختار «الإشعارات» ← «السماح»، وبعدين اعمل تحديث للصفحة. على الآيفون: الإعدادات ← الإشعارات ← ذاكرلي ← اسمح.</p></div>';
-    if (st === 'ios-install') return '<div style="' + box + '"><b>إشعارات الدروس الجديدة</b><p style="margin:6px 0 0;font-size:13px;line-height:1.7;color:#6b6480">على الآيفون: افتح المنصة من Safari، اضغط زر المشاركة، واختار «إضافة إلى الشاشة الرئيسية»، وافتحها من هناك وفعّل الإشعارات.</p></div>';
-    if (st === 'granted') return '<div style="' + box + '"><b>إشعارات الدروس الجديدة</b><p id="pushmsg" style="margin:6px 0 0;font-size:13px;color:#6b6480">مفعّلة على الجهاز ده.</p></div>';
+    if (st === 'denied') return '<div style="' + box + '"><b>الإشعارات مقفولة على الجهاز ده</b><p style="margin:6px 0 0;font-size:13px;line-height:1.7;color:var(--muted)">لو قفلتها بالغلط: على كروم اضغط علامة القفل اللي جنب اسم الموقع فوق، واختار «الإشعارات» ← «السماح»، وبعدين اعمل تحديث للصفحة. على الآيفون: الإعدادات ← الإشعارات ← ذاكرلي ← اسمح.</p></div>';
+    if (st === 'ios-install') return '<div style="' + box + '"><b>إشعارات الدروس الجديدة</b><p style="margin:6px 0 0;font-size:13px;line-height:1.7;color:var(--muted)">على الآيفون: افتح المنصة من Safari، اضغط زر المشاركة، واختار «إضافة إلى الشاشة الرئيسية»، وافتحها من هناك وفعّل الإشعارات.</p></div>';
+    if (st === 'granted') return '<div style="' + box + '"><b>إشعارات الدروس الجديدة</b><p id="pushmsg" style="margin:6px 0 0;font-size:13px;color:var(--muted)">مفعّلة على الجهاز ده.</p></div>';
     if (!usedEnough()) return '';
-    return '<div style="' + box + '"><b>عايز تعرف أول ما ينزل درس جديد؟</b><p id="pushmsg" style="margin:6px 0 10px;font-size:13px;line-height:1.7;color:#6b6480">فعّل الإشعارات وهيجيلك تنبيه على الجهاز لما درس ينزل. وتقدر توقفها في أي وقت.<br>لو فاتح المنصة من جوه فيسبوك أو واتساب، افتحها الأول من كروم أو سفاري عشان الإشعارات تشتغل.</p><button class="btn-blue" id="pushon" type="button">فعّل الإشعارات</button></div>';
+    return '<div style="' + box + '"><b>عايز تعرف أول ما ينزل درس جديد؟</b><p id="pushmsg" style="margin:6px 0 10px;font-size:13px;line-height:1.7;color:var(--muted)">فعّل الإشعارات وهيجيلك تنبيه على الجهاز لما درس ينزل. وتقدر توقفها في أي وقت.<br>لو فاتح المنصة من جوه فيسبوك أو واتساب، افتحها الأول من كروم أو سفاري عشان الإشعارات تشتغل.</p><button class="btn-blue" id="pushon" type="button">فعّل الإشعارات</button></div>';
   }
   function wirePush() {
     var b = document.getElementById('pushon');
@@ -1081,15 +1198,15 @@
     var h = '<div class="dash"><div class="strip"><a class="ic" href="#/home">' + IC.back + '</a><span class="strip-brand">الإشعارات</span></div>' +
       '<div style="height:10px"></div>' + pushCardHtml();
     if (!list.length) {
-      h += '<div style="background:#fff;border-radius:18px;padding:18px;text-align:center;color:#6b6480">مفيش إشعارات لسه. أول ما ينزل درس جديد هتلاقيه هنا.</div>';
+      h += '<div style="background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;padding:18px;text-align:center;color:var(--muted)">مفيش إشعارات لسه. أول ما ينزل درس جديد هتلاقيه هنا.</div>';
     } else {
-      h += '<div style="background:#fff;border-radius:18px;padding:6px 14px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030">' + list.map(function (n) {
+      h += '<div style="background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink);color:var(--ink)">' + list.map(function (n) {
         var un = (rd[n.key] || 0) < n.count;
-        return '<a class="notif" data-unread="' + (un ? '1' : '0') + '" href="' + n.href + '" style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #f1edf8;text-decoration:none;color:inherit">' +
+        return '<a class="notif" data-unread="' + (un ? '1' : '0') + '" href="' + n.href + '" style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:2px solid var(--butter);text-decoration:none;color:inherit">' +
           '<span style="width:9px;height:9px;border-radius:50%;flex:0 0 9px;background:' + (un ? '#ef4444' : 'transparent') + '"></span>' +
           '<span style="flex:1;min-width:0"><b style="display:block;font-size:14px">' + esc(n.title) + '</b>' +
-          '<span style="font-size:12.5px;color:#6b6480">' + esc(n.body) + '</span></span>' +
-          '<span style="font-size:12px;color:#5b21b6;font-weight:800">' + ago(n.last) + '</span></a>';
+          '<span style="font-size:12.5px;color:var(--muted)">' + esc(n.body) + '</span></span>' +
+          '<span style="font-size:12px;color:var(--cobalt-d);font-weight:800">' + ago(n.last) + '</span></a>';
       }).join('') + '</div>';
     }
     app.innerHTML = h + '</div>';
@@ -1126,28 +1243,28 @@
     var up = (window.SCHEDULE_UPCOMING || []).filter(function (u) { return u && u.date; });
     var h = '<div class="dash">' +
       '<div class="strip"><a class="ic" href="#/home">' + IC.back + '</a><span class="strip-brand">جدول المحاضرات</span></div>' +
-      '<p style="color:rgba(255,255,255,.72);margin:6px 4px 12px;font-size:13.5px;line-height:1.6">المحاضرات اللي نزلت فعلًا على المنصة، الأحدث الأول.</p>' +
-      '<div style="background:#fff;border-radius:18px;padding:6px 14px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030">';
+      '<p style="color:var(--muted);margin:6px 4px 12px;font-size:13.5px;line-height:1.6">المحاضرات اللي نزلت فعلًا على المنصة، الأحدث الأول.</p>' +
+      '<div style="background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink);color:var(--ink)">';
     if (!rows.length) {
-      h += '<div style="padding:16px 0;color:#6b6480;text-align:center">مفيش محاضرات منزّلة لحد دلوقتي.</div>';
+      h += '<div style="padding:16px 0;color:var(--muted);text-align:center">مفيش محاضرات منزّلة لحد دلوقتي.</div>';
     } else {
       h += rows.map(function (r) {
-        return '<a href="#/s/' + r.sid + '/c/' + r.cn + '" style="display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f1edf8;text-decoration:none;color:inherit">' +
+        return '<a href="#/s/' + r.sid + '/c/' + r.cn + '" style="display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:2px solid var(--butter);text-decoration:none;color:inherit">' +
           '<span style="flex:1;min-width:0"><b style="display:block;font-size:14px">' + esc(r.lesson) + '</b>' +
-          '<span style="font-size:12px;color:#6b6480">' + esc(r.subj) + ' · ' + esc(r.chapter) + '</span></span>' +
-          (r.date ? '<span style="font-size:12.5px;color:#5b21b6;font-weight:800">' + fmtDate(r.date) + '</span>' : '') +
+          '<span style="font-size:12px;color:var(--muted)">' + esc(r.subj) + ' · ' + esc(r.chapter) + '</span></span>' +
+          (r.date ? '<span style="font-size:12.5px;color:var(--cobalt-d);font-weight:800">' + fmtDate(r.date) + '</span>' : '') +
           '<i class="chev">' + IC.next + '</i></a>';
       }).join('');
     }
     h += '</div>';
     if (up.length) {
-      h += '<h2 style="font-size:17px;margin:20px 4px 8px;color:#fff">الجاي</h2>' +
-        '<div style="background:#fff;border-radius:18px;padding:6px 14px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:#1a1030">' +
+      h += '<h2 class="sec-t" style="font-size:17px">الجاي</h2>' +
+        '<div style="background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink);color:var(--ink)">' +
         up.map(function (u) {
-          return '<div style="display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f1edf8">' +
+          return '<div style="display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:2px solid var(--butter)">' +
             '<span style="flex:1;min-width:0"><b style="display:block;font-size:14px">' + esc(u.lesson || '') + '</b>' +
-            '<span style="font-size:12px;color:#6b6480">' + esc(u.subj || '') + (u.chapter ? ' · ' + esc(u.chapter) : '') + '</span></span>' +
-            '<span style="font-size:12.5px;color:#5b21b6;font-weight:800">' + fmtDate(u.date) + '</span></div>';
+            '<span style="font-size:12px;color:var(--muted)">' + esc(u.subj || '') + (u.chapter ? ' · ' + esc(u.chapter) : '') + '</span></span>' +
+            '<span style="font-size:12.5px;color:var(--cobalt-d);font-weight:800">' + fmtDate(u.date) + '</span></div>';
         }).join('') + '</div>';
     }
     h += '</div>';
@@ -1160,14 +1277,41 @@
     return '<div class="crumbs"><a href="#/home">الرئيسية</a><i>/</i><a href="#/subjects">دروس</a>' + (tail ? '<i>/</i><span>' + esc(tail) + '</span>' : '') + '</div>';
   }
 
+  /* ---------- قايمة المواد ---------- */
+  function subjVideos(s) {
+    var n = 0;
+    shownChapters(s).forEach(function (c) { n += (c.parts || []).filter(hasFilm).length; });
+    return n;
+  }
   function renderSubjects() {
     setTheme('theme-light');
-    var h = '<div class="light">' + crumbs('') + '<div class="cards">';
-    shownSubjects().forEach(function (s) {
-      var st = subjStats(s), pct = st.total ? Math.round(st.done / st.total * 100) : 0;
-      h += '<a class="subj" href="#/s/' + s.id + '"><span class="si">' + esc(s.name.slice(0, 2)) + '</span>' +
-        '<span style="flex:1;min-width:0"><b>' + esc(s.name) + '</b><span>' + (s.teacher ? esc(s.teacher) + ' · ' : '') + st.total + ' باب · ' + st.exams + ' امتحان</span></span>' +
-        '<span class="sprog">' + ring(pct, 42, 4, 'light-r', '#efeafb') + '</span><i class="chev">' + IC.next + '</i></a>';
+    var subs = shownSubjects();
+    var st = allStats();
+    var h = '<div class="app">' +
+      '<header class="appbar">' +
+        '<a class="ic" href="#/home" aria-label="رجوع">' + PI.back + '</a>' +
+        '<span class="appbar-title">المواد</span>' +
+        '<a class="mk mkp" href="#/home" aria-label="ذاكرلي"></a>' +
+      '</header>' +
+      '<div class="page-head"><span class="kicker cobalt">' + subs.length + ' مواد · ' + st.total + ' باب</span>' +
+        '<h1 class="display">اختار مادتك</h1>' +
+        '<p>الأبواب مرتّبة زي الكتاب. ادخل الباب اللي إنت فيه.</p></div>' +
+      '<div class="slist">';
+    subs.forEach(function (s, i) {
+      var sst = subjStats(s), pct = sst.total ? Math.round(sst.done / sst.total * 100) : 0;
+      var vids = subjVideos(s);
+      var v = (i % 4) + 1;
+      h += '<a class="subjcard v' + v + '" href="#/s/' + s.id + '">' +
+        '<div class="sc-top">' +
+          '<span class="sc-badge">' + esc(s.name.replace(/^ال/, '').slice(0, 1)) + '</span>' +
+          '<span class="sc-t"><b>' + esc(s.name) + '</b><span>' + sst.total + ' باب · ' + sst.exams + ' امتحان' + (vids ? ' · ' + vids + ' فيديو' : '') + '</span></span>' +
+          '<span class="sc-go">' + IC.next + '</span>' +
+        '</div>' +
+        '<div class="sc-bar"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="sc-meta">' +
+          '<span class="chip' + (pct ? ' lime' : '') + '">' + (pct ? 'خلّصت ' + pct + '%' : 'لسه ما بدأتش') + '</span>' +
+          (sst.done ? '<span class="chip grey">' + sst.done + ' من ' + sst.total + ' خلصوا</span>' : '') +
+        '</div></a>';
     });
     h += '</div></div>';
     app.innerHTML = h;
@@ -1191,9 +1335,9 @@
       }
       var th = (p.file || plist(p).length)
         ? (p.poster
-            ? '<span class="vthumb"><img src="' + esc(p.poster) + '" alt="" loading="lazy" width="86" height="52"><span class="vp">' + IC.play + '</span></span>'
+            ? '<span class="vthumb"><img src="' + esc(p.poster) + '" alt="" loading="lazy" width="86" height="52" onerror="this.style.opacity=0"><span class="vp">' + IC.play + '</span></span>'
             : '<span class="vthumb vfile"><span class="vp">' + IC.play + '</span></span>')
-        : '<span class="vthumb"><img src="https://i.ytimg.com/vi/' + esc(p.vid) + '/mqdefault.jpg" alt="" loading="lazy" width="86" height="52"><span class="vp">' + IC.play + '</span></span>';
+        : '<span class="vthumb"><img src="https://i.ytimg.com/vi/' + esc(p.vid) + '/mqdefault.jpg" alt="" loading="lazy" width="86" height="52" onerror="this.style.opacity=0"><span class="vp">' + IC.play + '</span></span>';
       var vfile = (p.file || p.vid || ''); if (/^https?:/.test(vfile)) vfile = 'videos/' + vfile.split('/').pop();
       var vkey = sid ? (sid + '/' + vfile) : '';
       var seen = vkey && window.Store && Store.getOpened && Store.getOpened()[vkey];
@@ -1246,43 +1390,54 @@
     });
   }
 
-  /* ---------- ٤ قايمة الفصول ---------- */
+  /* ---------- ٤ قايمة الأبواب ---------- */
+  function subjVariant(sid) {
+    var i = 0;
+    shownSubjects().forEach(function (s, k) { if (s.id === sid) i = k; });
+    return (i % 4) + 1;
+  }
   function renderChapters(sid) {
     var s = subj(sid); if (!s) { if (outOfTrack(sid)) return renderOutOfTrack(sid); return renderSubjects(); }
     setTheme('theme-light');
     var sst = subjStats(s), spct = sst.total ? Math.round(sst.done / sst.total * 100) : 0;
-    var h = '<div class="light">' + crumbs(s.name) +
-      '<div class="lhead"><div class="lhi"><b>' + esc(s.name) + '</b>' +
-        '<span>' + (s.teacher ? esc(s.teacher) + ' · ' : '') + sst.total + ' باب · ' + sst.exams + ' امتحان</span></div>' +
-        (spct > 0 ? ring(spct, 58, 5) : '<span class="badge-hero">' + sst.total + ' باب</span>') + '</div>' +
-      '<div class="cards">';
+    var vids = subjVideos(s);
+    var v = subjVariant(sid);
+    var heroCls = v === 2 ? ' ink' : v === 3 ? ' lime' : v === 4 ? ' tang' : '';
+    var h = '<div class="app">' +
+      '<header class="appbar">' +
+        '<a class="ic" href="#/subjects" aria-label="رجوع">' + PI.back + '</a>' +
+        '<span class="appbar-title">' + esc(s.name) + '</span>' +
+        '<a class="mk mkp" href="#/home" aria-label="ذاكرلي"></a>' +
+      '</header>' +
+      '<div class="chero' + heroCls + '">' +
+        '<span class="kicker' + (v === 3 || v === 4 ? '' : ' lime') + '">' + sst.total + ' باب · ' + sst.exams + ' امتحان</span>' +
+        '<h1 class="display">' + esc(s.name) + '</h1>' +
+        '<p>' + (vids ? vids + ' فيديو شرح ومسائل محلولة' : 'دروس وامتحانات') + '</p>' +
+        '<div class="chero-bar"><i style="width:' + spct + '%"></i></div>' +
+      '</div>' +
+      '<h2 class="sec-t">الأبواب</h2>' +
+      '<div class="clist">';
     shownChapters(s).forEach(function (c) {
       var st = c.exam != null ? P(sid, c.exam).exam : null;
       var exm = c.exam != null ? (content(sid, c.exam) || {}).exam : null;
       var exq = exm ? ((exm.questions) || []).length : 0;
       var pct = examPct(sid, c);
-      var first = (c.parts || []).filter(function (p) { return p.file || p.vid || plist(p).length; })[0];
-      var th = first
-        ? '<div class="lec-th' + (first.poster ? ' has-shot' : '') + '">' +
-            '<span class="chnum">' + c.n + '</span>' +
-            '<span class="chplay">' + IC.play + '</span>' +
-            (first.poster ? '<img src="' + esc(first.poster) + '" alt="" loading="lazy" width="320" height="180">' : (first.file || plist(first).length) ? '' : '<img src="https://i.ytimg.com/vi/' + esc(first.vid) + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">') +
-            '<div class="chtitle">' + esc(c.name) + '</div>' +
-          '</div>'
-        : '<div class="lec-th noimg">' +
-            '<span class="chnum">' + c.n + '</span>' +
-            '<div class="chtitle">' + esc(c.name) + '</div>' +
-          '</div>';
-      h += '<a class="lec" href="#/s/' + sid + '/c/' + c.n + '">' + th +
-        '<div class="lec-body"><div class="lec-meta">' +
-          (first ? '<span class="badge">' + esc(c.vlabel || ((c.parts || []).filter(function (p) { return p.file || p.vid || plist(p).length; }).length + ' فيديو')) + '</span>' : '') +
-          (exq ? '<span class="badge' + (first ? ' grey' : '') + '">امتحان · ' + exq + ' سؤال</span>' : '') +
-          ((c.units && c.units.length) ? '<span class="badge' + (first ? ' grey' : '') + '">' + c.units.length + ' وحدة</span>' : '') +
-          (st && st.best != null ? '<span class="clock ok">درجتك ' + st.best + '/' + st.total + '</span>' : '') +
-          (c.teacher ? '<span class="clock">' + esc(c.teacher) + (c.year ? ' · ' + esc(c.year) : '') + '</span>' : '') +
-        '</div>' +
-        '<div class="lec-row"><span class="prog"><i style="width:' + pct + '%"></i></span>' +
-          '<span class="clock">' + (pct > 0 ? pct + '%' : 'لسه') + '</span></div></div></a>';
+      var nv = (c.parts || []).filter(hasFilm).length;
+      var done = !!(st && st.best != null);
+      h += '<a class="ccard' + (done ? ' done' : '') + '" href="#/s/' + sid + '/c/' + c.n + '">' +
+        '<span class="ccnum">' + c.n + '</span>' +
+        '<span class="cc-body">' +
+          '<b>' + esc(c.name) + '</b>' +
+          '<span class="cc-meta">' +
+            (nv ? '<span class="chip">' + nv + ' فيديو</span>' : '') +
+            (exq ? '<span class="chip grey">امتحان · ' + exq + ' سؤال</span>' : '') +
+            (c.units && c.units.length ? '<span class="chip grey">' + c.units.length + ' وحدة</span>' : '') +
+            (done ? '<span class="chip lime">درجتك ' + st.best + '/' + st.total + '</span>' : '') +
+          '</span>' +
+          (pct > 0 ? '<span class="cc-bar"><i style="width:' + pct + '%"></i></span>' : '') +
+        '</span>' +
+        '<span class="cc-arrow">' + IC.next + '</span>' +
+      '</a>';
     });
     h += '</div>';
     (s.extras || []).forEach(function (g) {
@@ -1298,7 +1453,6 @@
     wireFeedback(sid, 'c' + (_chList.length ? _chList[_chList.length - 1].n : 0));
     window.scrollTo(0, 0);
   }
-
 
   /* ---------- طلب رقم التليفون للحسابات القديمة ---------- */
   function askPhone() {
@@ -1406,11 +1560,25 @@
     var st = c.exam != null ? P(sid, c.exam).exam : null;
     var pct = examPct(sid, c);
     var partsAll = (c.parts || []), parts = partsAll.filter(hasFilm), total = parts.length;
-    var chip = total ? '<span class="badge-hero">' + total + ' فيديو</span>' : (exMeta ? '<span class="badge-hero">' + exMeta + ' سؤال</span>' : '');
-    var h = '<div class="light">' + crumbs(s.name) +
-      '<div class="lhead"><div class="lhi"><b>' + esc(c.name) + '</b>' +
-        ((c.teacher || s.teacher) ? '<span>' + esc(c.teacher || s.teacher) + (c.year ? ' · ' + esc(c.year) : '') + '</span>' : '') + '</div>' +
-        (pct > 0 ? ring(pct, 60, 5) : chip) + '</div>';
+    var probsN = (c.probs || []).filter(hasFilm).length;
+    var metaBits = [];
+    if (total) metaBits.push(total + ' فيديو');
+    if (probsN) metaBits.push(probsN + ' مسألة محلولة');
+    if (exMeta) metaBits.push('امتحان · ' + exMeta + ' سؤال');
+    var h = '<div class="app">' +
+      '<header class="appbar">' +
+        '<a class="ic" href="#/s/' + sid + '" aria-label="رجوع">' + PI.back + '</a>' +
+        '<span class="appbar-title">' + esc(s.name) + '</span>' +
+        '<a class="mk mkp" href="#/home" aria-label="ذاكرلي"></a>' +
+      '</header>' +
+      '<div class="lhead">' +
+        '<div class="lhi">' +
+          '<span class="kicker cobalt">الباب ' + c.n + '</span>' +
+          '<b>' + esc(c.name) + '</b>' +
+          '<span>' + (metaBits.join(' · ') || 'بيتجهّز') + '</span>' +
+        '</div>' +
+        (pct > 0 ? ring(pct, 60, 5) : (st && st.best != null ? '<span class="badge-hero">' + st.best + '/' + st.total + '</span>' : '')) +
+      '</div>';
     if (c.review) {
       var rvs = Array.isArray(c.review) ? c.review : [c.review];
       rvs.forEach(function (rv) {
@@ -1440,13 +1608,11 @@
     if (c.units && c.units.length && !partsAll.length) {
       h += '<h2 class="sec-t">وحدات الفرع (' + c.units.length + ')</h2>' +
         '<div class="srcnote">الوحدات والدروس بترتيب كتاب الوزارة. الدرس بيتفتح هنا أول ما فيلمه يخلص.</div>' +
-        '<div style="background:#fff;border-radius:18px;padding:6px 16px;margin:10px 0;box-shadow:0 6px 20px rgba(60,20,120,.08)">' +
+        '<div class="panel">' +
         c.units.map(function (u) {
-          return '<div style="padding:12px 0 4px;border-bottom:1px solid #f1edf8">' +
-            '<b style="display:block;font-size:14.5px;color:#1a1030;margin-bottom:6px">' + esc(u.name) + '</b>' +
+          return '<div class="unitrow"><b>' + esc(u.name) + '</b>' +
             (u.lessons || []).map(function (l) {
-              return '<div style="display:flex;gap:10px;padding:5px 0;font-size:13.5px;color:#4a4360">' +
-                '<span dir="ltr" style="color:#8b84a0;min-width:30px">' + esc(l.code || '') + '</span>' +
+              return '<div class="urow"><span dir="ltr" class="ucode">' + esc(l.code || '') + '</span>' +
                 '<span>' + esc(l.t) + '</span></div>';
             }).join('') + '</div>';
         }).join('') + '</div>';
@@ -1459,7 +1625,7 @@
       '<div class="task"><span class="ti">' + IC.exam + '</span>' +
               '<span class="tname">الامتحان · ' + exMeta + ' سؤال<small>' + (st && st.best != null ? 'أحسن نتيجة ' + st.best + '/' + st.total : 'جاهز للبدء') + '</small></span>' +
               (st && st.best != null ? '<span class="chip done">خلصت</span>' : '<span class="chip ready">جاهز</span>') +
-              '<a class="btn-green" href="#/s/' + sid + '/p/' + c.exam + '/exam">' + (st && st.best != null ? 'تاني' : 'ابدأ') + '</a></div>'
+              '<a class="btn-blue" href="#/s/' + sid + '/p/' + c.exam + '/exam">' + (st && st.best != null ? 'تاني' : 'ابدأ') + '</a></div>'
            : '') +
       '<button class="feedback" id="fbq" type="button">شاركنا رأيك في هذا الدرس</button>' +
       '</div>';
@@ -1493,7 +1659,15 @@
     var ch = null; (s.chapters || []).forEach(function (x) { if (x.exam === n) ch = x; });
     var lesson = null;
     if (!ch) { (s.chapters || []).forEach(function (x) { (x.parts || []).forEach(function (pt) { if (pt.exam === n) lesson = { title: pt.t, chapter: x.name }; }); }); }
-    var h = '<div class="light">' + crumbs(s.name) + '<div class="lhead"><div class="lhi"><b>' + esc(ex.label || (ch ? ch.name : (lesson ? lesson.title : 'امتحان'))) + '</b>' +
+    var backH = '#/s/' + sid + '/c/' + (ch ? ch.n : 1);
+    var exName = esc(ex.label || (ch ? ch.name : (lesson ? lesson.title : 'امتحان')));
+    var h = '<div class="app">' +
+      '<header class="appbar">' +
+        '<a class="ic" href="' + backH + '" aria-label="رجوع">' + PI.back + '</a>' +
+        '<span class="appbar-title">امتحان</span>' +
+        '<a class="mk mkp" href="#/home" aria-label="ذاكرلي"></a>' +
+      '</header>' +
+      '<div class="lhead"><div class="lhi"><span class="kicker verm">امتحان</span><b>' + exName + '</b>' +
       '<span>' + qs.length + ' سؤال · ' + (ex.minutes || 15) + ' دقيقة</span></div>' +
       (examPct(sid, ch || { exam: n }) > 0 ? ring(examPct(sid, ch || { exam: n }), 60, 5) : '') + '</div>';
     if (!qs.length) { app.innerHTML = h + '<div class="soon"><span>قريب</span></div></div>'; return; }
@@ -1502,11 +1676,15 @@
     app.innerHTML = h;
     window.scrollTo(0, 0);
     var body = document.getElementById('body');
-    body.innerHTML = '<div class="exintro"><div class="excard"><div class="exstats">' +
-        '<div><b>' + qs.length + '</b><span>سؤال</span></div>' +
-        '<div><b>' + (ex.minutes || 15) + '</b><span>دقيقة</span></div>' +
-        '<div><b>' + (qs.length * 10) + '</b><span>نقطة</span></div>' +
-      '</div></div></div><div class="nextbar"><button class="btn" id="start">ابدأ</button></div>';
+    body.innerHTML = '<div class="exintro"><div class="exam-intro">' +
+        '<h2>جاهز تبدأ؟</h2>' +
+        '<p>' + (st && st.best != null ? 'أحسن نتيجة ليك ' + st.best + ' من ' + st.total + '. تقدر تعيده في أي وقت.' : 'اقرا السؤال كويس واختار الإجابة الصح. الوقت بيبدأ أول ما تدوس ابدأ.') + '</p>' +
+        '<div class="exstats">' +
+          '<div><b>' + qs.length + '</b><span>سؤال</span></div>' +
+          '<div><b>' + (ex.minutes || 15) + '</b><span>دقيقة</span></div>' +
+          '<div><b>' + (qs.length * 10) + '</b><span>نقطة</span></div>' +
+        '</div>' +
+      '</div></div><div class="nextbar"><button class="btn" id="start">ابدأ الامتحان</button></div>';
     document.getElementById('start').addEventListener('click', function () { runExam(body, sid, n, prepQuestions(qs, ex), ex); });
   }
 
@@ -1537,7 +1715,7 @@
       '<p class="qtext" id="qt"></p><div class="opts" id="op"></div>' +
       '<div class="nextbar"><button class="btn" id="nx">التالي</button></div>';
     examTimer = setInterval(function () {
-      left--; var t = document.getElementById('tmr'); if (t) t.textContent = fmtTime(left);
+      left--; var t = document.getElementById('tmr'); if (t) t.textContent = ar(fmtTime(left));
       var w = document.getElementById('tmrw');
       if (w && left <= 60) w.classList.add('warn');
       if (left <= 0) { clearInterval(examTimer); examTimer = null; finish(); }
@@ -1651,10 +1829,12 @@
   Store.ready().then(function () {
     DB = Store.getProgress() || {};
     route();
+    arFix(app);
     askPhone();
   }, function () {
     DB = {};
     route();
+    arFix(app);
   });
 
   /* لو الجهاز لسه شغال على نسخة قديمة محفوظة في الكاش: ننضّف ونحمّل النسخة الجديدة */
@@ -1685,4 +1865,692 @@
       }).catch(function () {});
     } catch (e) {}
   })();
+
+  /* ==========================================================================
+     الإضافات: لوحة الطلبة · النقاط والشارات · طريقة المذاكرة · سبرنت
+     البيانات من window.Extras (بتتحول لـSupabase من غير ما الواجهة تتغير)
+     ========================================================================== */
+  function X() { return window.Extras; }
+  function ar(v) { return String(v == null ? '' : v).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  var BI = {
+    like: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.6-7-9.5A3.9 3.9 0 0 1 12 7a3.9 3.9 0 0 1 7 3.5C19 15.4 12 20 12 20z"/></svg>',
+    save: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z"/></svg>',
+    chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 15a3 3 0 0 1-3 3H9l-5 3 1.4-4.2A3 3 0 0 1 4 15V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3z"/></svg>',
+    eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></svg>'
+  };
+  function subjName(id) {
+    var s = (window.SUBJECTS || []).filter(function (x) { return x.id === id; })[0];
+    return s ? s.name : '';
+  }
+  function subjList() { return (window.SUBJECTS || []).filter(function (s) { return !s.hidden; }); }
+  function initial(n) { return String(n || '؟').trim().charAt(0); }
+
+  /* شيت من تحت */
+  function sheet(title, bodyHTML, onMount) {
+    var old = document.getElementById('xsheet'); if (old) old.remove();
+    var d = document.createElement('div');
+    d.id = 'xsheet'; d.className = 'xsheet';
+    d.innerHTML = '<div class="xsheet-bd"></div><div class="xsheet-card"><div class="xsheet-head">' +
+      '<b>' + title + '</b><button class="xclose" type="button" aria-label="إغلاق">✕</button></div>' +
+      '<div class="xsheet-body">' + bodyHTML + '</div></div>';
+    document.body.appendChild(d);
+    document.body.style.overflow = 'hidden';
+    function close() { d.remove(); document.body.style.overflow = ''; }
+    d.querySelector('.xsheet-bd').addEventListener('click', close);
+    d.querySelector('.xclose').addEventListener('click', close);
+    if (onMount) onMount(d, close);
+    return close;
+  }
+
+  /* ---------- لوحة الطلبة ---------- */
+  var bf = { kind: 'all', subject: '', q: '' };
+
+  function renderBoard() {
+    setTheme('theme-light');
+    var st = X().stats(), posts = X().list(bf);
+    var h = '<div class="app">' +
+      '<header class="appbar">' +
+        '<a class="ic" href="#/home" aria-label="رجوع">' + PI.back + '</a>' +
+        '<span class="appbar-title">لوحة الطلبة</span>' +
+        '<a class="mk mkp" href="#/home" aria-label="ذاكرلي"></a>' +
+      '</header>' +
+      '<div class="page-head">' +
+        '<span class="kicker">' + ar(st.students) + ' طالب · ' + ar(st.lessons + st.requests) + ' منشور</span>' +
+        '<h1 class="display">لوحة الطلبة</h1>' +
+        '<p>واحد يشرح، واحد يطلب، وكلهم بيتقدموا مع بعض. انشر شرح أو اطلب مساعدة في درس.</p>' +
+      '</div>' +
+      '<div class="bstats">' +
+        '<div class="bstat"><b>' + ar(st.students) + '</b><span>طالب</span></div>' +
+        '<div class="bstat"><b>' + ar(st.lessons) + '</b><span>شرح</span></div>' +
+        '<div class="bstat"><b>' + ar(st.requests) + '</b><span>طلب مساعدة</span></div>' +
+        '<div class="bstat lime"><b>' + ar(st.solved) + '</b><span>طلب اتحل</span></div>' +
+        '<div class="bstat"><b>' + ar(st.replies) + '</b><span>رد</span></div>' +
+        '<div class="bstat"><b>' + ar(st.interactions) + '</b><span>تفاعل</span></div>' +
+      '</div>' +
+      '<div class="bcta">' +
+        '<button class="btn btn-cobalt" id="bnewlesson">انشر شرح</button>' +
+        '<button class="btn" id="bnewreq">اطلب مساعدة</button>' +
+      '</div>' +
+      '<div class="bfilters">' +
+        '<div class="bchips">' +
+          '<button class="fchip' + (bf.kind === 'all' ? ' on' : '') + '" data-kind="all">الكل</button>' +
+          '<button class="fchip' + (bf.kind === 'lesson' ? ' on' : '') + '" data-kind="lesson">شروحات</button>' +
+          '<button class="fchip' + (bf.kind === 'request' ? ' on' : '') + '" data-kind="request">طلبات مساعدة</button>' +
+        '</div>' +
+        '<div class="bsearch"><input id="bq" class="codein txt" placeholder="ابحث في الشروحات والطلبات" value="' + esc(bf.q) + '"></div>' +
+        '<select id="bsubj" class="codein txt"><option value="">كل المواد</option>' +
+          subjList().map(function (s) { return '<option value="' + s.id + '"' + (bf.subject === s.id ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') +
+        '</select>' +
+      '</div>' +
+      '<div class="bfeed">' + (posts.length ? posts.map(postCard).join('') : emptyFeed()) + '</div>' +
+      '<a class="btn btn-block honorlink" href="#/honor">شوف أوائل المنصة وشاراتك</a>' +
+      '</div>';
+    app.innerHTML = h;
+    window.scrollTo(0, 0);
+    document.getElementById('bnewlesson').onclick = function () { composer('lesson'); };
+    document.getElementById('bnewreq').onclick = function () { composer('request'); };
+    Array.prototype.forEach.call(document.querySelectorAll('.fchip'), function (b) {
+      b.onclick = function () { bf.kind = b.getAttribute('data-kind'); renderBoard(); };
+    });
+    var qi = document.getElementById('bq');
+    qi.oninput = function () {
+      bf.q = qi.value;
+      clearTimeout(qi._t);
+      qi._t = setTimeout(function () { var v = qi.value; renderBoard(); var n = document.getElementById('bq'); if (n) { n.focus(); n.setSelectionRange(v.length, v.length); } }, 380);
+    };
+    document.getElementById('bsubj').onchange = function () { bf.subject = this.value; renderBoard(); };
+    wireFeed();
+  }
+
+  function emptyFeed() {
+    return '<div class="empty"><b>مفيش منشورات بالمواصفات دي</b><span>جرّب تغيّر الفلتر، أو كون إنت أول واحد ينشر في المادة دي.</span></div>';
+  }
+
+  function postCard(p) {
+    return '<article class="bpost' + (p.solved ? ' solved' : '') + '">' +
+      '<header class="bph">' +
+        '<span class="bav ' + (p.kind === 'request' ? 'req' : '') + '">' + esc(initial(p.byName)) + '</span>' +
+        '<div class="bwho"><b>' + esc(p.byName) + '</b><small>' + esc(p.ago) + (p.subject ? ' · ' + esc(subjName(p.subject)) : '') + '</small></div>' +
+        '<span class="chip ' + (p.kind === 'request' ? 'ready' : 'done') + '">' + (p.kind === 'request' ? 'طلب مساعدة' : 'شرح') + '</span>' +
+      '</header>' +
+      '<a class="bptitle" href="#/board/p/' + p.id + '">' + esc(p.title) + '</a>' +
+      '<p class="bpsub">' + esc(p.summary) + '</p>' +
+      (p.points && p.points.length ? '<ul class="bpts">' + p.points.slice(0, 3).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+      (p.video ? '<a class="bvid" href="#/board/p/' + p.id + '"><span class="bplay">▶</span><span class="bvidt">فيديو الشرح</span></a>' : '') +
+      (p.solved ? '<span class="bsolved">✓ اتحل</span>' : '') +
+      '<footer class="bpf">' +
+        '<button class="bact like' + (p.liked ? ' on' : '') + '" data-like="' + p.id + '">' + BI.like + '<b>' + ar(p.likes) + '</b></button>' +
+        '<button class="bact save' + (p.saved ? ' on' : '') + '" data-save="' + p.id + '">' + BI.save + '<b>' + ar(p.saves) + '</b></button>' +
+        '<a class="bact" href="#/board/p/' + p.id + '">' + BI.chat + '<b>' + ar(p.replies) + '</b></a>' +
+        '<span class="bviews">' + BI.eye + ar(p.views) + '</span>' +
+      '</footer>' +
+      '</article>';
+  }
+
+  function wireFeed() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-like]'), function (b) {
+      b.onclick = function () { X().toggle('like', b.getAttribute('data-like')); renderBoard(); };
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-save]'), function (b) {
+      b.onclick = function () { X().toggle('save', b.getAttribute('data-save')); renderBoard(); };
+    });
+  }
+
+  function composer(kind) {
+    var isReq = kind === 'request';
+    var subs = subjList();
+    var body = '<div class="fld"><span>' + (isReq ? 'عايز مساعدة في إيه؟' : 'عنوان الشرح') + '</span>' +
+        '<input id="c_t" class="codein txt" placeholder="' + (isReq ? 'مثال: مش فاهم الخلية الجلفانية' : 'مثال: النسيج الداعم في ٤ دقايق') + '"></div>' +
+      '<div class="fld"><span>ملخص قصير</span><textarea id="c_s" class="codein txt" rows="3" placeholder="اكتب الفكرة في سطرين"></textarea></div>' +
+      (isReq ? '' : '<div class="fld"><span>أهم النقاط (سطر لكل نقطة)</span><textarea id="c_p" class="codein txt" rows="3" placeholder="النقطة الأولى&#10;النقطة التانية"></textarea></div>' +
+        '<div class="fld"><span>لينك فيديو يوتيوب (اختياري)</span><input id="c_v" class="codein txt" dir="ltr" placeholder="https://youtu.be/..."></div>') +
+      '<div class="fld"><span>المادة</span><select id="c_su" class="codein txt">' +
+        subs.map(function (s) { return '<option value="' + s.id + '">' + esc(s.name) + '</option>'; }).join('') + '</select></div>' +
+      '<div class="fld"><span>الباب / الدرس</span><select id="c_ch" class="codein txt"></select></div>' +
+      '<em class="fmsg" id="c_err"></em>' +
+      '<button class="btn btn-cobalt btn-block" id="c_save" type="button">' + (isReq ? 'انشر الطلب' : 'انشر الشرح') + '</button>';
+    sheet(isReq ? 'طلب مساعدة' : 'شرح جديد', body, function (d, close) {
+      var su = d.querySelector('#c_su'), ch = d.querySelector('#c_ch');
+      function fillCh() {
+        var s = subs.filter(function (x) { return x.id === su.value; })[0];
+        ch.innerHTML = ((s && s.chapters) || []).filter(function (c) { return c.n; })
+          .map(function (c) { return '<option value="' + esc(c.name) + '">' + esc(c.name) + '</option>'; }).join('');
+      }
+      su.onchange = fillCh; fillCh();
+      d.querySelector('#c_save').onclick = function () {
+        var t = d.querySelector('#c_t').value.trim();
+        if (t.length < 6) { d.querySelector('#c_err').textContent = 'اكتب عنوان واضح (٦ حروف على الأقل)'; return; }
+        var pts = (d.querySelector('#c_p') ? d.querySelector('#c_p').value : '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+        var id = X().add({
+          kind: kind, title: t, summary: d.querySelector('#c_s').value.trim(),
+          points: pts, video: youtubeId(d.querySelector('#c_v') ? d.querySelector('#c_v').value : ''),
+          subject: su.value, chapter: ch.value
+        });
+        close(); go('#/board/p/' + id);
+      };
+    });
+  }
+  function youtubeId(u) {
+    var m = String(u || '').match(/(?:youtu\.be\/|v=|embed\/)([A-Za-z0-9_-]{6,})/);
+    return m ? m[1] : (String(u || '').length === 11 ? String(u) : '');
+  }
+
+  function renderPost(id) {
+    setTheme('theme-light');
+    var p = X().get(id);
+    if (!p) { go('#/board'); return; }
+    X().view(id);
+    var h = '<div class="app">' +
+      '<header class="appbar">' +
+        '<a class="ic" href="#/board" aria-label="رجوع">' + PI.back + '</a>' +
+        '<span class="appbar-title">' + (p.kind === 'request' ? 'طلب مساعدة' : 'شرح') + '</span>' +
+        '<a class="mk mkp" href="#/home" aria-label="ذاكرلي"></a>' +
+      '</header>' +
+      '<article class="bpost open' + (p.solved ? ' solved' : '') + '">' +
+        '<header class="bph">' +
+          '<span class="bav ' + (p.kind === 'request' ? 'req' : '') + '">' + esc(initial(p.byName)) + '</span>' +
+          '<div class="bwho"><b>' + esc(p.byName) + '</b><small>' + esc(p.ago) + (p.subject ? ' · ' + esc(subjName(p.subject)) : '') + '</small></div>' +
+          '<span class="chip ' + (p.kind === 'request' ? 'ready' : 'done') + '">' + (p.kind === 'request' ? 'طلب' : 'شرح') + '</span>' +
+        '</header>' +
+        '<h2 class="bptitle big">' + esc(p.title) + '</h2>' +
+        (p.chapter ? '<div class="bsrc">' + esc(p.chapter) + '</div>' : '') +
+        '<p class="bpsub">' + esc(p.summary) + '</p>' +
+        (p.points && p.points.length ? '<ul class="bpts">' + p.points.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+        (p.video ? '<div class="bembed" id="bembed" data-yt="' + esc(p.video) + '"><button class="bfacade" type="button"><span class="bplay"></span><span class="bfac">شغّل فيديو الشرح</span></button></div>' : '') +
+        '<footer class="bpf">' +
+          '<button class="bact like' + (p.liked ? ' on' : '') + '" data-like="' + p.id + '">' + BI.like + '<b>' + ar(p.likes) + '</b></button>' +
+          '<button class="bact save' + (p.saved ? ' on' : '') + '" data-save="' + p.id + '">' + BI.save + '<b>' + ar(p.saves) + '</b></button>' +
+          '<span class="bviews">' + BI.eye + ar(p.views + 1) + '</span>' +
+          (p.kind === 'request' && p.mine ? '<button class="bact solve' + (p.solved ? ' on' : '') + '" id="psolve">' + (p.solved ? '✓ اتحل' : 'علّمه اتحل') + '</button>' : '') +
+        '</footer>' +
+      '</article>' +
+      '<h2 class="sec-t">الردود (' + ar(p.repliesList.length) + ')</h2>' +
+      '<div class="breplies">' + (p.repliesList.length ? p.repliesList.map(replyCard).join('') : '<div class="empty small"><span>لسه مفيش ردود — كون أول واحد يساعد.</span></div>') + '</div>' +
+      '<div class="rbox">' +
+        '<textarea id="rbody" class="codein txt" rows="2" placeholder="اكتب ردك أو اشرح النقطة"></textarea>' +
+        '<input id="rvideo" class="codein txt" dir="ltr" placeholder="لينك فيديو (اختياري)">' +
+        '<button class="btn btn-cobalt btn-block" id="rsend" type="button">ابعت الرد</button>' +
+      '</div>' +
+      '</div>';
+    app.innerHTML = h;
+    window.scrollTo(0, 0);
+    wireFeed();
+    var be = document.getElementById('bembed');
+    if (be) {
+      var fac = be.querySelector('.bfacade');
+      if (fac) fac.onclick = function () {
+        be.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + be.getAttribute('data-yt') +
+          '?autoplay=1" title="فيديو الشرح" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>';
+      };
+    }
+    var sv = document.getElementById('psolve');
+    if (sv) sv.onclick = function () { X().solve(id); renderPost(id); };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-helpful]'), function (b) {
+      b.onclick = function () { X().helpful(b.getAttribute('data-helpful')); renderPost(id); };
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-replyto]'), function (b) {
+      b.onclick = function () {
+        var ta = document.getElementById('rbody');
+        ta.value = 'ردًا على ' + b.getAttribute('data-name') + ': ';
+        ta.focus();
+      };
+    });
+    document.getElementById('rsend').onclick = function () {
+      var body = document.getElementById('rbody').value;
+      if (!body.trim()) { document.getElementById('rbody').focus(); return; }
+      X().reply(id, body, youtubeId(document.getElementById('rvideo').value));
+      renderPost(id);
+    };
+  }
+  function replyCard(r) {
+    return '<div class="breply' + (r.helpful ? ' helpful' : '') + '">' +
+      '<header><span class="bav sm">' + esc(initial(r.byName)) + '</span><b>' + esc(r.byName) + '</b><small>' + esc(r.ago) + '</small></header>' +
+      '<p>' + esc(r.body) + '</p>' +
+      (r.video ? '<a class="bvid small" href="https://youtu.be/' + esc(r.video) + '" target="_blank" rel="noopener"><span class="bplay">▶</span><span class="bvidt">فيديو الرد</span></a>' : '') +
+      '<footer>' +
+        '<button class="bact hlp' + (r.helpful ? ' on' : '') + '" data-helpful="' + r.id + '">' + (r.helpful ? '✓ إجابة مفيدة' : 'حددها إجابة مفيدة') + '</button>' +
+        '<button class="bact" data-replyto="' + r.id + '" data-name="' + esc(r.byName) + '">رد</button>' +
+      '</footer>' +
+      '</div>';
+  }
+
+  /* ---------- النقاط والشارات ولوحة الشرف ---------- */
+  function renderHonor() {
+    setTheme('theme-light');
+    var P = X().points(), B = X().badges(), top = X().weekTop();
+    var meRow = top.filter(function (r) { return r.me; })[0];
+    var h = '<div class="app">' +
+      '<header class="appbar">' +
+        '<a class="ic" href="#/board" aria-label="رجوع">' + PI.back + '</a>' +
+        '<span class="appbar-title">النقاط والشارات</span>' +
+        '<a class="mk mkp" href="#/home" aria-label="ذاكرلي"></a>' +
+      '</header>' +
+      '<div class="page-head">' +
+        '<span class="kicker">أسبوع ٢١ ديسمبر</span>' +
+        '<h1 class="display">لوحة الشرف</h1>' +
+        '<p>كل شرح أو رد بيساعد حد بيجيبلك نقاط وشارات. الترتيب بيتصفّر كل أسبوع.</p>' +
+      '</div>' +
+      '<div class="ptcard">' +
+        '<div class="ptbig"><b>' + ar(P.total) + '</b><span>نقطة</span></div>' +
+        '<div class="ptbreak">' +
+          ptLine('شروحات منشورة', P.lessons) + ptLine('طلبات', P.requests) + ptLine('ردود', P.replies) +
+          ptLine('إجابات مفيدة', P.helpful) + ptLine('إعجابات', P.likes) + ptLine('محطات مذاكرة', P.stations) + ptLine('سبرنت', P.sprint) +
+        '</div>' +
+      '</div>' +
+      '<div class="ptrules">شرح +٢٠ · رد +١٠ · إجابة مفيدة +١٥ · إعجاب +٢ · محطة مذاكرة +٥ · كل ١٠ نقط سبرنت +١</div>' +
+      '<div class="rankline">ترتيبك الأسبوع ده: <b>' + ar(meRow.rank) + '</b> من ' + ar(top.length) + '</div>' +
+      '<h2 class="sec-t">الشارات</h2>' +
+      '<div class="badges">' + B.map(function (b) {
+        return '<div class="badge' + (b.on ? ' on' : '') + '"><span class="bic">' + (IC[b.ic] || IC.medal) + '</span>' +
+          '<b>' + esc(b.k) + '</b><small>' + esc(b.d) + '</small></div>';
+      }).join('') + '</div>' +
+      '<h2 class="sec-t">أوائل المنصة</h2>' +
+      '<div class="toplist">' + top.slice(0, 8).map(function (r) {
+        return '<div class="toprow' + (r.me ? ' me' : '') + '">' +
+          '<span class="trank">' + ar(r.rank) + '</span>' +
+          '<span class="bav sm">' + esc(initial(r.name)) + '</span>' +
+          '<b>' + esc(r.name) + (r.me ? ' (إنت)' : '') + '</b>' +
+          '<span class="tpts">' + ar(r.pts) + ' نقطة</span></div>';
+      }).join('') + '</div>' +
+      '<a class="btn btn-block honorlink" href="#/board">ارجع للوحة الطلبة</a>' +
+      '</div>';
+    app.innerHTML = h;
+    window.scrollTo(0, 0);
+  }
+  function ptLine(k, v) { return '<div class="ptrow"><span>' + k + '</span><b>' + ar(v || 0) + '</b></div>'; }
+
+  /* ---------- طريقة المذاكرة ---------- */
+  var sf = { track: 'all', q: '' };
+  function renderStudy() {
+    setTheme('theme-light');
+    var pl = X().plan(), all = X().paths();
+    var shown = all.filter(function (p) {
+      if (sf.track === 'math' && p.track !== 'math' && p.track !== 'both') return false;
+      if (sf.track === 'science' && p.track !== 'science' && p.track !== 'both') return false;
+      if (sf.q && (p.name + ' ' + p.chapter).indexOf(sf.q) < 0) return false;
+      return true;
+    });
+    var doneAll = all.reduce(function (n, p) { return n + X().pathProgress(p).done; }, 0);
+    var h = '<div class="app">' +
+      '<header class="appbar">' +
+        '<a class="ic" href="#/home" aria-label="رجوع">' + PI.back + '</a>' +
+        '<span class="appbar-title">طريقة المذاكرة</span>' +
+        '<a class="mk mkp" href="#/home" aria-label="ذاكرلي"></a>' +
+      '</header>' +
+      '<div class="page-head">' +
+        '<span class="kicker">' + ar(all.length) + ' مسار · ' + ar(all.length * 4) + ' محطة · خلصت منها ' + ar(doneAll) + '</span>' +
+        '<h1 class="display">طريقة المذاكرة</h1>' +
+        '<p>كل مسار ٤ محطات: فهم، شرح، تطبيق، مراجعة — ٨٠ دقيقة. ابدأ بالخطة اليومية.</p>' +
+      '</div>' +
+      '<div class="plan">' +
+        '<div class="plan-h"><b>خطة النهاردة</b><span>٢٥ دقيقة</span></div>' +
+        pl.steps.map(function (s, i) {
+          return '<div class="pstep' + (s.done ? ' done' : '') + '"><span class="pnum">' + (i + 1) + '</span>' +
+            '<div><b>' + esc(s.n) + '</b><small>' + esc(s.d) + '</small></div></div>';
+        }).join('') +
+        (pl.next ? '<button class="btn btn-cobalt btn-block" id="startnext" type="button">ابدأ ' + esc(pl.next.station.n) + '</button>' : '') +
+      '</div>' +
+      '<div class="bfilters">' +
+        '<div class="bchips">' +
+          '<button class="fchip' + (sf.track === 'all' ? ' on' : '') + '" data-track="all">الكل</button>' +
+          '<button class="fchip' + (sf.track === 'science' ? ' on' : '') + '" data-track="science">علمي علوم</button>' +
+          '<button class="fchip' + (sf.track === 'math' ? ' on' : '') + '" data-track="math">علمي رياضة</button>' +
+        '</div>' +
+        '<div class="bsearch"><input id="sq" class="codein txt" placeholder="ابحث بمادة أو باب" value="' + esc(sf.q) + '"></div>' +
+      '</div>' +
+      '<div class="paths">' + (shown.length ? shown.map(pathCard).join('') : '<div class="empty"><b>مفيش مسار بالبحث ده</b></div>') + '</div>' +
+      '</div>';
+    app.innerHTML = h;
+    window.scrollTo(0, 0);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-track]'), function (b) {
+      b.onclick = function () { sf.track = b.getAttribute('data-track'); renderStudy(); };
+    });
+    var sq = document.getElementById('sq');
+    sq.oninput = function () {
+      sf.q = sq.value;
+      clearTimeout(sq._t);
+      sq._t = setTimeout(function () { var v = sq.value; renderStudy(); var n = document.getElementById('sq'); if (n) { n.focus(); n.setSelectionRange(v.length, v.length); } }, 380);
+    };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-st]'), function (b) {
+      b.onclick = function () { stationSheet(b.getAttribute('data-path'), b.getAttribute('data-st')); };
+    });
+    var sn = document.getElementById('startnext');
+    if (sn) sn.onclick = function () { stationSheet(pl.next.path.key, pl.next.station.step); };
+  }
+  function pathCard(p) {
+    var pr = X().pathProgress(p);
+    return '<article class="pathcard">' +
+      '<header><b>' + esc(p.name) + '</b><span class="chip">' + pr.done + '/' + pr.total + '</span></header>' +
+      '<div class="pbar"><i style="width:' + pr.pct + '%"></i></div>' +
+      '<div class="pstations">' + p.stations.map(function (s) {
+        var done = X().stationDone(s.key);
+        return '<button class="pstation' + (done ? ' done' : '') + '" data-st="' + s.step + '" data-path="' + p.key + '" type="button">' +
+          '<span class="pdot">' + (done ? '✓' : '') + '</span><b>' + s.n + '</b><small>' + ar(s.m) + ' د</small></button>';
+      }).join('') + '</div>' +
+      '</article>';
+  }
+  function stationSheet(pathKey, step) {
+    var p = X().paths().filter(function (x) { return x.key === pathKey; })[0];
+    if (!p) return;
+    var s = p.stations.filter(function (x) { return x.step === step; })[0];
+    var done = X().stationDone(s.key);
+    sheet(s.n + ' · ' + p.name, '<div class="stbody">' +
+      '<p class="stdesc">' + esc(s.d) + '</p>' +
+      '<div class="sttime"><b>' + ar(s.m) + '</b><span>دقيقة</span></div>' +
+      '<button class="btn ' + (done ? '' : 'btn-cobalt') + ' btn-block" id="stdone" type="button">' + (done ? 'ارجعها مش مخلصة' : 'خلصت المحطة') + '</button>' +
+      '</div>', function (d, close) {
+      d.querySelector('#stdone').onclick = function () { X().setStation(s.key, !done); close(); renderStudy(); };
+    });
+  }
+
+
+  /* ---------- لعبة سبرنت المذاكرة ---------- */
+  var sprintStop = null;
+  function rankOf(s) {
+    if (s >= 700) return 'أسطورة مذاكرة';
+    if (s >= 450) return 'محترف';
+    if (s >= 250) return 'منظّم';
+    if (s >= 100) return 'مذاكر';
+    return 'مبتدئ';
+  }
+  function renderSprint() {
+    setTheme('theme-light');
+    var best = X().sprintBest();
+    app.innerHTML = '<div class="app">' +
+      '<header class="appbar">' +
+        '<a class="ic" href="#/home" aria-label="رجوع">' + PI.back + '</a>' +
+        '<span class="appbar-title">سبرنت المذاكرة</span>' +
+        '<a class="mk mkp" href="#/home" aria-label="ذاكرلي"></a>' +
+      '</header>' +
+      '<div class="page-head">' +
+        '<span class="kicker">لعبة أوفلاين · ٣٠ ثانية تركيز</span>' +
+        '<h1 class="display">سبرنت المذاكرة</h1>' +
+        '<p>اقفز فوق المشتتات ولمّ النجوم والكتب. لمسة = قفز، لمستين = قفز مزدوج.</p>' +
+      '</div>' +
+      '<div class="gstats">' +
+        '<div class="gstat"><b id="gscore">—</b><span>النقاط</span></div>' +
+        '<div class="gstat"><b id="gbest">' + (best > 0 ? ar(best) : '—') + '</b><span>أعلى رقم</span></div>' +
+        '<div class="gstat lime"><b id="grank">' + (best > 0 ? rankOf(best) : 'لسه') + '</b><span>الرتبة</span></div>' +
+      '</div>' +
+      '<div class="gwrap" id="gwrap">' +
+        '<canvas id="gc" width="700" height="560"></canvas>' +
+        '<div class="gover" id="gover" hidden>' +
+          '<b>خلص السبرنت</b>' +
+          '<div class="gbig"><span id="gfinal">٠</span> نقطة</div>' +
+          '<div class="grankline" id="grankline"></div>' +
+          '<button class="btn btn-cobalt" id="gagain" type="button">العب تاني</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="glegend">' +
+        '<span><i class="lg star"></i> نجمة +١٥</span>' +
+        '<span><i class="lg bookic"></i> كتاب +٣٥</span>' +
+        '<span><i class="lg shield"></i> درع = حماية</span>' +
+      '</div>' +
+      '<button class="btn btn-block honorlink" id="gstart" type="button">ابدأ السبرنت</button>' +
+      '</div>';
+    window.scrollTo(0, 0);
+    document.getElementById('gstart').onclick = function () { startSprint(); };
+    document.getElementById('gagain').onclick = function () { startSprint(); };
+    drawIdle();
+  }
+
+  /* شاشة الاستعداد جوه الكانفس — عشان مايبقاش مربع فاضي قبل ما اللعبة تبدأ */
+  function drawIdle() {
+    var cv = document.getElementById('gc');
+    if (!cv) return;
+    var W = 700, H = 560, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = W * dpr; cv.height = H * dpr;
+    cv.style.width = '100%'; cv.style.height = 'auto';
+    var g = cv.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var cs = getComputedStyle(document.body);
+    function v(n, f) { return (cs.getPropertyValue(n) || '').trim() || f; }
+    var cream = v('--cream', '#faf6ee'), paper = v('--paper', '#fff'), ink = v('--ink', '#110e1f'),
+        cobalt = v('--cobalt', '#2447ff'), lime = v('--lime', '#c9ff3b'), tang = v('--tang', '#ff9f1c'),
+        butter = v('--butter', '#f2e9d8');
+    var groundY = H - 104;
+    g.fillStyle = cream; g.fillRect(0, 0, W, H);
+    g.fillStyle = 'rgba(17,14,31,.08)';
+    for (var x = 0; x < W; x += 44) for (var y = 40; y < H; y += 44) { g.beginPath(); g.arc(x, y, 2, 0, 7); g.fill(); }
+    g.fillStyle = butter; g.fillRect(0, groundY, W, H - groundY);
+    g.strokeStyle = ink; g.lineWidth = 6; g.beginPath(); g.moveTo(0, groundY); g.lineTo(W, groundY); g.stroke();
+    /* نجوم وكتب مستنية */
+    function starAt(cx, cy, r, fill) {
+      g.save(); g.translate(cx, cy); g.fillStyle = fill; g.strokeStyle = ink; g.lineWidth = 4;
+      g.beginPath();
+      for (var i = 0; i < 10; i++) {
+        var rr2 = i % 2 ? r * .48 : r, a = -Math.PI / 2 + i * Math.PI / 5;
+        i ? g.lineTo(Math.cos(a) * rr2, Math.sin(a) * rr2) : g.moveTo(Math.cos(a) * rr2, Math.sin(a) * rr2);
+      }
+      g.closePath(); g.fill(); g.stroke(); g.restore();
+    }
+    function bookAt(cx, cy, r) {
+      g.save(); g.translate(cx, cy); g.fillStyle = cobalt; g.strokeStyle = ink; g.lineWidth = 4;
+      g.beginPath(); g.rect(-r, -r * .8, r * 2, r * 1.6); g.fill(); g.stroke();
+      g.fillStyle = paper; g.fillRect(-r + 6, -r * .8 + 6, r * 2 - 12, 5); g.restore();
+    }
+    starAt(590, 150, 26, lime); starAt(632, 300, 18, lime); bookAt(588, 400, 24);
+    /* اللاعب */
+    g.save(); g.translate(120, groundY);
+    g.fillStyle = cobalt; g.strokeStyle = ink; g.lineWidth = 5;
+    g.beginPath(); g.roundRect ? g.roundRect(-46, -100, 92, 100, 14) : g.rect(-46, -100, 92, 100);
+    g.fill(); g.stroke();
+    g.fillStyle = paper; g.fillRect(-34, -88, 68, 8);
+    g.restore();
+    /* النص */
+    g.textAlign = 'center'; g.direction = 'rtl';
+    g.fillStyle = ink; g.font = 'bold 44px Lalezar, Alexandria, sans-serif';
+    g.fillText('سبرنت المذاكرة', 390, 108);
+    g.fillStyle = tang;
+    g.beginPath(); g.roundRect ? g.roundRect(300, 134, 180, 40, 20) : g.rect(300, 134, 180, 40);
+    g.fill(); g.strokeStyle = ink; g.lineWidth = 4; g.stroke();
+    g.fillStyle = '#fff'; g.font = 'bold 21px Alexandria, sans-serif';
+    g.fillText('٣٠ ثانية تركيز', 390, 162);
+    g.fillStyle = ink; g.font = 'bold 22px Alexandria, sans-serif';
+    g.fillText('لمّ النجوم والكتب، واقفز فوق المشتتات', 390, 226);
+    g.fillStyle = '#4b5f5a'; g.font = 'bold 19px Alexandria, sans-serif';
+    g.fillText('اضغط «ابدأ السبرنت» تحت', 390, 262);
+  }
+
+  function startSprint() {
+    var cv = document.getElementById('gc');
+    if (!cv) return;
+    var wrap = document.getElementById('gwrap');
+    var over = document.getElementById('gover');
+    var scoreEl = document.getElementById('gscore');
+    var bestEl = document.getElementById('gbest');
+    var rankEl = document.getElementById('grank');
+    over.hidden = true;
+    var cs = getComputedStyle(document.body);
+    var C = {
+      cream: cs.getPropertyValue('--cream').trim() || '#faf6ee',
+      paper: cs.getPropertyValue('--paper').trim() || '#fff',
+      ink: cs.getPropertyValue('--ink').trim() || '#110e1f',
+      ink2: cs.getPropertyValue('--ink2').trim() || '#2a2540',
+      cobalt: cs.getPropertyValue('--cobalt').trim() || '#2447ff',
+      lime: cs.getPropertyValue('--lime').trim() || '#c9ff3b',
+      verm: cs.getPropertyValue('--verm').trim() || '#ff4d2d',
+      tang: cs.getPropertyValue('--tang').trim() || '#ff9f1c',
+      butter: cs.getPropertyValue('--butter').trim() || '#f2e9d8'
+    };
+    var W = 700, H = 560;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = W * dpr; cv.height = H * dpr;
+    cv.style.width = '100%'; cv.style.height = 'auto';
+    var g = cv.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    var groundY = H - 104;
+    var player = { x: 132, y: groundY, w: 96, h: 104, vy: 0, jumps: 0 };
+    var GRAV = 2600, JUMP = -900, JUMP2 = -780;
+    var obs = [], items = [], spawnT = 0.5, speed = 430, score = 0, running = true, t0 = performance.now(), last = t0, shield = 0, shake = 0, LIMIT = 30;
+    var STARS = [];
+
+    function spawn() {
+      var r = Math.random();
+      if (r < 0.62) {
+        var kinds = ['phone', 'tv', 'sleep'];
+        var k = kinds[Math.floor(Math.random() * kinds.length)];
+        obs.push({ x: W + 60, y: groundY, w: k === 'tv' ? 84 : 62, h: k === 'tv' ? 70 : 78, kind: k, hit: false });
+      } else if (r < 0.9) {
+        var it = Math.random() < 0.72 ? 'star' : 'book';
+        items.push({ x: W + 40, y: groundY - (140 + Math.random() * 150), r: 26, kind: it, got: false, ph: Math.random() * 6 });
+      } else {
+        items.push({ x: W + 40, y: groundY - 190, r: 26, kind: 'shield', got: false, ph: 0 });
+      }
+    }
+    function jump() {
+      if (!running) return;
+      if (player.jumps < 2) {
+        player.vy = player.jumps === 0 ? JUMP : JUMP2;
+        player.jumps++;
+      }
+    }
+    wrap.addEventListener('pointerdown', jump);
+    window.addEventListener('keydown', onKey);
+    function onKey(e) { if (e.code === 'Space' || e.code === 'ArrowUp') { e.preventDefault(); jump(); } }
+
+    function loop(now) {
+      if (!running) return;
+      var dt = Math.min((now - last) / 1000, 0.05); last = now;
+      var elapsed = (now - t0) / 1000;
+      speed = 430 + Math.min(elapsed * 16, 380);
+      score += dt * 22;
+
+      player.vy += GRAV * dt;
+      player.y += player.vy * dt;
+      if (player.y >= groundY) { player.y = groundY; player.vy = 0; player.jumps = 0; }
+
+      spawnT -= dt;
+      if (spawnT <= 0) { spawn(); spawnT = Math.max(0.6, 1.15 - elapsed * 0.014); }
+
+      obs.forEach(function (o) { o.x -= speed * dt; });
+      items.forEach(function (i) { i.x -= speed * dt; i.ph += dt * 3; });
+      if (elapsed >= LIMIT) { gameOver(now, 'خلص الوقت — سبرنت ٣٠ ثانية'); return; }
+      obs = obs.filter(function (o) { return o.x > -140; });
+      items = items.filter(function (i) { return i.x > -80 && !i.got; });
+
+      /* تصادم */
+      var pb = { x: player.x - player.w / 2 + 8, y: player.y - player.h, w: player.w - 16, h: player.h };
+      obs.forEach(function (o) {
+        if (o.hit) return;
+        var ob = { x: o.x - o.w / 2 + 6, y: o.y - o.h, w: o.w - 12, h: o.h };
+        if (pb.x < ob.x + ob.w && pb.x + pb.w > ob.x && pb.y < ob.y + ob.h && pb.y + pb.h > ob.y) {
+          if (shield > 0) { o.hit = true; shield--; shake = 10; }
+          else { gameOver(now); }
+        }
+      });
+      items.forEach(function (i) {
+        var dx = (player.x) - i.x, dy = (player.y - player.h / 2) - i.y;
+        if (Math.sqrt(dx * dx + dy * dy) < i.r + 40) {
+          i.got = true;
+          if (i.kind === 'star') score += 15;
+          if (i.kind === 'book') score += 35;
+          if (i.kind === 'shield') { shield = 1; shieldT = now; }
+          scoreEl.textContent = ar(Math.floor(score));
+        }
+      });
+
+      draw(elapsed);
+      scoreEl.textContent = ar(Math.floor(score));
+      if (running) requestAnimationFrame(loop);
+    }
+
+    function draw(elapsed) {
+      g.save();
+      if (shake > 0) { g.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake); shake *= .85; }
+      g.clearRect(0, 0, W, H);
+      /* خلفية */
+      g.fillStyle = C.cream; g.fillRect(0, 0, W, H);
+      g.fillStyle = 'rgba(17,14,31,.08)';
+      for (var x = 0; x < W; x += 44) for (var y = 40; y < H; y += 44) { g.beginPath(); g.arc(x, y, 2, 0, 7); g.fill(); }
+      /* خط الأرض */
+      g.fillStyle = C.butter; g.fillRect(0, groundY, W, H - groundY);
+      g.strokeStyle = C.ink; g.lineWidth = 6; g.beginPath(); g.moveTo(0, groundY); g.lineTo(W, groundY); g.stroke();
+      /* المشتتات */
+      obs.forEach(function (o) {
+        g.save(); g.translate(o.x, o.y);
+        g.fillStyle = C.ink; g.strokeStyle = C.ink; g.lineWidth = 5;
+        rr(g, -o.w / 2, -o.h, o.w, o.h, 14); g.fill();
+        g.fillStyle = C.paper;
+        if (o.kind === 'phone') { rr(g, -o.w / 2 + 10, -o.h + 12, o.w - 20, o.h - 26, 6); g.fill(); }
+        else if (o.kind === 'tv') { rr(g, -o.w / 2 + 8, -o.h + 10, o.w - 16, o.h - 34, 6); g.fill(); g.fillRect(-4, -24, 8, 14); }
+        else { g.font = 'bold 44px Alexandria, sans-serif'; g.textAlign = 'center'; g.fillText('z', 6, -28); g.font = 'bold 30px Alexandria, sans-serif'; g.fillText('z', 26, -54); }
+        g.restore();
+      });
+      /* المكافآت */
+      items.forEach(function (i) {
+        var bob = Math.sin(i.ph) * 6;
+        g.save(); g.translate(i.x, i.y + bob);
+        if (i.kind === 'star') {
+          g.fillStyle = C.lime; g.strokeStyle = C.ink; g.lineWidth = 4;
+          star(g, 0, 0, 5, i.r, i.r * .48); g.fill(); g.stroke();
+        } else if (i.kind === 'book') {
+          g.fillStyle = C.cobalt; g.strokeStyle = C.ink; g.lineWidth = 4;
+          rr(g, -i.r, -i.r * .8, i.r * 2, i.r * 1.6, 6); g.fill(); g.stroke();
+          g.fillStyle = C.paper; g.fillRect(-i.r + 6, -i.r * .8 + 6, i.r * 2 - 12, 5);
+        } else {
+          g.fillStyle = C.tang; g.strokeStyle = C.ink; g.lineWidth = 4;
+          g.beginPath(); g.moveTo(0, -i.r); g.lineTo(i.r * .9, -i.r * .35); g.lineTo(i.r * .9, i.r * .35);
+          g.lineTo(0, i.r); g.lineTo(-i.r * .9, i.r * .35); g.lineTo(-i.r * .9, -i.r * .35); g.closePath();
+          g.fill(); g.stroke();
+        }
+        g.restore();
+      });
+      /* اللاعب */
+      g.save(); g.translate(player.x, player.y);
+      if (shield > 0) {
+        g.strokeStyle = C.tang; g.lineWidth = 6; g.beginPath(); g.arc(0, -player.h / 2, player.w * .92, 0, 7); g.stroke();
+      }
+      g.fillStyle = C.cobalt; g.strokeStyle = C.ink; g.lineWidth = 5;
+      rr(g, -player.w / 2, -player.h, player.w, player.h, 14); g.fill(); g.stroke();
+      g.fillStyle = C.paper; rr(g, -player.w / 2 + 12, -player.h + 12, player.w - 24, 8, 4); g.fill();
+      g.fillStyle = C.lime; rr(g, -player.w / 2 + 12, -player.h + 28, player.w - 24, 26, 8); g.fill();
+      g.fillStyle = C.ink;
+      g.beginPath(); g.arc(-13, -player.h + 42, 4.5, 0, 7); g.fill();
+      g.beginPath(); g.arc(13, -player.h + 42, 4.5, 0, 7); g.fill();
+      g.strokeStyle = C.ink; g.lineWidth = 3.5; g.beginPath(); g.arc(0, -player.h + 52, 11, .2, Math.PI - .2); g.stroke();
+      g.restore();
+      /* شريط التقدم الزمني */
+      g.fillStyle = 'rgba(17,14,31,.10)'; rr(g, 20, 22, W - 40, 12, 6); g.fill();
+      g.fillStyle = C.verm; rr(g, 20, 22, Math.max(6, (W - 40) * Math.min(1, elapsed / LIMIT)), 12, 6); g.fill();
+      g.restore();
+    }
+    function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+    function star(g, cx, cy, spikes, outer, inner) {
+      var rot = Math.PI / 2 * 3, step = Math.PI / spikes;
+      g.beginPath(); g.moveTo(cx, cy - outer);
+      for (var i = 0; i < spikes; i++) {
+        g.lineTo(cx + Math.cos(rot) * outer, cy + Math.sin(rot) * outer); rot += step;
+        g.lineTo(cx + Math.cos(rot) * inner, cy + Math.sin(rot) * inner); rot += step;
+      }
+      g.closePath();
+    }
+
+    function gameOver(now, why) {
+      running = false;
+      cancelAnimationFrame(raf);
+      var final = Math.floor(score);
+      X().setSprint(final);
+      var best = X().sprintBest();
+      document.getElementById('gfinal').textContent = ar(final);
+      document.getElementById('gbest').textContent = ar(best);
+      document.getElementById('grank').textContent = rankOf(best);
+      document.querySelector('#gover>b').textContent = why || 'خلص السبرنت';
+      document.getElementById('grankline').textContent = final >= best ? 'ده أعلى رقم ليك! ' + rankOf(final) : 'أعلى رقم ليك ' + ar(best) + ' — ' + rankOf(best);
+      over.hidden = false;
+      cleanup();
+    }
+    var raf = requestAnimationFrame(function t(now) { last = now; raf = requestAnimationFrame(loop); loop(now); });
+
+    function cleanup() {
+      running = false;
+      cancelAnimationFrame(raf);
+      wrap.removeEventListener('pointerdown', jump);
+      window.removeEventListener('keydown', onKey);
+    }
+    sprintStop = function () { cleanup(); };
+    window.__sprintStop = sprintStop;
+  }
+
 })();
