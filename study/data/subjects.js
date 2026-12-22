@@ -301,25 +301,29 @@ window.SUBJECTS = [
             "t": "الغضاريف والمفاصل والأربطة والأوتار",
             "dur": "13:37",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-4.mp4",
-            "poster": "videos/bio-1-4-shot.jpg"
+            "poster": "videos/bio-1-4-shot.jpg",
+            "exam": 48
           },
           {
             "t": "الحركة في الكائنات الحية وحركة النبات",
             "dur": "13:23",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-5.mp4",
-            "poster": "videos/bio-1-5-shot.jpg"
+            "poster": "videos/bio-1-5-shot.jpg",
+            "exam": 49
           },
           {
             "t": "الجهاز العضلي وتركيب العضلة الهيكلية",
             "dur": "13:28",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-6.mp4",
-            "poster": "videos/bio-1-6-shot.jpg"
+            "poster": "videos/bio-1-6-shot.jpg",
+            "exam": 50
           },
           {
             "t": "السيال العصبي وآلية انقباض العضلة وإجهادها",
             "dur": "13:24",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-7.mp4",
-            "poster": "videos/bio-1-7-shot.jpg"
+            "poster": "videos/bio-1-7-shot.jpg",
+            "exam": 51
           }
         ]
       },
@@ -387,21 +391,21 @@ window.SUBJECTS = [
             "dur": "12:53",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-3-1.mp4",
             "poster": "videos/bio-3-1-shot.jpg",
-            "exam": 15
+            "exam": 45
           },
           {
             "t": "التكاثر الجنسي والاقتران والتكاثر بالأمشاج",
             "dur": "12:28",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-3-2.mp4",
             "poster": "videos/bio-3-2-shot.jpg",
-            "exam": 16
+            "exam": 46
           },
           {
             "t": "الزهرة والتلقيح والإخصاب",
             "dur": "12:14",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-3-3.mp4",
             "poster": "videos/bio-3-3-shot.jpg",
-            "exam": 17
+            "exam": 47
           },
           {
             "t": "الثمرة والبذرة والجهاز التناسلي الذكري",
@@ -432,7 +436,8 @@ window.SUBJECTS = [
             "t": "مقدمة المناعة والمناعة في النبات",
             "dur": "11:45",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-4-1-v2.mp4",
-            "poster": "videos/bio-4-1-shot.jpg"
+            "poster": "videos/bio-4-1-shot.jpg",
+            "exam": 52
           }
         ]
       },
