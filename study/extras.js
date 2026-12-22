@@ -114,14 +114,14 @@
         var stations = {};
         (res[5].data || []).forEach(function (x) { stations[x.item_key] = 1; });
         var best = 0;
-        (res[4].data || []).forEach(function (x) { if ((x.score || 0) > best) best = x.score; });
+        (res[4].data || []).forEach(function (x) { var bb = (x.best || x.score || 0); if (bb > best) best = bb; });
         S = { v: 1, posts: posts, replies: replies, stations: stations, sprint: { best: best, games: 0 }, me: me() };
         ONLINE = true;
         return true;
       });
     }).catch(function () { HYDRATED = false; ONLINE = false; return false; });
   }
-  function push(q) { try { if (q && q.then) q.then(function (r) { if (r && r.error) { (window.__pushErr = window.__pushErr || []).push(String(r.error.code) + ':' + String(r.error.message) + ':' + String(r.error.details || '')); } }); if (q && q.catch) q.catch(function (e) { (window.__pushErr = window.__pushErr || []).push('throw:' + String(e && e.message)); }); } catch (e) {} }
+  function push(q) { try { if (q && q.catch) q.catch(function () {}); } catch (e) {} }
 
 
   function me() {
@@ -353,7 +353,7 @@
     save();
     if (ONLINE) push(sb().from('game_scores').upsert({
       student_id: me().id, game: 'sprint', week: wkKey(),
-      score: db().sprint.best || 0, plays: db().sprint.games || 1, updated_at: new Date().toISOString()
+      best: db().sprint.best || 0, plays: db().sprint.games || 1, updated_at: new Date().toISOString()
     }, { onConflict: 'student_id,game,week' }));
   }
 
