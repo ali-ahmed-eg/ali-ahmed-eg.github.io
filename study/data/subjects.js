@@ -1011,6 +1011,13 @@ window.SUBJECTS = [
             "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-2-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-2-p2.mp4"],
             "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-2-poster.jpg",
             "exam": 13
+          },
+          {
+            "t": "الدرس الثالث: المكثف و RL و RC",
+            "dur": "11:23",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-3-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-3-poster.jpg",
+            "exam": 14
           }
         ],
         "probs": [
