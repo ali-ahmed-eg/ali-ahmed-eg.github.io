@@ -7,11 +7,11 @@ window.SUBJECTS = [
     "chapters": [
       {
         "probs": [
-          { "t": "مسائل محلولة — جزء ١", "dur": "2:17", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-nahw-prob1.mp4" },
-          { "t": "مسائل محلولة — جزء ٢", "dur": "2:17", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-nahw-prob2.mp4" },
-          { "t": "مسائل محلولة — جزء ٣", "dur": "2:17", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-nahw-prob3.mp4" },
-          { "t": "مسائل محلولة — جزء ٤", "dur": "2:17", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-nahw-prob4.mp4" },
-          { "t": "مسائل محلولة — جزء ٥", "dur": "2:17", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-nahw-prob5.mp4" }
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:17", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/ar-nahw-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:17", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/ar-nahw-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:17", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/ar-nahw-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:17", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/ar-nahw-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:17", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/ar-nahw-prob5.mp4" }
         ],
         "n": 1,
         "name": "النحو",
@@ -85,11 +85,11 @@ window.SUBJECTS = [
       },
       {
         "probs": [
-          { "t": "مسائل محلولة — جزء ١", "dur": "2:24", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-balagha-prob1.mp4" },
-          { "t": "مسائل محلولة — جزء ٢", "dur": "2:24", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-balagha-prob2.mp4" },
-          { "t": "مسائل محلولة — جزء ٣", "dur": "2:24", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-balagha-prob3.mp4" },
-          { "t": "مسائل محلولة — جزء ٤", "dur": "2:24", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-balagha-prob4.mp4" },
-          { "t": "مسائل محلولة — جزء ٥", "dur": "2:23", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-balagha-prob5.mp4" }
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:24", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8416126/videos/ar-balagha-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:24", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8416126/videos/ar-balagha-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:24", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8416126/videos/ar-balagha-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:24", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8416126/videos/ar-balagha-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:23", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8416126/videos/ar-balagha-prob5.mp4" }
         ],
         "n": 2,
         "name": "البلاغة",
@@ -109,11 +109,11 @@ window.SUBJECTS = [
       },
       {
         "probs": [
-          { "t": "مسائل محلولة — جزء ١", "dur": "2:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-adab-prob1.mp4" },
-          { "t": "مسائل محلولة — جزء ٢", "dur": "2:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-adab-prob2.mp4" },
-          { "t": "مسائل محلولة — جزء ٣", "dur": "2:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-adab-prob3.mp4" },
-          { "t": "مسائل محلولة — جزء ٤", "dur": "2:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-adab-prob4.mp4" },
-          { "t": "مسائل محلولة — جزء ٥", "dur": "2:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-adab-prob5.mp4" }
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@0c0dac6/videos/ar-adab-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8b2249b/videos/ar-adab-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8b2249b/videos/ar-adab-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8b2249b/videos/ar-adab-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8b2249b/videos/ar-adab-prob5.mp4" }
         ],
         "n": 3,
         "name": "الأدب",
@@ -187,11 +187,11 @@ window.SUBJECTS = [
       },
       {
         "probs": [
-          { "t": "مسائل محلولة — جزء ١", "dur": "2:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-nosos-prob1.mp4" },
-          { "t": "مسائل محلولة — جزء ٢", "dur": "2:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-nosos-prob2.mp4" },
-          { "t": "مسائل محلولة — جزء ٣", "dur": "2:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-nosos-prob3.mp4" },
-          { "t": "مسائل محلولة — جزء ٤", "dur": "2:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-nosos-prob4.mp4" },
-          { "t": "مسائل محلولة — جزء ٥", "dur": "2:29", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-nosos-prob5.mp4" }
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@0d900e9/videos/ar-nosos-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@0d900e9/videos/ar-nosos-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@0d900e9/videos/ar-nosos-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@0d900e9/videos/ar-nosos-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:29", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@0d900e9/videos/ar-nosos-prob5.mp4" }
         ],
         "n": 4,
         "hidden": false,
@@ -217,19 +217,19 @@ window.SUBJECTS = [
           {
             "t": "الأيام — الجزء ١",
             "dur": "9:32",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-6-1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@68773e4/videos/ar-6-1.mp4",
             "poster": "videos/ar-6-1-shot.jpg"
           },
           {
             "t": "الأيام — الجزء ٢",
             "dur": "7:29",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-6-2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@68773e4/videos/ar-6-2.mp4",
             "poster": "videos/ar-6-2-shot.jpg"
           },
           {
             "t": "الأيام — الجزء ٣",
             "dur": "11:37",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/ar-6-3.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@68773e4/videos/ar-6-3.mp4",
             "poster": "videos/ar-6-3-shot.jpg"
           }
         ],
