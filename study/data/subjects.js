@@ -1004,6 +1004,13 @@ window.SUBJECTS = [
             "exam": 20,
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-1.mp4",
             "poster": "videos/phys-4-1-shot.jpg"
+          },
+          {
+            "t": "الدرس الثاني: القيم الفعالة والمقاومة والملف",
+            "dur": "11:05",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-2-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-2-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-2-poster.jpg",
+            "exam": 13
           }
         ],
         "probs": [
