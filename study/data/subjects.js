@@ -537,10 +537,11 @@ window.SUBJECTS = [
         "pdf": { "t": "ملزمة الباب السابع: الأحياء وعلوم الأرض", "url": "files/biology-ch7-booklet.pdf" },
         "parts": [
           {
-            "t": "مادة الأرض",
-            "dur": "7:22",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/geo-1-1.mp4",
-            "poster": "videos/geo-1-1-shot.jpg"
+            "t": "مادة الأرض — علم الجيولوجيا",
+            "dur": "13:22",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-7-1-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-7-1-p2.mp4"],
+            "poster": "videos/bio-7-1-poster.jpg",
+            "exam": 24
           },
           {
             "t": "مكونات كوكب الأرض",
