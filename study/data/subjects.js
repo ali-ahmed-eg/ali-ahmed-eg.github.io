@@ -803,6 +803,13 @@ window.SUBJECTS = [
             "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-3-p2.mp4"],
             "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-3-poster.jpg",
             "exam": 8
+          },
+          {
+            "t": "الألكاينات: الرابطة التلاتية والتحضير",
+            "dur": "10:27",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-4-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-4-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-4-poster.jpg",
+            "exam": 9
           }
         ]
       }
