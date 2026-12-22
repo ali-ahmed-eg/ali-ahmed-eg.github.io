@@ -252,11 +252,11 @@ window.SUBJECTS = [
     "chapters": [
       {
         "probs": [
-          { "t": "مسائل محلولة — جزء ١", "dur": "2:37", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@0d43451/videos/bio-1-prob1.mp4" },
-          { "t": "مسائل محلولة — جزء ٢", "dur": "2:28", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@0d43451/videos/bio-1-prob2.mp4" },
-          { "t": "مسائل محلولة — جزء ٣", "dur": "2:14", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@0d43451/videos/bio-1-prob3.mp4" },
-          { "t": "مسائل محلولة — جزء ٤", "dur": "2:37", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@f78e68b/videos/bio-1-prob4.mp4" },
-          { "t": "مسائل محلولة — جزء ٥", "dur": "2:29", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@f78e68b/videos/bio-1-prob5.mp4" }
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:37", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:28", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:14", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:37", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:29", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-prob5.mp4" }
         ],
         "n": 1,
         "name": "الباب الأول: الدعامة والحركة",
@@ -268,9 +268,9 @@ window.SUBJECTS = [
           "t": "مراجعة الباب الأول",
           "dur": "35:20",
           "files": [
-            "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@f41f75f/videos/bio-1-review-1.mp4",
-            "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@f41f75f/videos/bio-1-review-2.mp4",
-            "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@f41f75f/videos/bio-1-review-3.mp4"
+            "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-review-1.mp4",
+            "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-review-2.mp4",
+            "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-review-3.mp4"
           ],
           "poster": "videos/bio-1-review-shot.jpg"
         },
@@ -279,49 +279,49 @@ window.SUBJECTS = [
           {
             "t": "الدعامة في النبات",
             "dur": "12:18",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@f41f75f/videos/bio-1-1-a.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@f41f75f/videos/bio-1-1-b.mp4"],
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-1-a.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-1-b.mp4"],
             "poster": "videos/bio-1-1-shot.jpg",
             "exam": 9
           },
           {
             "t": "الهيكل المحوري",
             "dur": "14:02",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@f41f75f/videos/bio-1-2-v5.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-2-v5.mp4",
             "poster": "videos/bio-1-2-v3-shot2.jpg",
             "exam": 10
           },
           {
             "t": "الهيكل الطرفي",
             "dur": "14:07",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@f41f75f/videos/bio-1-3-v3.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-3-v3.mp4",
             "poster": "videos/bio-1-3-v2-shot.jpg",
             "exam": 11
           },
           {
             "t": "الغضاريف والمفاصل والأربطة والأوتار",
             "dur": "13:37",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@f41f75f/videos/bio-1-4.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-4.mp4",
             "poster": "videos/bio-1-4-shot.jpg",
             "exam": 48
           },
           {
             "t": "الحركة في الكائنات الحية وحركة النبات",
             "dur": "13:23",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@f41f75f/videos/bio-1-5.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-5.mp4",
             "poster": "videos/bio-1-5-shot.jpg",
             "exam": 49
           },
           {
             "t": "الجهاز العضلي وتركيب العضلة الهيكلية",
             "dur": "13:28",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@f41f75f/videos/bio-1-6.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-6.mp4",
             "poster": "videos/bio-1-6-shot.jpg",
             "exam": 50
           },
           {
             "t": "السيال العصبي وآلية انقباض العضلة وإجهادها",
             "dur": "13:24",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@f41f75f/videos/bio-1-7.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-1-7.mp4",
             "poster": "videos/bio-1-7-shot.jpg",
             "exam": 51
           }
@@ -329,11 +329,11 @@ window.SUBJECTS = [
       },
       {
         "probs": [
-          { "t": "مسائل محلولة — جزء ١", "dur": "1:59", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@ec30fba/videos/bio-2-prob1.mp4" },
-          { "t": "مسائل محلولة — جزء ٢", "dur": "2:56", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@ec30fba/videos/bio-2-prob2.mp4" },
-          { "t": "مسائل محلولة — جزء ٣", "dur": "2:55", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@ec30fba/videos/bio-2-prob3.mp4" },
-          { "t": "مسائل محلولة — جزء ٤", "dur": "3:10", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@57e71f0/videos/bio-2-prob4.mp4" },
-          { "t": "مسائل محلولة — جزء ٥", "dur": "2:50", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@57e71f0/videos/bio-2-prob5.mp4" }
+          { "t": "مسائل محلولة — جزء ١", "dur": "1:59", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-2-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:56", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-2-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:55", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-2-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "3:10", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-2-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:50", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-2-prob5.mp4" }
         ],
         "n": 2,
         "name": "الباب الثاني: التنسيق الهرموني",
@@ -346,21 +346,21 @@ window.SUBJECTS = [
           {
             "t": "الهرمونات والغدة النخامية",
             "dur": "12:27",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@f41f75f/videos/bio-2-1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-2-1.mp4",
             "poster": "videos/bio-2-1-shot.jpg",
             "exam": 12
           },
           {
             "t": "الدرقية وجارات الدرقية والكظرية",
             "dur": "11:58",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8bd7d94/videos/bio-2-2-v2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-2-2-v2.mp4",
             "poster": "videos/bio-2-2-shot.jpg",
             "exam": 13
           },
           {
             "t": "البنكرياس والمناسل وهرمونات القناة الهضمية",
             "dur": "11:40",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8bd7d94/videos/bio-2-3.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-2-3.mp4",
             "poster": "videos/bio-2-3-shot.jpg",
             "exam": 14
           }
@@ -368,11 +368,11 @@ window.SUBJECTS = [
       },
       {
         "probs": [
-          { "t": "مسائل محلولة — جزء ١", "dur": "2:01", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@bbd2f82/videos/bio-3-prob1.mp4" },
-          { "t": "مسائل محلولة — جزء ٢", "dur": "1:43", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@bbd2f82/videos/bio-3-prob2.mp4" },
-          { "t": "مسائل محلولة — جزء ٣", "dur": "2:04", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@bbd2f82/videos/bio-3-prob3.mp4" },
-          { "t": "مسائل محلولة — جزء ٤", "dur": "2:33", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@bbd2f82/videos/bio-3-prob4.mp4" },
-          { "t": "مسائل محلولة — جزء ٥", "dur": "3:01", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@bbd2f82/videos/bio-3-prob5.mp4" }
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:01", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-3-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "1:43", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-3-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:04", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-3-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:33", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-3-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "3:01", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-3-prob5.mp4" }
         ],
         "n": 3,
         "name": "الباب الثالث: التكاثر",
@@ -389,28 +389,28 @@ window.SUBJECTS = [
           {
             "t": "أهمية التكاثر والتكاثر اللاجنسي",
             "dur": "12:53",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8bd7d94/videos/bio-3-1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-3-1.mp4",
             "poster": "videos/bio-3-1-shot.jpg",
             "exam": 45
           },
           {
             "t": "التكاثر الجنسي والاقتران والتكاثر بالأمشاج",
             "dur": "12:28",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8bd7d94/videos/bio-3-2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-3-2.mp4",
             "poster": "videos/bio-3-2-shot.jpg",
             "exam": 46
           },
           {
             "t": "الزهرة والتلقيح والإخصاب",
             "dur": "12:14",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8bd7d94/videos/bio-3-3.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-3-3.mp4",
             "poster": "videos/bio-3-3-shot.jpg",
             "exam": 47
           },
           {
             "t": "الثمرة والبذرة والجهاز التناسلي الذكري",
             "dur": "11:33",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8bd7d94/videos/bio-3-4.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-3-4.mp4",
             "poster": "videos/bio-3-4-shot.jpg",
             "exam": 18
           }
@@ -418,11 +418,11 @@ window.SUBJECTS = [
       },
       {
         "probs": [
-          { "t": "مسائل محلولة — جزء ١", "dur": "1:19", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@7e7fa16/videos/bio-4-prob1.mp4" },
-          { "t": "مسائل محلولة — جزء ٢", "dur": "0:56", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@7e7fa16/videos/bio-4-prob2.mp4" },
-          { "t": "مسائل محلولة — جزء ٣", "dur": "0:46", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@7e7fa16/videos/bio-4-prob3.mp4" },
-          { "t": "مسائل محلولة — جزء ٤", "dur": "0:45", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@7e7fa16/videos/bio-4-prob4.mp4" },
-          { "t": "مسائل محلولة — جزء ٥", "dur": "1:08", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@7e7fa16/videos/bio-4-prob5.mp4" }
+          { "t": "مسائل محلولة — جزء ١", "dur": "1:19", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-4-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "0:56", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-4-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "0:46", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-4-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "0:45", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-4-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "1:08", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-4-prob5.mp4" }
         ],
         "n": 4,
         "name": "الباب الرابع: المناعة",
@@ -435,7 +435,7 @@ window.SUBJECTS = [
           {
             "t": "مقدمة المناعة والمناعة في النبات",
             "dur": "11:45",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@e710d77/videos/bio-4-1-v2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-4-1-v2.mp4",
             "poster": "videos/bio-4-1-shot.jpg",
             "exam": 52
           }
@@ -443,11 +443,11 @@ window.SUBJECTS = [
       },
       {
         "probs": [
-          { "t": "مسائل محلولة — جزء ١", "dur": "1:19", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@38c089f/videos/bio-5-prob1.mp4" },
-          { "t": "مسائل محلولة — جزء ٢", "dur": "0:39", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@38c089f/videos/bio-5-prob2.mp4" },
-          { "t": "مسائل محلولة — جزء ٣", "dur": "0:40", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@38c089f/videos/bio-5-prob3.mp4" },
-          { "t": "مسائل محلولة — جزء ٤", "dur": "0:50", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@38c089f/videos/bio-5-prob4.mp4" },
-          { "t": "مسائل محلولة — جزء ٥", "dur": "1:04", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@38c089f/videos/bio-5-prob5.mp4" }
+          { "t": "مسائل محلولة — جزء ١", "dur": "1:19", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-5-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "0:39", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-5-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "0:40", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-5-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "0:50", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-5-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "1:04", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-5-prob5.mp4" }
         ],
         "n": 5,
         "name": "الباب الخامس: الحمض النووي DNA",
@@ -458,28 +458,28 @@ window.SUBJECTS = [
           {
             "t": "المادة الوراثية وتركيب DNA",
             "dur": "20:32",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@f78ccc9/videos/bio-5-1-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@319e406/videos/bio-5-1-p2.mp4"],
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-5-1-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-5-1-p2.mp4"],
             "poster": "videos/bio-5-1-poster.jpg",
             "exam": 15
           },
           {
             "t": "تضاعف DNA",
             "dur": "18:15",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@5cb071f/videos/bio-5-2-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@6424971/videos/bio-5-2-p2.mp4"],
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-5-2-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-5-2-p2.mp4"],
             "poster": "videos/bio-5-2-poster.jpg",
             "exam": 16
           },
           {
             "t": "الجينوم وتكثف DNA",
             "dur": "17:08",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@d454bfb/videos/bio-5-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@1103dfc/videos/bio-5-3-p2.mp4"],
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-5-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-5-3-p2.mp4"],
             "poster": "videos/bio-5-3-poster.jpg",
             "exam": 17
           },
           {
             "t": "الطفرات",
             "dur": "15:45",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@2273256/videos/bio-5-4-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@49464bb/videos/bio-5-4-p2.mp4"],
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-5-4-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-5-4-p2.mp4"],
             "poster": "videos/bio-5-4-poster.jpg",
             "exam": 19
           }
@@ -487,11 +487,11 @@ window.SUBJECTS = [
       },
       {
         "probs": [
-          { "t": "مسائل محلولة — جزء ١", "dur": "1:23", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@38c089f/videos/bio-6-prob1.mp4" },
-          { "t": "مسائل محلولة — جزء ٢", "dur": "0:40", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@38c089f/videos/bio-6-prob2.mp4" },
-          { "t": "مسائل محلولة — جزء ٣", "dur": "0:43", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@38c089f/videos/bio-6-prob3.mp4" },
-          { "t": "مسائل محلولة — جزء ٤", "dur": "0:44", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@38c089f/videos/bio-6-prob4.mp4" },
-          { "t": "مسائل محلولة — جزء ٥", "dur": "1:08", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@38c089f/videos/bio-6-prob5.mp4" }
+          { "t": "مسائل محلولة — جزء ١", "dur": "1:23", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-6-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "0:40", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-6-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "0:43", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-6-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "0:44", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-6-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "1:08", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-6-prob5.mp4" }
         ],
         "n": 6,
         "name": "الباب السادس: الأحماض النووية وتخليق البروتين",
@@ -501,28 +501,28 @@ window.SUBJECTS = [
           {
             "t": "الـ RNA — تركيبه وأنواعه",
             "dur": "17:03",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@21ff9d2/videos/bio-6-1-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@3bafe0b/videos/bio-6-1-p2.mp4"],
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-6-1-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-6-1-p2.mp4"],
             "poster": "videos/bio-6-1-poster.jpg",
             "exam": 20
           },
           {
             "t": "النسخ — من DNA إلى mRNA",
             "dur": "15:11",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@620a748/videos/bio-6-2-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@d933e9e/videos/bio-6-2-p2.mp4"],
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-6-2-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-6-2-p2.mp4"],
             "poster": "videos/bio-6-2-poster.jpg",
             "exam": 21
           },
           {
             "t": "الشفرة الوراثية",
             "dur": "14:45",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@0507ce8/videos/bio-6-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@28a2d27/videos/bio-6-3-p2.mp4"],
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-6-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-6-3-p2.mp4"],
             "poster": "videos/bio-6-3-poster.jpg",
             "exam": 22
           },
           {
             "t": "الترجمة",
             "dur": "13:46",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@a2330ae/videos/bio-6-4-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@a2f2cd2/videos/bio-6-4-p2.mp4"],
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-6-4-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-6-4-p2.mp4"],
             "poster": "videos/bio-6-4-poster.jpg",
             "exam": 23
           }
@@ -544,35 +544,35 @@ window.SUBJECTS = [
           {
             "t": "مادة الأرض — علم الجيولوجيا",
             "dur": "13:22",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@4607a14/videos/bio-7-1-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@4e6bff8/videos/bio-7-1-p2.mp4"],
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-7-1-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-7-1-p2.mp4"],
             "poster": "videos/bio-7-1-poster.jpg",
             "exam": 24
           },
           {
             "t": "مكونات كوكب الأرض",
             "dur": "11:52",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@f1ef1c8/videos/bio-7-2-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@0bd5829/videos/bio-7-2-p2.mp4"],
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-7-2-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-7-2-p2.mp4"],
             "poster": "videos/bio-7-2-poster.jpg",
             "exam": 25
           },
           {
             "t": "المعادن والبلورات",
             "dur": "11:47",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@e209fed/videos/bio-7-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@73cc6ce/videos/bio-7-3-p2.mp4"],
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-7-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-7-3-p2.mp4"],
             "poster": "videos/bio-7-3-poster.jpg",
             "exam": 26
           },
           {
             "t": "الصخور",
             "dur": "12:01",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@e64f505/videos/bio-7-4-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@d97b52b/videos/bio-7-4-p2.mp4"],
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-7-4-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-7-4-p2.mp4"],
             "poster": "videos/bio-7-4-poster.jpg",
             "exam": 27
           },
           {
             "t": "التراكيب الجيولوجية والمياه الجوفية",
             "dur": "12:03",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@a57cd52/videos/bio-7-5-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@d09e20d/videos/bio-7-5-p2.mp4"],
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-7-5-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-7-5-p2.mp4"],
             "poster": "videos/bio-7-5-poster.jpg",
             "exam": 28
           }
@@ -591,15 +591,15 @@ window.SUBJECTS = [
           "label": "إزاي تحل مسائل الكيمياء عمومًا",
           "t": "إزاي تحل مسائل الكيمياء عمومًا — ابدأ من هنا",
           "dur": "11:01",
-          "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8a953d0/videos/chem-solve-how-to.mp4",
+          "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-solve-how-to.mp4",
           "poster": "videos/chem-solve-how-to-shot.jpg"
         },
         "probs": [
-          { "t": "مسائل محلولة — جزء ١", "dur": "2:31", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/chem-1-prob1.mp4" },
-          { "t": "مسائل محلولة — جزء ٢", "dur": "2:31", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/chem-1-prob2.mp4" },
-          { "t": "مسائل محلولة — جزء ٣", "dur": "2:31", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/chem-1-prob3.mp4" },
-          { "t": "مسائل محلولة — جزء ٤", "dur": "2:31", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/chem-1-prob4.mp4" },
-          { "t": "مسائل محلولة — جزء ٥", "dur": "2:31", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/chem-1-prob5.mp4" }
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:31", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:31", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:31", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:31", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:31", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-prob5.mp4" }
         ],
         "n": 1,
         "name": "الباب الأول: العناصر الانتقالية",
@@ -612,49 +612,49 @@ window.SUBJECTS = [
           {
             "t": "العناصر الانتقالية",
             "dur": "12:55",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8bd7d94/videos/chem-1-1-v2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-1-v2.mp4",
             "poster": "videos/chem-1-1-shot.jpg",
             "exam": 31
           },
           {
             "t": "التوزيع الإلكتروني وحالات التأكسد",
             "dur": "13:33",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8bd7d94/videos/chem-1-2-v2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-2-v2.mp4",
             "poster": "videos/chem-1-2-shot.jpg",
             "exam": 32
           },
           {
             "t": "الخواص العامة والمغناطيسية",
             "dur": "13:08",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8bd7d94/videos/chem-1-3-v3.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-3-v3.mp4",
             "poster": "videos/chem-1-3-shot.jpg",
             "exam": 33
           },
           {
             "t": "الحديد: من الخام للملب",
             "dur": "13:13",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8bd7d94/videos/chem-1-4-v2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-4-v2.mp4",
             "poster": "videos/chem-1-4-shot.jpg",
             "exam": 34
           },
           {
             "t": "السبائك",
             "dur": "11:49",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8bd7d94/videos/chem-1-5.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-5.mp4",
             "poster": "videos/chem-1-5-shot.jpg",
             "exam": 35
           },
           {
             "t": "خواص الحديد الكيميائية وأكاسيده التلاتة",
             "dur": "13:54",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@300b819/videos/chem-1-6.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-6.mp4",
             "poster": "videos/chem-1-6-shot.jpg",
             "exam": 36
           },
           {
             "t": "أسئلة الباب الأول محلولة",
             "dur": "15:15",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@300b819/videos/chem-1-7.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-7.mp4",
             "poster": "videos/chem-1-7-shot.jpg",
             "exam": 37
           }
@@ -662,11 +662,11 @@ window.SUBJECTS = [
       },
       {
         "probs": [
-          { "t": "مسائل محلولة — جزء ١", "dur": "2:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/chem-2-prob1.mp4" },
-          { "t": "مسائل محلولة — جزء ٢", "dur": "2:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/chem-2-prob2.mp4" },
-          { "t": "مسائل محلولة — جزء ٣", "dur": "2:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/chem-2-prob3.mp4" },
-          { "t": "مسائل محلولة — جزء ٤", "dur": "2:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/chem-2-prob4.mp4" },
-          { "t": "مسائل محلولة — جزء ٥", "dur": "2:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/chem-2-prob5.mp4" }
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-prob5.mp4" }
         ],
         "n": 2,
         "name": "الباب الثاني: التحليل الكيميائي",
@@ -679,49 +679,49 @@ window.SUBJECTS = [
           {
             "t": "مقدمة التحليل الكيميائي",
             "dur": "13:07",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@300b819/videos/chem-2-1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-1.mp4",
             "poster": "videos/chem-2-1-shot.jpg",
             "exam": 38
           },
           {
             "t": "كشف الأنيونات، المجموعة الأولى",
             "dur": "13:00",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@300b819/videos/chem-2-2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-2.mp4",
             "poster": "videos/chem-2-2-shot.jpg",
             "exam": 39
           },
           {
             "t": "المجموعتان التانية والتالتة من الأنيونات",
             "dur": "12:55",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@300b819/videos/chem-2-3.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-3.mp4",
             "poster": "videos/chem-2-3-shot.jpg",
             "exam": 40
           },
           {
             "t": "الشق القاعدي · الكاتيونات",
             "dur": "12:50",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@300b819/videos/chem-2-4.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-4.mp4",
             "poster": "videos/chem-2-4-shot.jpg",
             "exam": 41
           },
           {
             "t": "المعايرة",
             "dur": "13:16",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@300b819/videos/chem-2-5.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-5.mp4",
             "poster": "videos/chem-2-5-shot.jpg",
             "exam": 42
           },
           {
             "t": "الحسابات الكيميائية",
             "dur": "11:15",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@300b819/videos/chem-2-6.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-6.mp4",
             "poster": "videos/chem-2-6-shot.jpg",
             "exam": 43
           },
           {
             "t": "التحليل الوزني",
             "dur": "10:43",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@300b819/videos/chem-2-7.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-7.mp4",
             "poster": "videos/chem-2-7-shot.jpg",
             "exam": 44
           }
@@ -729,11 +729,11 @@ window.SUBJECTS = [
       },
       {
         "probs": [
-          { "t": "مسائل محلولة — جزء ١", "dur": "2:23", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/chem-3-prob1.mp4" },
-          { "t": "مسائل محلولة — جزء ٢", "dur": "2:23", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/chem-3-prob2.mp4" },
-          { "t": "مسائل محلولة — جزء ٣", "dur": "2:23", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/chem-3-prob3.mp4" },
-          { "t": "مسائل محلولة — جزء ٤", "dur": "2:23", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/chem-3-prob4.mp4" },
-          { "t": "مسائل محلولة — جزء ٥", "dur": "2:23", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/chem-3-prob5.mp4" }
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:23", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:23", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:23", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:23", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:23", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-prob5.mp4" }
         ],
         "n": 3,
         "name": "الباب الثالث: الاتزان الكيميائي",
@@ -746,56 +746,56 @@ window.SUBJECTS = [
           {
             "t": "النظام المتزن ومعدل التفاعل",
             "dur": "9:32",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@300b819/videos/chem-3-1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-1.mp4",
             "poster": "videos/chem-3-1-shot.jpg",
             "exam": 52
           },
           {
             "t": "طبيعة المواد والتركيز",
             "dur": "9:02",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@300b819/videos/chem-3-2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-2.mp4",
             "poster": "videos/chem-3-2-shot.jpg",
             "exam": 53
           },
           {
             "t": "مساحة سطح التلامس",
             "dur": "10:55",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c65b77a/videos/chem-3-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@845d034/videos/chem-3-3-p2.mp4"],
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-3-p2.mp4"],
             "poster": "videos/chem-3-3-shot.jpg",
             "exam": 45
           },
           {
             "t": "الحرارة",
             "dur": "12:24",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@1bfad28/videos/chem-3-4-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@0be15c9/videos/chem-3-4-p2.mp4"],
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-4-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-4-p2.mp4"],
             "poster": "videos/chem-3-4-shot.jpg",
             "exam": 46
           },
           {
             "t": "الضغط للغازات",
             "dur": "12:03",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c0b9c98/videos/chem-3-5-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@10670ca/videos/chem-3-5-p2.mp4"],
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-5-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-5-p2.mp4"],
             "poster": "videos/chem-3-5-shot.jpg",
             "exam": 47
           },
           {
             "t": "العوامل الحفازة",
             "dur": "11:32",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@ad42874/videos/chem-3-6-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8f10b64/videos/chem-3-6-p2.mp4"],
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-6-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-6-p2.mp4"],
             "poster": "videos/chem-3-6-shot.jpg",
             "exam": 48
           },
           {
             "t": "الضوء",
             "dur": "11:25",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@17a48de/videos/chem-3-7-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@49caa5c/videos/chem-3-7-p2.mp4"],
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-7-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-7-p2.mp4"],
             "poster": "videos/chem-3-7-shot.jpg",
             "exam": 49
           },
           {
             "t": "موضع الاتزان والعوامل اللي بيحرّكه",
             "dur": "12:21",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@283c720/videos/chem-3-8-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@fb01e0b/videos/chem-3-8-p2.mp4"],
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-8-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-8-p2.mp4"],
             "poster": "videos/chem-3-8-shot.jpg",
             "exam": 50
           }
@@ -806,31 +806,38 @@ window.SUBJECTS = [
           {
             "t": "يعني إيه كيمياء كهربية؟",
             "dur": "12:09",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@2b98fc0/videos/chem-4-1-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@d0b6876/videos/chem-4-1-p2.mp4"],
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-4-1-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-4-1-p2.mp4"],
             "poster": "videos/chem-4-1-shot.jpg",
             "exam": 54
           },
           {
             "t": "خلية دانيال",
             "dur": "11:46",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c074fa8/videos/chem-4-2-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@3902b60/videos/chem-4-2-p2.mp4"],
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-4-2-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-4-2-p2.mp4"],
             "poster": "videos/chem-4-2-shot.jpg",
             "exam": 51
           },
           {
             "t": "جهود الأقطاب وقطب الهيدروجين القياسي",
             "dur": "12:19",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@676e77e/videos/chem-4-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@438ec7d/videos/chem-4-3-p2.mp4"],
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-4-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-4-3-p2.mp4"],
             "poster": "videos/chem-4-3-shot.jpg",
             "exam": 55
+          },
+          {
+            "t": "جدول الجهود القياسية والقوة الدافعة الكهربية",
+            "dur": "15:03",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-4-4-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-4-4-p2.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-4-4-p3.mp4"],
+            "poster": "videos/chem-4-4-shot.jpg",
+            "exam": 56
           }
         ],
         "probs": [
-          { "t": "مسائل محلولة — جزء ١", "dur": "3:45", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@acefca9/videos/chem-4-prob1.mp4" },
-          { "t": "مسائل محلولة — جزء ٢", "dur": "3:05", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@acefca9/videos/chem-4-prob2.mp4" },
-          { "t": "مسائل محلولة — جزء ٣", "dur": "1:19", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@acefca9/videos/chem-4-prob3.mp4" },
-          { "t": "مسائل محلولة — جزء ٤", "dur": "1:37", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@acefca9/videos/chem-4-prob4.mp4" },
-          { "t": "مسائل محلولة — جزء ٥", "dur": "1:47", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@acefca9/videos/chem-4-prob5.mp4" }
+          { "t": "مسائل محلولة — جزء ١", "dur": "3:45", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-4-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "3:05", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-4-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "1:19", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-4-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "1:37", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-4-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "1:47", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-4-prob5.mp4" }
         ],
         "n": 4,
         "hidden": false,
@@ -843,11 +850,11 @@ window.SUBJECTS = [
       },
       {
         "probs": [
-          { "t": "مسائل محلولة — جزء ١", "dur": "2:13", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/chem-5-prob1.mp4" },
-          { "t": "مسائل محلولة — جزء ٢", "dur": "2:13", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/chem-5-prob2.mp4" },
-          { "t": "مسائل محلولة — جزء ٣", "dur": "2:13", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/chem-5-prob3.mp4" },
-          { "t": "مسائل محلولة — جزء ٤", "dur": "2:13", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/chem-5-prob4.mp4" },
-          { "t": "مسائل محلولة — جزء ٥", "dur": "2:13", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/chem-5-prob5.mp4" }
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:13", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:13", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:13", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:13", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:13", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-prob5.mp4" }
         ],
         "n": 5,
         "name": "الباب الخامس: الكيمياء العضوية",
@@ -860,43 +867,43 @@ window.SUBJECTS = [
           {
             "t": "مقدمة وتأسيس الكيمياء العضوية",
             "dur": "13:26",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@086265d/videos/chem-5-1-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@14a9551/videos/chem-5-1-p2.mp4"],
-            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@7e97355/videos/chem-5-1-poster.jpg",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-1-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-1-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-1-poster.jpg",
             "exam": 6
           },
           {
             "t": "الألكانات: السلسلة المتجانسة والتسمية والتفاعلات",
             "dur": "12:43",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@5dcff26/videos/chem-5-2-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@95bff65/videos/chem-5-2-p2.mp4"],
-            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@08249e8/videos/chem-5-2-poster.jpg",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-2-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-2-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-2-poster.jpg",
             "exam": 7
           },
           {
             "t": "الألكينات: الرابطة المزدوجة والإضافة",
             "dur": "11:53",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@e855b7d/videos/chem-5-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@d3407c2/videos/chem-5-3-p2.mp4"],
-            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@a927129/videos/chem-5-3-poster.jpg",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-3-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-3-poster.jpg",
             "exam": 8
           },
           {
             "t": "الألكاينات: الرابطة التلاتية والتحضير",
             "dur": "10:27",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@281c571/videos/chem-5-4-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@623cee8/videos/chem-5-4-p2.mp4"],
-            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@f019952/videos/chem-5-4-poster.jpg",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-4-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-4-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-4-poster.jpg",
             "exam": 9
           },
           {
             "t": "الهيدروكربونات الحلقية والمركبات الأروماتية",
             "dur": "12:11",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@4695c7b/videos/chem-5-5-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@b9197e2/videos/chem-5-5-p2.mp4"],
-            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@ab09234/videos/chem-5-5-poster.jpg",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-5-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-5-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-5-poster.jpg",
             "exam": 10
           },
           {
             "t": "الاسترات والبلمرة",
             "dur": "11:18",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@86c5adf/videos/chem-5-6-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@aa54cdc/videos/chem-5-6-p2.mp4"],
-            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@01bf833/videos/chem-5-6-poster.jpg",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-6-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-6-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-6-poster.jpg",
             "exam": 11
           }
         ]
@@ -911,11 +918,11 @@ window.SUBJECTS = [
     "chapters": [
       {
         "probs": [
-          { "t": "مسائل محلولة — جزء ١", "dur": "3:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@b11dc29/videos/phys-1-prob1.mp4" },
-          { "t": "مسائل محلولة — جزء ٢", "dur": "3:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/phys-1-prob2.mp4" },
-          { "t": "مسائل محلولة — جزء ٣", "dur": "3:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/phys-1-prob3.mp4" },
-          { "t": "مسائل محلولة — جزء ٤", "dur": "3:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/phys-1-prob4.mp4" },
-          { "t": "مسائل محلولة — جزء ٥", "dur": "3:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/phys-1-prob5.mp4" }
+          { "t": "مسائل محلولة — جزء ١", "dur": "3:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "3:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "3:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "3:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "3:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-prob5.mp4" }
         ],
         "n": 1,
         "name": "الباب الأول: التيار الكهربي وقانون أوم",
@@ -925,7 +932,7 @@ window.SUBJECTS = [
             "t": "ورشة الفصل الأول — مسائل محلولة",
             "label": "ورشة الفصل الأول — مسائل محلولة",
             "dur": "10:55",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@d582744/videos/phys-1-review1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-review1.mp4",
             "poster": "videos/phys-1-review1-shot.png",
             "pdf": {
               "t": "ملزمة الورشة — مسائل الفصل الأول محلولة (12 صفحة)",
@@ -936,7 +943,7 @@ window.SUBJECTS = [
             "t": "ورشة الفصل الأول — مسائل محلولة (٢)",
             "label": "ورشة الفصل الأول — مسائل محلولة (٢)",
             "dur": "9:57",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@d582744/videos/phys-1-review2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-review2.mp4",
             "poster": "videos/phys-1-review2-shot.png",
             "pdf": {
               "t": "ملزمة الورشة — مسائل محلولة (٢) · الأسئلة 13 إلى 24",
@@ -948,21 +955,21 @@ window.SUBJECTS = [
           {
             "t": "التيار الكهربي وقانون أوم",
             "dur": "13:22",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@d582744/videos/phys-1-1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-1.mp4",
             "poster": "videos/phys-1-1-shot.jpg",
             "exam": 25
           },
           {
             "t": "قانون أوم للدائرة المغلقة",
             "dur": "14:48",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@d582744/videos/phys-1-2-v2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-2-v2.mp4",
             "poster": "videos/phys-1-2-shot.jpg",
             "exam": 26
           },
           {
             "t": "قانونا كيرتشوف",
             "dur": "11:20",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@d582744/videos/phys-1-3.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-3.mp4",
             "poster": "videos/phys-1-3-shot.png",
             "exam": 27
           }
@@ -974,11 +981,11 @@ window.SUBJECTS = [
       },
       {
         "probs": [
-          { "t": "مسائل محلولة — جزء ١", "dur": "2:35", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/phys-2-prob1.mp4" },
-          { "t": "مسائل محلولة — جزء ٢", "dur": "2:35", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/phys-2-prob2.mp4" },
-          { "t": "مسائل محلولة — جزء ٣", "dur": "2:35", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/phys-2-prob3.mp4" },
-          { "t": "مسائل محلولة — جزء ٤", "dur": "2:35", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/phys-2-prob4.mp4" },
-          { "t": "مسائل محلولة — جزء ٥", "dur": "2:35", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/phys-2-prob5.mp4" }
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:35", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-2-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:35", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-2-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:35", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-2-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:35", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-2-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:35", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-2-prob5.mp4" }
         ],
         "n": 2,
         "name": "الباب الثاني: التأثير المغناطيسي للتيار الكهربي",
@@ -987,7 +994,7 @@ window.SUBJECTS = [
           {
             "t": "المجال المغناطيسي لتيار كهربي",
             "dur": "12:50",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@d582744/videos/phys-2-1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-2-1.mp4",
             "poster": "videos/phys-2-1-shot.png",
             "exam": 28
           },
@@ -1001,7 +1008,7 @@ window.SUBJECTS = [
           {
             "t": "تطبيقات: أجهزة القياس الكهربية",
             "dur": "10:33",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@d582744/videos/phys-2-3.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-2-3.mp4",
             "poster": "videos/phys-2-3-shot.png",
             "exam": 30
           }
@@ -1013,11 +1020,11 @@ window.SUBJECTS = [
       },
       {
         "probs": [
-          { "t": "مسائل محلولة — جزء ١", "dur": "2:21", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/phys-3-prob1.mp4" },
-          { "t": "مسائل محلولة — جزء ٢", "dur": "2:21", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/phys-3-prob2.mp4" },
-          { "t": "مسائل محلولة — جزء ٣", "dur": "2:21", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/phys-3-prob3.mp4" },
-          { "t": "مسائل محلولة — جزء ٤", "dur": "2:21", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/phys-3-prob4.mp4" },
-          { "t": "مسائل محلولة — جزء ٥", "dur": "2:21", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/phys-3-prob5.mp4" }
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:21", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-3-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:21", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-3-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:21", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-3-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:21", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-3-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:21", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-3-prob5.mp4" }
         ],
         "n": 3,
         "name": "الباب الثالث: الحث الكهرومغناطيسي",
@@ -1030,7 +1037,7 @@ window.SUBJECTS = [
           {
             "t": "الحث الكهرومغناطيسي",
             "dur": "11:50",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@d582744/videos/phys-3-1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-3-1.mp4",
             "poster": "videos/phys-3-1-shot.png"
           ,
             "exam": 21
@@ -1064,14 +1071,14 @@ window.SUBJECTS = [
             "t": "ورشة مراجعة الفصل الثالث — الجزء الأول",
             "label": "ورشة مراجعة الفصل الثالث — الجزء الأول",
             "dur": "9:35",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@1642e61/videos/phys-ch3-ws1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-ch3-ws1.mp4",
             "poster": "videos/phys-ch3-ws1-shot.png"
           },
           {
             "t": "ورشة مراجعة الفصل الثالث — الجزء الثاني",
             "label": "ورشة مراجعة الفصل الثالث — الجزء الثاني",
             "dur": "14:02",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@1642e61/videos/phys-ch3-ws2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-ch3-ws2.mp4",
             "poster": "videos/phys-ch3-ws2-shot.png"
           }
         ]
@@ -1082,37 +1089,37 @@ window.SUBJECTS = [
             "t": "مراجعة الباب الرابع: دوائر التيار المتردد (الفيلم القديم)",
             "dur": "22:12",
             "exam": 20,
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@bec7381/videos/phys-4-1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-1.mp4",
             "poster": "videos/phys-4-1-shot.jpg"
           },
           {
             "t": "الدرس الأول: القيم الفعالة والمقاومة والملف",
             "dur": "11:05",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@4ebbedd/videos/phys-4-2-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@3476fff/videos/phys-4-2-p2.mp4"],
-            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@0d23af1/videos/phys-4-2-poster.jpg",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-2-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-2-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-2-poster.jpg",
             "exam": 13
           },
           {
             "t": "الدرس الثاني: المكثف و RL و RC",
             "dur": "11:23",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@95bd029/videos/phys-4-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@0ccdfff/videos/phys-4-3-p2.mp4"],
-            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@aaa7227/videos/phys-4-3-poster.jpg",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-3-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-3-poster.jpg",
             "exam": 14
           },
           {
             "t": "الدرس الثالث: RLC والرنين",
             "dur": "12:06",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@0fcdcdc/videos/phys-4-4-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@dcbdb0a/videos/phys-4-4-p2.mp4"],
-            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@b758a68/videos/phys-4-4-poster.jpg",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-4-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-4-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-4-poster.jpg",
             "exam": 15
           }
         ],
         "probs": [
-          { "t": "مسائل محلولة — جزء ١", "dur": "2:39", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@08a069c/videos/phys-4-prob1.mp4" },
-          { "t": "مسائل محلولة — جزء ٢", "dur": "2:31", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@08a069c/videos/phys-4-prob2.mp4" },
-          { "t": "مسائل محلولة — جزء ٣", "dur": "2:24", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@08a069c/videos/phys-4-prob3.mp4" },
-          { "t": "مسائل محلولة — جزء ٤", "dur": "2:26", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@08a069c/videos/phys-4-prob4.mp4" },
-          { "t": "مسائل محلولة — جزء ٥", "dur": "2:49", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@08a069c/videos/phys-4-prob5.mp4" }
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:39", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:31", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:24", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:26", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:49", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-prob5.mp4" }
         ],
         "n": 4,
         "hidden": false,
@@ -1122,11 +1129,11 @@ window.SUBJECTS = [
       },
       {
         "probs": [
-          { "t": "مسائل محلولة — جزء ١", "dur": "3:00", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@179610f/videos/phys-5-prob1.mp4" },
-          { "t": "مسائل محلولة — جزء ٢", "dur": "2:33", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@179610f/videos/phys-5-prob2.mp4" },
-          { "t": "مسائل محلولة — جزء ٣", "dur": "2:42", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@179610f/videos/phys-5-prob3.mp4" },
-          { "t": "مسائل محلولة — جزء ٤", "dur": "2:40", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@179610f/videos/phys-5-prob4.mp4" },
-          { "t": "مسائل محلولة — جزء ٥", "dur": "2:49", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@179610f/videos/phys-5-prob5.mp4" }
+          { "t": "مسائل محلولة — جزء ١", "dur": "3:00", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-5-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:33", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-5-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:42", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-5-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:40", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-5-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:49", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-5-prob5.mp4" }
         ],
         "n": 5,
         "hidden": false,
@@ -1136,50 +1143,50 @@ window.SUBJECTS = [
           {
             "t": "إشعاع الجسم الأسود وقانون وين وتوزيع بلانك",
             "dur": "10:19",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@bf5452d/videos/phys-u2-1-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@2ccc568/videos/phys-u2-1-p2.mp4"],
-            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c73d358/videos/phys-u2-1-poster.jpg",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-1-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-1-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-1-poster.jpg",
             "exam": 6
           },
           {
             "t": "الانبعاث الحراري والظاهرة الكهروضوئية",
             "dur": "10:25",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c2b82b4/videos/phys-u2-2-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@2b61d87/videos/phys-u2-2-p2.mp4"],
-            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@fbc7347/videos/phys-u2-2-poster.jpg",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-2-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-2-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-2-poster.jpg",
             "exam": 7
           },
           {
             "t": "تأثير كومبتون وطبيعة الموجة للجسم",
             "dur": "11:44",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@7d11260/videos/phys-u2-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@2a93848/videos/phys-u2-3-p2.mp4"],
-            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c7e4eaf/videos/phys-u2-3-poster.jpg",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-3-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-3-poster.jpg",
             "exam": 8
           },
           {
             "t": "نموذج بور والأطياف الذرية",
             "dur": "11:19",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@5c584b6/videos/phys-u2-4-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@7d73eca/videos/phys-u2-4-p2.mp4"],
-            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@d507375/videos/phys-u2-4-poster.jpg",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-4-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-4-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-4-poster.jpg",
             "exam": 9
           },
           {
             "t": "الأشعة السينية",
             "dur": "11:05",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@22064b2/videos/phys-u2-5-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@2abb9e1/videos/phys-u2-5-p2.mp4"],
-            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@172200a/videos/phys-u2-5-poster.jpg",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-5-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-5-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-5-poster.jpg",
             "exam": 10
           },
           {
             "t": "الليزر والانبعاث المستحث",
             "dur": "11:33",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@668b089/videos/phys-u2-6-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@cc3db91/videos/phys-u2-6-p2.mp4"],
-            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@11d6aa6/videos/phys-u2-6-poster.jpg",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-6-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-6-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-6-poster.jpg",
             "exam": 11
           },
           {
             "t": "الإلكترونيات الحديثة",
             "dur": "11:40",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@15ada35/videos/phys-u2-7-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@06f8188/videos/phys-u2-7-p2.mp4"],
-            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@2979e1d/videos/phys-u2-7-poster.jpg",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-7-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-7-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-7-poster.jpg",
             "exam": 12
           }
         ],
