@@ -785,9 +785,17 @@ window.SUBJECTS = [
         "parts": [
           {
             "t": "مقدمة وتأسيس الكيمياء العضوية",
-            "dur": "11:05",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-1-v2.mp4",
-            "poster": "videos/chem-5-1-shot.jpg"
+            "dur": "13:26",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-1-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-1-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-1-poster.jpg",
+            "exam": 6
+          },
+          {
+            "t": "الألكانات: السلسلة المتجانسة والتسمية والتفاعلات",
+            "dur": "12:43",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-2-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-2-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-2-poster.jpg",
+            "exam": 7
           }
         ]
       }
