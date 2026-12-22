@@ -758,21 +758,21 @@ window.SUBJECTS = [
           {
             "t": "مساحة سطح التلامس",
             "dur": "10:55",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-3-p2.mp4"],
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@95bd029/videos/chem-3-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@0ccdfff/videos/chem-3-3-p2.mp4"],
             "poster": "videos/chem-3-3-shot.jpg",
             "exam": 45
           },
           {
             "t": "الحرارة",
             "dur": "12:24",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-4-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-4-p2.mp4"],
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@1bfad28/videos/chem-3-4-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@0be15c9/videos/chem-3-4-p2.mp4"],
             "poster": "videos/chem-3-4-shot.jpg",
             "exam": 46
           },
           {
             "t": "الضغط للغازات",
             "dur": "12:03",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-5-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-5-p2.mp4"],
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c0b9c98/videos/chem-3-5-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@10670ca/videos/chem-3-5-p2.mp4"],
             "poster": "videos/chem-3-5-shot.jpg",
             "exam": 47
           },
