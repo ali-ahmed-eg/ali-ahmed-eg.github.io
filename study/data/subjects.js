@@ -448,6 +448,16 @@ window.SUBJECTS = [
         "name": "الباب الخامس: الحمض النووي DNA",
         "exam": 6,
         "pdf": { "t": "ملزمة الباب الخامس: الحمض النووي DNA", "url": "files/biology-ch5-booklet.pdf" },
+
+        "parts": [
+          {
+            "t": "المادة الوراثية وتركيب DNA",
+            "dur": "20:32",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-5-1-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-5-1-p2.mp4"],
+            "poster": "videos/bio-5-1-poster.jpg",
+            "exam": 15
+          }
+        ],
       },
       {
         "probs": [
