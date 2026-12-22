@@ -1217,33 +1217,33 @@ window.SUBJECTS = [
           {
             "t": "My Day in the Hospital",
             "dur": "11:44",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-1-1-v2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@7af9f6f/videos/en-1-1-v2.mp4",
             "poster": "videos/en-1-1-shot.jpg",
             "exam": 20
           },
           {
             "t": "Emergency Call",
             "dur": "10:03",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-1-2-v2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@7af9f6f/videos/en-1-2-v2.mp4",
             "poster": "videos/en-1-2-shot.jpg"
           },
           {
             "t": "Tired Hands, Caring Hearts",
             "dur": "11:31",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-1-3.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@7af9f6f/videos/en-1-3.mp4",
             "poster": "videos/en-1-3-shot.jpg"
           },
           {
             "t": "Beyond the White Coat",
             "dur": "14:38",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-1-4.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@7af9f6f/videos/en-1-4.mp4",
             "poster": "videos/en-1-4-shot.jpg",
             "exam": 21
           },
           {
             "t": "My Blog Post",
             "dur": "11:27",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-1-5.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@7af9f6f/videos/en-1-5.mp4",
             "poster": "videos/en-1-5-shot.jpg",
             "exam": 22
           }
@@ -1267,35 +1267,35 @@ window.SUBJECTS = [
           {
             "t": "Machines in Egypt: Past and Present",
             "dur": "8:19",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-2-1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@7af9f6f/videos/en-2-1.mp4",
             "poster": "videos/en-2-1-shot.jpg",
             "exam": 23
           },
           {
             "t": "Technical Support Call",
             "dur": "11:04",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-2-2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@7af9f6f/videos/en-2-2.mp4",
             "poster": "videos/en-2-2-shot.jpg",
             "exam": 24
           },
           {
             "t": "The Role of Machines",
             "dur": "11:14",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-2-3.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@7af9f6f/videos/en-2-3.mp4",
             "poster": "videos/en-2-3-shot.jpg",
             "exam": 25
           },
           {
             "t": "Our Machine-Driven World",
             "dur": "7:09",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-2-4.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@7af9f6f/videos/en-2-4.mp4",
             "poster": "videos/en-2-4-shot.jpg",
             "exam": 26
           },
           {
             "t": "For or Against?",
             "dur": "6:59",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-2-5.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@7af9f6f/videos/en-2-5.mp4",
             "poster": "videos/en-2-5-shot.jpg",
             "exam": 27
           }
@@ -1316,35 +1316,35 @@ window.SUBJECTS = [
           {
             "t": "Global Climate Justice and Activism",
             "dur": "7:18",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-3-1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@7af9f6f/videos/en-3-1.mp4",
             "poster": "videos/en-3-1-shot.jpg",
             "exam": 28
           },
           {
             "t": "An Interview with a Meteorologist",
             "dur": "9:55",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-3-2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@7af9f6f/videos/en-3-2.mp4",
             "poster": "videos/en-3-2-shot.jpg",
             "exam": 29
           },
           {
             "t": "Coastal Climate Change and Cities",
             "dur": "12:00",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-3-3.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@7af9f6f/videos/en-3-3.mp4",
             "poster": "videos/en-3-3-shot.jpg",
             "exam": 31
           },
           {
             "t": "Global Climate",
             "dur": "6:22",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-3-4.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@5ef82a0/videos/en-3-4.mp4",
             "poster": "videos/en-3-4-shot.jpg",
             "exam": 32
           },
           {
             "t": "How to Help Our Environment",
             "dur": "6:03",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-3-5.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@5ef82a0/videos/en-3-5.mp4",
             "poster": "videos/en-3-5-shot.jpg",
             "exam": 34
           }
@@ -1378,35 +1378,35 @@ window.SUBJECTS = [
           {
             "t": "A Colorful Underwater City",
             "dur": "6:26",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-4-1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@5ef82a0/videos/en-4-1.mp4",
             "poster": "videos/en-4-1-shot.jpg",
             "exam": 35
           },
           {
             "t": "The Ocean's Gentle Giants",
             "dur": "7:53",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-4-2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@5ef82a0/videos/en-4-2.mp4",
             "poster": "videos/en-4-2-shot.jpg",
             "exam": 36
           },
           {
             "t": "The Underwater World",
             "dur": "11:58",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-4-3.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@5ef82a0/videos/en-4-3.mp4",
             "poster": "videos/en-4-3-shot.jpg",
             "exam": 37
           },
           {
             "t": "Into the Depth of the Ocean",
             "dur": "10:08",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-4-4.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@5ef82a0/videos/en-4-4.mp4",
             "poster": "videos/en-4-4-shot.jpg",
             "exam": 38
           },
           {
             "t": "Ocean Legends and Storytelling",
             "dur": "10:00",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-4-5-v2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@45d7b9c/videos/en-4-5-v2.mp4",
             "poster": "videos/en-4-5-shot.jpg",
             "exam": 39
           }
@@ -1431,35 +1431,35 @@ window.SUBJECTS = [
           {
             "t": "Discover Your Future!",
             "dur": "11:04",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-5-1-v2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@5f5aec2/videos/en-5-1-v2.mp4",
             "poster": "videos/en-5-1-shot.jpg",
             "exam": 40
           },
           {
             "t": "Skills for the Future",
             "dur": "7:41",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-5-2-v2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@5f5aec2/videos/en-5-2-v2.mp4",
             "poster": "videos/en-5-2-shot.jpg",
             "exam": 41
           },
           {
             "t": "The Rapid Change in Technology",
             "dur": "11:05",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-5-3-v2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@5f5aec2/videos/en-5-3-v2.mp4",
             "poster": "videos/en-5-3-shot.jpg",
             "exam": 42
           },
           {
             "t": "The Power of Human Connection",
             "dur": "10:00",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-5-4-v2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@5f5aec2/videos/en-5-4-v2.mp4",
             "poster": "videos/en-5-4-shot.jpg",
             "exam": 43
           },
           {
             "t": "Life in the Year 2050: My AI Assistant",
             "dur": "7:17",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-5-5-v2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@5f5aec2/videos/en-5-5-v2.mp4",
             "poster": "videos/en-5-5-shot.jpg",
             "exam": 44
           }
@@ -1484,35 +1484,35 @@ window.SUBJECTS = [
           {
             "t": "An Embarrassing Moment",
             "dur": "10:27",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-6-1-v2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@5f5aec2/videos/en-6-1-v2.mp4",
             "poster": "videos/en-6-1-shot.jpg",
             "exam": 45
           },
           {
             "t": "The Power of Socializing",
             "dur": "8:56",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-6-2-v2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@5f5aec2/videos/en-6-2-v2.mp4",
             "poster": "videos/en-6-2-shot.jpg",
             "exam": 46
           },
           {
             "t": "A Beautiful Day with Friends",
             "dur": "8:26",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-6-3-v2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@5f5aec2/videos/en-6-3-v2.mp4",
             "poster": "videos/en-6-3-shot.jpg",
             "exam": 47
           },
           {
             "t": "Why Hanging Out Matters",
             "dur": "9:54",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-6-4-v2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@5f5aec2/videos/en-6-4-v2.mp4",
             "poster": "videos/en-6-4-shot.jpg",
             "exam": 48
           },
           {
             "t": "Tell the World What You Saw!",
             "dur": "7:49",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/en-6-5-v2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@5f5aec2/videos/en-6-5-v2.mp4",
             "poster": "videos/en-6-5-shot.jpg",
             "exam": 49
           }
