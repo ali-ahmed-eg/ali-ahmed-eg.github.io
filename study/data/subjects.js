@@ -911,11 +911,11 @@ window.SUBJECTS = [
     "chapters": [
       {
         "probs": [
-          { "t": "مسائل محلولة — جزء ١", "dur": "3:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-prob1.mp4" },
-          { "t": "مسائل محلولة — جزء ٢", "dur": "3:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-prob2.mp4" },
-          { "t": "مسائل محلولة — جزء ٣", "dur": "3:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-prob3.mp4" },
-          { "t": "مسائل محلولة — جزء ٤", "dur": "3:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-prob4.mp4" },
-          { "t": "مسائل محلولة — جزء ٥", "dur": "3:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-prob5.mp4" }
+          { "t": "مسائل محلولة — جزء ١", "dur": "3:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@b11dc29/videos/phys-1-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "3:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/phys-1-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "3:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/phys-1-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "3:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/phys-1-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "3:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/phys-1-prob5.mp4" }
         ],
         "n": 1,
         "name": "الباب الأول: التيار الكهربي وقانون أوم",
@@ -925,7 +925,7 @@ window.SUBJECTS = [
             "t": "ورشة الفصل الأول — مسائل محلولة",
             "label": "ورشة الفصل الأول — مسائل محلولة",
             "dur": "10:55",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-review1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@d582744/videos/phys-1-review1.mp4",
             "poster": "videos/phys-1-review1-shot.png",
             "pdf": {
               "t": "ملزمة الورشة — مسائل الفصل الأول محلولة (12 صفحة)",
@@ -936,7 +936,7 @@ window.SUBJECTS = [
             "t": "ورشة الفصل الأول — مسائل محلولة (٢)",
             "label": "ورشة الفصل الأول — مسائل محلولة (٢)",
             "dur": "9:57",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-review2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@d582744/videos/phys-1-review2.mp4",
             "poster": "videos/phys-1-review2-shot.png",
             "pdf": {
               "t": "ملزمة الورشة — مسائل محلولة (٢) · الأسئلة 13 إلى 24",
@@ -948,21 +948,21 @@ window.SUBJECTS = [
           {
             "t": "التيار الكهربي وقانون أوم",
             "dur": "13:22",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@d582744/videos/phys-1-1.mp4",
             "poster": "videos/phys-1-1-shot.jpg",
             "exam": 25
           },
           {
             "t": "قانون أوم للدائرة المغلقة",
             "dur": "14:48",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-2-v2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@d582744/videos/phys-1-2-v2.mp4",
             "poster": "videos/phys-1-2-shot.jpg",
             "exam": 26
           },
           {
             "t": "قانونا كيرتشوف",
             "dur": "11:20",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-3.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@d582744/videos/phys-1-3.mp4",
             "poster": "videos/phys-1-3-shot.png",
             "exam": 27
           }
@@ -974,11 +974,11 @@ window.SUBJECTS = [
       },
       {
         "probs": [
-          { "t": "مسائل محلولة — جزء ١", "dur": "2:35", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-2-prob1.mp4" },
-          { "t": "مسائل محلولة — جزء ٢", "dur": "2:35", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-2-prob2.mp4" },
-          { "t": "مسائل محلولة — جزء ٣", "dur": "2:35", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-2-prob3.mp4" },
-          { "t": "مسائل محلولة — جزء ٤", "dur": "2:35", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-2-prob4.mp4" },
-          { "t": "مسائل محلولة — جزء ٥", "dur": "2:35", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-2-prob5.mp4" }
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:35", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/phys-2-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:35", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/phys-2-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:35", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/phys-2-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:35", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/phys-2-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:35", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/phys-2-prob5.mp4" }
         ],
         "n": 2,
         "name": "الباب الثاني: التأثير المغناطيسي للتيار الكهربي",
@@ -987,7 +987,7 @@ window.SUBJECTS = [
           {
             "t": "المجال المغناطيسي لتيار كهربي",
             "dur": "12:50",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-2-1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@d582744/videos/phys-2-1.mp4",
             "poster": "videos/phys-2-1-shot.png",
             "exam": 28
           },
@@ -1001,7 +1001,7 @@ window.SUBJECTS = [
           {
             "t": "تطبيقات: أجهزة القياس الكهربية",
             "dur": "10:33",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-2-3.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@d582744/videos/phys-2-3.mp4",
             "poster": "videos/phys-2-3-shot.png",
             "exam": 30
           }
@@ -1013,11 +1013,11 @@ window.SUBJECTS = [
       },
       {
         "probs": [
-          { "t": "مسائل محلولة — جزء ١", "dur": "2:21", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-3-prob1.mp4" },
-          { "t": "مسائل محلولة — جزء ٢", "dur": "2:21", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-3-prob2.mp4" },
-          { "t": "مسائل محلولة — جزء ٣", "dur": "2:21", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-3-prob3.mp4" },
-          { "t": "مسائل محلولة — جزء ٤", "dur": "2:21", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-3-prob4.mp4" },
-          { "t": "مسائل محلولة — جزء ٥", "dur": "2:21", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-3-prob5.mp4" }
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:21", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/phys-3-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:21", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/phys-3-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:21", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/phys-3-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:21", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/phys-3-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:21", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/phys-3-prob5.mp4" }
         ],
         "n": 3,
         "name": "الباب الثالث: الحث الكهرومغناطيسي",
@@ -1030,7 +1030,7 @@ window.SUBJECTS = [
           {
             "t": "الحث الكهرومغناطيسي",
             "dur": "11:50",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-3-1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@d582744/videos/phys-3-1.mp4",
             "poster": "videos/phys-3-1-shot.png"
           ,
             "exam": 21
@@ -1064,14 +1064,14 @@ window.SUBJECTS = [
             "t": "ورشة مراجعة الفصل الثالث — الجزء الأول",
             "label": "ورشة مراجعة الفصل الثالث — الجزء الأول",
             "dur": "9:35",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-ch3-ws1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@1642e61/videos/phys-ch3-ws1.mp4",
             "poster": "videos/phys-ch3-ws1-shot.png"
           },
           {
             "t": "ورشة مراجعة الفصل الثالث — الجزء الثاني",
             "label": "ورشة مراجعة الفصل الثالث — الجزء الثاني",
             "dur": "14:02",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-ch3-ws2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@1642e61/videos/phys-ch3-ws2.mp4",
             "poster": "videos/phys-ch3-ws2-shot.png"
           }
         ]
@@ -1082,37 +1082,37 @@ window.SUBJECTS = [
             "t": "مراجعة الباب الرابع: دوائر التيار المتردد (الفيلم القديم)",
             "dur": "22:12",
             "exam": 20,
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@bec7381/videos/phys-4-1.mp4",
             "poster": "videos/phys-4-1-shot.jpg"
           },
           {
             "t": "الدرس الأول: القيم الفعالة والمقاومة والملف",
             "dur": "11:05",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-2-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-2-p2.mp4"],
-            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-2-poster.jpg",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@4ebbedd/videos/phys-4-2-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@3476fff/videos/phys-4-2-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@0d23af1/videos/phys-4-2-poster.jpg",
             "exam": 13
           },
           {
             "t": "الدرس الثاني: المكثف و RL و RC",
             "dur": "11:23",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-3-p2.mp4"],
-            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-3-poster.jpg",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@95bd029/videos/phys-4-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@0ccdfff/videos/phys-4-3-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@aaa7227/videos/phys-4-3-poster.jpg",
             "exam": 14
           },
           {
             "t": "الدرس الثالث: RLC والرنين",
             "dur": "12:06",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-4-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-4-p2.mp4"],
-            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-4-poster.jpg",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@0fcdcdc/videos/phys-4-4-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@dcbdb0a/videos/phys-4-4-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@b758a68/videos/phys-4-4-poster.jpg",
             "exam": 15
           }
         ],
         "probs": [
-          { "t": "مسائل محلولة — جزء ١", "dur": "2:39", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-prob1.mp4" },
-          { "t": "مسائل محلولة — جزء ٢", "dur": "2:31", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-prob2.mp4" },
-          { "t": "مسائل محلولة — جزء ٣", "dur": "2:24", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-prob3.mp4" },
-          { "t": "مسائل محلولة — جزء ٤", "dur": "2:26", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-prob4.mp4" },
-          { "t": "مسائل محلولة — جزء ٥", "dur": "2:49", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-prob5.mp4" }
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:39", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@08a069c/videos/phys-4-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:31", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@08a069c/videos/phys-4-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:24", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@08a069c/videos/phys-4-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:26", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@08a069c/videos/phys-4-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:49", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@08a069c/videos/phys-4-prob5.mp4" }
         ],
         "n": 4,
         "hidden": false,
@@ -1122,11 +1122,11 @@ window.SUBJECTS = [
       },
       {
         "probs": [
-          { "t": "مسائل محلولة — جزء ١", "dur": "3:00", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-5-prob1.mp4" },
-          { "t": "مسائل محلولة — جزء ٢", "dur": "2:33", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-5-prob2.mp4" },
-          { "t": "مسائل محلولة — جزء ٣", "dur": "2:42", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-5-prob3.mp4" },
-          { "t": "مسائل محلولة — جزء ٤", "dur": "2:40", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-5-prob4.mp4" },
-          { "t": "مسائل محلولة — جزء ٥", "dur": "2:49", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-5-prob5.mp4" }
+          { "t": "مسائل محلولة — جزء ١", "dur": "3:00", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@179610f/videos/phys-5-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:33", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@179610f/videos/phys-5-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:42", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@179610f/videos/phys-5-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:40", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@179610f/videos/phys-5-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:49", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@179610f/videos/phys-5-prob5.mp4" }
         ],
         "n": 5,
         "hidden": false,
@@ -1136,50 +1136,50 @@ window.SUBJECTS = [
           {
             "t": "إشعاع الجسم الأسود وقانون وين وتوزيع بلانك",
             "dur": "10:19",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-1-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-1-p2.mp4"],
-            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-1-poster.jpg",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@bf5452d/videos/phys-u2-1-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@2ccc568/videos/phys-u2-1-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c73d358/videos/phys-u2-1-poster.jpg",
             "exam": 6
           },
           {
             "t": "الانبعاث الحراري والظاهرة الكهروضوئية",
             "dur": "10:25",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-2-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-2-p2.mp4"],
-            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-2-poster.jpg",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c2b82b4/videos/phys-u2-2-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@2b61d87/videos/phys-u2-2-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@fbc7347/videos/phys-u2-2-poster.jpg",
             "exam": 7
           },
           {
             "t": "تأثير كومبتون وطبيعة الموجة للجسم",
             "dur": "11:44",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-3-p2.mp4"],
-            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-3-poster.jpg",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@7d11260/videos/phys-u2-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@2a93848/videos/phys-u2-3-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c7e4eaf/videos/phys-u2-3-poster.jpg",
             "exam": 8
           },
           {
             "t": "نموذج بور والأطياف الذرية",
             "dur": "11:19",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-4-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-4-p2.mp4"],
-            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-4-poster.jpg",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@5c584b6/videos/phys-u2-4-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@7d73eca/videos/phys-u2-4-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@d507375/videos/phys-u2-4-poster.jpg",
             "exam": 9
           },
           {
             "t": "الأشعة السينية",
             "dur": "11:05",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-5-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-5-p2.mp4"],
-            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-5-poster.jpg",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@22064b2/videos/phys-u2-5-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@2abb9e1/videos/phys-u2-5-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@172200a/videos/phys-u2-5-poster.jpg",
             "exam": 10
           },
           {
             "t": "الليزر والانبعاث المستحث",
             "dur": "11:33",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-6-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-6-p2.mp4"],
-            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-6-poster.jpg",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@668b089/videos/phys-u2-6-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@cc3db91/videos/phys-u2-6-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@11d6aa6/videos/phys-u2-6-poster.jpg",
             "exam": 11
           },
           {
             "t": "الإلكترونيات الحديثة",
             "dur": "11:40",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-7-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-7-p2.mp4"],
-            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-7-poster.jpg",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@15ada35/videos/phys-u2-7-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@06f8188/videos/phys-u2-7-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@2979e1d/videos/phys-u2-7-poster.jpg",
             "exam": 12
           }
         ],
