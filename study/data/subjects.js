@@ -844,6 +844,13 @@ window.SUBJECTS = [
             "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@6da77c4/videos/chem-4-6-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@5425a4f/videos/chem-4-6-p2.mp4"],
             "poster": "videos/chem-4-6-shot.jpg",
             "exam": 58
+          },
+          {
+            "t": "بطارية أيون الليثيوم",
+            "dur": "10:50",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@dced4ca/videos/chem-4-7-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@b770f0b/videos/chem-4-7-p2.mp4"],
+            "poster": "videos/chem-4-7-shot.jpg",
+            "exam": 59
           }
         ],
         "probs": [
