@@ -761,6 +761,13 @@ window.SUBJECTS = [
             "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-3-p2.mp4"],
             "poster": "videos/chem-3-3-shot.jpg",
             "exam": 45
+          },
+          {
+            "t": "الحرارة",
+            "dur": "12:24",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-4-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-4-p2.mp4"],
+            "poster": "videos/chem-3-4-shot.jpg",
+            "exam": 46
           }
         ]
       },
