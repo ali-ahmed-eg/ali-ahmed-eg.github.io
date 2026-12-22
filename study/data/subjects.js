@@ -768,6 +768,13 @@ window.SUBJECTS = [
             "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-4-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-4-p2.mp4"],
             "poster": "videos/chem-3-4-shot.jpg",
             "exam": 46
+          },
+          {
+            "t": "الضغط للغازات",
+            "dur": "12:03",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-5-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-5-p2.mp4"],
+            "poster": "videos/chem-3-5-shot.jpg",
+            "exam": 47
           }
         ]
       },
