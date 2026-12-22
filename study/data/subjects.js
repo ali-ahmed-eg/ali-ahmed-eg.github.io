@@ -545,9 +545,10 @@ window.SUBJECTS = [
           },
           {
             "t": "مكونات كوكب الأرض",
-            "dur": "7:14",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/geo-2-1.mp4",
-            "poster": "videos/geo-2-1-shot.png"
+            "dur": "11:52",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-7-2-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-7-2-p2.mp4"],
+            "poster": "videos/bio-7-2-poster.jpg",
+            "exam": 25
           }
         ]
       }
