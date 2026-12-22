@@ -1073,6 +1073,13 @@ window.SUBJECTS = [
             "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-6-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-6-p2.mp4"],
             "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-6-poster.jpg",
             "exam": 11
+          },
+          {
+            "t": "الإلكترونيات الحديثة",
+            "dur": "11:40",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-7-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-7-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-7-poster.jpg",
+            "exam": 12
           }
         ],
         "pdf": { "t": "ملزمة الوحدة الثانية: الفيزياء الحديثة", "url": "files/physics-u2-modern-booklet.pdf" }
