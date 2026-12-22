@@ -817,6 +817,13 @@ window.SUBJECTS = [
             "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-5-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-5-p2.mp4"],
             "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-5-poster.jpg",
             "exam": 10
+          },
+          {
+            "t": "الاسترات والبلمرة",
+            "dur": "11:18",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-6-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-6-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-5-6-poster.jpg",
+            "exam": 11
           }
         ]
       }
