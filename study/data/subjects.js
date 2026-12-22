@@ -919,8 +919,8 @@ window.SUBJECTS = [
           },
           {
             "t": "القوة التي يؤثر بها مجال مغناطيسي على السلك",
-            "dur": "10:04",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-2-2.mp4",
+            "dur": "10:51",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@22b5b9c/videos/phys-2-2.mp4",
             "poster": "videos/phys-2-2-shot.png",
             "exam": 29
           },
@@ -963,24 +963,24 @@ window.SUBJECTS = [
           },
           {
             "t": "دينامو التيار المتردد",
-            "dur": "9:59",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-3-2.mp4",
+            "dur": "10:50",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@3b8208a/videos/phys-3-2.mp4",
             "poster": "videos/phys-3-2-shot.png"
           ,
             "exam": 22
           },
           {
             "t": "المحول الكهربي",
-            "dur": "9:20",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-3-3.mp4",
+            "dur": "11:04",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@bd0ba9d/videos/phys-3-3.mp4",
             "poster": "videos/phys-3-3-shot.png"
           ,
             "exam": 23
           },
           {
             "t": "محرك التيار الكهربي المستمر",
-            "dur": "10:06",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-3-4.mp4",
+            "dur": "10:45",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@4b8504a/videos/phys-3-4.mp4",
             "poster": "videos/phys-3-4-shot.png",
             "exam": 24
           }
