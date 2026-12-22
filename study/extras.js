@@ -120,7 +120,13 @@
       });
     }).catch(function () { HYDRATED = false; ONLINE = false; return false; });
   }
-  function push(q) { try { if (q && q.catch) q.catch(function () {}); } catch (e) {} }
+  function push(q) {
+    try {
+      if (!q) return;
+      if (typeof q.then === 'function') q.then(function (r) { if (r && r.error) console.warn('extras push', r.error); }, function () {});
+      else if (typeof q.catch === 'function') q.catch(function () {});
+    } catch (e) {}
+  }
 
 
   function me() {
