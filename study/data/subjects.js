@@ -775,6 +775,13 @@ window.SUBJECTS = [
             "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-5-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-5-p2.mp4"],
             "poster": "videos/chem-3-5-shot.jpg",
             "exam": 47
+          },
+          {
+            "t": "العوامل الحفازة",
+            "dur": "11:32",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@ad42874/videos/chem-3-6-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8f10b64/videos/chem-3-6-p2.mp4"],
+            "poster": "videos/chem-3-6-shot.jpg",
+            "exam": 48
           }
         ]
       },
