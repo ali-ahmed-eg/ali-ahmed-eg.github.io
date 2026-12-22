@@ -456,6 +456,13 @@ window.SUBJECTS = [
             "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-5-1-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-5-1-p2.mp4"],
             "poster": "videos/bio-5-1-poster.jpg",
             "exam": 15
+          },
+          {
+            "t": "تضاعف DNA",
+            "dur": "18:15",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-5-2-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-5-2-p2.mp4"],
+            "poster": "videos/bio-5-2-poster.jpg",
+            "exam": 16
           }
         ],
       },
