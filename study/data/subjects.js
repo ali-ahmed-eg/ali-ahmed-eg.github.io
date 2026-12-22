@@ -492,6 +492,15 @@ window.SUBJECTS = [
         "name": "الباب السادس: الأحماض النووية وتخليق البروتين",
         "exam": 7,
         "pdf": { "t": "ملزمة الباب السادس: الأحماض النووية وتخليق البروتين", "url": "files/biology-ch6-booklet.pdf" },
+        "parts": [
+          {
+            "t": "الـ RNA — تركيبه وأنواعه",
+            "dur": "17:03",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-6-1-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-6-1-p2.mp4"],
+            "poster": "videos/bio-6-1-poster.jpg",
+            "exam": 20
+          }
+        ],
       },
       {
         "probs": [
