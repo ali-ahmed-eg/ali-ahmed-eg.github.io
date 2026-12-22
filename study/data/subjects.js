@@ -1052,6 +1052,20 @@ window.SUBJECTS = [
             "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-3-p2.mp4"],
             "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-3-poster.jpg",
             "exam": 8
+          },
+          {
+            "t": "نموذج بور والأطياف الذرية",
+            "dur": "11:19",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-4-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-4-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-4-poster.jpg",
+            "exam": 9
+          },
+          {
+            "t": "الأشعة السينية",
+            "dur": "11:05",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-5-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-5-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-5-poster.jpg",
+            "exam": 10
           }
         ],
         "pdf": { "t": "ملزمة الوحدة الثانية: الفيزياء الحديثة", "url": "files/physics-u2-modern-booklet.pdf" }
