@@ -1038,6 +1038,13 @@ window.SUBJECTS = [
             "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-1-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-1-p2.mp4"],
             "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-1-poster.jpg",
             "exam": 6
+          },
+          {
+            "t": "الانبعاث الحراري والظاهرة الكهروضوئية",
+            "dur": "10:25",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-2-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-2-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-2-poster.jpg",
+            "exam": 7
           }
         ],
         "pdf": { "t": "ملزمة الوحدة الثانية: الفيزياء الحديثة", "url": "files/physics-u2-modern-booklet.pdf" }
