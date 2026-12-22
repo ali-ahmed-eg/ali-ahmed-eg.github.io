@@ -830,6 +830,13 @@ window.SUBJECTS = [
             "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@fb3e3f5/videos/chem-4-4-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@ffcbaf3/videos/chem-4-4-p2.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8432fb4/videos/chem-4-4-p3.mp4"],
             "poster": "videos/chem-4-4-shot.jpg",
             "exam": 56
+          },
+          {
+            "t": "أنواع الخلايا الجلفانية",
+            "dur": "11:26",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@9ec7b7f/videos/chem-4-5-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@3420f1d/videos/chem-4-5-p2.mp4"],
+            "poster": "videos/chem-4-5-shot.jpg",
+            "exam": 57
           }
         ],
         "probs": [
