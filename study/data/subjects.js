@@ -1045,6 +1045,13 @@ window.SUBJECTS = [
             "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-2-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-2-p2.mp4"],
             "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-2-poster.jpg",
             "exam": 7
+          },
+          {
+            "t": "تأثير كومبتون وطبيعة الموجة للجسم",
+            "dur": "11:44",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-3-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-u2-3-poster.jpg",
+            "exam": 8
           }
         ],
         "pdf": { "t": "ملزمة الوحدة الثانية: الفيزياء الحديثة", "url": "files/physics-u2-modern-booklet.pdf" }
