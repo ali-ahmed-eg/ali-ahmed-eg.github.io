@@ -758,7 +758,7 @@ window.SUBJECTS = [
           {
             "t": "مساحة سطح التلامس",
             "dur": "10:55",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@95bd029/videos/chem-3-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@0ccdfff/videos/chem-3-3-p2.mp4"],
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c65b77a/videos/chem-3-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@845d034/videos/chem-3-3-p2.mp4"],
             "poster": "videos/chem-3-3-shot.jpg",
             "exam": 45
           },
