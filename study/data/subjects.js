@@ -563,6 +563,13 @@ window.SUBJECTS = [
             "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-7-4-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-7-4-p2.mp4"],
             "poster": "videos/bio-7-4-poster.jpg",
             "exam": 27
+          },
+          {
+            "t": "التراكيب الجيولوجية والمياه الجوفية",
+            "dur": "12:03",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-7-5-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-7-5-p2.mp4"],
+            "poster": "videos/bio-7-5-poster.jpg",
+            "exam": 28
           }
         ]
       }
