@@ -180,7 +180,7 @@ window.SUBJECTS = [
           {
             "t": "النسور — محمد إبراهيم أبو سنة",
             "dur": "20:02",
-            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/adab-nosour-p0.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/adab-nosour-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/adab-nosour-p2.mp4"],
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@505258f/videos/adab-nosour-p0.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@505258f/videos/adab-nosour-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@505258f/videos/adab-nosour-p2.mp4"],
             "poster": "videos/adab-nosour-shot.png"
           }
         ]
@@ -530,11 +530,11 @@ window.SUBJECTS = [
       },
       {
         "probs": [
-          { "t": "مسائل محلولة — جزء ١", "dur": "1:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/geo-prob1.mp4" },
-          { "t": "مسائل محلولة — جزء ٢", "dur": "1:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/geo-prob2.mp4" },
-          { "t": "مسائل محلولة — جزء ٣", "dur": "1:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/geo-prob3.mp4" },
-          { "t": "مسائل محلولة — جزء ٤", "dur": "1:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/geo-prob4.mp4" },
-          { "t": "مسائل محلولة — جزء ٥", "dur": "1:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/geo-prob5.mp4" }
+          { "t": "مسائل محلولة — جزء ١", "dur": "1:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@5cb528b/videos/geo-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "1:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@5cb528b/videos/geo-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "1:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@5cb528b/videos/geo-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "1:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@5cb528b/videos/geo-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "1:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@5cb528b/videos/geo-prob5.mp4" }
         ],
         "n": 7,
         "name": "الباب السابع: الأحياء وعلوم الأرض",
@@ -1189,11 +1189,11 @@ window.SUBJECTS = [
         "t": "مسائل محلولة — Comprehension (الوحدات ١-٦)",
         "src": "حل أسئلة القراءة على مستوى الامتحان، جزء ورا جزء.",
         "parts": [
-          { "t": "مسائل محلولة — جزء ١", "dur": "2:14", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/comp-prob1.mp4" },
-          { "t": "مسائل محلولة — جزء ٢", "dur": "2:14", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/comp-prob2.mp4" },
-          { "t": "مسائل محلولة — جزء ٣", "dur": "2:14", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/comp-prob3.mp4" },
-          { "t": "مسائل محلولة — جزء ٤", "dur": "2:14", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/comp-prob4.mp4" },
-          { "t": "مسائل محلولة — جزء ٥", "dur": "2:14", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/comp-prob5.mp4" }
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:14", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@831d77a/videos/comp-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:14", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@831d77a/videos/comp-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:14", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@831d77a/videos/comp-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:14", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@831d77a/videos/comp-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:14", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@831d77a/videos/comp-prob5.mp4" }
         ]
       }
     ],
@@ -1605,7 +1605,7 @@ window.SUBJECTS = [
                   "code": "١-١",
                   "exam": 50,
                   "dur": "14:46",
-                  "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/math-1-1-v3.mp4",
+                  "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@04e2b65/videos/math-1-1-v3.mp4",
                   "poster": "videos/math-1-1-shot.jpg"
             },
             {
