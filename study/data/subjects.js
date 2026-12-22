@@ -999,25 +999,32 @@ window.SUBJECTS = [
       {
         "parts": [
           {
-            "t": "الدرس الأول: دوائر التيار المتردد",
+            "t": "مراجعة الباب الرابع: دوائر التيار المتردد (الفيلم القديم)",
             "dur": "22:12",
             "exam": 20,
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-1.mp4",
             "poster": "videos/phys-4-1-shot.jpg"
           },
           {
-            "t": "الدرس الثاني: القيم الفعالة والمقاومة والملف",
+            "t": "الدرس الأول: القيم الفعالة والمقاومة والملف",
             "dur": "11:05",
             "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-2-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-2-p2.mp4"],
             "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-2-poster.jpg",
             "exam": 13
           },
           {
-            "t": "الدرس الثالث: المكثف و RL و RC",
+            "t": "الدرس الثاني: المكثف و RL و RC",
             "dur": "11:23",
             "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-3-p2.mp4"],
             "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-3-poster.jpg",
             "exam": 14
+          },
+          {
+            "t": "الدرس الثالث: RLC والرنين",
+            "dur": "12:06",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-4-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-4-p2.mp4"],
+            "poster": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-4-4-poster.jpg",
+            "exam": 15
           }
         ],
         "probs": [
