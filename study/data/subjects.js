@@ -865,6 +865,13 @@ window.SUBJECTS = [
             "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@bc5e353/videos/chem-4-9-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@f332786/videos/chem-4-9-p2.mp4"],
             "poster": "videos/chem-4-9-shot.jpg",
             "exam": 61
+          },
+          {
+            "t": "الخلايا الإلكتروليتية",
+            "dur": "11:27",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@01b8bab/videos/chem-4-10-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@563d709/videos/chem-4-10-p2.mp4"],
+            "poster": "videos/chem-4-10-shot.jpg",
+            "exam": 62
           }
         ],
         "probs": [
