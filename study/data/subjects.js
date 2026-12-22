@@ -746,14 +746,14 @@ window.SUBJECTS = [
           {
             "t": "النظام المتزن ومعدل التفاعل",
             "dur": "9:32",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-1.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@300b819/videos/chem-3-1.mp4",
             "poster": "videos/chem-3-1-shot.jpg",
             "exam": 52
           },
           {
             "t": "طبيعة المواد والتركيز",
             "dur": "9:02",
-            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-3-2.mp4",
+            "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@300b819/videos/chem-3-2.mp4",
             "poster": "videos/chem-3-2-shot.jpg",
             "exam": 53
           },
