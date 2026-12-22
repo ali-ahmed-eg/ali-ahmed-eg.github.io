@@ -556,6 +556,13 @@ window.SUBJECTS = [
             "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-7-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-7-3-p2.mp4"],
             "poster": "videos/bio-7-3-poster.jpg",
             "exam": 26
+          },
+          {
+            "t": "الصخور",
+            "dur": "12:01",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-7-4-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-7-4-p2.mp4"],
+            "poster": "videos/bio-7-4-poster.jpg",
+            "exam": 27
           }
         ]
       }
