@@ -609,49 +609,49 @@ window.SUBJECTS = [
             "dur": "12:55",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-1-v2.mp4",
             "poster": "videos/chem-1-1-shot.jpg",
-            "exam": 6
+            "exam": 31
           },
           {
             "t": "التوزيع الإلكتروني وحالات التأكسد",
             "dur": "13:33",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-2-v2.mp4",
             "poster": "videos/chem-1-2-shot.jpg",
-            "exam": 7
+            "exam": 32
           },
           {
             "t": "الخواص العامة والمغناطيسية",
             "dur": "13:08",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-3-v3.mp4",
             "poster": "videos/chem-1-3-shot.jpg",
-            "exam": 8
+            "exam": 33
           },
           {
             "t": "الحديد: من الخام للملب",
             "dur": "13:13",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-4-v2.mp4",
             "poster": "videos/chem-1-4-shot.jpg",
-            "exam": 9
+            "exam": 34
           },
           {
             "t": "السبائك",
             "dur": "11:49",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-5.mp4",
             "poster": "videos/chem-1-5-shot.jpg",
-            "exam": 10
+            "exam": 35
           },
           {
             "t": "خواص الحديد الكيميائية وأكاسيده التلاتة",
             "dur": "13:54",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-6.mp4",
             "poster": "videos/chem-1-6-shot.jpg",
-            "exam": 11
+            "exam": 36
           },
           {
             "t": "أسئلة الباب الأول محلولة",
             "dur": "15:15",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-1-7.mp4",
             "poster": "videos/chem-1-7-shot.jpg",
-            "exam": 12
+            "exam": 37
           }
         ]
       },
@@ -676,47 +676,49 @@ window.SUBJECTS = [
             "dur": "13:07",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-1.mp4",
             "poster": "videos/chem-2-1-shot.jpg",
-            "exam": 13
+            "exam": 38
           },
           {
             "t": "كشف الأنيونات، المجموعة الأولى",
             "dur": "13:00",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-2.mp4",
             "poster": "videos/chem-2-2-shot.jpg",
-            "exam": 14
+            "exam": 39
           },
           {
             "t": "المجموعتان التانية والتالتة من الأنيونات",
             "dur": "12:55",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-3.mp4",
             "poster": "videos/chem-2-3-shot.jpg",
-            "exam": 15
+            "exam": 40
           },
           {
             "t": "الشق القاعدي · الكاتيونات",
             "dur": "12:50",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-4.mp4",
             "poster": "videos/chem-2-4-shot.jpg",
-            "exam": 16
+            "exam": 41
           },
           {
             "t": "المعايرة",
             "dur": "13:16",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-5.mp4",
             "poster": "videos/chem-2-5-shot.jpg",
-            "exam": 17
+            "exam": 42
           },
           {
             "t": "الحسابات الكيميائية",
             "dur": "11:15",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-6.mp4",
-            "poster": "videos/chem-2-6-shot.jpg"
+            "poster": "videos/chem-2-6-shot.jpg",
+            "exam": 43
           },
           {
             "t": "التحليل الوزني",
             "dur": "10:43",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/chem-2-7.mp4",
-            "poster": "videos/chem-2-7-shot.jpg"
+            "poster": "videos/chem-2-7-shot.jpg",
+            "exam": 44
           }
         ]
       },
