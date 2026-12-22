@@ -851,6 +851,13 @@ window.SUBJECTS = [
             "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@dced4ca/videos/chem-4-7-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@b770f0b/videos/chem-4-7-p2.mp4"],
             "poster": "videos/chem-4-7-shot.jpg",
             "exam": 59
+          },
+          {
+            "t": "تآكل المعادن وصدأ الحديد",
+            "dur": "10:58",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@57ed5ce/videos/chem-4-8-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@40c6bad/videos/chem-4-8-p2.mp4"],
+            "poster": "videos/chem-4-8-shot.jpg",
+            "exam": 60
           }
         ],
         "probs": [
