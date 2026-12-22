@@ -499,6 +499,13 @@ window.SUBJECTS = [
             "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-6-1-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-6-1-p2.mp4"],
             "poster": "videos/bio-6-1-poster.jpg",
             "exam": 20
+          },
+          {
+            "t": "النسخ — من DNA إلى mRNA",
+            "dur": "15:11",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-6-2-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-6-2-p2.mp4"],
+            "poster": "videos/bio-6-2-poster.jpg",
+            "exam": 21
           }
         ],
       },
