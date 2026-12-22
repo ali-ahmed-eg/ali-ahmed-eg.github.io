@@ -837,6 +837,13 @@ window.SUBJECTS = [
             "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@9ec7b7f/videos/chem-4-5-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@3420f1d/videos/chem-4-5-p2.mp4"],
             "poster": "videos/chem-4-5-shot.jpg",
             "exam": 57
+          },
+          {
+            "t": "بطارية الرصاص الحمضية",
+            "dur": "12:05",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@6da77c4/videos/chem-4-6-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@5425a4f/videos/chem-4-6-p2.mp4"],
+            "poster": "videos/chem-4-6-shot.jpg",
+            "exam": 58
           }
         ],
         "probs": [
