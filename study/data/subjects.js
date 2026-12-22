@@ -875,19 +875,22 @@ window.SUBJECTS = [
             "t": "التيار الكهربي وقانون أوم",
             "dur": "13:22",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-1.mp4",
-            "poster": "videos/phys-1-1-shot.jpg"
+            "poster": "videos/phys-1-1-shot.jpg",
+            "exam": 25
           },
           {
             "t": "قانون أوم للدائرة المغلقة",
             "dur": "14:48",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-2-v2.mp4",
-            "poster": "videos/phys-1-2-shot.jpg"
+            "poster": "videos/phys-1-2-shot.jpg",
+            "exam": 26
           },
           {
             "t": "قانونا كيرتشوف",
             "dur": "11:20",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-1-3.mp4",
-            "poster": "videos/phys-1-3-shot.png"
+            "poster": "videos/phys-1-3-shot.png",
+            "exam": 27
           }
         ],
         "pdf": {
@@ -911,19 +914,22 @@ window.SUBJECTS = [
             "t": "المجال المغناطيسي لتيار كهربي",
             "dur": "12:50",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-2-1.mp4",
-            "poster": "videos/phys-2-1-shot.png"
+            "poster": "videos/phys-2-1-shot.png",
+            "exam": 28
           },
           {
             "t": "القوة التي يؤثر بها مجال مغناطيسي على السلك",
             "dur": "10:04",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-2-2.mp4",
-            "poster": "videos/phys-2-2-shot.png"
+            "poster": "videos/phys-2-2-shot.png",
+            "exam": 29
           },
           {
             "t": "تطبيقات: أجهزة القياس الكهربية",
             "dur": "10:33",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/phys-2-3.mp4",
-            "poster": "videos/phys-2-3-shot.png"
+            "poster": "videos/phys-2-3-shot.png",
+            "exam": 30
           }
         ],
         "pdf": {
