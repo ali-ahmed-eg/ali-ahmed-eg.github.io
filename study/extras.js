@@ -57,7 +57,6 @@
   /* ---------- Supabase: البيانات الحقيقية ---------- */
   var SB = null, ONLINE = false, HYDRATED = false, NAME = {};
   function sb() {
-    if (SB) return SB;
     if (!window.supabase || !window.SUPABASE_URL || !window.SUPABASE_ANON_KEY) return null;
     try {
       SB = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY, {
