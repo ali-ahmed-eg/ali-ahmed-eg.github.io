@@ -858,6 +858,13 @@ window.SUBJECTS = [
             "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@57ed5ce/videos/chem-4-8-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@40c6bad/videos/chem-4-8-p2.mp4"],
             "poster": "videos/chem-4-8-shot.jpg",
             "exam": 60
+          },
+          {
+            "t": "حماية الحديد من الصدأ",
+            "dur": "10:37",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@bc5e353/videos/chem-4-9-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@f332786/videos/chem-4-9-p2.mp4"],
+            "poster": "videos/chem-4-9-shot.jpg",
+            "exam": 61
           }
         ],
         "probs": [
