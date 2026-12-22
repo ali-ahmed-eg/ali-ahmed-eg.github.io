@@ -506,6 +506,13 @@ window.SUBJECTS = [
             "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-6-2-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-6-2-p2.mp4"],
             "poster": "videos/bio-6-2-poster.jpg",
             "exam": 21
+          },
+          {
+            "t": "الشفرة الوراثية",
+            "dur": "14:45",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-6-3-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@main/videos/bio-6-3-p2.mp4"],
+            "poster": "videos/bio-6-3-poster.jpg",
+            "exam": 22
           }
         ],
       },
