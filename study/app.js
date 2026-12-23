@@ -549,7 +549,7 @@
     var box = document.getElementById('fstep2');
     box.innerHTML =
       '<div style="background:#fff8e6;border:1.5px solid #ffe1a1;border-radius:14px;padding:12px 14px;margin:0 0 14px;text-align:right">' +
-        '<div style="font-size:13px;color:#7a5a00;line-height:1.8">الحساب ده ملوش سؤال أمان، فمحتاج كود استرجاع من الدعم.</div></div>' +
+        '<div style="font-size:14.5px;color:#7a5a00;line-height:1.8">الحساب ده ملوش سؤال أمان، فمحتاج كود استرجاع من الدعم.</div></div>' +
       '<div class="fld"><span>كود الاسترجاع</span>' +
         '<input id="fcode" class="codein txt" dir="ltr" autocomplete="one-time-code" placeholder="XXXX-XXXX" style="text-align:center;letter-spacing:2px;font-weight:900"><em class="fmsg" id="e_fcode"></em></div>' +
       '<div class="fld"><span>كلمة السر الجديدة</span><input id="cpw1" class="codein txt" type="password" autocomplete="new-password" placeholder="٨ حروف على الأقل"><em class="fmsg" id="e_cpw1"></em></div>' +
@@ -574,9 +574,9 @@
         if (pf && pf.closest('.fld')) pf.closest('.fld').style.display = 'none';
         box.innerHTML =
           '<div style="background:#e9f9ef;border:1.5px solid #b7e4c7;border-radius:18px;padding:18px 14px;text-align:center;margin:16px 0">' +
-            '<div style="font-size:34px;line-height:1">✅</div>' +
-            '<b style="display:block;margin-top:8px;font-size:19px;color:#0f5132">كلمة السر اتغيرت</b>' +
-            '<span style="display:block;margin-top:4px;font-size:13.5px;color:#3d6b52">ادخل بكلمة السر الجديدة دلوقتي</span>' +
+            '<div style="font-size:35px;line-height:1">✅</div>' +
+            '<b style="display:block;margin-top:8px;font-size:20px;color:#0f5132">كلمة السر اتغيرت</b>' +
+            '<span style="display:block;margin-top:4px;font-size:15px;color:#3d6b52">ادخل بكلمة السر الجديدة دلوقتي</span>' +
           '</div>' +
           '<a class="btn-yellow" href="#/login" style="display:block;text-align:center;text-decoration:none;line-height:44px">دخول</a>';
         window.scrollTo(0, 0);
@@ -616,9 +616,9 @@
         if (pfld && pfld.closest('.fld')) pfld.closest('.fld').style.display = 'none';
         box.innerHTML =
           '<div style="background:#e9f9ef;border:1.5px solid #b7e4c7;border-radius:18px;padding:18px 14px;text-align:center;margin:16px 0">' +
-            '<div style="font-size:34px;line-height:1">✅</div>' +
-            '<b style="display:block;margin-top:8px;font-size:19px;color:#0f5132">كلمة السر اتغيرت</b>' +
-            '<span style="display:block;margin-top:4px;font-size:13.5px;color:#3d6b52">ادخل بكلمة السر الجديدة دلوقتي</span>' +
+            '<div style="font-size:35px;line-height:1">✅</div>' +
+            '<b style="display:block;margin-top:8px;font-size:20px;color:#0f5132">كلمة السر اتغيرت</b>' +
+            '<span style="display:block;margin-top:4px;font-size:15px;color:#3d6b52">ادخل بكلمة السر الجديدة دلوقتي</span>' +
           '</div>' +
           '<a class="btn-yellow" href="#/login" style="display:block;text-align:center;text-decoration:none;line-height:44px">دخول</a>';
         window.scrollTo(0, 0);
@@ -769,23 +769,23 @@
         '<div class="merow"><span>النوع</span><b id="megnd" style="color:var(--ink)">…</b></div>' +
         '<div class="merow"><span>تاريخ الميلاد</span><b id="mebd" style="color:var(--ink)">…</b></div>' +
         '<div class="merow"><span>مسارك</span>' +
-          '<select id="metrk" class="codein txt" style="max-width:62%;padding:8px 10px;font-size:13.5px">' +
+          '<select id="metrk" class="codein txt" style="max-width:62%;padding:8px 10px;font-size:15px">' +
             '<option value="science">علوم</option><option value="math">رياضة</option></select></div>' +
       '</div>' +
-      '<h2 class="sec-t" style="font-size:17px">امتحاناتك</h2>' +
+      '<h2 class="sec-t" style="font-size:18px">امتحاناتك</h2>' +
       '<div id="meex" style="background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink);color:var(--ink)"></div>' +
-      '<h2 class="sec-t" style="font-size:17px">تغيير كلمة السر</h2>' +
+      '<h2 class="sec-t" style="font-size:18px">تغيير كلمة السر</h2>' +
       '<div style="background:#fff;border-radius:18px;padding:14px 16px 18px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:var(--ink)">' +
         '<div class="fld"><span>كلمة السر الحالية</span><input id="opw" class="codein txt"  type="password" autocomplete="current-password"><em class="fmsg" id="e_opw"></em></div>' +
         '<div class="fld"><span>كلمة السر الجديدة</span><input id="npw" class="codein txt"  type="password" autocomplete="new-password" placeholder="٨ حروف على الأقل"><em class="fmsg" id="e_npw"></em></div>' +
         '<div class="fld"><span>الجديدة تاني</span><input id="npw2" class="codein txt"  type="password" autocomplete="new-password"><em class="fmsg" id="e_npw2"></em></div>' +
         '<button class="btn-yellow" id="pwgo" style="width:100%">احفظ كلمة السر</button>' +
       '</div>' +
-      '<h2 class="sec-t" style="font-size:17px">سؤال الأمان</h2>' +
+      '<h2 class="sec-t" style="font-size:18px">سؤال الأمان</h2>' +
       '<div style="background:#fff;border-radius:18px;padding:14px 16px 18px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:var(--ink)">' +
-        '<p id="reqst" style="font-size:13.5px;color:var(--muted);line-height:1.8;margin:0 0 10px">…</p>' +
+        '<p id="reqst" style="font-size:15px;color:var(--muted);line-height:1.8;margin:0 0 10px">…</p>' +
         '<div class="fld"><span>اختار سؤال</span>' +
-          '<select id="rq" class="codein txt" style="padding:9px 10px;font-size:14px"></select></div>' +
+          '<select id="rq" class="codein txt" style="padding:9px 10px;font-size:15.5px"></select></div>' +
         '<div class="fld"><span>الإجابة</span>' +
           '<input id="ra" class="codein txt"  autocomplete="off" placeholder="اكتب إجابتك"><em class="fmsg" id="e_ra"></em></div>' +
         '<button class="btn-yellow" id="rgo" style="width:100%">احفظ سؤال الأمان</button>' +
@@ -818,10 +818,10 @@
       ex.innerHTML = rows.map(function (r) {
         var pct = r.total ? Math.round(r.best / r.total * 100) : 0;
         return '<div style="display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:2px solid var(--butter)">' +
-          '<span style="flex:1;min-width:0"><b style="display:block;font-size:14px">' + esc(r.name) + '</b>' +
-          '<span style="font-size:12px;color:var(--muted)">' + esc(r.subj) + ' · ' + esc(r.kind) + (r.at ? ' · ' + fmtDate(r.at) : '') + '</span></span>' +
-          '<b style="font-size:15px;color:var(--cobalt-d)">' + r.best + '/' + (r.total == null ? '—' : r.total) + '</b>' +
-          '<span style="font-size:12px;color:var(--muted);min-width:34px;text-align:left">' + pct + '%</span></div>';
+          '<span style="flex:1;min-width:0"><b style="display:block;font-size:15.5px">' + esc(r.name) + '</b>' +
+          '<span style="font-size:13.5px;color:var(--muted)">' + esc(r.subj) + ' · ' + esc(r.kind) + (r.at ? ' · ' + fmtDate(r.at) : '') + '</span></span>' +
+          '<b style="font-size:16.5px;color:var(--cobalt-d)">' + r.best + '/' + (r.total == null ? '—' : r.total) + '</b>' +
+          '<span style="font-size:13.5px;color:var(--muted);min-width:34px;text-align:left">' + pct + '%</span></div>';
       }).join('');
     }
 
@@ -909,14 +909,14 @@
     setTheme('theme-dash');
     var h = '<div class="dash">' +
       '<div class="strip"><a class="ic" href="#/home">' + IC.back + '</a><span class="strip-brand">اشتراكاتي</span></div>' +
-      '<p style="color:var(--muted);margin:6px 4px 12px;font-size:13.5px;line-height:1.7">كل حاجة على المنصة مفتوحة ومجانية دلوقتي. مفيش اشتراك ولا فلوس ولا حاجة مقفولة.</p>' +
+      '<p style="color:var(--muted);margin:6px 4px 12px;font-size:15px;line-height:1.7">كل حاجة على المنصة مفتوحة ومجانية دلوقتي. مفيش اشتراك ولا فلوس ولا حاجة مقفولة.</p>' +
       '<div style="background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink);color:var(--ink)">';
     shownSubjects().forEach(function (s) {
       var st = subjStats(s), pct = st.total ? Math.round(st.done / st.total * 100) : 0;
       h += '<a href="#/s/' + s.id + '" style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:2px solid var(--butter);text-decoration:none;color:inherit">' +
-        '<span style="flex:1;min-width:0"><b style="display:block;font-size:14px">' + esc(s.name) + '</b>' +
-        '<span style="font-size:12px;color:var(--muted)">خلّصت ' + ar(st.done) + ' من ' + ar(st.total) + ' باب</span></span>' +
-        '<span style="font-size:14px;font-weight:900;color:var(--cobalt-d)">' + pct + '%</span></a>';
+        '<span style="flex:1;min-width:0"><b style="display:block;font-size:15.5px">' + esc(s.name) + '</b>' +
+        '<span style="font-size:13.5px;color:var(--muted)">خلّصت ' + ar(st.done) + ' من ' + ar(st.total) + ' باب</span></span>' +
+        '<span style="font-size:15.5px;font-weight:900;color:var(--cobalt-d)">' + pct + '%</span></a>';
     });
     h += '</div></div>';
     app.innerHTML = h;
@@ -943,7 +943,7 @@
       var s = subj(sid);
       if (!s) return renderInteractive('', 0);
       var h = '<div class="dash">' + head +
-        '<p style="color:var(--muted);margin:6px 4px 12px;font-size:13.5px">اختار الباب اللي عايز تتدرب عليه.</p>' +
+        '<p style="color:var(--muted);margin:6px 4px 12px;font-size:15px">اختار الباب اللي عايز تتدرب عليه.</p>' +
         '<div style="background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink);color:var(--ink)">';
       var any = false;
       shownChapters(s).forEach(function (c) {
@@ -951,8 +951,8 @@
         if (!q.length) return;
         any = true;
         h += '<a href="#/interactive/' + sid + '/' + c.n + '" style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:2px solid var(--butter);text-decoration:none;color:inherit">' +
-          '<span style="flex:1;min-width:0"><b style="display:block;font-size:14px">' + esc(c.name) + '</b>' +
-          '<span style="font-size:12px;color:var(--muted)">' + (q.length >= 10 ? '١٠ أسئلة عشوائية' : q.length + ' سؤال') + '</span></span>' +
+          '<span style="flex:1;min-width:0"><b style="display:block;font-size:15.5px">' + esc(c.name) + '</b>' +
+          '<span style="font-size:13.5px;color:var(--muted)">' + (q.length >= 10 ? '١٠ أسئلة عشوائية' : q.length + ' سؤال') + '</span></span>' +
           '<i class="chev">' + IC.next + '</i></a>';
       });
       if (!any) h += '<div style="padding:16px 0;color:var(--muted);text-align:center">مفيش أسئلة في المادة دي لسه.</div>';
@@ -960,15 +960,15 @@
       app.innerHTML = h; window.scrollTo(0, 0); return;
     }
     var h2 = '<div class="dash">' + head +
-      '<p style="color:var(--muted);margin:6px 4px 12px;font-size:13.5px">تدريب سريع: ١٠ أسئلة عشوائية من الباب، وكل سؤال بيقولك صح ولا غلط على طول.</p>' +
+      '<p style="color:var(--muted);margin:6px 4px 12px;font-size:15px">تدريب سريع: ١٠ أسئلة عشوائية من الباب، وكل سؤال بيقولك صح ولا غلط على طول.</p>' +
       '<div style="background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink);color:var(--ink)">';
     shownSubjects().forEach(function (s) {
       var q = 0;
       shownChapters(s).forEach(function (c) { q += poolFor(s.id, c.n).length; });
       if (!q) return;
       h2 += '<a href="#/interactive/' + s.id + '" style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:2px solid var(--butter);text-decoration:none;color:inherit">' +
-        '<span style="flex:1;min-width:0"><b style="display:block;font-size:14px">' + esc(s.name) + '</b>' +
-        '<span style="font-size:12px;color:var(--muted)">' + q + ' سؤال متاح</span></span><i class="chev">' + IC.next + '</i></a>';
+        '<span style="flex:1;min-width:0"><b style="display:block;font-size:15.5px">' + esc(s.name) + '</b>' +
+        '<span style="font-size:13.5px;color:var(--muted)">' + q + ' سؤال متاح</span></span><i class="chev">' + IC.next + '</i></a>';
     });
     h2 += '</div></div>';
     app.innerHTML = h2; window.scrollTo(0, 0);
@@ -982,8 +982,8 @@
     var total = qs.length, i = 0, score = 0, ans = new Array(total).fill(-1);
     var letters = ['أ', 'ب', 'ج', 'د', 'هـ', 'و', 'ز', 'ح', 'ط', 'ي'];
     var h = '<div class="dash">' + head +
-      '<p style="color:var(--muted);margin:6px 4px 10px;font-size:13px">' + esc(s.name) + ' · ' + esc(c.name) + '</p>' +
-      (pool.length < 10 ? '<p style="color:var(--verm-d);margin:0 4px 10px;font-size:13px">الباب ده فيه ' + pool.length + ' سؤال بس، فالتدريب هيكون ' + pool.length + ' أسئلة.</p>' : '') +
+      '<p style="color:var(--muted);margin:6px 4px 10px;font-size:14.5px">' + esc(s.name) + ' · ' + esc(c.name) + '</p>' +
+      (pool.length < 10 ? '<p style="color:var(--verm-d);margin:0 4px 10px;font-size:14.5px">الباب ده فيه ' + pool.length + ' سؤال بس، فالتدريب هيكون ' + pool.length + ' أسئلة.</p>' : '') +
       '<div style="background:#fff;border-radius:18px;padding:16px 14px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:var(--ink)" id="pwrap"></div></div>';
     app.innerHTML = h;
     var wrap = document.getElementById('pwrap');
@@ -998,11 +998,11 @@
         }
         return '<button class="' + cls + '" data-k="' + k + '"><span class="kbd">' + letters[k] + '</span><span dir="auto">' + o + '</span></button>';
       }).join('');
-      wrap.innerHTML = '<div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:8px">' +
+      wrap.innerHTML = '<div style="display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:8px">' +
           '<span>سؤال ' + ar(i + 1) + ' من ' + ar(total) + '</span><span>صح: ' + ar(score) + '</span></div>' +
-        '<p dir="auto" style="font-size:16px;font-weight:800;margin:6px 0 12px;text-align:start">' + q.q + '</p>' +
+        '<p dir="auto" style="font-size:17.5px;font-weight:800;margin:6px 0 12px;text-align:start">' + q.q + '</p>' +
         '<div class="opts">' + opts + '</div>' +
-        '<div id="fb" style="min-height:26px;font-size:13px;font-weight:800;margin:10px 2px"></div>' +
+        '<div id="fb" style="min-height:26px;font-size:14.5px;font-weight:800;margin:10px 2px"></div>' +
         '<div class="nextbar"><button class="btn" id="pnx">' + (i === total - 1 ? 'خلص' : 'التالي') + '</button></div>';
       Array.prototype.forEach.call(wrap.querySelectorAll('.opt'), function (b) {
         b.addEventListener('click', function () {
@@ -1028,11 +1028,11 @@
       save();
       var pct = Math.round(score / total * 100);
       wrap.innerHTML = '<div style="text-align:center;padding:6px 0 4px">' +
-          '<b style="font-size:34px;color:var(--cobalt-d)">' + score + '/' + total + '</b>' +
-          '<div style="color:var(--muted);font-size:13px;margin-top:4px">' + pct + '% صح</div></div>' +
+          '<b style="font-size:35px;color:var(--cobalt-d)">' + score + '/' + total + '</b>' +
+          '<div style="color:var(--muted);font-size:14.5px;margin-top:4px">' + pct + '% صح</div></div>' +
         '<div style="margin-top:14px">' + qs.map(function (q, k) {
           var ok = ans[k] === q.c;
-          return '<div style="padding:8px 0;border-bottom:2px solid var(--butter);font-size:13px">' +
+          return '<div style="padding:8px 0;border-bottom:2px solid var(--butter);font-size:14.5px">' +
             '<b>' + (k + 1) + '. ' + q.q + '</b>' +
             '<div style="color:' + (ok ? '#0f9d58' : '#d93025') + ';margin-top:2px">' + (ok ? 'صح' : 'غلط · اخترت: ' + q.o[ans[k]] + ' · الصح: ' + q.o[q.c]) + '</div></div>';
         }).join('') + '</div>' +
@@ -1076,20 +1076,20 @@
     groups.forEach(function (g) { g.chapters.forEach(function (c) { total += c.items.length; }); });
     var h = '<div class="dash">' +
       '<div class="strip"><a class="ic" href="#/home">' + IC.back + '</a><span class="strip-brand">خلي بالك</span></div>' +
-      '<p style="color:var(--muted);margin:6px 4px 12px;font-size:13.5px;line-height:1.6">' +
+      '<p style="color:var(--muted);margin:6px 4px 12px;font-size:15px;line-height:1.6">' +
         (total ? 'اللي لسه فاضل عليك، بالترتيب زي الكتاب. كل صف بيفتح امتحانه.' : 'مفيش حاجة فاضلة عليك دلوقتي.') +
       '</p>';
     groups.forEach(function (g) {
-      h += '<h2 class="sec-t" style="font-size:17px">' + esc(g.subj) + '</h2>' +
+      h += '<h2 class="sec-t" style="font-size:18px">' + esc(g.subj) + '</h2>' +
         '<div style="background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink);color:var(--ink)">';
       g.chapters.forEach(function (c) {
         h += '<div style="padding:10px 0 2px;border-bottom:2px solid var(--butter)">' +
-          '<b style="display:block;font-size:13.5px;color:var(--cobalt-d);margin-bottom:4px">' + esc(c.chapter) + '</b>';
+          '<b style="display:block;font-size:15px;color:var(--cobalt-d);margin-bottom:4px">' + esc(c.chapter) + '</b>';
         c.items.forEach(function (it) {
           h += '<a href="' + it.href + '" style="display:flex;align-items:center;gap:10px;padding:9px 0;text-decoration:none;color:inherit">' +
             '<span class="ti" style="flex:0 0 auto;opacity:.7">' + IC.exam + '</span>' +
-            '<span style="flex:1;min-width:0"><b style="display:block;font-size:13.5px">' + esc(it.name) + '</b>' +
-            '<span style="font-size:11.5px;color:var(--muted)">' + esc(it.kind) + ' · ' + it.q + ' سؤال</span></span>' +
+            '<span style="flex:1;min-width:0"><b style="display:block;font-size:15px">' + esc(it.name) + '</b>' +
+            '<span style="font-size:13px;color:var(--muted)">' + esc(it.kind) + ' · ' + it.q + ' سؤال</span></span>' +
             '<i class="chev">' + IC.next + '</i></a>';
         });
         h += '</div>';
@@ -1140,7 +1140,7 @@
   function bellHtml() {
     var u = unreadNotifs().length;
     return '<a class="ic" id="bell" href="#/notifs" aria-label="الإشعارات" style="position:relative">' + PI.bell +
-      (u ? '<b id="bellc" style="position:absolute;top:-5px;left:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#ef4444;color:#fff;font-size:11px;line-height:18px;text-align:center">' + u + '</b>' : '') + '</a>';
+      (u ? '<b id="bellc" style="position:absolute;top:-5px;left:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#ef4444;color:#fff;font-size:12.5px;line-height:18px;text-align:center">' + u + '</b>' : '') + '</a>';
   }
   var VAPID_PUBLIC = (window.VAPID_PUBLIC_KEY || 'BEc-UkK5sPukwqGHgreFD3kQQD_WwUYCRaQplNJ6-s6y-7sQf1-0qcmUF0TT8Tjum7zxcwmrPKEv__-mISQQIJg');
   function b64u(s) {
@@ -1163,11 +1163,11 @@
     var st = pushState();
     var box = 'background:#fff;border-radius:18px;padding:14px 16px;margin:0 0 14px;box-shadow:0 6px 20px rgba(60,20,120,.08);color:var(--ink)';
     if (st === 'unsupported') return '';
-    if (st === 'denied') return '<div style="' + box + '"><b>الإشعارات مقفولة على الجهاز ده</b><p style="margin:6px 0 0;font-size:13px;line-height:1.7;color:var(--muted)">لو قفلتها بالغلط: على كروم اضغط علامة القفل اللي جنب اسم الموقع فوق، واختار «الإشعارات» ← «السماح»، وبعدين اعمل تحديث للصفحة. على الآيفون: الإعدادات ← الإشعارات ← ذاكرلي ← اسمح.</p></div>';
-    if (st === 'ios-install') return '<div style="' + box + '"><b>إشعارات الدروس الجديدة</b><p style="margin:6px 0 0;font-size:13px;line-height:1.7;color:var(--muted)">على الآيفون: افتح المنصة من Safari، اضغط زر المشاركة، واختار «إضافة إلى الشاشة الرئيسية»، وافتحها من هناك وفعّل الإشعارات.</p></div>';
-    if (st === 'granted') return '<div style="' + box + '"><b>إشعارات الدروس الجديدة</b><p id="pushmsg" style="margin:6px 0 0;font-size:13px;color:var(--muted)">مفعّلة على الجهاز ده.</p></div>';
+    if (st === 'denied') return '<div style="' + box + '"><b>الإشعارات مقفولة على الجهاز ده</b><p style="margin:6px 0 0;font-size:14.5px;line-height:1.7;color:var(--muted)">لو قفلتها بالغلط: على كروم اضغط علامة القفل اللي جنب اسم الموقع فوق، واختار «الإشعارات» ← «السماح»، وبعدين اعمل تحديث للصفحة. على الآيفون: الإعدادات ← الإشعارات ← ذاكرلي ← اسمح.</p></div>';
+    if (st === 'ios-install') return '<div style="' + box + '"><b>إشعارات الدروس الجديدة</b><p style="margin:6px 0 0;font-size:14.5px;line-height:1.7;color:var(--muted)">على الآيفون: افتح المنصة من Safari، اضغط زر المشاركة، واختار «إضافة إلى الشاشة الرئيسية»، وافتحها من هناك وفعّل الإشعارات.</p></div>';
+    if (st === 'granted') return '<div style="' + box + '"><b>إشعارات الدروس الجديدة</b><p id="pushmsg" style="margin:6px 0 0;font-size:14.5px;color:var(--muted)">مفعّلة على الجهاز ده.</p></div>';
     if (!usedEnough()) return '';
-    return '<div style="' + box + '"><b>عايز تعرف أول ما ينزل درس جديد؟</b><p id="pushmsg" style="margin:6px 0 10px;font-size:13px;line-height:1.7;color:var(--muted)">فعّل الإشعارات وهيجيلك تنبيه على الجهاز لما درس ينزل. وتقدر توقفها في أي وقت.<br>لو فاتح المنصة من جوه فيسبوك أو واتساب، افتحها الأول من كروم أو سفاري عشان الإشعارات تشتغل.</p><button class="btn-blue" id="pushon" type="button">فعّل الإشعارات</button></div>';
+    return '<div style="' + box + '"><b>عايز تعرف أول ما ينزل درس جديد؟</b><p id="pushmsg" style="margin:6px 0 10px;font-size:14.5px;line-height:1.7;color:var(--muted)">فعّل الإشعارات وهيجيلك تنبيه على الجهاز لما درس ينزل. وتقدر توقفها في أي وقت.<br>لو فاتح المنصة من جوه فيسبوك أو واتساب، افتحها الأول من كروم أو سفاري عشان الإشعارات تشتغل.</p><button class="btn-blue" id="pushon" type="button">فعّل الإشعارات</button></div>';
   }
   function wirePush() {
     var b = document.getElementById('pushon');
@@ -1209,9 +1209,9 @@
         var un = (rd[n.key] || 0) < n.count;
         return '<a class="notif" data-unread="' + (un ? '1' : '0') + '" href="' + n.href + '" style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:2px solid var(--butter);text-decoration:none;color:inherit">' +
           '<span style="width:9px;height:9px;border-radius:50%;flex:0 0 9px;background:' + (un ? '#ef4444' : 'transparent') + '"></span>' +
-          '<span style="flex:1;min-width:0"><b style="display:block;font-size:14px">' + esc(n.title) + '</b>' +
-          '<span style="font-size:12.5px;color:var(--muted)">' + esc(n.body) + '</span></span>' +
-          '<span style="font-size:12px;color:var(--cobalt-d);font-weight:800">' + ago(n.last) + '</span></a>';
+          '<span style="flex:1;min-width:0"><b style="display:block;font-size:15.5px">' + esc(n.title) + '</b>' +
+          '<span style="font-size:14px;color:var(--muted)">' + esc(n.body) + '</span></span>' +
+          '<span style="font-size:13.5px;color:var(--cobalt-d);font-weight:800">' + ago(n.last) + '</span></a>';
       }).join('') + '</div>';
     }
     app.innerHTML = h + '</div>';
@@ -1248,28 +1248,28 @@
     var up = (window.SCHEDULE_UPCOMING || []).filter(function (u) { return u && u.date; });
     var h = '<div class="dash">' +
       '<div class="strip"><a class="ic" href="#/home">' + IC.back + '</a><span class="strip-brand">جدول المحاضرات</span></div>' +
-      '<p style="color:var(--muted);margin:6px 4px 12px;font-size:13.5px;line-height:1.6">المحاضرات اللي نزلت فعلًا على المنصة، الأحدث الأول.</p>' +
+      '<p style="color:var(--muted);margin:6px 4px 12px;font-size:15px;line-height:1.6">المحاضرات اللي نزلت فعلًا على المنصة، الأحدث الأول.</p>' +
       '<div style="background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink);color:var(--ink)">';
     if (!rows.length) {
       h += '<div style="padding:16px 0;color:var(--muted);text-align:center">مفيش محاضرات منزّلة لحد دلوقتي.</div>';
     } else {
       h += rows.map(function (r) {
         return '<a href="#/s/' + r.sid + '/c/' + r.cn + '" style="display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:2px solid var(--butter);text-decoration:none;color:inherit">' +
-          '<span style="flex:1;min-width:0"><b style="display:block;font-size:14px">' + esc(r.lesson) + '</b>' +
-          '<span style="font-size:12px;color:var(--muted)">' + esc(r.subj) + ' · ' + esc(r.chapter) + '</span></span>' +
-          (r.date ? '<span style="font-size:12.5px;color:var(--cobalt-d);font-weight:800">' + fmtDate(r.date) + '</span>' : '') +
+          '<span style="flex:1;min-width:0"><b style="display:block;font-size:15.5px">' + esc(r.lesson) + '</b>' +
+          '<span style="font-size:13.5px;color:var(--muted)">' + esc(r.subj) + ' · ' + esc(r.chapter) + '</span></span>' +
+          (r.date ? '<span style="font-size:14px;color:var(--cobalt-d);font-weight:800">' + fmtDate(r.date) + '</span>' : '') +
           '<i class="chev">' + IC.next + '</i></a>';
       }).join('');
     }
     h += '</div>';
     if (up.length) {
-      h += '<h2 class="sec-t" style="font-size:17px">الجاي</h2>' +
+      h += '<h2 class="sec-t" style="font-size:18px">الجاي</h2>' +
         '<div style="background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink);color:var(--ink)">' +
         up.map(function (u) {
           return '<div style="display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:2px solid var(--butter)">' +
-            '<span style="flex:1;min-width:0"><b style="display:block;font-size:14px">' + esc(u.lesson || '') + '</b>' +
-            '<span style="font-size:12px;color:var(--muted)">' + esc(u.subj || '') + (u.chapter ? ' · ' + esc(u.chapter) : '') + '</span></span>' +
-            '<span style="font-size:12.5px;color:var(--cobalt-d);font-weight:800">' + fmtDate(u.date) + '</span></div>';
+            '<span style="flex:1;min-width:0"><b style="display:block;font-size:15.5px">' + esc(u.lesson || '') + '</b>' +
+            '<span style="font-size:13.5px;color:var(--muted)">' + esc(u.subj || '') + (u.chapter ? ' · ' + esc(u.chapter) : '') + '</span></span>' +
+            '<span style="font-size:14px;color:var(--cobalt-d);font-weight:800">' + fmtDate(u.date) + '</span></div>';
         }).join('') + '</div>';
     }
     h += '</div>';
@@ -1468,7 +1468,7 @@
     sheet.id = 'phsheet';
     sheet.innerHTML = '<div class="fbbox">' +
       '<b>حط رقم تليفونك</b>' +
-      '<p style="font-size:13px;color:#5f5a73;margin:8px 0 12px;line-height:1.8">حسابك مسجل بكود من الأول. اكتب رقم الموبايل مرة واحدة عشان يبقى ظاهر في حسابك.</p>' +
+      '<p style="font-size:14.5px;color:#5f5a73;margin:8px 0 12px;line-height:1.8">حسابك مسجل بكود من الأول. اكتب رقم الموبايل مرة واحدة عشان يبقى ظاهر في حسابك.</p>' +
       '<input class="codein txt" id="phn" type="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" style="border:1.5px solid #d9d2ea;color:#2b1450;background:#fff">' +
       '<em class="fbmsg" id="phmsg"></em>' +
       '<button type="button" class="fbsave" id="phsave">احفظ الرقم</button>' +
