@@ -886,6 +886,13 @@ window.SUBJECTS = [
             "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8213d04/videos/chem-4-12-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@574859f/videos/chem-4-12-p2.mp4"],
             "poster": "videos/chem-4-12-shot.jpg",
             "exam": 64
+          },
+          {
+            "t": "تطبيقات التحليل الكهربي",
+            "dur": "11:44",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@260eb90/videos/chem-4-13-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@64e78f2/videos/chem-4-13-p2.mp4"],
+            "poster": "videos/chem-4-13-shot.jpg",
+            "exam": 65
           }
         ],
         "probs": [
