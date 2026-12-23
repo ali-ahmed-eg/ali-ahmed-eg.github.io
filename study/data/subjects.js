@@ -879,6 +879,13 @@ window.SUBJECTS = [
             "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@0fc7a2b/videos/chem-4-11-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@e288dd0/videos/chem-4-11-p2.mp4"],
             "poster": "videos/chem-4-11-shot.jpg",
             "exam": 63
+          },
+          {
+            "t": "مسائل محلولة على فاراداي",
+            "dur": "13:30",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8213d04/videos/chem-4-12-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@574859f/videos/chem-4-12-p2.mp4"],
+            "poster": "videos/chem-4-12-shot.jpg",
+            "exam": 64
           }
         ],
         "probs": [
