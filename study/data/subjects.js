@@ -1781,7 +1781,7 @@ window.SUBJECTS = [
       {
         "n": 2,
         "name": "التفاضل والتكامل",
-        "map": true,
+        "map": true, "exam": 86,
         "units": [
           {
             "name": "الوحدة الأولى: الاشتقاق وتطبيقاته",
