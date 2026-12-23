@@ -872,6 +872,13 @@ window.SUBJECTS = [
             "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@01b8bab/videos/chem-4-10-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@563d709/videos/chem-4-10-p2.mp4"],
             "poster": "videos/chem-4-10-shot.jpg",
             "exam": 62
+          },
+          {
+            "t": "قوانين فاراداي",
+            "dur": "11:49",
+            "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@0fc7a2b/videos/chem-4-11-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@e288dd0/videos/chem-4-11-p2.mp4"],
+            "poster": "videos/chem-4-11-shot.jpg",
+            "exam": 63
           }
         ],
         "probs": [
