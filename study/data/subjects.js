@@ -26,61 +26,71 @@ window.SUBJECTS = [
             "dur": "12:16",
             "file": "videos/ar-1-1.mp4",
             "poster": "videos/ar-1-1-shot.jpg"
-          },
+          ,
+            "exam": 7},
           {
             "t": "الأبنية",
             "dur": "12:08",
             "file": "videos/ar-1-2.mp4",
             "poster": "videos/ar-1-2-shot.jpg"
-          },
+          ,
+            "exam": 8},
           {
             "t": "اسم المرّة والهيئة والمقصور والممدود والمنقوص",
             "dur": "15:45",
             "file": "videos/ar-1-3.mp4",
             "poster": "videos/ar-1-3-shot.png"
-          },
+          ,
+            "exam": 9},
           {
             "t": "كان وأخواتها والمقاربة والرجاء والشرط",
             "dur": "10:00",
             "file": "videos/ar-1-4.mp4",
             "poster": "videos/ar-1-4-shot.png"
-          },
+          ,
+            "exam": 10},
           {
             "t": "إنّ وأخواتها ومواضع همزتها ولا النافية للجنس",
             "dur": "8:51",
             "file": "videos/ar-1-5.mp4",
             "poster": "videos/ar-1-5-shot.png"
-          },
+          ,
+            "exam": 11},
           {
             "t": "المنصوبات — ستة أنواع وأمثلة من الكتاب",
             "dur": "8:31",
             "file": "videos/ar-1-6.mp4",
             "poster": "videos/ar-1-6-shot.png"
-          },
+          ,
+            "exam": 12},
           {
             "t": "إعراب الفعل — المبني والمعرب (الوحدة الخامسة)",
             "dur": "9:20",
             "file": "videos/ar-1-7.mp4",
             "poster": "videos/ar-1-7-shot.png"
-          },
+          ,
+            "exam": 13},
           {
             "t": "التقديم والتأخير وكلا وكلتا — تكملة",
             "dur": "4:21",
             "file": "videos/ar-1-8.mp4",
             "poster": "videos/ar-1-8-shot.png"
-          },
+          ,
+            "exam": 14},
           {
             "t": "الأدوات",
             "dur": "8:45",
             "file": "videos/ar-1-9.mp4",
             "poster": "videos/ar-1-9-shot.png"
-          },
+          ,
+            "exam": 15},
           {
             "t": "الممنوع من الصرف",
             "dur": "8:42",
             "file": "videos/ar-1-10.mp4",
             "poster": "videos/ar-1-10-shot.png"
-          }
+          ,
+            "exam": 16}
         ]
       },
       {
@@ -104,7 +114,8 @@ window.SUBJECTS = [
             "dur": "10:22",
             "file": "videos/ar-1-11.mp4",
             "poster": "videos/ar-1-11-shot.png"
-          }
+          ,
+            "exam": 27}
         ]
       },
       {
@@ -128,61 +139,71 @@ window.SUBJECTS = [
             "dur": "12:10",
             "file": "videos/ar-3-1.mp4",
             "poster": "videos/ar-3-1-shot.png"
-          },
+          ,
+            "exam": 17},
           {
             "t": "الاتجاه الوجداني — ونص المساء لخليل مطران",
             "dur": "13:38",
             "file": "videos/ar-3-2.mp4",
             "poster": "videos/ar-3-2-shot.png"
-          },
+          ,
+            "exam": 18},
           {
             "t": "مدرسة الديوان — العقاد وشكري والمازني",
             "dur": "12:45",
             "file": "videos/adab-3.mp4",
             "poster": "videos/adab-3-shot.png"
-          },
+          ,
+            "exam": 19},
           {
             "t": "في رثاء مي — للشاعر عباس محمود العقاد",
             "dur": "9:52",
             "file": "videos/adab-mai.mp4",
             "poster": "videos/adab-mai-shot.png"
-          },
+          ,
+            "exam": 20},
           {
             "t": "مدرسة أبولو — رائدها أحمد زكي أبو شادي",
             "dur": "12:38",
             "file": "videos/adab-4.mp4",
             "poster": "videos/adab-4-shot.png"
-          },
+          ,
+            "exam": 21},
           {
             "t": "أهواك يا وطني — محمود حسن إسماعيل",
             "dur": "12:32",
             "file": "videos/adab-5.mp4",
             "poster": "videos/adab-5-shot.png"
-          },
+          ,
+            "exam": 22},
           {
             "t": "مدرسة المهاجر — أدب المهاجر",
             "dur": "13:13",
             "file": "videos/adab-mihjar.mp4",
             "poster": "videos/adab-mihjar-shot.png"
-          },
+          ,
+            "exam": 23},
           {
             "t": "من أنت يا نفسي؟ — ميخائيل نعيمة",
             "dur": "16:01",
             "file": "videos/adab-nafsi.mp4",
             "poster": "videos/adab-nafsi-shot.png"
-          },
+          ,
+            "exam": 24},
           {
             "t": "الواقعية والشعر الجديد — المدرسة الجديدة",
             "dur": "15:25",
             "file": "videos/adab-waqeia.mp4",
             "poster": "videos/adab-waqeia-shot.png"
-          },
+          ,
+            "exam": 25},
           {
             "t": "النسور — محمد إبراهيم أبو سنة",
             "dur": "20:02",
             "files": ["https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@505258f/videos/adab-nosour-p0.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@505258f/videos/adab-nosour-p1.mp4", "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@505258f/videos/adab-nosour-p2.mp4"],
             "poster": "videos/adab-nosour-shot.png"
-          }
+          ,
+            "exam": 26}
         ]
       },
       {
@@ -219,19 +240,22 @@ window.SUBJECTS = [
             "dur": "9:32",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@68773e4/videos/ar-6-1.mp4",
             "poster": "videos/ar-6-1-shot.jpg"
-          },
+          ,
+            "exam": 28},
           {
             "t": "الأيام — الجزء ٢",
             "dur": "7:29",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@68773e4/videos/ar-6-2.mp4",
             "poster": "videos/ar-6-2-shot.jpg"
-          },
+          ,
+            "exam": 29},
           {
             "t": "الأيام — الجزء ٣",
             "dur": "11:37",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@68773e4/videos/ar-6-3.mp4",
             "poster": "videos/ar-6-3-shot.jpg"
-          }
+          ,
+            "exam": 30}
         ],
         "n": 6,
         "hidden": false,
@@ -1303,13 +1327,15 @@ window.SUBJECTS = [
             "dur": "10:03",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@7af9f6f/videos/en-1-2-v2.mp4",
             "poster": "videos/en-1-2-shot.jpg"
-          },
+          ,
+            "exam": 51},
           {
             "t": "Tired Hands, Caring Hearts",
             "dur": "11:31",
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@7af9f6f/videos/en-1-3.mp4",
             "poster": "videos/en-1-3-shot.jpg"
-          },
+          ,
+            "exam": 52},
           {
             "t": "Beyond the White Coat",
             "dur": "14:38",
