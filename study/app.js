@@ -996,11 +996,11 @@
           if (k === q.c) cls += ' right';
           else if (k === ans[i]) cls += ' wrong';
         }
-        return '<button class="' + cls + '" data-k="' + k + '"><span class="kbd">' + letters[k] + '</span><span>' + o + '</span></button>';
+        return '<button class="' + cls + '" data-k="' + k + '"><span class="kbd">' + letters[k] + '</span><span dir="auto">' + o + '</span></button>';
       }).join('');
       wrap.innerHTML = '<div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:8px">' +
           '<span>سؤال ' + ar(i + 1) + ' من ' + ar(total) + '</span><span>صح: ' + ar(score) + '</span></div>' +
-        '<p style="font-size:16px;font-weight:800;margin:6px 0 12px">' + q.q + '</p>' +
+        '<p dir="auto" style="font-size:16px;font-weight:800;margin:6px 0 12px;text-align:start">' + q.q + '</p>' +
         '<div class="opts">' + opts + '</div>' +
         '<div id="fb" style="min-height:26px;font-size:13px;font-weight:800;margin:10px 2px"></div>' +
         '<div class="nextbar"><button class="btn" id="pnx">' + (i === total - 1 ? 'خلص' : 'التالي') + '</button></div>';
@@ -1435,7 +1435,7 @@
           '<b>' + esc(c.name) + '</b>' +
           '<span class="cc-meta">' +
             (nv ? '<span class="chip">' + nv + ' فيديو</span>' : '') +
-            (exq ? '<span class="chip grey">امتحان · ' + exq + ' سؤال</span>' : '') +
+            (exq ? '<span class="chip grey">امتحان ' + exq + ' سؤال</span>' : '') +
             (c.units && c.units.length ? '<span class="chip grey">' + c.units.length + ' وحدة</span>' : '') +
             (done ? '<span class="chip lime">درجتك ' + st.best + '/' + st.total + '</span>' : '') +
           '</span>' +
@@ -1569,7 +1569,7 @@
     var metaBits = [];
     if (total) metaBits.push(total + ' فيديو');
     if (probsN) metaBits.push(probsN + ' مسألة محلولة');
-    if (exMeta) metaBits.push('امتحان · ' + exMeta + ' سؤال');
+    if (exMeta) metaBits.push('امتحان ' + exMeta + ' سؤال');
     var h = '<div class="app">' +
       '<header class="appbar">' +
         '<a class="ic" href="#/s/' + sid + '" aria-label="رجوع">' + PI.back + '</a>' +
@@ -1628,7 +1628,7 @@
     }
     h += (ex ? '<h2 class="sec-t">المهام المطلوبة</h2>' +
       '<div class="task"><span class="ti">' + IC.exam + '</span>' +
-              '<span class="tname">الامتحان · ' + exMeta + ' سؤال<small>' + (st && st.best != null ? 'أحسن نتيجة ' + st.best + '/' + st.total : 'جاهز للبدء') + '</small></span>' +
+              '<span class="tname">الامتحان ' + exMeta + ' سؤال<small>' + (st && st.best != null ? 'أحسن نتيجة ' + st.best + '/' + st.total : 'جاهز للبدء') + '</small></span>' +
               (st && st.best != null ? '<span class="chip done">خلصت</span>' : '<span class="chip ready">جاهز</span>') +
               '<a class="btn-blue" href="#/s/' + sid + '/p/' + c.exam + '/exam">' + (st && st.best != null ? 'تاني' : 'ابدأ') + '</a></div>'
            : '') +
@@ -1717,7 +1717,7 @@
     body.innerHTML = '<div class="exam-hd"><span class="timer" id="tmrw"><span class="dot"></span><span id="tmr">' + ar(fmtTime(left)) + '</span></span>' +
       '<span class="qcnt"><b id="cntn">' + ar(1) + '</b> من ' + ar(total) + '</span></div>' +
       '<div class="qprog"><i id="qp" style="width:' + (100 / total).toFixed(2) + '%"></i></div>' +
-      '<p class="qtext" id="qt"></p><div class="opts" id="op"></div>' +
+      '<p class="qtext" id="qt" dir="auto"></p><div class="opts" id="op"></div>' +
       '<div class="nextbar"><button class="btn" id="nx">التالي</button></div>';
     examTimer = setInterval(function () {
       left--; var t = document.getElementById('tmr'); if (t) t.textContent = ar(fmtTime(left));
@@ -1731,7 +1731,7 @@
       document.getElementById('qp').style.width = Math.round((i + 1) / total * 100) + '%';
       document.getElementById('qt').innerHTML = qs[i].q;
       document.getElementById('op').innerHTML = qs[i].o.map(function (o, k) {
-        return '<button class="opt' + (ans[i] === k ? ' sel' : '') + '" data-k="' + k + '"><span class="kbd">' + letters[k] + '</span><span>' + o + '</span></button>';
+        return '<button class="opt' + (ans[i] === k ? ' sel' : '') + '" data-k="' + k + '"><span class="kbd">' + letters[k] + '</span><span dir="auto">' + o + '</span></button>';
       }).join('');
       Array.prototype.forEach.call(document.querySelectorAll('.opt'), function (b) {
         b.addEventListener('click', function () { ans[i] = parseInt(b.getAttribute('data-k'), 10); draw(); });
@@ -1768,9 +1768,9 @@
       '</div>';
       if (wrong.length) {
         h += '<div class="revhead">راجع اللي غلط (' + ar(wrong.length) + ')</div>' + wrong.map(function (w, k) {
-          return '<div class="rev"><p class="qq">' + ar(k + 1) + '. ' + w.q.q + '</p>' +
-            (w.a != null && w.a >= 0 ? '<p class="why">اخترت: ' + w.q.o[w.a] + '</p>' : '<p class="why">سيبتها فاضية</p>') +
-            '<p class="aa">الصح: ' + w.q.o[w.q.c] + '</p>' + (w.q.e ? '<p class="why">' + w.q.e + '</p>' : '') + '</div>';
+          return '<div class="rev"><p class="qq" dir="auto">' + ar(k + 1) + '. ' + w.q.q + '</p>' +
+            (w.a != null && w.a >= 0 ? '<p class="why" dir="auto">اخترت: ' + w.q.o[w.a] + '</p>' : '<p class="why">سيبتها فاضية</p>') +
+            '<p class="aa" dir="auto">الصح: ' + w.q.o[w.q.c] + '</p>' + (w.q.e ? '<p class="why">' + w.q.e + '</p>' : '') + '</div>';
         }).join('');
       }
       body.innerHTML = h;
