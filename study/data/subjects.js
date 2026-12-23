@@ -1929,7 +1929,7 @@ window.SUBJECTS = [
       {
         "n": 3,
         "name": "الاستاتيكا",
-        "map": true,
+        "map": true, "exam": 87,
         "units": [
           {
             "name": "الوحدة الأولى: العزوم",
