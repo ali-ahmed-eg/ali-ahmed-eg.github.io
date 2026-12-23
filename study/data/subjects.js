@@ -2007,7 +2007,7 @@ window.SUBJECTS = [
       {
         "n": 4,
         "name": "الديناميكا",
-        "map": true,
+        "map": true, "exam": 88,
         "units": [
           {
             "name": "الوحدة الأولى: الحركة في خط مستقيم",
