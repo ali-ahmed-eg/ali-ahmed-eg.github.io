@@ -1335,6 +1335,7 @@ window.SUBJECTS = [
           { "t": "مسائل محلولة — جزء ٥", "dur": "2:02", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@18f3d6a/videos/eng-u2-prob5.mp4" }
         ],
         "n": 2,
+        "exam": 50,
         "name": "Unit 2",
         "pdf": {
           "t": "ملزمة الوحدة التانية",
