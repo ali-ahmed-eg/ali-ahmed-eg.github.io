@@ -1461,7 +1461,8 @@ window.SUBJECTS = [
       {
         "n": 30,
         "name": "مراجعة الوحدات ١–٣",
-        "exam": 33
+        "exam": 33,
+        "pdf": { "t": "ملزمة مراجعة الوحدات ١–٣", "url": "files/english-u1-3-review-booklet.pdf" }
       },
       {
         "probs": [
