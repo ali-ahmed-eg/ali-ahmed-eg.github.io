@@ -96,6 +96,56 @@
     logout: '<i class="pi pi-logout"></i>', menu: '<i class="pi pi-menu"></i>', close: '<i class="pi pi-close"></i>',
     play: '<i class="pi pi-play"></i>', exam: '<i class="pi pi-exam"></i>', medal: '<i class="pi pi-medal"></i>'
   };
+  /* ---------- تثبيت التطبيق على الجهاز (PWA) ---------- */
+  var IC_INSTALL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v10.5"/><path d="M7.6 10 12 14.4 16.4 10"/><path d="M4.5 17.5V19a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-1.5"/></svg>';
+  var deferredInstall = null;
+  function isStandalone() {
+    try { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; } catch (e) { return false; }
+  }
+  function isIOSDevice() {
+    var ua = navigator.userAgent || '';
+    return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+  function installHTML() {
+    return '<div class="installwrap" data-install hidden>' +
+      '<button class="btn-install" type="button" data-install-btn>' + IC_INSTALL + '<span>ثبت التطبيق على جهازك</span></button>' +
+      '<div class="install-steps" data-install-steps hidden>على الآيفون: دوس زرار المشاركة <b>⤴</b> تحت في سفاري، واختار <b>«إضافة إلى الشاشة الرئيسية»</b>.</div>' +
+    '</div>';
+  }
+  function wireInstall() {
+    var wrap = document.querySelector('[data-install]');
+    if (!wrap) return;
+    if (isStandalone()) { wrap.hidden = true; return; }
+    var btn = wrap.querySelector('[data-install-btn]');
+    var steps = wrap.querySelector('[data-install-steps]');
+    if (deferredInstall) { wrap.hidden = false; wrap.classList.remove('ios'); }
+    else if (isIOSDevice()) { wrap.hidden = false; wrap.classList.add('ios'); }
+    else { wrap.hidden = true; return; }
+    if (!btn || btn.getAttribute('data-wired') === '1') return;
+    btn.setAttribute('data-wired', '1');
+    btn.addEventListener('click', function () {
+      if (deferredInstall) {
+        deferredInstall.prompt();
+        if (deferredInstall.userChoice && deferredInstall.userChoice.then) {
+          deferredInstall.userChoice.then(function () { deferredInstall = null; wireInstall(); }, function () {});
+        }
+        return;
+      }
+      if (steps) steps.hidden = !steps.hidden;
+    });
+  }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferredInstall = e;
+    var wrap = document.querySelector('[data-install]');
+    if (wrap) { wrap.hidden = false; wrap.classList.remove('ios'); }
+    wireInstall();
+  });
+  window.addEventListener('appinstalled', function () {
+    deferredInstall = null;
+    var wrap = document.querySelector('[data-install]');
+    if (wrap) wrap.hidden = true;
+  });
+
   /* تحويل الأرقام اللاتينية لعربية-هندية في النصوص الظاهرة (بنسيب الأكواد والحقول الإنجليزية) */
   function arFix(root) {
     if (!root) return;
@@ -211,6 +261,7 @@
             '<h1 class="display">ذاكرلي <span class="hl">المنهج كله</span><br>في مكان واحد</h1>' +
             '<p class="tagline">افهم · حل · امتحن · واعرف درجتك</p>' +
             '<p class="lede">مرحباً بك. تالتة ثانوي: امتحان بعد كل باب، ودرجتك على طول.</p>' +
+            installHTML() +
             '<div class="cta-row">' +
               '<a class="btn btn-cobalt btn-lg" href="#/login">سجل دخولك <b>←</b></a>' +
               '<a class="btn btn-lime btn-lg" href="#/login">ابدأ الآن</a>' +
@@ -295,6 +346,7 @@
           '<p>ذاكرلي — تالتة ثانوي ٢٠٢٧ · كل المواد</p>' +
         '</div>' +
       '</div>';
+    wireInstall();
     window.scrollTo(0, 0);
   }
 
@@ -657,6 +709,7 @@
           '<span class="dh-code">كودك ' + esc(u.code || '') + '</span></div>' +
         '<h1 class="display">' + hello() + '</h1>' +
         '<p>كل حاجة محفوظة في حسابك: الدروس اللي شوفتها، وامتحاناتك ودرجاتك.</p>' +
+        installHTML() +
         '<div class="dh-stats">' +
           '<div class="dh-stat hi"><b>' + points() + '</b><span>نقاطك</span></div>' +
           '<div class="dh-stat"><b>' + st.done + '/' + st.total + '</b><span>فصول خلصتها</span></div>' +
@@ -685,6 +738,7 @@
     var out = function () { Store.signOut(); DB = {}; go('#/'); };
     document.getElementById('out').addEventListener('click', out);
     document.getElementById('out2').addEventListener('click', out);
+    wireInstall();
     window.scrollTo(0, 0);
   }
 

@@ -981,3 +981,20 @@ html.pal-3{
 .ptrow b{display:inline-block;min-width:30px;text-align:center;background:rgba(255,255,255,.18);
   border-radius:9px;padding:1px 7px;line-height:1.5}
 .ptbig b{background:rgba(255,255,255,.18);border-radius:14px;padding:0 16px 4px}
+
+/* ---------- زرار تثبيت التطبيق على الجهاز ---------- */
+.installwrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin:16px 0 6px}
+.installwrap[hidden]{display:none}
+.btn-install{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:420px;
+  font-family:var(--disp);font-weight:800;font-size:17px;line-height:1.2;padding:15px 22px;border-radius:999px;
+  background:var(--cobalt);color:#fff;border:var(--bw) solid var(--ink);box-shadow:var(--sh-sm);
+  cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn-install svg{width:22px;height:22px;flex:0 0 auto}
+.btn-install:active{transform:translate(2px,2px);box-shadow:none}
+.install-steps{max-width:420px;font-size:14px;line-height:1.9;color:var(--ink);background:var(--paper);
+  border:2px solid var(--ink);border-radius:16px;padding:10px 14px;text-align:center}
+.install-steps[hidden]{display:none}
+.install-steps b{font-weight:800}
+/* على لوحة الطالب الهيرو غامق: الزرار ياخد الليموني عشان يبان */
+.dash-hero .btn-install{background:var(--lime);color:var(--ink)}
+.dash-hero .install-steps{background:rgba(255,255,255,.95)}
