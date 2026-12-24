@@ -106,26 +106,33 @@
     var ua = navigator.userAgent || '';
     return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   }
+  function isSamsungBrowser() { return /SamsungBrowser/i.test(navigator.userAgent || ''); }
+  function isAndroidDevice() { return /Android/i.test(navigator.userAgent || ''); }
+  function installStepsHTML() {
+    if (isIOSDevice()) return 'على الآيفون (سفاري): دوس زرار المشاركة <b>⤴</b> اللي تحت في المتصفح، وبعدين اختار <b>«إضافة إلى الشاشة الرئيسية»</b>.';
+    if (isSamsungBrowser()) return 'على سامسونج إنترنت: دوس <b>⋮</b> تحت، واختار <b>«إضافة صفحة إلى»</b> ← <b>«الشاشة الرئيسية»</b>.';
+    if (isAndroidDevice()) return 'على كروم للأندرويد: دوس <b>⋮</b> فوق، واختار <b>«تثبيت التطبيق»</b> (أو <b>«إضافة إلى الشاشة الرئيسية»</b>).';
+    return 'على كروم للكمبيوتر: دوس أيقونة التثبيت في شريط العنوان، أو <b>⋮</b> ← <b>«تثبيت التطبيق»</b>.';
+  }
   function installHTML() {
     return '<div class="installwrap" data-install hidden>' +
       '<button class="btn-install" type="button" data-install-btn>' + IC_INSTALL + '<span>ثبت التطبيق على جهازك</span></button>' +
-      '<div class="install-steps" data-install-steps hidden>على الآيفون: دوس زرار المشاركة <b>⤴</b> تحت في سفاري، واختار <b>«إضافة إلى الشاشة الرئيسية»</b>.</div>' +
+      '<div class="install-steps" data-install-steps hidden></div>' +
     '</div>';
   }
   function wireInstall() {
     var wrap = document.querySelector('[data-install]');
     if (!wrap) return;
     if (isStandalone()) { wrap.hidden = true; return; }
+    wrap.hidden = false;
     var btn = wrap.querySelector('[data-install-btn]');
     var steps = wrap.querySelector('[data-install-steps]');
-    if (deferredInstall) { wrap.hidden = false; wrap.classList.remove('ios'); }
-    else if (isIOSDevice()) { wrap.hidden = false; wrap.classList.add('ios'); }
-    else { wrap.hidden = true; return; }
+    if (steps) steps.innerHTML = installStepsHTML();
     if (!btn || btn.getAttribute('data-wired') === '1') return;
     btn.setAttribute('data-wired', '1');
     btn.addEventListener('click', function () {
       if (deferredInstall) {
-        deferredInstall.prompt();
+        try { var pr = deferredInstall.prompt(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
         if (deferredInstall.userChoice && deferredInstall.userChoice.then) {
           deferredInstall.userChoice.then(function () { deferredInstall = null; wireInstall(); }, function () {});
         }
@@ -136,8 +143,6 @@
   }
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault(); deferredInstall = e;
-    var wrap = document.querySelector('[data-install]');
-    if (wrap) { wrap.hidden = false; wrap.classList.remove('ios'); }
     wireInstall();
   });
   window.addEventListener('appinstalled', function () {
