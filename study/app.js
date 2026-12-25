@@ -1878,7 +1878,7 @@
   }
 
   /* ---------- اشتراك المعسكرات ---------- */
-  function CCFG() { return window.CAMP_CONFIG || { price: 50, vodafone: '', whatsapp: '', firstFree: true, ownerOpen: true }; }
+  function CCFG() { return window.CAMP_CONFIG || { price: 50, vodafone: '', whatsapp: '', firstFree: false, ownerOpen: true }; }
   var campPaid = false, campAccessAsked = false;
   function campLoadAccess(cb) {
     if (campAccessAsked) { if (cb) cb(campPaid); return; }
