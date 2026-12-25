@@ -9,7 +9,6 @@ window.CAMPS = [
     "end": "2027-01-07",
     "openHour": 6,
     "scheduleImg": "files/camp-schedule.png",
-    "films": {"explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camps-midyear-v1/camp1-explain.mp4", "solve": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camps-midyear-v1/camp1-solve.mp4", "explainMin": 89, "solveMin": 48},
     "blurb": "٧ معسكرات من ٢٦ ديسمبر لـ٧ يناير: كل معسكر باب كامل في يومه — شرح كامل، فيديو حل، امتحان المعسكر، والملزمة. وآخر معسكر امتحانين شاملين وامتحان المعسكر الشامل.",
     "days": [
       {
@@ -27,6 +26,7 @@ window.CAMPS = [
           7
         ],
         "exam": 1,
+        "films": {"explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camps-midyear-v1/camp1-explain.mp4", "solve": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camps-midyear-v1/camp1-solve.mp4", "explainMin": 89, "solveMin": 48},
         "min": 20
       },
       {
@@ -39,8 +39,8 @@ window.CAMPS = [
           2,
           3
         ],
-        "exam": 2,,
-        "films": {"explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camps-midyear-v1/camp2-explain.mp4", "solve": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camps-midyear-v1/camp2-solve.mp4", "explainMin": 40, "solveMin": 14}
+        "exam": 2,
+        "films": {"explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camps-midyear-v1/camp2-explain.mp4", "solve": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camps-midyear-v1/camp2-solve.mp4", "explainMin": 40, "solveMin": 14},
         "min": 20
       },
       {
@@ -53,8 +53,8 @@ window.CAMPS = [
           2,
           3
         ],
-        "exam": 3,,
-        "films": {"explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camps-midyear-v1/camp3-explain.mp4", "solve": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camps-midyear-v1/camp3-solve.mp4", "explainMin": 38, "solveMin": 12}
+        "exam": 3,
+        "films": {"explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camps-midyear-v1/camp3-explain.mp4", "solve": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camps-midyear-v1/camp3-solve.mp4", "explainMin": 38, "solveMin": 12},
         "min": 20
       },
       {
