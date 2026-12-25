@@ -2125,9 +2125,9 @@
     var fl = d.films || cp.films;
     if (fl) {
       h += '<h2 class="sec-t">فيلم المعسكر</h2>' +
-        '<div class="filmrow" data-film="' + esc(cp.films.explain) + '" data-title="فيلم الشرح — ' + esc(campDayTitle(cp, d)) + '">' +
+        '<div class="filmrow" data-film="' + esc(fl.explain) + '" data-title="فيلم الشرح — ' + esc(campDayTitle(cp, d)) + '">' +
           '<span class="fr-ic">' + PI.play + '</span><span class="fr-tx"><b>فيلم الشرح — الباب كامل</b><small>' + ar(fl.explainMin || 0) + ' دقيقة · كل أجزاء الباب في فيلم واحد</small></span><span class="fr-go">شاهد</span></div>' +
-        '<div class="filmrow" data-film="' + esc(cp.films.solve) + '" data-title="فيلم الحل — ' + esc(campDayTitle(cp, d)) + '">' +
+        '<div class="filmrow" data-film="' + esc(fl.solve) + '" data-title="فيلم الحل — ' + esc(campDayTitle(cp, d)) + '">' +
           '<span class="fr-ic">' + PI.play + '</span><span class="fr-tx"><b>فيلم الحل والمسائل</b><small>' + ar(fl.solveMin || 0) + ' دقيقة · حل خطوة بخطوة ومراجعة الباب</small></span><span class="fr-go">شاهد</span></div>' +
         '<div class="vwrap" id="campfilm"></div>';
     }
