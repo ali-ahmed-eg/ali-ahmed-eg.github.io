@@ -5,6 +5,9 @@
 <title>إحصائيات ذاكرلي</title>
 <link rel="stylesheet" href="app.css">
 <style>
+.tabs .tab{border:2px solid #110e1f;background:#fff;border-radius:999px;padding:7px 16px;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+.tabs .tab.on{background:#c9ff3b}
+
 body{font-family:Cairo,system-ui,sans-serif;background:#150a2e;margin:0}
 .wrap{max-width:620px;margin:0 auto;padding:22px}
 .strip{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
@@ -114,9 +117,12 @@ function load(){
     app.innerHTML='<div class="strip"><span class="ttl">إحصائيات المنصة</span><span style="display:flex;gap:8px;align-items:center;flex-shrink:0"><span class="badge">محمية · صاحب المنصة</span><button class="ic" onclick="out()">⎋</button></span></div>'+
       '<div class="cards"><div class="card"><b>'+total+'</b><span>طالب</span></div><div class="card"><b>'+withPhone+'</b><span>عندهم رقم</span></div>'+
       '<div class="card"><b>'+today+'</b><span>دخلوا النهاردة</span></div><div class="card"><b id="visits">—</b><span>زيارات النهاردة</span></div></div>'+
-      '<div class="wcard"><input class="search" id="q" placeholder="دوّر بالاسم أو الرقم أو الكود"><div id="list"></div></div>'+
-      '<div id="sheet"></div><p class="note">البيانات دي لصاحب المنصة بس.</p>';
+      '<div class="tabs" style="display:flex;gap:8px;margin:0 0 12px"><button class="tab on" id="tab-s" onclick="tab(0)">الطلبة</button><button class="tab" id="tab-c" onclick="tab(1)">أكواد الاشتراك</button></div>'+
+      '<div id="pane-codes" style="display:none"><div class="wcard" style="margin-bottom:14px"><div class="shdr" style="padding:0 0 10px"><span class="nm"><b>أكواد اشتراك المعسكرات</b><span>٥٠ جنيه — كود لكل طالب</span></span><button class="cbtn" onclick="newCampCode()">كود جديد</button></div><div id="campcodes" class="note">بيتحمّل…</div></div></div>'+
+      '<div id="pane-stats"><div class="wcard"><input class="search" id="q" placeholder="دوّر بالاسم أو الرقم أو الكود"><div id="list"></div></div>'+
+      '<div id="sheet"></div></div><p class="note">البيانات دي لصاحب المنصة بس.</p>';
     render(ROWS);
+    campCodes();
     rpc('owner_visits',{},s.at).then(function(v){
       var el=document.getElementById('visits'); if(!el) return;
       if(v.ok && Array.isArray(v.body) && v.body[0]) el.textContent = v.body[0].today_visitors;
@@ -124,6 +130,51 @@ function load(){
     document.getElementById('q').addEventListener('input', function(){ var v=this.value.trim(); render(ROWS.filter(function(x){ return !v || (x.display_name||'').indexOf(v)>=0 || (x.phone||'').indexOf(v)>=0 || (x.student_code||'').indexOf(v)>=0; })); });
   }).catch(function(){ denied('مش قادر أوصل للسيرفر.'); });
 }
+function tab(n){
+  var s=document.getElementById('pane-stats'), c=document.getElementById('pane-codes');
+  var ts=document.getElementById('tab-s'), tc=document.getElementById('tab-c');
+  if(s) s.style.display = n===0?'':'none';
+  if(c) c.style.display = n===1?'':'none';
+  ts.className='tab'+(n===0?' on':''); tc.className='tab'+(n===1?' on':'');
+  if(n===1) campCodes();
+}
+window.tab=tab;
+function copyCode(v){
+  if(navigator.clipboard) navigator.clipboard.writeText(v).then(function(){ alert('اتنسخ: '+v); }, function(){ prompt('انسخ الكود', v); });
+  else prompt('انسخ الكود', v);
+}
+window.copyCode=copyCode;
+function campCodes(){
+  var s=S(); if(!s){ login(); return; }
+  rpc('owner_camp_codes',{},s.at).then(function(r){
+    var box=document.getElementById('campcodes'); if(!box) return;
+    if(r.status===401||r.status===403||(r.body&&r.body.code==='42501')){ box.innerHTML='<b style="color:#b42318">مفيش صلاحية</b>'; return; }
+    if(!Array.isArray(r.body)){ box.innerHTML='<b style="color:#b42318">مش قادر أقرا الأكواد</b>'; return; }
+    if(!r.body.length){ box.innerHTML='مفيش أكواد لسه — اضغط «كود جديد».'; return; }
+    box.innerHTML = r.body.map(function(x){
+      var used = !!x.used_at;
+      return '<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #eee">'+
+        '<b dir="ltr" style="font-size:15px;letter-spacing:1px">'+esc(x.code)+'</b>'+
+        '<span style="font-size:12.5px;padding:2px 8px;border-radius:999px;background:'+(used?'#fde8e8':'#e8f7ee')+';color:'+(used?'#b42318':'#0a7a3d')+'">'+(used?'مستخدم':'متاح')+'</span>'+
+        '<span style="flex:1"></span>'+
+        '<span style="font-size:12.5px;color:#6b6480">'+(used?(esc(x.used_by_name||'—')+' · '+esc(x.used_by_code||'')+' · '+ago(d2(x.used_at))):'—')+'</span>'+
+        '<button class="cbtn" onclick="copyCode(\''+esc(x.code)+'\')">نسخ</button>'+
+      '</div>';
+    }).join('');
+  }).catch(function(){ var b=document.getElementById('campcodes'); if(b) b.innerHTML='<b style="color:#b42318">مش قادر أوصل للسيرفر</b>'; });
+}
+function newCampCode(){
+  var s=S(); if(!s){ login(); return; }
+  rpc('owner_issue_camp_code',{},s.at).then(function(r){
+    var box=document.getElementById('sheet');
+    if(r.status===403||(r.body&&r.body.code==='42501')){ box.innerHTML='<div class="sheet"><b style="color:#b42318">مفيش صلاحية</b></div>'; return; }
+    var v=r.body;
+    if(typeof v!=='string'){ box.innerHTML='<div class="sheet"><b style="color:#b42318">مش قادر أطلّع كود</b></div>'; return; }
+    box.innerHTML='<div class="sheet"><div class="note">كود اشتراك جديد</div><div style="font-size:26px;letter-spacing:3px;text-align:center;padding:10px 0" dir="ltr"><b>'+esc(v)+'</b></div><p class="note">ابعت الكود للطالب بعد ما يحوّل ٥٠ جنيه على فودافون كاش. الكود بيتفتح مرة واحدة على حسابه.</p></div>';
+    campCodes();
+  }).catch(function(){ var b=document.getElementById('sheet'); if(b) b.innerHTML='<div class="sheet"><b style="color:#b42318">مش قادر أوصل للسيرفر</b></div>'; });
+}
+window.newCampCode=newCampCode;
 function render(rows){
   document.getElementById('list').innerHTML = rows.length ? rows.map(function(r){
     var ls=d2(r.last_seen), su=d2(r.signed_up);

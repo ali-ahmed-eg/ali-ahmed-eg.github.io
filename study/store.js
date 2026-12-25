@@ -408,6 +408,12 @@
       return session ? { id: session.id, name: session.name, code: session.code, phone: session.phone || '', track: session.track || '' } : null;
     },
 
+    /* نداء دالة على السيرفر (زي التحقق من كود اشتراك) */
+    rpc: function (fn, args) {
+      if (!sb) return Promise.reject(new Error('nosb'));
+      return sb().rpc(fn, args || {}).then(function (r) { if (r.error) throw r.error; return r.data; });
+    },
+
     getProgress: function () { return progress || {}; },
 
     getFeedback: function () { return feedback || {}; },
