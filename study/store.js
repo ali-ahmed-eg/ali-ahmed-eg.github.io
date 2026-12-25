@@ -408,6 +408,15 @@
       return session ? { id: session.id, name: session.name, code: session.code, phone: session.phone || '', track: session.track || '' } : null;
     },
 
+    /* تاريخ تفعيل اشتراك المعسكرات على الحساب ده (لو موجود) */
+    campSince: function () {
+      if (!sb) return Promise.reject(new Error('nosb'));
+      return sb().from('camp_access').select('granted_at').eq('camp_id', 'all').limit(1).then(function (r) {
+        if (r.error) throw r.error;
+        return (r.data && r.data[0] && r.data[0].granted_at) || '';
+      });
+    },
+
     /* نداء دالة على السيرفر (زي التحقق من كود اشتراك) */
     rpc: function (fn, args) {
       if (!sb) return Promise.reject(new Error('nosb'));

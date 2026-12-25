@@ -874,7 +874,7 @@
       if (campAccessFail) mec.textContent = 'مش قادر أتأكد دلوقتي — جرّب تاني';
       else if (campPaid) {
         mec.textContent = 'مشترك ✓';
-        try { Store.rpc('camp_access_since', {}).then(function (d) {
+        try { Store.campSince().then(function (d) {
           if (d) mec.textContent = 'مشترك ✓ — من ' + fmtDate(String(d).slice(0, 10));
         }, function () {}); } catch (err) {}
       } else if (CCFG().enabled) mec.textContent = 'مش مشترك — ' + ar(CCFG().price) + ' جنيه لكل المواد';
@@ -1899,7 +1899,7 @@
     Store.rpc('camp_has_access', { p_camp: 'all' }).then(function (v) {
       campAccessFail = false; campPaid = !!v;
       if (campPaid) {
-        try { Store.rpc('camp_access_since', {}).then(function (d) { campSince = d || ''; }, function () {}); } catch (e) {}
+        try { Store.campSince().then(function (d) { campSince = d || ''; }, function () {}); } catch (e) {}
       }
       if (cb) cb(campPaid);
     }, function () { campAccessFail = true; campPaid = false; if (cb) cb(false); });
