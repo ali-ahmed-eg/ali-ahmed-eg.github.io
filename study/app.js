@@ -1206,7 +1206,7 @@
       out.push({ sid: 'camps', subj: 'المعسكرات', start: s0, last: Math.min(now, s0 + 3 * 86400000), count: 1,
         key: 'camp:' + cp.id,
         title: 'معسكر جديد: ' + cp.name + ' — ' + cp.sub,
-        body: ar((cp.days || []).length) + ' معسكرات من ' + campDateTxt(campStart(cp)) + ' لـ ' + campDateTxt(campDayDate(cp, (cp.days || []).length)) + ' · كل محطة بتفتح ٦ الصبح',
+        body: ar((cp.days || []).length) + ' معسكرات من ' + campDateTxt(campStart(cp)) + ' لـ ' + campDateTxt(campDayDate(cp, (cp.days || []).length)) + ' · كل معسكر بيفتح ٦ الصبح',
         href: '#/camps/' + cp.id });
     });
     out.sort(function (a, b) { return b.last - a.last; });
