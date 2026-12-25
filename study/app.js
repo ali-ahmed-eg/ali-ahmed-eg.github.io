@@ -2006,8 +2006,11 @@
     var cp = campById(id);
     if (!cp) return renderCamps();
     setTheme('theme-light');
-    var pr = campProgress(cp), idx = campTodayIndex(cp), next = null;
-    cp.days.forEach(function (d) { if (!next && campDayOpen(cp, d.n) && !campDone(d.n)) next = d; });
+    var pr = campProgress(cp), idx = campTodayIndex(cp), next = null, nextLocked = null;
+    cp.days.forEach(function (d) {
+      if (!next && campDayOpen(cp, d.n) && !campDone(d.n)) next = d;
+      if (!nextLocked && campDayLocked(cp, d.n)) nextLocked = d;
+    });
     var h = '<div class="app">' +
       '<header class="appbar">' +
         '<a class="ic" href="#/camps" aria-label="رجوع">' + PI.back + '</a>' +
@@ -2031,7 +2034,7 @@
         '</div>' +
         (next ? '<a class="btn btn-cobalt btn-block" href="#/camps/' + esc(cp.id) + '/d/' + next.n + '">' + (pr.done ? 'كمّل من اليوم ' + ar(next.n) : 'ابدأ من اليوم ' + ar(next.n)) + '</a>'
               : (pr.done >= pr.total ? '<div class="campdone">خلصت المعسكر كله — شوف شهادتك تحت</div>'
-                 : '<div class="camplock-note">' + IC_LOCK + '<span>مفيش معسكر مفتوح دلوقتي. أول معسكر جاي بيفتح ' + esc(campDateTxt(campDayDate(cp, pr.done + 1))) + ' ٦ الصبح</span></div>')) +
+                 : '<div class="camplock-note">' + IC_LOCK + '<span>مفيش معسكر مفتوح دلوقتي. أول معسكر جاي بيفتح ' + esc(nextLocked ? campDateTxt(campDayDate(cp, nextLocked.n)) : '—') + ' ٦ الصبح</span></div>')) +
       '</div>';
     if (cp.booklet) {
       h += '<a class="campdl" href="' + esc(cp.booklet) + '" target="_blank" rel="noopener">' +

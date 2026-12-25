@@ -1,4 +1,4 @@
-/* معسكرات ذاكرلي — المحطات والتواريخ. المحتوى كله من أبواب المنصة نفسها */
+/* معسكرات ذاكرلي — المعسكرات وتواريخها. المحتوى كله من أبواب المنصة نفسها */
 window.CAMPS = [
   {
     "id": "midyear-bio-geo",
@@ -10,7 +10,7 @@ window.CAMPS = [
     "openHour": 6,
     "scheduleImg": "files/camp-schedule.png",
     "films": {"explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camps-midyear-v1/camp1-explain.mp4", "solve": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camps-midyear-v1/camp1-solve.mp4", "explainMin": 89, "solveMin": 48},
-    "blurb": "٧ محطات من ٢٦ ديسمبر لـ٧ يناير: كل محطة باب كامل في يومها — شرح كامل، فيديو حل، امتحان المحطة، والملزمة. وآخر محطة امتحانين شاملين وامتحان المعسكر.",
+    "blurb": "٧ معسكرات من ٢٦ ديسمبر لـ٧ يناير: كل معسكر باب كامل في يومه — شرح كامل، فيديو حل، امتحان المعسكر، والملزمة. وآخر معسكر امتحانين شاملين وامتحان المعسكر الشامل.",
     "days": [
       {
         "n": 1,
@@ -39,7 +39,8 @@ window.CAMPS = [
           2,
           3
         ],
-        "exam": 2,
+        "exam": 2,,
+        "films": {"explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camps-midyear-v1/camp2-explain.mp4", "solve": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camps-midyear-v1/camp2-solve.mp4", "explainMin": 40, "solveMin": 14}
         "min": 20
       },
       {
@@ -52,7 +53,8 @@ window.CAMPS = [
           2,
           3
         ],
-        "exam": 3,
+        "exam": 3,,
+        "films": {"explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camps-midyear-v1/camp3-explain.mp4", "solve": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camps-midyear-v1/camp3-solve.mp4", "explainMin": 38, "solveMin": 12}
         "min": 20
       },
       {
@@ -106,7 +108,7 @@ window.CAMPS = window.CAMPS.concat([
     "sub": "كيمياء",
     "subject": "chemistry",
     "status": "soon",
-    "blurb": "نفس النظام: محطة كل يوم باب كامل، شرح وحل وامتحان وملزمة."
+    "blurb": "نفس النظام: معسكر كل يوم باب كامل، شرح وحل وامتحان وملزمة."
   },
   {
     "id": "midyear-physics",
@@ -122,7 +124,7 @@ window.CAMPS = window.CAMPS.concat([
     "sub": "لغة عربية",
     "subject": "arabic",
     "status": "soon",
-    "blurb": "نحو وبلاغة وأدب ونصوص، محطة كل يوم."
+    "blurb": "نحو وبلاغة وأدب ونصوص، معسكر كل يوم."
   },
   {
     "id": "midyear-english",
@@ -130,7 +132,7 @@ window.CAMPS = window.CAMPS.concat([
     "sub": "إنجليزي",
     "subject": "english",
     "status": "soon",
-    "blurb": "قواعد وكلمات وقطع، محطة كل يوم."
+    "blurb": "قواعد وكلمات وقطع، معسكر كل يوم."
   },
   {
     "id": "midyear-math",
@@ -138,6 +140,6 @@ window.CAMPS = window.CAMPS.concat([
     "sub": "رياضيات",
     "subject": "math",
     "status": "soon",
-    "blurb": "مسائل محلولة وامتحان كل محطة."
+    "blurb": "مسائل محلولة وامتحان كل معسكر."
   }
 ]);
