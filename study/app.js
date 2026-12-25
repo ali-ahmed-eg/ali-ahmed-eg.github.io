@@ -239,6 +239,15 @@
     if (seg[0] === 'honor') return renderHonor();
     if (seg[0] === 'study') return renderStudy();
     if (seg[0] === 'sprint') return renderSprint();
+    if (seg[0] === 'camps') {
+      if (seg[1] && seg[2] === 'd' && seg[3]) {
+        var cdn = parseInt(seg[3], 10);
+        if (seg[4] === 'exam') return renderCampExam(seg[1], cdn);
+        return renderCampDay(seg[1], cdn);
+      }
+      if (seg[1]) return renderCamp(seg[1]);
+      return renderCamps();
+    }
     if (seg[0] === 's' && seg[1]) {
       if (seg[2] === 'c' && seg[3]) return renderChapter(seg[1], parseInt(seg[3], 10));
       if (seg[2] === 'p' && seg[3] && seg[4] === 'exam') return renderExam(seg[1], parseInt(seg[3], 10));
@@ -721,6 +730,7 @@
           '<div class="dh-stat"><b>' + st.best + '%</b><span>أفضل نتيجة</span></div>' +
         '</div>' +
       '</section>' +
+      campBanner() +
       '<h2 class="sec-t">روح فين؟</h2>' +
       '<div class="qgrid">' +
         '<a class="qcard wide cobalt" href="#/subjects"><span class="qi">' + PI.subjects + '</span>' +
@@ -728,6 +738,7 @@
         '<a class="qcard" href="#/interactive"><span class="qi">' + PI.play + '</span><b>المحتوى التفاعلي</b><span>تدريب سريع</span></a>' +
         '<a class="qcard" href="#/notes"><span class="qi">' + PI.bell + '</span><b>خلي بالك</b><span>اللي فاضل عليك</span></a>' +
         '<a class="qcard" href="#/schedule"><span class="qi">' + PI.calendar + '</span><b>جدول المحاضرات</b><span>اللي نزل جديد</span></a>' +
+        '<a class="qcard" href="#/camps"><span class="qi">' + PI.medal + '</span><b>المعسكرات</b><span>مراجعة مكثفة يوم بيوم</span></a>' +
         '<a class="qcard" href="#/me"><span class="qi">' + PI.user + '</span><b>خاص بي</b><span>بياناتك وامتحاناتك</span></a>' +
         '<a class="qcard" href="#/subs"><span class="qi">' + PI.card + '</span><b>اشتراكاتي</b><span>تقدمك في المواد</span></a>' +
         '<a class="qcard wide cobalt" href="#/board"><span class="qi">' + PI.board + '</span>' +
@@ -1189,6 +1200,15 @@
       out.push({ sid: 'demo', subj: 'الإنجليزي', start: Date.now(), last: Date.now(), count: 3, key: 'demo-ntest',
         title: '٣ دروس جديدة في الإنجليزي', body: 'تجربة الإشعارات · التجربة دي بتظهرلك انت بس', href: '#/home' });
     }
+    campsList().forEach(function (cp) {
+      var s0 = campStart(cp).getTime(), now = Date.now();
+      if (now < s0 - 7 * 86400000) return;
+      out.push({ sid: 'camps', subj: 'المعسكرات', start: s0, last: Math.min(now, s0 + 3 * 86400000), count: 1,
+        key: 'camp:' + cp.id,
+        title: 'معسكر جديد: ' + cp.name + ' — ' + cp.sub,
+        body: ar((cp.days || []).length) + ' معسكرات من ' + campDateTxt(campStart(cp)) + ' لـ ' + campDateTxt(campDayDate(cp, (cp.days || []).length)) + ' · كل محطة بتفتح ٦ الصبح',
+        href: '#/camps/' + cp.id });
+    });
     out.sort(function (a, b) { return b.last - a.last; });
     return out.slice(0, 30);
   }
@@ -1853,6 +1873,352 @@
       });
       window.scrollTo(0, 0);
     }
+  }
+
+  /* ---------- المعسكرات: مراجعة مكثفة يوم بيوم ---------- */
+  var CAMP_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  var CAMP_WD = ['الأحد', 'الاتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'];
+  function campsList() { return window.CAMPS || []; }
+  function campById(id) { return campsList().filter(function (c) { return c.id === id && c.status !== 'soon'; })[0] || null; }
+  function campStart(cp) { var p = String(cp.start || '').split('-'); return new Date(Date.UTC(+p[0] || 2026, (+p[1] || 1) - 1, +p[2] || 1)); }
+  function campDayDate(cp, n) {
+    var d = (cp.days || []).filter(function (x) { return x.n === n; })[0];
+    if (d && d.date) { var p = String(d.date).split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); }
+    return new Date(campStart(cp).getTime() + (n - 1) * 86400000);
+  }
+  function campDateTxt(d) { return CAMP_WD[d.getUTCDay()] + ' ' + ar(d.getUTCDate()) + ' ' + CAMP_MONTHS[d.getUTCMonth()]; }
+  /* كل يوم بيفتح ٦ صباحاً بتوقيت مصر */
+  function cairoOffsetMs(at) {
+    try {
+      var dtf = new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Cairo', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      var p = {};
+      dtf.formatToParts(new Date(at)).forEach(function (x) { p[x.type] = x.value; });
+      var asUTC = Date.UTC(+p.year, +p.month - 1, +p.day, (+p.hour) % 24, +p.minute, +p.second);
+      return asUTC - at;
+    } catch (e) { return 2 * 3600000; }
+  }
+  function campOpenAt(cp, n) {
+    var d = campDayDate(cp, n);
+    var guess = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 6, 0, 0);
+    return guess - cairoOffsetMs(guess);
+  }
+  /* اليوم الحالي في المعسكر: ١ أول ما يفتح أول يوم، و٠ قبل ما يبدأ */
+  function campTodayIndex(cp) {
+    var idx = 0;
+    (cp.days || []).forEach(function (d) { if (Date.now() >= campOpenAt(cp, d.n)) idx = d.n; });
+    return idx;
+  }
+  function campIsNew(cp) { var i = campTodayIndex(cp); return i <= 3; }
+  var IC_LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg>';
+  /* كل يوم بيفتح في يومه: الأيام اللي فاتت مفتوحة، واللي جاي مقفول لحد تاريخه */
+  function campDayOpen(cp, n) { return Date.now() >= campOpenAt(cp, n); }
+  function campDayLocked(cp, n) { return !campDayOpen(cp, n) && !campDone(n); }
+  function campP(n) { var s = DB.camps || {}; return s['p' + n] || {}; }
+  function campDone(n) { var e = campP(n).exam; return !!(e && e.best != null); }
+  function campQTotal(cp) {
+    var n = 0, all = (window.CONTENT || {}).camps || {};
+    (cp.days || []).forEach(function (d) { n += (((all[d.exam] || {}).exam || {}).questions || []).length; });
+    return n;
+  }
+  function campProgress(cp) {
+    var done = 0, best = 0, total = 0;
+    (cp.days || []).forEach(function (d) {
+      var e = campP(d.n).exam;
+      if (e && e.best != null) { done++; best += e.best; total += (e.total || 0); }
+    });
+    var n = (cp.days || []).length || 1;
+    return { done: done, total: n, best: best, qtotal: total, pct: Math.round(done / n * 100) };
+  }
+  function campDayTitle(cp, d) {
+    if (d.title) return d.title;
+    if (d.kind === 'final') return 'الامتحان الشامل على الترم الأول';
+    if (d.kind === 'review') return 'مراجعة عامة على الأبواب الأربعة';
+    var c = chap(cp.subject, d.ch);
+    if (!c) return '';
+    return (d.parts || []).map(function (pn) { return (c.parts[pn - 1] || {}).t || ''; }).filter(Boolean).join(' + ');
+  }
+  function durMin(s) { var m = String(s || '').match(/(\d+):(\d+)/); return m ? (+m[1]) : 0; }
+
+  /* بانر المعسكر في لوحة الطالب */
+  function campBanner() {
+    var cp = campsList()[0];
+    if (!cp) return '';
+    var pr = campProgress(cp), idx = campTodayIndex(cp);
+    var state = idx < 1 ? 'بيبدأ ' + campDateTxt(campStart(cp)) : 'المعسكر ' + ar(Math.min(idx, pr.total)) + ' من ' + ar(pr.total);
+    return '<a class="campbanner" href="#/camps/' + esc(cp.id) + '">' +
+      '<div class="cb-top"><span class="cb-k">معسكر</span>' + (campIsNew(cp) ? '<span class="camp-new">جديد</span>' : '') +
+        '<span class="cb-state">' + esc(state) + '</span></div>' +
+      '<b>' + esc(cp.name) + ' — ' + esc(cp.sub) + '</b>' +
+      '<span class="cb-dates">' + campDateTxt(campStart(cp)) + ' ← ' + campDateTxt(campDayDate(cp, pr.total)) + ' · ' + ar(pr.total) + ' معسكر · كل معسكر بيفتح ٦ الصبح</span>' +
+      '<div class="cbar"><i style="width:' + pr.pct + '%"></i></div>' +
+      '<span class="cb-cta">' + (idx >= 1 ? (pr.done ? 'كمّل المعسكر ←' : 'ادخل معسكر النهاردة ←') : 'شوف المعسكر ←') + '</span>' +
+      '</a>';
+  }
+
+  function renderCamps() {
+    setTheme('theme-light');
+    var list = campsList();
+    var h = '<div class="app">' +
+      '<header class="appbar">' +
+        '<a class="ic" href="#/home" aria-label="رجوع">' + PI.back + '</a>' +
+        '<span class="appbar-title">المعسكرات</span>' +
+        '<a class="mk mkp" href="#/home" aria-label="ذاكرلي"></a>' +
+      '</header>' +
+      '<div class="page-head">' +
+        '<span class="kicker">مراجعة مكثفة قبل الامتحان</span>' +
+        '<h1 class="display">المعسكرات</h1>' +
+        '<p>المعسكرات ورا بعض: كل معسكر باب كامل في يومه — شرح كامل، فيديو حل، امتحان المعسكر، والملزمة. وآخر معسكر امتحانين شاملين وامتحان المعسكر الشامل. كل محطة بتفتح ٦ الصبح يومها.</p>' +
+      '</div>';
+    var live = list.filter(function (c) { return c.status !== 'soon'; });
+    var soon = list.filter(function (c) { return c.status === 'soon'; });
+    h += '<div class="camps">' +
+      (live.length ? live.map(campCard).join('') : '') +
+      (soon.length ? '<div class="campsec-h">معسكرات بتتجهّز</div>' + soon.map(campCardSoon).join('') : '') +
+      (!list.length ? '<div class="empty"><b>مفيش معسكرات لسه</b></div>' : '') + '</div>';
+    app.innerHTML = h + '</div>';
+    window.scrollTo(0, 0);
+  }
+
+  function campCard(cp) {
+    var pr = campProgress(cp);
+    return '<a class="campcard" href="#/camps/' + esc(cp.id) + '">' +
+      '<div class="campcard-top"><span class="kicker cobalt">معسكر</span>' +
+        (campIsNew(cp) ? '<span class="camp-new">جديد</span>' : '') +
+        '<span class="camp-days-chip">' + ar(pr.total) + ' يوم</span></div>' +
+      '<h3>' + esc(cp.name) + ' — ' + esc(cp.sub) + '</h3>' +
+      '<p>' + esc(cp.blurb) + '</p>' +
+      '<div class="campmeta"><span>' + campDateTxt(campStart(cp)) + '</span><span>لحد ' + campDateTxt(campDayDate(cp, pr.total)) + '</span></div>' +
+      '<div class="cbar"><i style="width:' + pr.pct + '%"></i></div>' +
+      '<div class="campfoot"><b>' + ar(pr.done) + ' من ' + ar(pr.total) + ' معسكر خلصته</b><span class="campcta">ادخل المعسكر ←</span></div>' +
+      '</a>';
+  }
+
+  function campCardSoon(cp) {
+    return '<div class="campcard soon">' +
+      '<div class="campcard-top"><span class="kicker">' + esc(cp.sub) + '</span><span class="camp-soon-chip">قريب</span></div>' +
+      '<h3>' + esc(cp.name) + ' — ' + esc(cp.sub) + '</h3>' +
+      '<p>' + esc(cp.blurb || '') + '</p>' +
+      '<div class="campsoon-note">المحتوى بيتجهّز — أول ما يخلص هيفتح بنفس النظام: يوم بيوم، ٦ الصبح.</div>' +
+      '</div>';
+  }
+
+  function renderCamp(id) {
+    var cp = campById(id);
+    if (!cp) return renderCamps();
+    setTheme('theme-light');
+    var pr = campProgress(cp), idx = campTodayIndex(cp), next = null;
+    cp.days.forEach(function (d) { if (!next && campDayOpen(cp, d.n) && !campDone(d.n)) next = d; });
+    var h = '<div class="app">' +
+      '<header class="appbar">' +
+        '<a class="ic" href="#/camps" aria-label="رجوع">' + PI.back + '</a>' +
+        '<span class="appbar-title">' + esc(cp.name) + '</span>' +
+        '<a class="mk mkp" href="#/home" aria-label="ذاكرلي"></a>' +
+      '</header>' +
+      '<div class="camphero">' +
+        '<div class="chrow">' +
+          '<div class="chinfo">' +
+            '<span class="kicker cobalt">' + esc(cp.sub) + '</span>' + (campIsNew(cp) ? ' <span class="camp-new">جديد</span>' : '') +
+            '<h1>' + esc(cp.name) + '</h1>' +
+            '<span class="chdates">' + campDateTxt(campStart(cp)) + ' ← ' + campDateTxt(campDayDate(cp, pr.total)) + ' · كل يوم بيفتح ٦ الصبح</span>' +
+          '</div>' +
+          '<div class="chring">' + ring(pr.pct, 84, 8, '', 'rgba(36,71,255,.16)') + '</div>' +
+        '</div>' +
+        '<p class="chblurb">' + esc(cp.blurb) + '</p>' +
+        '<div class="chstats">' +
+          '<div><b>' + ar(pr.total) + '</b><span>معسكر</span></div>' +
+          '<div><b>' + ar(campQTotal(cp)) + '</b><span>سؤال</span></div>' +
+          '<div><b>' + ar(pr.done) + '</b><span>معسكر خلصته</span></div>' +
+        '</div>' +
+        (next ? '<a class="btn btn-cobalt btn-block" href="#/camps/' + esc(cp.id) + '/d/' + next.n + '">' + (pr.done ? 'كمّل من اليوم ' + ar(next.n) : 'ابدأ من اليوم ' + ar(next.n)) + '</a>'
+              : (pr.done >= pr.total ? '<div class="campdone">خلصت المعسكر كله — شوف شهادتك تحت</div>'
+                 : '<div class="camplock-note">' + IC_LOCK + '<span>مفيش معسكر مفتوح دلوقتي. أول معسكر جاي بيفتح ' + esc(campDateTxt(campDayDate(cp, pr.done + 1))) + ' ٦ الصبح</span></div>')) +
+      '</div>';
+    if (cp.booklet) {
+      h += '<a class="campdl" href="' + esc(cp.booklet) + '" target="_blank" rel="noopener">' +
+        '<span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10.5"/><path d="M7.6 10.4 12 14.8l4.4-4.4"/><path d="M4.5 18.5V19a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-.5"/></svg></span>' +
+        '<span class="dl-tx"><b>ملزمة المعسكر — PDF</b><small>شرح كل يوم + أهم النقط + الأسئلة والإجابات</small></span>' +
+        '<span class="dl-go">تحميل</span></a>';
+    }
+    if (cp.scheduleImg) {
+      h += '<a class="campdl light" href="' + esc(cp.scheduleImg) + '" target="_blank" rel="noopener">' +
+        '<span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3.5v3M16 3.5v3"/></svg></span>' +
+        '<span class="dl-tx"><b>جدول المعسكر — صورة</b><small>٧ معسكرات وتواريخها، تنزلها أو تنشرها</small></span>' +
+        '<span class="dl-go">تحميل</span></a>';
+    }
+    if (pr.done >= pr.total) h += campCert(cp);
+    h += '<h2 class="sec-t">المعسكرات (' + ar(pr.total) + ')</h2>' +
+      '<div class="campdays">' + cp.days.map(function (d) { return campDayRow(cp, d, idx); }).join('') + '</div>';
+    app.innerHTML = h + '</div>';
+    window.scrollTo(0, 0);
+  }
+
+  function campDayRow(cp, d, idx) {
+    var done = campDone(d.n), isToday = idx === d.n, locked = campDayLocked(cp, d.n);
+    var chn = d.ch ? chap(cp.subject, d.ch) : null;
+    var ex = ((window.CONTENT || {}).camps || {})[d.exam] || {};
+    var qn = ((ex.exam || {}).questions || []).length;
+    var inner = '<span class="cdn">' + (locked ? IC_LOCK : (done ? '✓' : ar(d.n))) + '</span>' +
+      '<span class="cdinfo"><b>' + esc(campDayTitle(cp, d)) + '</b>' +
+        '<small>' + campDateTxt(campDayDate(cp, d.n)) + (chn ? ' · ' + esc(chn.name) : '') + ' · امتحان ' + ar(qn) + ' سؤال</small></span>' +
+      (locked ? '<span class="chip lock">بتفتح ' + esc(campDateTxt(campDayDate(cp, d.n))) + ' ٦ص</span>'
+              : isToday ? '<span class="chip ready">النهاردة</span>' : (done ? '<span class="chip done">خلصت</span>' : ''));
+    if (locked) return '<div class="campday locked">' + inner + '</div>';
+    return '<a class="campday' + (done ? ' done' : '') + (isToday ? ' today' : '') + '" href="#/camps/' + esc(cp.id) + '/d/' + d.n + '">' + inner + '</a>';
+  }
+
+  function campCert(cp) {
+    var u = (window.Store && Store.currentUser()) || {};
+    return '<div class="campcert">' +
+      '<span class="cc-k">شهادة إتمام</span>' +
+      '<b>' + esc(cp.name) + ' — ' + esc(cp.sub) + '</b>' +
+      '<span class="cc-name">' + esc(u.name || '') + '</span>' +
+      '<span class="cc-meta">' + ar((cp.days || []).length) + ' معسكرات · من ' + campDateTxt(campStart(cp)) + ' لـ ' + campDateTxt(campDayDate(cp, (cp.days || []).length)) + '</span>' +
+      '<span class="cc-line"></span>' +
+      '<span class="cc-badge">★ بادج المعسكر</span>' +
+      '</div>';
+  }
+
+  function renderCampDay(id, n) {
+    var cp = campById(id);
+    if (!cp) return renderCamps();
+    var d = cp.days.filter(function (x) { return x.n === n; })[0];
+    if (!d) return renderCamp(cp.id);
+    setTheme('theme-light');
+    if (campDayLocked(cp, d.n)) {
+      app.innerHTML = '<div class="app">' +
+        '<header class="appbar">' +
+          '<a class="ic" href="#/camps/' + esc(cp.id) + '" aria-label="رجوع">' + PI.back + '</a>' +
+          '<span class="appbar-title">المعسكر ' + ar(d.n) + '</span>' +
+          '<a class="mk mkp" href="#/home" aria-label="ذاكرلي"></a>' +
+        '</header>' +
+        '<div class="camplocked">' + IC_LOCK +
+          '<b>المعسكر ده لسه مقفول</b>' +
+          '<p>بيفتح ' + esc(campDateTxt(campDayDate(cp, d.n))) + ' الساعة ٦ الصبح بتوقيت مصر. كل يوم بيفتح في يومه، والأيام اللي فاتت بتفضل مفتوحة.</p>' +
+          '<span class="cl-date">يفتح ' + esc(campDateTxt(campDayDate(cp, d.n))) + ' · ٦:٠٠ ص</span>' +
+          '<a class="btn" href="#/camps/' + esc(cp.id) + '">ارجع للمعسكر</a>' +
+        '</div></div>';
+      window.scrollTo(0, 0);
+      return;
+    }
+    var chn = d.ch ? chap(cp.subject, d.ch) : null;
+    var parts = (chn && d.parts) ? d.parts.map(function (pn) { return chn.parts[pn - 1]; }).filter(Boolean) : [];
+    var ex = (((window.CONTENT || {}).camps || {})[d.exam] || {}).exam || null;
+    var qn = ((ex || {}).questions || []).length;
+    var st = campP(d.n).exam;
+    var done = !!(st && st.best != null);
+    var mins = parts.reduce(function (m, p) { return m + durMin(p.dur); }, 0);
+    var h = '<div class="app">' +
+      '<header class="appbar">' +
+        '<a class="ic" href="#/camps/' + esc(cp.id) + '" aria-label="رجوع">' + PI.back + '</a>' +
+        '<span class="appbar-title">المعسكر ' + ar(d.n) + ' من ' + ar((cp.days || []).length) + '</span>' +
+        '<a class="mk mkp" href="#/home" aria-label="ذاكرلي"></a>' +
+      '</header>' +
+      '<div class="lhead"><div class="lhi">' +
+        '<span class="kicker lime-k">' + esc(campDateTxt(campDayDate(cp, d.n))) + '</span>' +
+        '<b>' + esc(campDayTitle(cp, d)) + '</b>' +
+        '<span>' + (chn ? esc(chn.name) + ' · ' : '') + (mins ? ar(mins) + ' دقيقة فيديو · ' : '') + 'امتحان ' + ar(qn) + ' سؤال</span>' +
+      '</div>' + (done ? '<span class="badge-hero">خلصت</span>' : '') + '</div>';
+
+    if (cp.films) {
+      h += '<h2 class="sec-t">فيلم المعسكر</h2>' +
+        '<div class="filmrow" data-film="' + esc(cp.films.explain) + '" data-title="فيلم الشرح — ' + esc(campDayTitle(cp, d)) + '">' +
+          '<span class="fr-ic">' + PI.play + '</span><span class="fr-tx"><b>فيلم الشرح — الباب كامل</b><small>' + ar(cp.films.explainMin || 0) + ' دقيقة · كل أجزاء الباب في فيلم واحد</small></span><span class="fr-go">شاهد</span></div>' +
+        '<div class="filmrow" data-film="' + esc(cp.films.solve) + '" data-title="فيلم الحل — ' + esc(campDayTitle(cp, d)) + '">' +
+          '<span class="fr-ic">' + PI.play + '</span><span class="fr-tx"><b>فيلم الحل والمسائل</b><small>' + ar(cp.films.solveMin || 0) + ' دقيقة · حل خطوة بخطوة ومراجعة الباب</small></span><span class="fr-go">شاهد</span></div>' +
+        '<div class="vwrap" id="campfilm"></div>';
+    }
+    if (parts.length) {
+      h += '<h2 class="sec-t">محتوى المعسكر</h2><div class="camprev">' + parts.map(function (p) {
+        return '<div class="camprev-row"><span class="cr-t">' + esc(p.t) + '</span><span class="cr-d">' + esc(p.dur || '') + '</span></div>';
+      }).join('') + '</div>' +
+      '<h2 class="sec-t">فيديو الشرح</h2>' + vlistHTML(parts, cp.subject) + '<div class="vwrap"></div>';
+    } else if (d.kind === 'review') {
+      h += '<h2 class="sec-t">النهاردة مراجعة</h2><div class="srcnote">راجع ملازم الأبواب الأربعة بسرعة، وبعدين اقفل اليوم بامتحان المراجعة.</div>' +
+        '<div class="camprev">' + (d.chs || []).map(function (cn) {
+          var c = chap(cp.subject, cn);
+          if (!c) return '';
+          return '<a class="camprev-row link" href="#/s/' + esc(cp.subject) + '/c/' + c.n + '"><span class="cr-t">' + esc(c.name) + '</span><span class="cr-d">الباب ' + ar(c.n) + '</span></a>';
+        }).join('') + '</div>';
+    } else {
+      h += '<h2 class="sec-t">النهاردة الامتحان الشامل</h2><div class="srcnote">امتحان شامل على الأبواب الأربعة: دعامة وحركة، تنسيق هرموني، تكاثر، والأحياء وعلوم الأرض.</div>';
+    }
+
+    if (chn && chn.pdf) {
+      h += '<a class="pdfrow" href="' + esc(chn.pdf.url) + '" target="_blank" rel="noopener">' +
+        '<span class="pi">PDF</span><span class="pn">' + esc(chn.pdf.t) + '</span><span class="pa">تحميل</span></a>';
+    }
+
+    h += '<h2 class="sec-t">امتحان المعسكر</h2>' +
+      '<div class="task"><span class="ti">' + IC.exam + '</span>' +
+        '<span class="tname">' + (d.kind === 'final' ? 'الامتحان الشامل' : 'امتحان المعسكر ' + ar(d.n)) + ' — ' + ar(qn) + ' سؤال<small>' +
+          (done ? 'أحسن نتيجة ' + ar(st.best) + '/' + ar(st.total) : 'جاهز · ' + ar((ex || {}).minutes || 12) + ' دقيقة') + '</small></span>' +
+        (done ? '<span class="chip done">خلصت</span>' : '<span class="chip ready">جاهز</span>') +
+        '<a class="btn-blue" href="#/camps/' + esc(cp.id) + '/d/' + d.n + '/exam">' + (done ? 'تاني' : 'ابدأ') + '</a></div>';
+
+    if (chn && chn.exam != null) {
+      h += '<a class="campmore" href="#/s/' + esc(cp.subject) + '/p/' + chn.exam + '/exam">مراجعة أعمق: امتحان ' + esc(chn.name) + ' ←</a>';
+    }
+
+    var prev = cp.days.filter(function (x) { return x.n === d.n - 1; })[0];
+    var nextd = cp.days.filter(function (x) { return x.n === d.n + 1; })[0];
+    h += '<div class="campnav">' +
+      (prev ? '<a class="btn" href="#/camps/' + esc(cp.id) + '/d/' + prev.n + '">← اليوم ' + ar(prev.n) + '</a>' : '<span></span>') +
+      (nextd ? '<a class="btn" href="#/camps/' + esc(cp.id) + '/d/' + nextd.n + '">اليوم ' + ar(nextd.n) + ' →</a>' : '<span></span>') +
+      '</div>';
+    app.innerHTML = h + '</div>';
+    wirePlayers();
+    Array.prototype.forEach.call(document.querySelectorAll('.filmrow'), function (row) {
+      row.addEventListener('click', function () {
+        var box = document.getElementById('campfilm');
+        if (!box) return;
+        var src = row.getAttribute('data-film') || '';
+        box.innerHTML = '<div class="player"><video controls playsinline preload="metadata" autoplay src="' + esc(src) + '"></video></div>';
+        try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+      });
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function renderCampExam(id, n) {
+    var cp = campById(id);
+    if (!cp) return renderCamps();
+    var d = cp.days.filter(function (x) { return x.n === n; })[0];
+    if (!d) return renderCamp(cp.id);
+    if (campDayLocked(cp, d.n)) return renderCampDay(cp.id, d.n);
+    var ex = (((window.CONTENT || {}).camps || {})[d.exam] || {}).exam || null;
+    var qs = (ex || {}).questions || [];
+    setTheme('theme-exam');
+    var backH = '#/camps/' + cp.id + '/d/' + d.n;
+    var st = campP(d.n).exam;
+    var h = '<div class="app">' +
+      '<header class="appbar">' +
+        '<a class="ic" href="' + backH + '" aria-label="رجوع">' + PI.back + '</a>' +
+        '<span class="appbar-title">امتحان المعسكر</span>' +
+        '<a class="mk mkp" href="#/home" aria-label="ذاكرلي"></a>' +
+      '</header>';
+    if (!qs.length) {
+      app.innerHTML = h + '<div class="soon"><span>قريب</span></div><div class="nextbar"><a class="btn" href="' + backH + '">ارجع لليوم</a></div></div>';
+      window.scrollTo(0, 0);
+      return;
+    }
+    h += '<div class="lhead"><div class="lhi"><span class="kicker verm">امتحان</span><b>' + esc(campDayTitle(cp, d)) + '</b>' +
+      '<span>' + ar(qs.length) + ' سؤال · ' + ar((ex || {}).minutes || 12) + ' دقيقة · اليوم ' + ar(d.n) + '</span></div></div>' +
+      '<div id="body"></div></div>';
+    app.innerHTML = h;
+    window.scrollTo(0, 0);
+    var body = document.getElementById('body');
+    body.innerHTML = '<div class="exintro"><div class="exam-intro">' +
+        '<h2>جاهز تبدأ؟</h2>' +
+        '<p>' + (st && st.best != null ? 'أحسن نتيجة ليك ' + ar(st.best) + ' من ' + ar(st.total) + '. تقدر تعيده في أي وقت.' : 'امتحان قصير على اللي راجعته النهاردة.') + '</p>' +
+        '<div class="exstats">' +
+          '<div><b>' + ar(qs.length) + '</b><span>سؤال</span></div>' +
+          '<div><b>' + ar((ex || {}).minutes || 12) + '</b><span>دقيقة</span></div>' +
+          '<div><b>' + ar(qs.length * 10) + '</b><span>نقطة</span></div>' +
+        '</div>' +
+      '</div></div><div class="nextbar"><button class="btn" id="start">ابدأ الامتحان</button></div>';
+    document.getElementById('start').addEventListener('click', function () {
+      runExam(body, 'camps', n, prepQuestions(qs, ex), ex);
+    });
   }
 
   /* عداد الزوار: رقم عشوائي بيتحفظ على الجهاز، وبيتبعت للسيرفر مرة كل نص ساعة */
