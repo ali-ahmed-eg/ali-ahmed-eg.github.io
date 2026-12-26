@@ -274,6 +274,7 @@
     if (seg[0] === 'study') return renderStudy();
     if (seg[0] === 'sprint') return renderSprint();
     if (seg[0] === 'plan') return renderPlan();
+    if (seg[0] === 'ask') return renderAsk();
     if (seg[0] === 'camps') {
       if (seg[1] && seg[2] === 'd' && seg[3]) {
         var cdn = parseInt(seg[3], 10);
@@ -779,6 +780,7 @@
         '<a class="qcard" href="#/interactive"><span class="qi">' + PI.play + '</span><b>المحتوى التفاعلي</b><span>تدريب سريع</span></a>' +
         '<a class="qcard" href="#/notes"><span class="qi">' + PI.bell + '</span><b>خلي بالك</b><span>اللي فاضل عليك</span></a>' +
         '<a class="qcard wide lime" href="#/plan"><span class="qi">' + PI.sprint + '</span><b>واقف فين؟</b><span>خطة النهاردة بالساعة</span></a>' +
+        '<a class="qcard wide cobalt" href="#/ask"><span class="qi">' + PI.exam + '</span><b>اسأل ذاكرلي</b><span>اكتب سؤالك وهتلاقي الشرح</span></a>' +
         '<a class="qcard" href="#/schedule"><span class="qi">' + PI.calendar + '</span><b>جدول المحاضرات</b><span>اللي نزل جديد</span></a>' +
         '<a class="qcard" href="#/camps"><span class="qi">' + PI.medal + '</span><b>المعسكرات</b><span>مراجعة مكثفة يوم بيوم</span></a>' +
         '<a class="qcard" href="#/me"><span class="qi">' + PI.user + '</span><b>خاص بي</b><span>بياناتك وامتحاناتك</span></a>' +
@@ -1357,6 +1359,60 @@
     wirePush();
     var un = list.filter(function (n) { return (rd[n.key] || 0) < n.count; }).map(function (n) { return { key: n.key, count: n.count }; });
     if (un.length) Store.markNotifsRead(un);
+  }
+
+/* ---------- اسأل ذاكرلي ---------- */
+  function askPrompt(q) {
+    return 'انت مدرس مصري خبير في مناهج الثانوية العامة (نظام حديث). الطالب بيسألك سؤال دراسي. ' +
+      'رد بالعربي المصري البسيط، ومقسّم على خطوات مرقّمة، وابدأ بالحل مباشرة. ' +
+      'لو السؤال في رياضيات أو فيزياء أو كيمياء اكتب الخطوات بالأرقام والقوانين، ولو في الأحياء أو التاريخ أو الجغرافيا اذكر السبب والنتيجة. ' +
+      'خلي الرد مختصر ومنظم، وبآخره سطر واحد: «نصيحة سريعة: ...». السؤال: ' + q;
+  }
+  function renderAsk() {
+    setTheme('theme-light');
+    app.innerHTML = '<div class="app">' +
+      '<header class="appbar">' +
+        '<a class="ic" href="#/home" aria-label="رجوع">' + PI.back + '</a>' +
+        '<span class="appbar-title">اسأل ذاكرلي</span>' +
+        '<a class="mk mkp" href="#/home" aria-label="ذاكرلي"></a>' +
+      '</header>' +
+      '<div class="page-head">' +
+        '<span class="kicker cobalt">مساعدك في أي مادة</span>' +
+        '<h1 class="display">اسأل ذاكرلي</h1>' +
+        '<p>اكتب سؤالك زي ما هو — مسألة رياضيات، أو معنى كلمة، أو تفسير ظاهرة — وهتلاقي الشرح خطوة بخطوة.</p>' +
+      '</div>' +
+      '<div class="askbox">' +
+        '<textarea id="askq" class="codein txt" rows="4" placeholder="مثال: عايز أفهم ليه الجسم اللي على سطح مائل بيتحرك؟ أو: احسب تسارع عربية سرعتها من ٠ لـ٢٠ م/ث في ٤ ثواني"></textarea>' +
+        '<button class="btn btn-cobalt btn-block" id="askgo" type="button">اسأل</button>' +
+        '<div class="askhint">الرد من مساعد ذكاء اصطناعي مجاني — لو مفيش نت أو خلص الحد اليومي هنقولك.</div>' +
+      '</div>' +
+      '<div id="askout"></div></div>';
+    window.scrollTo(0, 0);
+    var out = document.getElementById('askout');
+    document.getElementById('askgo').addEventListener('click', function () {
+      var q = (document.getElementById('askq').value || '').trim();
+      if (q.length < 4) { out.innerHTML = '<div class="note">اكتب سؤالك الأول.</div>'; return; }
+      var btn = document.getElementById('askgo');
+      btn.disabled = true; btn.textContent = 'بيفكر…';
+      out.innerHTML = '<div class="askwait">ذاكرلي بيقرا سؤالك…</div>';
+      fetch('https://text.pollinations.ai/' + encodeURIComponent(askPrompt(q)) + '?model=openai')
+        .then(function (r) { return r.text(); })
+        .then(function (t) {
+          btn.disabled = false; btn.textContent = 'اسأل تاني';
+          if (!t || /Free limit reached|Missing API key|rate limit/i.test(t)) {
+            out.innerHTML = '<div class="note">المساعد المجاني وصل حده النهاردة أو مش متاح دلوقتي. جرّب تاني بعد شوية، أو اسأل في الجروب.</div>';
+            return;
+          }
+          out.innerHTML = '<div class="askans">' + esc(t).replace(/\n/g, '<br>') + '</div>' +
+            '<button class="btn btn-lime btn-block" id="askagain" type="button">اسأل سؤال تاني</button>';
+          var ag = document.getElementById('askagain');
+          if (ag) ag.addEventListener('click', function () { document.getElementById('askq').value = ''; document.getElementById('askq').focus(); out.innerHTML = ''; });
+        })
+        .catch(function () {
+          btn.disabled = false; btn.textContent = 'اسأل';
+          out.innerHTML = '<div class="note">معرفتش أوصل للمساعد. اتأكد من النت وجرّب تاني.</div>';
+        });
+    });
   }
 
 /* ---------- واقف فين؟ — خطة النهاردة بالساعة ---------- */
