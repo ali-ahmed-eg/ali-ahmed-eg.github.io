@@ -1177,3 +1177,16 @@ html.pal-3{
 .lp-tx b{display:block;font-size:14px}
 .lp-tx small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
 .lp-lock svg{width:18px;height:18px;color:var(--muted)}
+
+/* جروب واتساب المنصة */
+.wagroup{display:flex;align-items:center;justify-content:center;gap:9px;background:#25d366;color:#04351d;
+  border:var(--bw) solid var(--ink);border-radius:999px;padding:13px 20px;font-family:var(--disp);
+  font-weight:900;font-size:15px;line-height:1.4;text-decoration:none;box-shadow:var(--sh-sm);margin:14px 16px}
+.wagroup svg{width:20px;height:20px;flex-shrink:0}
+.wagroup:active{transform:translateY(1px)}
+.wa-wide{margin:0 16px 16px}
+.campctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.campctas>*{flex:1 1 44%;min-width:150px;margin:0 !important}
+.campctas .wagroup{padding:13px 16px;font-size:14.5px}
+.paywall .wagroup{margin:12px 0 0}
+.cta-row .wagroup{flex:1 1 auto;min-width:150px;margin:0}
