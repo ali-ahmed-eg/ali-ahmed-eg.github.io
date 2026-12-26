@@ -59,10 +59,11 @@
   }
 
   function metaTrack() {
-    /* المسار الأدبي محفوظ في بيانات الحساب (metadata) لأن عمود الطلبة بيقبل علوم/رياضة بس */
+    /* المسار كله محفوظ في بيانات الحساب (metadata) — عمود الطلبة بيقبل علوم/رياضة بس */
     return sb().auth.getUser().then(function (r) {
       var m = (r && r.data && r.data.user && r.data.user.user_metadata) || {};
-      return m.track === 'literary' ? 'literary' : '';
+      var t = m.track;
+      return (t === 'literary' || t === 'science' || t === 'math') ? t : '';
     }, function () { return ''; });
   }
 
@@ -403,25 +404,19 @@
       });
     },
 
-    /* المسار: science أو math أو literary — الافتراضي علوم */
+    /* المسار: science أو math أو literary — بيتحفظ في metadata الحساب، والعمود القديم بيتحدّث لو ينفع */
     setTrack: function (raw) {
       if (!session) return fail('ادخل الأول');
       var tk = String(raw == null ? '' : raw);
       if (tk !== 'science' && tk !== 'math' && tk !== 'literary') return fail('اختار مسارك: علوم ولا رياضة ولا أدبي');
-      if (tk === 'literary') {
-        return sb().auth.updateUser({ data: { track: 'literary' } }).then(function (r) {
-          if (r.error) return fail('مش قادر أغيّر المسار، جرب تاني');
-          session.track = 'literary';
-          return 'literary';
-        });
-      }
-      return sb().rpc('set_my_track', { p_track: tk }).then(function (r) {
-        if (r.error) throw new Error('مش قادر أغيّر المسار، جرب تاني');
-        var res = String(r.data == null ? '' : r.data);
-        if (res === 'ok') { session.track = tk; return tk; }
-        if (res === 'no_auth') return fail('ادخل الأول');
-        if (res === 'bad') return fail('اختار مسارك: علوم ولا رياضة ولا أدبي');
-        return fail('مش قادر أغيّر المسار، جرب تاني');
+      return sb().auth.updateUser({ data: { track: tk } }).then(function (r) {
+        if (r.error) return fail('مش قادر أغيّر المسار، جرب تاني');
+        session.track = tk;
+        /* العمود القديم في جدول الطلبة بيقبل علوم/رياضة بس — بنحدّثه من غير ما نعطّل التغيير */
+        if (tk === 'science' || tk === 'math') {
+          try { sb().rpc('set_my_track', { p_track: tk }).then(function () {}, function () {}); } catch (e) {}
+        }
+        return tk;
       });
     },
 

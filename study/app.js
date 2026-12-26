@@ -15,6 +15,33 @@
     if (u.track === 'math' || u.track === 'literary') return u.track;
     return 'science';
   }
+  /* شريط المسار: بيبان في اللوحة وفي المواد — أي طالب يقدر يغيّر مساره بضغطة */
+  function trackChipsHTML() {
+    var cur = myTrack();
+    return '<div class="trkbar" id="trkbar"><span class="trklab">مسارك</span>' +
+      [['science', 'علوم'], ['math', 'رياضة'], ['literary', 'أدبي']].map(function (p) {
+        return '<button type="button" class="trkbtn' + (cur === p[0] ? ' on' : '') + '" data-tk="' + p[0] + '">' + p[1] + '</button>';
+      }).join('') + '</div>';
+  }
+  function wireTrackChips(rerender) {
+    var bar = document.getElementById('trkbar');
+    if (!bar) return;
+    var btns = [].slice.call(bar.querySelectorAll('.trkbtn'));
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var tk = b.getAttribute('data-tk');
+        if (!tk || tk === myTrack()) return;
+        btns.forEach(function (x) { x.disabled = true; });
+        Store.setTrack(tk).then(function () {
+          toast('مسارك بقى ' + TRACK_AR(tk));
+          rerender();
+        }, function (e) {
+          btns.forEach(function (x) { x.disabled = false; });
+          toast((e && e.message) || 'مش قادر أغيّر المسار، جرب تاني');
+        });
+      });
+    });
+  }
   function trackOk(s) {
     var t = (s && s.tracks) || null;
     return !t || !t.length || t.indexOf(myTrack()) >= 0;
@@ -772,6 +799,7 @@
         '</div>' +
       '</section>' +
       waGroupBtn('wa-wide') +
+      '<div class="trkhome">' + trackChipsHTML() + '</div>' +
       campBanner() +
       '<h2 class="sec-t">روح فين؟</h2>' +
       '<div class="qgrid">' +
@@ -798,6 +826,7 @@
     var out = function () { Store.signOut(); DB = {}; go('#/'); };
     document.getElementById('out').addEventListener('click', out);
     document.getElementById('out2').addEventListener('click', out);
+    wireTrackChips(renderDash);
     wireInstall();
     window.scrollTo(0, 0);
   }
@@ -1623,6 +1652,7 @@
       '<div class="page-head"><span class="kicker cobalt">' + subs.length + ' مواد · ' + st.total + ' باب</span>' +
         '<h1 class="display">اختار مادتك</h1>' +
         '<p>الأبواب مرتّبة زي الكتاب. ادخل الباب اللي إنت فيه.</p></div>' +
+      trackChipsHTML() +
       '<div class="slist">';
     subs.forEach(function (s, i) {
       var sst = subjStats(s), pct = sst.total ? Math.round(sst.done / sst.total * 100) : 0;
@@ -1643,6 +1673,7 @@
     h += '</div></div>';
     app.innerHTML = h;
     window.scrollTo(0, 0);
+    wireTrackChips(renderSubjects);
   }
 
   /* ---------- أدوات الفيديوهات ---------- */
