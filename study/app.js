@@ -2241,6 +2241,13 @@
     if (bls.length) {
       h += '<h2 class="sec-t">ملازم المعسكرات (' + ar(bls.length) + ')</h2><div style="display:grid;gap:0">' +
         bls.map(function (d) {
+          /* ملزمة المعسكر الأول مفتوحة للكل، والباقي للمشتركين */
+          if (!campPaid && d.n > 1 && CCFG().enabled) {
+            return '<a class="campdl locked" href="#/subscribe">' +
+              '<span class="dl-ic lock">' + IC_LOCK + '</span>' +
+              '<span class="dl-tx"><b>ملزمة المعسكر ' + ar(d.n) + ' — ' + esc(campDayTitle(cp, d)) + '</b><small>بيفتح مع اشتراك المعسكرات · شرح + رسومات + أسئلة وإجابات</small></span>' +
+              '<span class="dl-go lock">للمشتركين</span></a>';
+          }
           return '<a class="campdl" href="' + esc(d.booklet) + '" target="_blank" rel="noopener">' +
             '<span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10.5"/><path d="M7.6 10.4 12 14.8l4.4-4.4"/><path d="M4.5 18.5V19a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-.5"/></svg></span>' +
             '<span class="dl-tx"><b>ملزمة المعسكر ' + ar(d.n) + ' — ' + esc(campDayTitle(cp, d)) + '</b><small>شرح + رسومات + أسئلة وإجابات · PDF</small></span>' +
