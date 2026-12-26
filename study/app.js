@@ -55,6 +55,31 @@
   function waGroupBtn(extra) {
     return '<a class="wagroup' + (extra ? ' ' + extra : '') + '" href="' + WA_GROUP + '" target="_blank" rel="noopener">' + WA_GICON + '<span>انضم لجروب ذاكرلي</span></a>';
   }
+  var WA_GROUP_AT = Date.parse('2026-12-26T13:00:00Z');
+  var WA_BANNER_KEY = 'wa_group_banner_seen_v1';
+  /* بانر جروب الواتساب: بيظهر لحد ما الطالب يدوس عليه أو يقفله */
+  function waBanner() {
+    var seen = false;
+    try { seen = localStorage.getItem(WA_BANNER_KEY) === '1'; } catch (e) {}
+    if (seen) return '';
+    return '<div class="wabanner" id="wabanner">' +
+      '<span class="wb-ic">' + WA_GICON + '</span>' +
+      '<span class="wb-tx"><b>انضم لجروب ذاكرلي على واتساب</b><small>كل جديد ومهم يوصلك هناك الأول</small></span>' +
+      '<a class="wb-go" id="wajoin" href="' + WA_GROUP + '" target="_blank" rel="noopener">انضم</a>' +
+      '<button class="wb-x" id="wax" type="button" aria-label="اقفل">✕</button></div>';
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t) return;
+    var x = t.closest ? t.closest('#wax') : null;
+    if (x) {
+      try { localStorage.setItem(WA_BANNER_KEY, '1'); } catch (err) {}
+      var b = document.getElementById('wabanner'); if (b) b.remove();
+      return;
+    }
+    var j = t.closest ? t.closest('#wajoin') : null;
+    if (j) { try { localStorage.setItem(WA_BANNER_KEY, '1'); } catch (err2) {} }
+  });
   function waLink(text) { return 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(text); }
   function waHelp() {
     var u = (window.Store && Store.currentUser && Store.currentUser()) || {};
@@ -277,6 +302,7 @@
         '<a class="btn btn-sm btn-cobalt" href="#/login">' + PI.login + ' سجل دخولك</a>' +
       '</header>' +
       '<div class="land">' +
+        waBanner() +
         '<section class="hero">' +
           '<div class="hero-txt">' +
             '<span class="kicker">✧ تالتة ثانوي · ' + st.subjects + ' مواد · ' + st.total + ' باب</span>' +
@@ -727,6 +753,7 @@
         bellHtml() +
         '<button class="ic" id="out" aria-label="خروج">' + PI.logout + '</button>' +
       '</header>' +
+      waBanner() +
       '<section class="dash-hero">' +
         '<div class="dh-top"><span class="kicker">تالتة ثانوي</span>' +
           '<span class="dh-code">كودك ' + esc(u.code || '') + '</span></div>' +
@@ -1231,6 +1258,11 @@
         body: ar((cp.days || []).length) + ' معسكرات من ' + campDateTxt(campStart(cp)) + ' لـ ' + campDateTxt(campDayDate(cp, (cp.days || []).length)) + ' · كل معسكر بيفتح ٦ الصبح',
         href: '#/camps/' + cp.id });
     });
+    out.push({ sid: 'wa', subj: 'جروب ذاكرلي', start: WA_GROUP_AT, last: WA_GROUP_AT, count: 1,
+      key: 'wa-group-2026-12-26',
+      title: 'جروب ذاكرلي على واتساب اتعمل',
+      body: 'انضم لجروب المنصة على واتساب — كل جديد يوصلك هناك',
+      href: WA_GROUP, ext: true });
     out.sort(function (a, b) { return b.last - a.last; });
     return out.slice(0, 30);
   }
@@ -1308,7 +1340,7 @@
     } else {
       h += '<div style="background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink);color:var(--ink)">' + list.map(function (n) {
         var un = (rd[n.key] || 0) < n.count;
-        return '<a class="notif" data-unread="' + (un ? '1' : '0') + '" href="' + n.href + '" style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:2px solid var(--butter);text-decoration:none;color:inherit">' +
+        return '<a class="notif" data-unread="' + (un ? '1' : '0') + '" href="' + n.href + '"' + (n.ext ? ' target="_blank" rel="noopener"' : '') + ' style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:2px solid var(--butter);text-decoration:none;color:inherit">' +
           '<span style="width:9px;height:9px;border-radius:50%;flex:0 0 9px;background:' + (un ? '#ef4444' : 'transparent') + '"></span>' +
           '<span style="flex:1;min-width:0"><b style="display:block;font-size:15.5px">' + esc(n.title) + '</b>' +
           '<span style="font-size:14px;color:var(--muted)">' + esc(n.body) + '</span></span>' +
