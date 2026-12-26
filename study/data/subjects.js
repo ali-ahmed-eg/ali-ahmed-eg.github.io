@@ -2317,5 +2317,23 @@ window.SUBJECTS = [
         }
       }
     ]
+  },
+  {
+    "id": "psychology",
+    "code": "PS",
+    "name": "علم النفس والاجتماع",
+    "tracks": ["literary"],
+    "chapters": [
+      {
+        "n": 1,
+        "name": "مفهوم علم النفس ومجالاته",
+        "exam": 401,
+        "parts": [],
+        "pdf": {
+          "t": "ملزمة مفهوم علم النفس ومجالاته — ١٢ صفحة + امتحان ٢٠ سؤال",
+          "url": "files/psy-ch1-booklet.pdf"
+        }
+      }
+    ]
   }
 ];
