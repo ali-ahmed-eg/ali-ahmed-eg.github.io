@@ -2299,5 +2299,23 @@ window.SUBJECTS = [
         }
       }
     ]
+  },
+  {
+    "id": "philosophy",
+    "code": "PH",
+    "name": "الفلسفة والمنطق",
+    "tracks": ["literary"],
+    "chapters": [
+      {
+        "n": 1,
+        "name": "طبيعة الفلسفة والتفكير النقدي",
+        "exam": 301,
+        "parts": [],
+        "pdf": {
+          "t": "ملزمة طبيعة الفلسفة والتفكير النقدي — ١٢ صفحة + امتحان ٢٠ سؤال",
+          "url": "files/phil-ch1-booklet.pdf"
+        }
+      }
+    ]
   }
 ];
