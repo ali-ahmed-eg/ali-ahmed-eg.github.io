@@ -1208,3 +1208,23 @@ html.pal-3{
 .campdl .dl-ic.lock{background:#efe9ff;color:#6b46c1}
 .campdl .dl-ic.lock svg{width:20px;height:20px}
 .campdl .dl-go.lock{background:#efe9ff;color:#5b21b6;font-size:12.5px;padding:6px 12px;border-radius:999px}
+
+/* واقف فين؟ */
+.planform{background:#fff;border-radius:20px;padding:14px 16px;margin:0 16px 14px;box-shadow:0 8px 22px rgba(60,20,120,.10)}
+.pfrow{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.pfrow>span{font-size:14px;font-weight:800;color:#5b5570;min-width:118px}
+.pfrow select{flex:1;margin:0}
+.planbox{background:#fff;border-radius:20px;padding:6px 12px;margin:0 16px 12px;box-shadow:0 8px 22px rgba(60,20,120,.10)}
+.planrow{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f0ecf7}
+.planrow:last-child{border-bottom:0}
+.pl-time{min-width:66px;text-align:center;border-radius:12px;padding:6px 4px;background:#f4f1fb}
+.pl-time b{display:block;font-size:13.5px;color:#2b1450}
+.pl-time span{display:block;font-size:11.5px;color:#8a83a0}
+.pl-tx{flex:1;min-width:0}
+.pl-tx b{display:block;font-size:14.5px;line-height:1.5;color:#1a1030}
+.pl-tx small{display:block;font-size:12px;color:#8a83a0;margin-top:3px;line-height:1.5}
+.pl-go{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:900;color:#5b21b6;text-decoration:none;background:#f4f1fb;border-radius:999px;padding:4px 12px}
+.pl-min{font-size:12.5px;font-weight:900;color:#5b5570;white-space:nowrap}
+.planrow.k-study{background:#f7fbf8}
+.planrow.k-break{opacity:.85}
+.planrow.k-exam .pl-time{background:#fff3e0}

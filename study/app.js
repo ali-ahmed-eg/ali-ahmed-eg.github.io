@@ -273,6 +273,7 @@
     if (seg[0] === 'honor') return renderHonor();
     if (seg[0] === 'study') return renderStudy();
     if (seg[0] === 'sprint') return renderSprint();
+    if (seg[0] === 'plan') return renderPlan();
     if (seg[0] === 'camps') {
       if (seg[1] && seg[2] === 'd' && seg[3]) {
         var cdn = parseInt(seg[3], 10);
@@ -777,6 +778,7 @@
           '<b>الدروس والمحاضرات</b><span>' + st.total + ' باب في ' + st.subjects + ' مواد</span></a>' +
         '<a class="qcard" href="#/interactive"><span class="qi">' + PI.play + '</span><b>المحتوى التفاعلي</b><span>تدريب سريع</span></a>' +
         '<a class="qcard" href="#/notes"><span class="qi">' + PI.bell + '</span><b>خلي بالك</b><span>اللي فاضل عليك</span></a>' +
+        '<a class="qcard wide lime" href="#/plan"><span class="qi">' + PI.sprint + '</span><b>واقف فين؟</b><span>خطة النهاردة بالساعة</span></a>' +
         '<a class="qcard" href="#/schedule"><span class="qi">' + PI.calendar + '</span><b>جدول المحاضرات</b><span>اللي نزل جديد</span></a>' +
         '<a class="qcard" href="#/camps"><span class="qi">' + PI.medal + '</span><b>المعسكرات</b><span>مراجعة مكثفة يوم بيوم</span></a>' +
         '<a class="qcard" href="#/me"><span class="qi">' + PI.user + '</span><b>خاص بي</b><span>بياناتك وامتحاناتك</span></a>' +
@@ -1355,6 +1357,134 @@
     wirePush();
     var un = list.filter(function (n) { return (rd[n.key] || 0) < n.count; }).map(function (n) { return { key: n.key, count: n.count }; });
     if (un.length) Store.markNotifsRead(un);
+  }
+
+/* ---------- واقف فين؟ — خطة النهاردة بالساعة ---------- */
+  function planIsDone(sid, examN) {
+    if (examN == null) return false;
+    var e = P(sid, examN).exam;
+    return !!(e && e.best != null);
+  }
+  function planRemaining(sid, c) {
+    return (c.parts || []).filter(function (p) { return hasFilm(p) && !planIsDone(sid, p.exam); });
+  }
+  function planNextChapter(sid, cn) {
+    var subs = shownSubjects();
+    for (var i = 0; i < subs.length; i++) {
+      if (subs[i].id !== sid) continue;
+      var chs = shownChapters(subs[i]);
+      for (var j = 0; j < chs.length; j++) {
+        if (chs[j].n === cn) return chs[j + 1] || null;
+      }
+    }
+    return null;
+  }
+  function buildPlan(sid, cn, hours) {
+    var s = subj(sid);
+    if (!s) return null;
+    var chs = shownChapters(s), c = null;
+    chs.forEach(function (x) { if (x.n === cn) c = x; });
+    if (!c) return null;
+    var total = Math.round(hours * 60);
+    var rem = planRemaining(sid, c);
+    var nx = null;
+    if (!rem.length) { nx = planNextChapter(sid, cn); if (nx) rem = planRemaining(sid, nx.n); }
+    var target = nx || c;
+    var blocks = [];
+    var used = 0;
+    blocks.push({ m: 5, k: 'goal', t: 'اكتب هدفك في سطر: النهاردة هخلص ' + ar(Math.min(rem.length, Math.max(1, Math.floor((total - 25) / 40)))) + ' درس من «' + target.name + '»' });
+    used += 5;
+    var i = 0, round = 1;
+    while (used + 30 <= total - 20 && i < rem.length) {
+      blocks.push({ m: 30, k: 'study', t: 'ذاكرة: ' + rem[i].t, href: '#/s/' + sid + '/c/' + target.n, note: 'اقفل الموبايل، واكتب اللي فهمته في ٣ نقط' });
+      used += 30; i++;
+      if (used + 10 <= total - 20 && i < rem.length) {
+        blocks.push({ m: 10, k: 'break', t: 'استراحة — قوم اتمشى أو اشرب حاجة، من غير موبايل' });
+        used += 10;
+      }
+      round++;
+    }
+    if (used + 20 <= total) {
+      var exN = target.exam != null ? target.exam : null;
+      blocks.push({
+        m: 20, k: 'exam',
+        t: exN != null ? 'امتحن نفسك على اللي خلصته' : 'امتحن نفسك: ١٠ أسئلة من اللي ذاكرته',
+        href: exN != null ? ('#/s/' + sid + '/p/' + exN + '/exam') : ('#/s/' + sid + '/c/' + target.n),
+        note: 'من غير ما تفتح الملزمة — ده اللي بيقولك إنت واقف فين بجد'
+      });
+      used += 20;
+    }
+    var left = total - used;
+    if (left >= 10) {
+      blocks.push({ m: left, k: 'review', t: 'مراجعة سريعة: اقرأ اللي كتبته النهاردة، وعلّم على اللي لسه مش ثابت' });
+      used += left;
+    }
+    return { blocks: blocks, chapter: target, subject: s, done: i, remaining: rem.length };
+  }
+  function planClock(startMin) {
+    var h = Math.floor(startMin / 60) % 24, m = startMin % 60;
+    var ap = h < 12 ? 'ص' : 'م', hh = h % 12; if (!hh) hh = 12;
+    return ar(hh) + ':' + (m < 10 ? '٠' + ar(m) : ar(m)) + ' ' + ap;
+  }
+  function renderPlan() {
+    setTheme('theme-light');
+    var subs = shownSubjects();
+    var now = new Date(), start = now.getHours() * 60 + now.getMinutes();
+    var h = '<div class="app">' +
+      '<header class="appbar">' +
+        '<a class="ic" href="#/home" aria-label="رجوع">' + PI.back + '</a>' +
+        '<span class="appbar-title">واقف فين؟</span>' +
+        '<a class="mk mkp" href="#/home" aria-label="ذاكرلي"></a>' +
+      '</header>' +
+      '<div class="page-head">' +
+        '<span class="kicker">خطة النهاردة</span>' +
+        '<h1 class="display">واقف فين؟</h1>' +
+        '<p>قوللي إنت خلصت لحد فين وكام ساعة فاضلة عندك النهاردة، وأنا أقسّمهالك بالساعة: تذاكر إيه، وامتى تستريح، وامتى تمتحن نفسك.</p>' +
+      '</div>' +
+      '<div class="planform">' +
+        '<div class="pfrow"><span>المادة</span><select id="pls" class="codein txt">' +
+          subs.map(function (s) { return '<option value="' + esc(s.id) + '">' + esc(s.name) + '</option>'; }).join('') +
+        '</select></div>' +
+        '<div class="pfrow"><span>إنت واقف في</span><select id="plc" class="codein txt"></select></div>' +
+        '<div class="pfrow"><span>ساعات فاضلة النهاردة</span><select id="plh" class="codein txt">' +
+          [1, 2, 3, 4, 5, 6].map(function (n) { return '<option value="' + n + '"' + (n === 2 ? ' selected' : '') + '>' + ar(n) + (n === 1 ? ' ساعة' : ' ساعات') + '</option>'; }).join('') +
+        '</select></div>' +
+        '<button class="btn btn-cobalt btn-block" id="plgo" type="button">اعمل خطة النهاردة</button>' +
+      '</div>' +
+      '<div id="plout"></div></div>';
+    app.innerHTML = h;
+    window.scrollTo(0, 0);
+    var selS = document.getElementById('pls'), selC = document.getElementById('plc');
+    function fillChapters() {
+      var s = subj(selS.value);
+      var chs = s ? shownChapters(s) : [];
+      selC.innerHTML = chs.map(function (c) { return '<option value="' + c.n + '">الباب ' + ar(c.n) + ' — ' + esc(c.name) + '</option>'; }).join('') ||
+        '<option value="">مفيش أبواب</option>';
+    }
+    fillChapters();
+    selS.addEventListener('change', fillChapters);
+    document.getElementById('plgo').addEventListener('click', function () {
+      var cn = parseInt(selC.value, 10);
+      var hrs = parseInt(document.getElementById('plh').value, 10) || 2;
+      var p = buildPlan(selS.value, cn, hrs);
+      var out = document.getElementById('plout');
+      if (!p) { out.innerHTML = '<div class="note">اختار مادة وباب الأول.</div>'; return; }
+      var t = start, rows = '';
+      p.blocks.forEach(function (b) {
+        var from = t, to = t + b.m;
+        t = to;
+        rows += '<div class="planrow k-' + b.k + '">' +
+          '<div class="pl-time"><b>' + planClock(from) + '</b><span>' + planClock(to) + '</span></div>' +
+          '<div class="pl-tx"><b>' + esc(b.t) + '</b>' + (b.note ? '<small>' + esc(b.note) + '</small>' : '') +
+          (b.href ? '<a class="pl-go" href="' + esc(b.href) + '">افتح</a>' : '') + '</div>' +
+          '<div class="pl-min">' + ar(b.m) + ' د</div></div>';
+      });
+      out.innerHTML = '<h2 class="sec-t">خطتك من ' + planClock(start) + ' لحد ' + planClock(t) + '</h2>' +
+        '<div class="planbox">' + rows + '</div>' +
+        '<div class="note">الخطة على «' + esc(p.chapter.name) + '» — فاضل فيها ' + ar(p.remaining) + ' درس. لو خلصت بدري، كمّل اللي بعدها؛ ولو اتأخرت، كمّل بكرة من نفس النقطة.</div>' +
+        '<a class="btn btn-lime btn-block" href="#/s/' + esc(selS.value) + '/c/' + p.chapter.n + '">روح للباب وابدأ</a>';
+      out.scrollIntoView({ block: 'start' });
+    });
   }
 
   /* ---------- ٢ج جدول المحاضرات ---------- */
