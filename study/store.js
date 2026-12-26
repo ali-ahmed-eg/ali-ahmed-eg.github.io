@@ -203,7 +203,7 @@
       if (!nm) return fail('اكتب اسمك');
       if (!ph) return fail('اكتب رقم تليفون مصري صح');
       if (pw.length < 8) return fail('كلمة السر ٨ حروف على الأقل');
-      var tk = data.track === 'math' ? 'math' : 'science';
+      var tk = (data.track === 'math' || data.track === 'literary') ? data.track : 'science';
       var code = newCode();
       var c = sb();
       return c.auth.signUp({ email: ph + DOMAIN, password: pw, options: { data: { name: nm } } }).then(function (r) {
@@ -389,17 +389,17 @@
       });
     },
 
-    /* المسار: science أو math — الافتراضي علوم */
+    /* المسار: science أو math أو literary — الافتراضي علوم */
     setTrack: function (raw) {
       if (!session) return fail('ادخل الأول');
       var tk = String(raw == null ? '' : raw);
-      if (tk !== 'science' && tk !== 'math') return fail('اختار مسارك: علوم ولا رياضة');
+      if (tk !== 'science' && tk !== 'math' && tk !== 'literary') return fail('اختار مسارك: علوم ولا رياضة ولا أدبي');
       return sb().rpc('set_my_track', { p_track: tk }).then(function (r) {
         if (r.error) throw new Error('مش قادر أغيّر المسار، جرب تاني');
         var res = String(r.data == null ? '' : r.data);
         if (res === 'ok') { session.track = tk; return tk; }
         if (res === 'no_auth') return fail('ادخل الأول');
-        if (res === 'bad') return fail('اختار مسارك: علوم ولا رياضة');
+        if (res === 'bad') return fail('اختار مسارك: علوم ولا رياضة ولا أدبي');
         return fail('مش قادر أغيّر المسار، جرب تاني');
       });
     },
