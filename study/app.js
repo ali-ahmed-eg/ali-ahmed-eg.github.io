@@ -1391,10 +1391,20 @@
   }
 
 /* ---------- اسأل ذاكرلي ---------- */
+  /* تنضيف رد المساعد: نشيل رموز Markdown اللي بتظهر للطالب */
+  function askClean(t) {
+    return String(t == null ? '' : t)
+      .replace(/\*\*/g, '')
+      .replace(/^#{1,6}\s*/gm, '')
+      .replace(/^\s*[\*\-]\s+/gm, '• ')
+      .replace(/`/g, '')
+      .replace(/_{2,}/g, '');
+  }
   function askPrompt(q) {
     return 'انت مدرس مصري خبير في مناهج الثانوية العامة (نظام حديث). الطالب بيسألك سؤال دراسي. ' +
       'رد بالعربي المصري البسيط، ومقسّم على خطوات مرقّمة، وابدأ بالحل مباشرة. ' +
       'لو السؤال في رياضيات أو فيزياء أو كيمياء اكتب الخطوات بالأرقام والقوانين، ولو في الأحياء أو التاريخ أو الجغرافيا اذكر السبب والنتيجة. ' +
+      'اكتب الرد كله بالعربي بس — ممنوع أي كلمة أو حرف من لغة تانية، وممنوع رموز زي ** أو #. ' +
       'خلي الرد مختصر ومنظم، وبآخره سطر واحد: «نصيحة سريعة: ...». السؤال: ' + q;
   }
   function renderAsk() {
@@ -1432,7 +1442,7 @@
             out.innerHTML = '<div class="note">المساعد المجاني وصل حده النهاردة أو مش متاح دلوقتي. جرّب تاني بعد شوية، أو اسأل في الجروب.</div>';
             return;
           }
-          out.innerHTML = '<div class="askans">' + esc(t).replace(/\n/g, '<br>') + '</div>' +
+          out.innerHTML = '<div class="askans">' + esc(askClean(t)).replace(/\n/g, '<br>') + '</div>' +
             '<button class="btn btn-lime btn-block" id="askagain" type="button">اسأل سؤال تاني</button>';
           var ag = document.getElementById('askagain');
           if (ag) ag.addEventListener('click', function () { document.getElementById('askq').value = ''; document.getElementById('askq').focus(); out.innerHTML = ''; });
