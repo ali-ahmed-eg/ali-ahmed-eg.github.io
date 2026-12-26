@@ -2533,5 +2533,23 @@ window.SUBJECTS = [
         }
       }
     ]
+  },
+  {
+    "id": "math-azhar",
+    "code": "MA",
+    "name": "الرياضيات",
+    "tracks": ["azhar"],
+    "chapters": [
+      {
+        "n": 1,
+        "name": "مدخل إلى النهايات والاتصال",
+        "exam": 702,
+        "parts": [],
+        "pdf": {
+          "t": "ملزمة مدخل إلى النهايات والاتصال — ١٢ صفحة + امتحان ٢٠ سؤال",
+          "url": "files/math-ch1-booklet.pdf"
+        }
+      }
+    ]
   }
 ];
