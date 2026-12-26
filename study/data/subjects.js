@@ -2479,5 +2479,23 @@ window.SUBJECTS = [
         }
       }
     ]
+  },
+  {
+    "id": "balagha",
+    "code": "BL",
+    "name": "البلاغة",
+    "tracks": ["azhar"],
+    "chapters": [
+      {
+        "n": 1,
+        "name": "مدخل إلى البلاغة والتشبيه",
+        "exam": 608,
+        "parts": [],
+        "pdf": {
+          "t": "ملزمة مدخل إلى البلاغة والتشبيه — ١٢ صفحة + امتحان ٢٠ سؤال",
+          "url": "files/balagh-ch1-booklet.pdf"
+        }
+      }
+    ]
   }
 ];
