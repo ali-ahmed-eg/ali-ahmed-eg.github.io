@@ -2371,5 +2371,23 @@ window.SUBJECTS = [
         }
       }
     ]
+  },
+  {
+    "id": "tawheed",
+    "code": "TW",
+    "name": "التوحيد",
+    "tracks": ["azhar"],
+    "chapters": [
+      {
+        "n": 1,
+        "name": "العقيدة الإسلامية وأصول الإيمان",
+        "exam": 602,
+        "parts": [],
+        "pdf": {
+          "t": "ملزمة العقيدة الإسلامية وأصول الإيمان — ١٢ صفحة + امتحان ٢٠ سؤال",
+          "url": "files/taw-ch1-booklet.pdf"
+        }
+      }
+    ]
   }
 ];
