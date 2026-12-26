@@ -2587,5 +2587,23 @@ window.SUBJECTS = [
         }
       }
     ]
+  },
+  {
+    "id": "bio-azhar",
+    "code": "BI",
+    "name": "الأحياء (أزهر)",
+    "tracks": ["azhar"],
+    "chapters": [
+      {
+        "n": 1,
+        "name": "مدخل إلى علم الأحياء والخلية",
+        "exam": 705,
+        "parts": [],
+        "pdf": {
+          "t": "ملزمة مدخل إلى علم الأحياء والخلية — ١٢ صفحة + امتحان ٢٠ سؤال",
+          "url": "files/bio-ch1-booklet.pdf"
+        }
+      }
+    ]
   }
 ];
