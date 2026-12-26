@@ -507,7 +507,7 @@ window.SUBJECTS = [
             "poster": "videos/bio-5-4-poster.jpg",
             "exam": 19
           }
-        ],
+        ]
       },
       {
         "probs": [
@@ -550,7 +550,7 @@ window.SUBJECTS = [
             "poster": "videos/bio-6-4-poster.jpg",
             "exam": 23
           }
-        ],
+        ]
       },
       {
         "probs": [
