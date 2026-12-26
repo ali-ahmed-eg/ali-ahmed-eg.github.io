@@ -1434,6 +1434,22 @@
     function (p) { return 'https://text.pollinations.ai/' + encodeURIComponent(p) + '?model=mistral'; },
     function (p) { return 'https://text.pollinations.ai/' + encodeURIComponent(p) + '?model=openai-fast'; }
   ];
+  /* مكتبة إجابات المنصة: بندوّر بالكلمات المفتاحية واسم الدرس الأول */
+  function askLibFind(q) {
+    var lib = window.ASK_LIB || [];
+    if (!lib.length) return null;
+    var words = String(q || '').replace(/[^\u0600-\u06FF\s]/g, ' ').split(/\s+/).filter(function (w) { return w.length > 2; });
+    if (!words.length) return null;
+    var best = null, bestScore = 0;
+    for (var i = 0; i < lib.length; i++) {
+      var it = lib[i];
+      var hay = (it.k || []).join(' ') + ' ' + (it.t || '');
+      var score = 0;
+      for (var j = 0; j < words.length; j++) { if (hay.indexOf(words[j]) >= 0) score++; }
+      if (score > bestScore) { bestScore = score; best = it; }
+    }
+    return bestScore >= 2 ? best : null;
+  }
   function askKey(q) { return String(q || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
   function askCacheGet(q) {
     try {
@@ -1505,14 +1521,16 @@
       var btn = document.getElementById('askgo');
       btn.disabled = true; btn.textContent = 'بيفكر…';
       out.innerHTML = '<div class="askwait">ذاكرلي بيقرا سؤالك…</div>';
-      function showAnswer(t, fromCache) {
+      function showAnswer(t, fromCache, fromLib) {
         btn.disabled = false; btn.textContent = 'اسأل تاني';
-        out.innerHTML = (fromCache ? '<div class="askhint">إجابة محفوظة من سؤال زي ده.</div>' : '') +
+        out.innerHTML = (fromLib ? '<div class="askhint asklibtag">من شرح المنصة</div>' : (fromCache ? '<div class="askhint">إجابة محفوظة من سؤال زي ده.</div>' : '')) +
           '<div class="askans">' + esc(askClean(t)).replace(/\n/g, '<br>') + '</div>' +
           '<button class="btn btn-lime btn-block" id="askagain" type="button">اسأل سؤال تاني</button>';
         var ag = document.getElementById('askagain');
         if (ag) ag.addEventListener('click', function () { document.getElementById('askq').value = ''; document.getElementById('askq').focus(); out.innerHTML = ''; });
       }
+      var lib = askLibFind(q);
+      if (lib) { showAnswer(lib.a, false, true); return; }
       var cached = askCacheGet(q);
       if (cached) { showAnswer(cached, true); return; }
       askFetch(askPrompt(q)).then(function (t) {
