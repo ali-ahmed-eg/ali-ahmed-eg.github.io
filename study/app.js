@@ -1407,6 +1407,52 @@
       'اكتب الرد كله بالعربي بس — ممنوع أي كلمة أو حرف من لغة تانية، وممنوع رموز زي ** أو #. ' +
       'خلي الرد مختصر ومنظم، وبآخره سطر واحد: «نصيحة سريعة: ...». السؤال: ' + q;
   }
+  /* سلسلة مزوّدين مجانيين من غير مفتاح: لو واحد رفض أو وصل للحد بنجرّب اللي بعده */
+  var ASK_PROVIDERS = [
+    function (p) { return 'https://text.pollinations.ai/' + encodeURIComponent(p) + '?model=openai'; },
+    function (p) { return 'https://text.pollinations.ai/' + encodeURIComponent(p) + '?model=mistral'; },
+    function (p) { return 'https://text.pollinations.ai/' + encodeURIComponent(p) + '?model=openai-fast'; }
+  ];
+  function askKey(q) { return String(q || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+  function askCacheGet(q) {
+    try {
+      var all = JSON.parse(localStorage.getItem('zk_ask_cache') || '{}');
+      var hit = all[askKey(q)];
+      return hit && hit.a ? hit.a : '';
+    } catch (e) { return ''; }
+  }
+  function askCacheSet(q, a) {
+    try {
+      var all = JSON.parse(localStorage.getItem('zk_ask_cache') || '{}');
+      all[askKey(q)] = { a: a, t: Date.now() };
+      var keys = Object.keys(all);
+      if (keys.length > 200) { keys.sort(function (x, y) { return (all[x].t || 0) - (all[y].t || 0); }).slice(0, keys.length - 200).forEach(function (k) { delete all[k]; }); }
+      localStorage.setItem('zk_ask_cache', JSON.stringify(all));
+    } catch (e) {}
+  }
+  function askOnce(url, ms) {
+    return new Promise(function (resolve, reject) {
+      var done = false;
+      var t = setTimeout(function () { if (!done) { done = true; reject(new Error('timeout')); } }, ms);
+      fetch(url).then(function (r) { return r.text(); }).then(function (x) {
+        if (done) return;
+        done = true; clearTimeout(t);
+        var s = String(x || '');
+        if (!s || /Free limit reached|rate limit|Missing API key|402|429/i.test(s.slice(0, 300))) return reject(new Error('limit'));
+        resolve(s);
+      }, function (e) { if (!done) { done = true; clearTimeout(t); reject(e); } });
+    });
+  }
+  /* بيرجع الرد أو بيرفض بـ limit / net */
+  function askFetch(prompt) {
+    var i = 0;
+    function next() {
+      if (i >= ASK_PROVIDERS.length) return Promise.reject(new Error('limit'));
+      var url = ASK_PROVIDERS[i++](prompt);
+      return askOnce(url, 22000).catch(function () { return next(); });
+    }
+    return next();
+  }
   function renderAsk() {
     setTheme('theme-light');
     app.innerHTML = '<div class="app">' +
@@ -1434,23 +1480,25 @@
       var btn = document.getElementById('askgo');
       btn.disabled = true; btn.textContent = 'بيفكر…';
       out.innerHTML = '<div class="askwait">ذاكرلي بيقرا سؤالك…</div>';
-      fetch('https://text.pollinations.ai/' + encodeURIComponent(askPrompt(q)) + '?model=openai')
-        .then(function (r) { return r.text(); })
-        .then(function (t) {
-          btn.disabled = false; btn.textContent = 'اسأل تاني';
-          if (!t || /Free limit reached|Missing API key|rate limit/i.test(t)) {
-            out.innerHTML = '<div class="note">المساعد المجاني وصل حده النهاردة أو مش متاح دلوقتي. جرّب تاني بعد شوية، أو اسأل في الجروب.</div>';
-            return;
-          }
-          out.innerHTML = '<div class="askans">' + esc(askClean(t)).replace(/\n/g, '<br>') + '</div>' +
-            '<button class="btn btn-lime btn-block" id="askagain" type="button">اسأل سؤال تاني</button>';
-          var ag = document.getElementById('askagain');
-          if (ag) ag.addEventListener('click', function () { document.getElementById('askq').value = ''; document.getElementById('askq').focus(); out.innerHTML = ''; });
-        })
-        .catch(function () {
-          btn.disabled = false; btn.textContent = 'اسأل';
-          out.innerHTML = '<div class="note">معرفتش أوصل للمساعد. اتأكد من النت وجرّب تاني.</div>';
-        });
+      function showAnswer(t, fromCache) {
+        btn.disabled = false; btn.textContent = 'اسأل تاني';
+        out.innerHTML = (fromCache ? '<div class="askhint">إجابة محفوظة من سؤال زي ده.</div>' : '') +
+          '<div class="askans">' + esc(askClean(t)).replace(/\n/g, '<br>') + '</div>' +
+          '<button class="btn btn-lime btn-block" id="askagain" type="button">اسأل سؤال تاني</button>';
+        var ag = document.getElementById('askagain');
+        if (ag) ag.addEventListener('click', function () { document.getElementById('askq').value = ''; document.getElementById('askq').focus(); out.innerHTML = ''; });
+      }
+      var cached = askCacheGet(q);
+      if (cached) { showAnswer(cached, true); return; }
+      askFetch(askPrompt(q)).then(function (t) {
+        askCacheSet(q, t);
+        showAnswer(t, false);
+      }, function (e) {
+        btn.disabled = false; btn.textContent = 'اسأل تاني';
+        out.innerHTML = (e && e.message === 'limit')
+          ? '<div class="note">المساعد المجاني مزنوق دلوقتي (الخدمة المجانية بتسمح برد واحد كل ٤٥ ثانية لكل شبكة). استنى نص دقيقة واضغط «اسأل تاني».</div>'
+          : '<div class="note">معرفتش أوصل للمساعد. اتأكد من النت وجرّب تاني.</div>';
+      });
     });
   }
 
