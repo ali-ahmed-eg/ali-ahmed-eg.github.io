@@ -2407,5 +2407,23 @@ window.SUBJECTS = [
         }
       }
     ]
+  },
+  {
+    "id": "hadeeth",
+    "code": "HD",
+    "name": "الحديث",
+    "tracks": ["azhar"],
+    "chapters": [
+      {
+        "n": 1,
+        "name": "مدخل إلى علم الحديث ومصطلحه",
+        "exam": 604,
+        "parts": [],
+        "pdf": {
+          "t": "ملزمة مدخل إلى علم الحديث ومصطلحه — ١٢ صفحة + امتحان ٢٠ سؤال",
+          "url": "files/had-ch1-booklet.pdf"
+        }
+      }
+    ]
   }
 ];
