@@ -8,10 +8,12 @@
   function S(sid) { if (!DB[sid]) DB[sid] = {}; return DB[sid]; }
   function P(sid, n) { var s = S(sid); if (!s['p' + n]) s['p' + n] = {}; return s['p' + n]; }
   function subjRaw(id) { return (window.SUBJECTS || []).filter(function (s) { return s.id === id; })[0]; }
-  /* المسار: علوم أو رياضة — اللي مساره مش محدد بيشوف علوم */
+  /* المسار: علوم أو رياضة أو أدبي — اللي مساره مش محدد بيشوف علوم */
+  function TRACK_AR(t) { return t === 'math' ? 'رياضة' : (t === 'literary' ? 'أدبي' : 'علوم'); }
   function myTrack() {
     var u = (window.Store && Store.currentUser && Store.currentUser()) || {};
-    return u.track === 'math' ? 'math' : 'science';
+    if (u.track === 'math' || u.track === 'literary') return u.track;
+    return 'science';
   }
   function trackOk(s) {
     var t = (s && s.tracks) || null;
@@ -367,7 +369,7 @@
             '<h2 class="display">تلات خطوات وتبدأ</h2>' +
           '</div>' +
           '<div class="steps">' +
-            '<div class="step"><span class="snum">١</span><div><b>اعمل حسابك</b><span>اسمك ورقمك ومحافظتك ومسارك (علوم ولا رياضة).</span></div></div>' +
+            '<div class="step"><span class="snum">١</span><div><b>اعمل حسابك</b><span>اسمك ورقمك ومحافظتك ومسارك (علوم ولا رياضة ولا أدبي).</span></div></div>' +
             '<div class="step"><span class="snum">٢</span><div><b>اختار مادتك</b><span>الأبواب مرتّبة زي الكتاب، ادخل الباب اللي إنت فيه.</span></div></div>' +
             '<div class="step"><span class="snum">٣</span><div><b>شوف وامتحن</b><span>شوف الفيديو، نزّل الملزمة، وامتحن وشوف درجتك.</span></div></div>' +
           '</div>' +
@@ -453,6 +455,7 @@
         '<div class="fld"><span>مسارك</span>' +
           '<select id="trk" class="codein txt"><option value="">اختار مسارك</option>' +
             '<option value="science">علوم — أحياء وكيمياء وفيزياء</option>' +
+            '<option value="literary">أدبي — عربي وإنجليزي وتاريخ وجغرافيا وفلسفة وعلم نفس وإحصاء</option>' +
             '<option value="math">رياضة — رياضيات وكيمياء وفيزياء</option></select>' +
           '<em class="fmsg" id="e_trk"></em></div>' +
         '<div class="fld"><span>النوع</span>' +
@@ -498,7 +501,7 @@
       if (!phd) e.ph = 'اكتب رقم تليفونك';
       else if (!/^(01[0125][0-9]{8}|1[0125][0-9]{8}|201[0125][0-9]{8})$/.test(phd)) e.ph = 'اكتب رقم مصري صح، زي 01xxxxxxxxx';
       if (!v.governorate) e.gov = 'اختار المحافظة';
-      if (!v.track) e.trk = 'اختار مسارك: علوم ولا رياضة';
+      if (!v.track) e.trk = 'اختار مسارك: علوم ولا رياضة ولا أدبي';
       if (!v.gender) e.gnd = 'اختار النوع';
       if (!v.birthdate) e.bd = 'اختار تاريخ الميلاد';
       else {
@@ -878,7 +881,7 @@
         '<div class="merow"><span>اشتراك المعسكرات</span><b id="mecamp" style="color:var(--ink)">…</b></div>' +
         '<div class="merow"><span>مسارك</span>' +
           '<select id="metrk" class="codein txt" style="max-width:62%;padding:8px 10px;font-size:15px">' +
-            '<option value="science">علوم</option><option value="math">رياضة</option></select></div>' +
+            '<option value="science">علوم</option><option value="math">رياضة</option><option value="literary">أدبي</option></select></div>' +
       '</div>' +
       '<h2 class="sec-t" style="font-size:18px">امتحاناتك</h2>' +
       '<div id="meex" style="background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink);color:var(--ink)"></div>' +
@@ -952,7 +955,7 @@
         var v = trksel.value;
         trksel.disabled = true;
         Store.setTrack(v).then(function () {
-          toast('مسارك بقى ' + (v === 'math' ? 'رياضة' : 'علوم'));
+          toast('مسارك بقى ' + TRACK_AR(v));
           setTimeout(function () { location.reload(); }, 700);
         }, function (e) {
           trksel.disabled = false;
