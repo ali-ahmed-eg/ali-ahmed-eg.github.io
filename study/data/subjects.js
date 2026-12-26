@@ -508,7 +508,7 @@ window.SUBJECTS = [
             "exam": 19
           }
         ],
-      }
+      },
       {
         "probs": [
           { "t": "مسائل محلولة — جزء ١", "dur": "1:23", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@38c089f/videos/bio-6-prob1.mp4" },
@@ -551,7 +551,7 @@ window.SUBJECTS = [
             "exam": 23
           }
         ],
-      }
+      },
       {
         "probs": [
           { "t": "مسائل محلولة — جزء ١", "dur": "1:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@5cb528b/videos/geo-prob1.mp4" },
