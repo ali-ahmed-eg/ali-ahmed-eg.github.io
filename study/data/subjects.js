@@ -139,6 +139,7 @@ window.SUBJECTS = [
             "dur": "12:10",
             "file": "videos/ar-3-1.mp4",
             "poster": "videos/ar-3-1-shot.png",
+            "pdf": { "t": "ملزمة مدرسة الإحياء والبعث", "url": "files/ar-adab-ihyaa.pdf" },
             "exam": 17
           },
           {

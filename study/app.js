@@ -1486,6 +1486,10 @@
       h += '<div class="vpart">' + th +
         '<span class="vinfo"><span class="vname">' + esc(p.t) + '</span><span class="vmeta">' + (seen ? '\u0634\u0648\u0641\u062a \u00b7 ' : '') + (p.dur ? '\u23f1 ' + esc(p.dur) : '') + '</span></span>' +
         btn + '</div>';
+      if (p.pdf) {
+        h += '<a class="pdfrow" href="' + esc(p.pdf.url) + '" target="_blank" rel="noopener">' +
+          '<span class="pi">PDF</span><span class="pn">' + esc(p.pdf.t) + '</span><span class="pa">تحميل</span></a>';
+      }
       if (p.exam != null && sid && (p.file || plist(p).length)) {
         var pc = (content(sid, p.exam) || {}).exam || {}, pq = (pc.questions || []).length, pst = P(sid, p.exam).exam;
         if (pq) {
