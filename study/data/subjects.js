@@ -2105,5 +2105,22 @@ window.SUBJECTS = [
         }
       }
     ]
+  },
+  {
+    "id": "history",
+    "name": "التاريخ",
+    "tracks": ["literary"],
+    "chapters": [
+      {
+        "n": 1,
+        "name": "الحملة الفرنسية على مصر والشام",
+        "exam": 101,
+        "parts": [],
+        "pdf": {
+          "t": "ملزمة الحملة الفرنسية على مصر والشام — ١٤ صفحة + امتحان ٢٥ سؤال",
+          "url": "files/hist-ch1-booklet.pdf"
+        }
+      }
+    ]
   }
 ];
