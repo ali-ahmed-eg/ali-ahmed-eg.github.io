@@ -2425,5 +2425,23 @@ window.SUBJECTS = [
         }
       }
     ]
+  },
+  {
+    "id": "fiqh",
+    "code": "FQ",
+    "name": "الفقه",
+    "tracks": ["azhar"],
+    "chapters": [
+      {
+        "n": 1,
+        "name": "مدخل إلى الفقه ومصادر التشريع",
+        "exam": 605,
+        "parts": [],
+        "pdf": {
+          "t": "ملزمة مدخل إلى الفقه ومصادر التشريع — ١٢ صفحة + امتحان ٢٠ سؤال",
+          "url": "files/fiq-ch1-booklet.pdf"
+        }
+      }
+    ]
   }
 ];
