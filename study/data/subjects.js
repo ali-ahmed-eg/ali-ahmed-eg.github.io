@@ -2389,5 +2389,23 @@ window.SUBJECTS = [
         }
       }
     ]
+  },
+  {
+    "id": "tafseer",
+    "code": "TF",
+    "name": "التفسير",
+    "tracks": ["azhar"],
+    "chapters": [
+      {
+        "n": 1,
+        "name": "مدخل إلى علم التفسير",
+        "exam": 603,
+        "parts": [],
+        "pdf": {
+          "t": "ملزمة مدخل إلى علم التفسير — ١٢ صفحة + امتحان ٢٠ سؤال",
+          "url": "files/taf-ch1-booklet.pdf"
+        }
+      }
+    ]
   }
 ];
