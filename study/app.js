@@ -1435,20 +1435,31 @@
     function (p) { return 'https://text.pollinations.ai/' + encodeURIComponent(p) + '?model=openai-fast'; }
   ];
   /* مكتبة إجابات المنصة: بندوّر بالكلمات المفتاحية واسم الدرس الأول */
+  function askNorm(w) {
+    var x = String(w || '');
+    if (x.length > 3 && /^[وف]/.test(x)) x = x.slice(1);
+    if (x.length > 3 && /^ال/.test(x)) x = x.slice(2);
+    return x;
+  }
   function askLibFind(q) {
     var lib = window.ASK_LIB || [];
     if (!lib.length) return null;
-    var words = String(q || '').replace(/[^\u0600-\u06FF\s]/g, ' ').split(/\s+/).filter(function (w) { return w.length > 2; });
+    var words = String(q || '').replace(/[^\u0600-\u06FF\s]/g, ' ').split(/\s+/)
+      .filter(function (w) { return w.length > 2; }).map(askNorm);
     if (!words.length) return null;
     var best = null, bestScore = 0;
     for (var i = 0; i < lib.length; i++) {
       var it = lib[i];
-      var hay = (it.k || []).join(' ') + ' ' + (it.t || '');
+      var keys = (it.k || []).map(askNorm);
       var score = 0;
-      for (var j = 0; j < words.length; j++) { if (hay.indexOf(words[j]) >= 0) score++; }
+      for (var j = 0; j < words.length; j++) {
+        for (var x = 0; x < keys.length; x++) {
+          if (keys[x].indexOf(words[j]) >= 0 || words[j].indexOf(keys[x]) >= 0) { score += Math.min(words[j].length, keys[x].length); break; }
+        }
+      }
       if (score > bestScore) { bestScore = score; best = it; }
     }
-    return bestScore >= 2 ? best : null;
+    return bestScore >= 3 ? best : null;
   }
   function askKey(q) { return String(q || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
   function askCacheGet(q) {
