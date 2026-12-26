@@ -85,6 +85,7 @@
     return '<a class="wagroup' + (extra ? ' ' + extra : '') + '" href="' + WA_GROUP + '" target="_blank" rel="noopener">' + WA_GICON + '<span>انضم لجروب ذاكرلي</span></a>';
   }
   var WA_GROUP_AT = Date.parse('2026-12-26T13:00:00Z');
+  var NEW_FEATURES_AT = Date.parse('2026-12-26T21:00:00+02:00');
   var WA_BANNER_KEY = 'wa_group_banner_seen_v1';
   /* بانر جروب الواتساب: بيظهر لحد ما الطالب يدوس عليه أو يقفله */
   function waBanner() {
@@ -799,6 +800,7 @@
         '</div>' +
       '</section>' +
       waGroupBtn('wa-wide') +
+      annBanner() +
       '<div class="trkhome">' + trackChipsHTML() + '</div>' +
       campBanner() +
       '<h2 class="sec-t">روح فين؟</h2>' +
@@ -827,6 +829,7 @@
     document.getElementById('out').addEventListener('click', out);
     document.getElementById('out2').addEventListener('click', out);
     wireTrackChips(renderDash);
+    wireAnn();
     wireInstall();
     window.scrollTo(0, 0);
   }
@@ -1294,6 +1297,11 @@
         body: ar((cp.days || []).length) + ' معسكرات من ' + campDateTxt(campStart(cp)) + ' لـ ' + campDateTxt(campDayDate(cp, (cp.days || []).length)) + ' · كل معسكر بيفتح ٦ الصبح',
         href: '#/camps/' + cp.id });
     });
+    out.push({ sid: 'new', subj: 'جديد في ذاكرلي', start: NEW_FEATURES_AT, last: NEW_FEATURES_AT, count: 1,
+      key: 'new-features-2026-12-26',
+      title: 'جديد في ذاكرلي: مسار أدبي · واقف فين؟ · اسأل ذاكرلي',
+      body: 'مسار أدبي كامل، و«واقف فين؟» يقولك تذاكر إيه النهاردة بالساعة، و«اسأل ذاكرلي» يجاوبك على سؤالك في أي مادة',
+      href: '#/home' });
     out.push({ sid: 'wa', subj: 'جروب ذاكرلي', start: WA_GROUP_AT, last: WA_GROUP_AT, count: 1,
       key: 'wa-group-2026-12-26',
       title: 'جروب ذاكرلي على واتساب اتعمل',
@@ -1470,7 +1478,7 @@
       '<div class="askbox">' +
         '<textarea id="askq" class="codein txt" rows="4" placeholder="مثال: عايز أفهم ليه الجسم اللي على سطح مائل بيتحرك؟ أو: احسب تسارع عربية سرعتها من ٠ لـ٢٠ م/ث في ٤ ثواني"></textarea>' +
         '<button class="btn btn-cobalt btn-block" id="askgo" type="button">اسأل</button>' +
-        '<div class="askhint">الرد من مساعد ذكاء اصطناعي مجاني — لو مفيش نت أو خلص الحد اليومي هنقولك.</div>' +
+        '<div class="askhint">الرد من مساعد مجاني (نص بس، مش صور). لو المساعد مشغول، استنى نص دقيقة واضغط «اسأل تاني» — الإجابات اللي اتسألت قبل كده بترجع على طول.</div>' +
       '</div>' +
       '<div id="askout"></div></div>';
     window.scrollTo(0, 0);
@@ -2333,6 +2341,33 @@
   function durMin(s) { var m = String(s || '').match(/(\d+):(\d+)/); return m ? (+m[1]) : 0; }
 
   /* بانر المعسكر في لوحة الطالب */
+  /* إعلان الميزات الجديدة في اللوحة — بيقفله الطالب ومش بيرجعله تاني */
+  var ANN_KEY = 'zk_ann_2026_12';
+  function annHidden() { try { return localStorage.getItem(ANN_KEY) === '1'; } catch (e) { return false; } }
+  function annBanner() {
+    if (annHidden()) return '';
+    function row(href, t, s, ic) {
+      return '<a class="annrow" href="' + href + '"><span class="annic">' + ic + '</span>' +
+        '<span class="annt"><b>' + t + '</b><span>' + s + '</span></span>' +
+        '<span class="anngo">' + IC.next + '</span></a>';
+    }
+    return '<section class="anncard" id="anncard">' +
+      '<button class="annx" id="annx" type="button" aria-label="اقفل">✕</button>' +
+      '<div class="annhead"><span class="annk">جديد</span><h2>تلاتة جداد في ذاكرلي</h2></div>' +
+      row('#/subjects', 'مسار «أدبي»', 'عربي وإنجليزي وتاريخ وجغرافيا — غيّر مسارك من هنا بضغطة', '🎓') +
+      row('#/plan', '«واقف فين؟»', 'خطة النهاردة بالساعة — تذاكر إيه دلوقتي بالظبط', '🧭') +
+      row('#/ask', '«اسأل ذاكرلي»', 'اكتب سؤالك في أي مادة والشرح يوصلك بالعربي', '💬') +
+      '</section>';
+  }
+  function wireAnn() {
+    var x = document.getElementById('annx');
+    if (!x) return;
+    x.addEventListener('click', function () {
+      try { localStorage.setItem(ANN_KEY, '1'); } catch (e) {}
+      var c = document.getElementById('anncard');
+      if (c) c.parentNode.removeChild(c);
+    });
+  }
   function campBanner() {
     var cp = campsList()[0];
     if (!cp) return '';

@@ -1242,3 +1242,15 @@ html.pal-3{
 .trkbtn.on{background:var(--ink);color:#fff}
 .trkbtn:disabled{opacity:.55;cursor:default}
 .trkhome{margin-top:10px}
+/* إعلان الميزات الجديدة */
+.anncard{position:relative;margin:12px 16px 4px;background:linear-gradient(160deg,#fff7d6,#ffe9a8);border:2.5px solid var(--ink);border-radius:22px;padding:14px 14px 8px;box-shadow:4px 4px 0 var(--ink);color:var(--ink)}
+.annx{position:absolute;top:8px;left:8px;width:30px;height:30px;border:2px solid var(--ink);border-radius:50%;background:#fff;color:var(--ink);font-size:15px;font-weight:900;line-height:1;cursor:pointer}
+.annhead{display:flex;align-items:center;gap:8px;margin:0 6px 8px}
+.annk{background:var(--ink);color:#fff;border-radius:999px;font-size:12.5px;font-weight:900;padding:3px 10px}
+.annhead h2{font-size:17px;margin:0}
+.annrow{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:10px 12px;margin:0 0 8px;text-decoration:none;color:inherit}
+.annic{font-size:20px;line-height:1}
+.annt{display:flex;flex-direction:column;flex:1;min-width:0}
+.annt b{font-size:15.5px}
+.annt span{font-size:13px;color:#5b5170;line-height:1.6}
+.anngo{flex:0 0 auto;opacity:.7}
