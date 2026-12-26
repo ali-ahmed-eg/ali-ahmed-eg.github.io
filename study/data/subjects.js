@@ -2335,5 +2335,23 @@ window.SUBJECTS = [
         }
       }
     ]
+  },
+  {
+    "id": "statistics",
+    "code": "ST",
+    "name": "الإحصاء",
+    "tracks": ["literary"],
+    "chapters": [
+      {
+        "n": 1,
+        "name": "المفاهيم الأساسية في الإحصاء",
+        "exam": 501,
+        "parts": [],
+        "pdf": {
+          "t": "ملزمة المفاهيم الأساسية في الإحصاء — ١٢ صفحة + امتحان ٢٠ سؤال",
+          "url": "files/stat-ch1-booklet.pdf"
+        }
+      }
+    ]
   }
 ];
