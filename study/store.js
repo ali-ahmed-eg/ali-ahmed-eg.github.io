@@ -58,11 +58,23 @@
     return client;
   }
 
+  function metaTrack() {
+    /* المسار الأدبي محفوظ في بيانات الحساب (metadata) لأن عمود الطلبة بيقبل علوم/رياضة بس */
+    return sb().auth.getUser().then(function (r) {
+      var m = (r && r.data && r.data.user && r.data.user.user_metadata) || {};
+      return m.track === 'literary' ? 'literary' : '';
+    }, function () { return ''; });
+  }
+
   function profile(uid, fallbackName) {
     return sb().from('students').select('display_name, student_code, track, phone').eq('id', uid).maybeSingle().then(function (r) {
       if (r.error) throw new Error('مش قادر أقرا بيانات الحساب، جرب تاني');
-      if (r.data) return { id: uid, name: norm(r.data.display_name), code: r.data.student_code || '', track: r.data.track || '', phone: r.data.phone || '' };
-      return { id: uid, name: norm(fallbackName), code: '', track: '', phone: '' };
+      var row = r.data || {};
+      return metaTrack().then(function (mt) {
+        var tk = mt || row.track || '';
+        if (row.display_name || row.student_code) return { id: uid, name: norm(row.display_name), code: row.student_code || '', track: tk, phone: row.phone || '' };
+        return { id: uid, name: norm(fallbackName), code: '', track: tk, phone: '' };
+      });
     });
   }
 
@@ -206,7 +218,7 @@
       var tk = (data.track === 'math' || data.track === 'literary') ? data.track : 'science';
       var code = newCode();
       var c = sb();
-      return c.auth.signUp({ email: ph + DOMAIN, password: pw, options: { data: { name: nm } } }).then(function (r) {
+      return c.auth.signUp({ email: ph + DOMAIN, password: pw, options: { data: { name: nm, track: tk } } }).then(function (r) {
         if (r.error) {
           if (/already registered|already exists|user already/i.test(String(r.error.message || ''))) return fail('الرقم ده متسجل قبل كده، ادخل بيه');
           if (isAuthErr(r.error.message)) return fail('الرقم ده مستخدم، جرب تاني');
@@ -228,7 +240,9 @@
           session = { id: u.id, name: nm, code: code, email: ph + DOMAIN, phone: ph, track: tk };
           progress = {};
           /* المسار بيتحفظ على السيرفر — لو فشل الحساب بيكمل بمسار علوم */
-          try { c.rpc('set_my_track', { p_track: tk }).then(function () {}, function () {}); } catch (e) {}
+          if (tk === 'science' || tk === 'math') {
+            try { c.rpc('set_my_track', { p_track: tk }).then(function () {}, function () {}); } catch (e) {}
+          }
           return session;
         });
       });
@@ -394,6 +408,13 @@
       if (!session) return fail('ادخل الأول');
       var tk = String(raw == null ? '' : raw);
       if (tk !== 'science' && tk !== 'math' && tk !== 'literary') return fail('اختار مسارك: علوم ولا رياضة ولا أدبي');
+      if (tk === 'literary') {
+        return sb().auth.updateUser({ data: { track: 'literary' } }).then(function (r) {
+          if (r.error) return fail('مش قادر أغيّر المسار، جرب تاني');
+          session.track = 'literary';
+          return 'literary';
+        });
+      }
       return sb().rpc('set_my_track', { p_track: tk }).then(function (r) {
         if (r.error) throw new Error('مش قادر أغيّر المسار، جرب تاني');
         var res = String(r.data == null ? '' : r.data);
