@@ -2194,6 +2194,16 @@
         '<span class="dl-tx"><b>ملزمة المعسكر — PDF</b><small>شرح كل يوم + أهم النقط + الأسئلة والإجابات</small></span>' +
         '<span class="dl-go">تحميل</span></a>';
     }
+    var bls = (cp.days || []).filter(function (x) { return x.booklet; });
+    if (bls.length) {
+      h += '<h2 class="sec-t">ملازم المعسكرات (' + ar(bls.length) + ')</h2><div style="display:grid;gap:0">' +
+        bls.map(function (d) {
+          return '<a class="campdl" href="' + esc(d.booklet) + '" target="_blank" rel="noopener">' +
+            '<span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10.5"/><path d="M7.6 10.4 12 14.8l4.4-4.4"/><path d="M4.5 18.5V19a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-.5"/></svg></span>' +
+            '<span class="dl-tx"><b>ملزمة المعسكر ' + ar(d.n) + ' — ' + esc(campDayTitle(cp, d)) + '</b><small>شرح + رسومات + أسئلة وإجابات · PDF</small></span>' +
+            '<span class="dl-go">تحميل</span></a>';
+        }).join('') + '</div>';
+    }
     if (cp.scheduleImg) {
       h += '<a class="campdl light" href="' + esc(cp.scheduleImg) + '" target="_blank" rel="noopener">' +
         '<span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3.5v3M16 3.5v3"/></svg></span>' +
@@ -2214,7 +2224,7 @@
     var qn = ((ex.exam || {}).questions || []).length;
     var inner = '<span class="cdn">' + (locked ? IC_LOCK : (done ? '✓' : ar(d.n))) + '</span>' +
       '<span class="cdinfo"><b>' + esc(campDayTitle(cp, d)) + '</b>' +
-        '<small>' + campDateTxt(campDayDate(cp, d.n)) + (chn ? ' · ' + esc(chn.name) : '') + ' · امتحان ' + ar(qn) + ' سؤال</small></span>' +
+        '<small>' + campDateTxt(campDayDate(cp, d.n)) + (chn ? ' · ' + esc(chn.name) : '') + ' · امتحان ' + ar(qn) + ' سؤال' + (d.booklet ? ' · ملزمة PDF' : '') + '</small></span>' +
       (locked ? '<span class="chip lock">بتفتح ' + esc(campDateTxt(campDayDate(cp, d.n))) + ' ٦ص</span>'
               : isToday ? '<span class="chip ready">النهاردة</span>' : (done ? '<span class="chip done">خلصت</span>' : ''));
     if (locked) return '<div class="campday locked">' + inner + '</div>';
@@ -2304,6 +2314,13 @@
         '<div class="filmrow" data-film="' + esc(fl.solve) + '" data-title="فيلم الحل — ' + esc(campDayTitle(cp, d)) + '">' +
           '<span class="fr-ic">' + PI.play + '</span><span class="fr-tx"><b>فيلم الحل والمسائل</b><small>' + ar(fl.solveMin || 0) + ' دقيقة · حل خطوة بخطوة ومراجعة الباب</small></span><span class="fr-go">شاهد</span></div>' +
         '<div class="vwrap" id="campfilm"></div>';
+    }
+    if (d.booklet) {
+      h += '<h2 class="sec-t">ملزمة المعسكر</h2>' +
+        '<a class="campdl" href="' + esc(d.booklet) + '" target="_blank" rel="noopener">' +
+        '<span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10.5"/><path d="M7.6 10.4 12 14.8l4.4-4.4"/><path d="M4.5 18.5V19a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-.5"/></svg></span>' +
+        '<span class="dl-tx"><b>ملزمة المعسكر ' + ar(d.n) + ' — PDF</b><small>شرح كامل + رسومات + أسئلة وإجابات</small></span>' +
+        '<span class="dl-go">تحميل</span></a>';
     }
     if (parts.length) {
       h += '<h2 class="sec-t">محتوى المعسكر</h2><div class="camprev">' + parts.map(function (p) {

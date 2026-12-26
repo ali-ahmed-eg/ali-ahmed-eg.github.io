@@ -26,6 +26,7 @@ window.CAMPS = [
           7
         ],
         "exam": 1,
+        "booklet": "files/camp1-booklet.pdf",
         "films": {"explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camps-midyear-v1/camp1-explain.mp4", "solve": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camps-midyear-v1/camp1-solve.mp4", "explainMin": 89, "solveMin": 48},
         "min": 20
       },
@@ -40,6 +41,7 @@ window.CAMPS = [
           3
         ],
         "exam": 2,
+        "booklet": "files/camp2-booklet.pdf",
         "films": {"explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camps-midyear-v1/camp2-explain.mp4", "solve": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camps-midyear-v1/camp2-solve.mp4", "explainMin": 40, "solveMin": 14},
         "min": 20
       },
@@ -54,6 +56,7 @@ window.CAMPS = [
           3
         ],
         "exam": 3,
+        "booklet": "files/camp3-booklet.pdf",
         "films": {"explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camps-midyear-v1/camp3-explain.mp4", "solve": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camps-midyear-v1/camp3-solve.mp4", "explainMin": 38, "solveMin": 12},
         "min": 20
       },
@@ -66,6 +69,7 @@ window.CAMPS = [
           4
         ],
         "exam": 4,
+        "booklet": "files/camp4-booklet.pdf",
         "min": 20
       },
       {
@@ -77,6 +81,7 @@ window.CAMPS = [
           5
         ],
         "exam": 5,
+        "booklet": "files/camp5-booklet.pdf",
         "min": 20
       },
       {
@@ -88,6 +93,7 @@ window.CAMPS = [
           3
         ],
         "exam": 6,
+        "booklet": "files/camp6-booklet.pdf",
         "min": 20
       },
       {
@@ -96,6 +102,7 @@ window.CAMPS = [
         "title": "امتحانين شاملين + امتحان المعسكر الشامل",
         "kind": "final",
         "exam": 7,
+        "booklet": "files/camp7-booklet.pdf",
         "min": 30
       }
     ]
