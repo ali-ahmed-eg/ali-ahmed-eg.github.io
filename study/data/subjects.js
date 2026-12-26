@@ -2443,5 +2443,23 @@ window.SUBJECTS = [
         }
       }
     ]
+  },
+  {
+    "id": "nahw",
+    "code": "NH",
+    "name": "النحو",
+    "tracks": ["azhar"],
+    "chapters": [
+      {
+        "n": 1,
+        "name": "مدخل إلى النحو وأقسام الكلمة",
+        "exam": 606,
+        "parts": [],
+        "pdf": {
+          "t": "ملزمة مدخل إلى النحو وأقسام الكلمة — ١٢ صفحة + امتحان ٢٠ سؤال",
+          "url": "files/nahw-ch1-booklet.pdf"
+        }
+      }
+    ]
   }
 ];
