@@ -1,17 +1,17 @@
 /* ذاكرلي — شبكة الأول: البيلد الجديد مايتخباش ورا كاش قديم */
-var CACHE = 'alowa-v436';
+var CACHE = 'alowa-v437';
 var SHELL = [
   'index.html',
-  'app.css?v=436',
-  'app.js?v=436',
-  'store.js?v=436',
-  'extras.js?v=436',
-  'ludo.js?v=436',
-  'data/publish-dates.js?v=436',
-  'data/subjects.js?v=436',
-  'data/content-ar.js?v=436',
-  'data/content-bio.js?v=436',
-  'data/content-exams.js?v=436',
+  'app.css?v=437',
+  'app.js?v=437',
+  'store.js?v=437',
+  'extras.js?v=437',
+  'ludo.js?v=437',
+  'data/publish-dates.js?v=437',
+  'data/subjects.js?v=437',
+  'data/content-ar.js?v=437',
+  'data/content-bio.js?v=437',
+  'data/content-exams.js?v=437',
   'data/camps.js',
   'data/camps-config.js',
   'data/camps-exams.js',

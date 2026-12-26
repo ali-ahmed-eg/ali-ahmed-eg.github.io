@@ -2515,5 +2515,23 @@ window.SUBJECTS = [
         }
       }
     ]
+  },
+  {
+    "id": "econ",
+    "code": "EC",
+    "name": "الاقتصاد",
+    "tracks": ["azhar"],
+    "chapters": [
+      {
+        "n": 1,
+        "name": "مدخل إلى علم الاقتصاد",
+        "exam": 701,
+        "parts": [],
+        "pdf": {
+          "t": "ملزمة مدخل إلى علم الاقتصاد — ١٢ صفحة + امتحان ٢٠ سؤال",
+          "url": "files/econ-ch1-booklet.pdf"
+        }
+      }
+    ]
   }
 ];
