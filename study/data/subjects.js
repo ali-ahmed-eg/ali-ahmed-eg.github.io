@@ -2461,5 +2461,23 @@ window.SUBJECTS = [
         }
       }
     ]
+  },
+  {
+    "id": "sarf",
+    "code": "SR",
+    "name": "الصرف",
+    "tracks": ["azhar"],
+    "chapters": [
+      {
+        "n": 1,
+        "name": "مدخل إلى الصرف والميزان الصرفي",
+        "exam": 607,
+        "parts": [],
+        "pdf": {
+          "t": "ملزمة مدخل إلى الصرف والميزان الصرفي — ١٢ صفحة + امتحان ٢٠ سؤال",
+          "url": "files/sarf-ch1-booklet.pdf"
+        }
+      }
+    ]
   }
 ];
