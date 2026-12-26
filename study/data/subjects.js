@@ -2192,5 +2192,22 @@ window.SUBJECTS = [
         }
       }
     ]
+  },
+  {
+    "id": "geography",
+    "name": "الجغرافيا",
+    "tracks": ["literary"],
+    "chapters": [
+      {
+        "n": 1,
+        "name": "الدولة في الجغرافيا السياسية",
+        "exam": 201,
+        "parts": [],
+        "pdf": {
+          "t": "ملزمة الدولة في الجغرافيا السياسية — ١٢ صفحة + امتحان ٢٠ سؤال",
+          "url": "files/geo-u1-booklet.pdf"
+        }
+      }
+    ]
   }
 ];
