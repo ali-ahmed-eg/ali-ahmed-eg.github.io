@@ -2353,5 +2353,23 @@ window.SUBJECTS = [
         }
       }
     ]
+  },
+  {
+    "id": "quran",
+    "code": "QR",
+    "name": "القرآن الكريم",
+    "tracks": ["azhar"],
+    "chapters": [
+      {
+        "n": 1,
+        "name": "أحكام التلاوة والتجويد",
+        "exam": 601,
+        "parts": [],
+        "pdf": {
+          "t": "ملزمة أحكام التلاوة والتجويد — ١٢ صفحة + امتحان ٢٠ سؤال",
+          "url": "files/qur-ch1-booklet.pdf"
+        }
+      }
+    ]
   }
 ];
