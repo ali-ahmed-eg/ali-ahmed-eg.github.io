@@ -2191,7 +2191,12 @@ window.SUBJECTS = [
         "n": 6,
         "name": "التوسع الاستعماري بعد الحرب العالمية الأولى وحتى الاستقلال",
         "exam": 106,
-        "parts": [],
+        "parts": [
+          { "t": "الجزء ١: الانتداب ووعد بلفور", "dur": "3:05", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@7c27ce5/videos/hist-6-1.mp4", "poster": "videos/hist-6-1-shot.jpg" },
+          { "t": "الجزء ٢: تقسيم البلاد العربية", "dur": "2:28", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@7c27ce5/videos/hist-6-2.mp4", "poster": "videos/hist-6-2-shot.jpg" },
+          { "t": "الجزء ٣: المشرق العربي وفلسطين", "dur": "2:44", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@7c27ce5/videos/hist-6-3.mp4", "poster": "videos/hist-6-3-shot.jpg" },
+          { "t": "الجزء ٤: الاستقلالات وعواملها", "dur": "3:26", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@7c27ce5/videos/hist-6-4.mp4", "poster": "videos/hist-6-4-shot.jpg" }
+        ],
         "pdf": {
           "t": "ملزمة التوسع الاستعماري بعد الحرب الأولى — ١٢ صفحة + امتحان ٢٠ سؤال",
           "url": "files/hist-ch6-booklet.pdf"
