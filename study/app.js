@@ -1445,21 +1445,24 @@
     var lib = window.ASK_LIB || [];
     if (!lib.length) return null;
     var words = String(q || '').replace(/[^\u0600-\u06FF\s]/g, ' ').split(/\s+/)
-      .filter(function (w) { return w.length > 2; }).map(askNorm);
+      .filter(function (w) { return w.length > 2 || /^[0-9\u0660-\u0669]+$/.test(w); }).map(askNorm);
     if (!words.length) return null;
-    var best = null, bestScore = 0;
+    var best = null, bestScore = 0, bestHits = 0;
     for (var i = 0; i < lib.length; i++) {
       var it = lib[i];
       var keys = (it.k || []).map(askNorm);
-      var score = 0;
+      var score = 0, hits = 0;
       for (var j = 0; j < words.length; j++) {
         for (var x = 0; x < keys.length; x++) {
-          if (keys[x].indexOf(words[j]) >= 0 || words[j].indexOf(keys[x]) >= 0) { score += Math.min(words[j].length, keys[x].length); break; }
+          if (keys[x].indexOf(words[j]) >= 0 || words[j].indexOf(keys[x]) >= 0) {
+            score += Math.min(words[j].length, keys[x].length); hits++; break;
+          }
         }
       }
-      if (score > bestScore) { bestScore = score; best = it; }
+      if (score > bestScore) { bestScore = score; best = it; bestHits = hits; }
     }
-    return bestScore >= 3 ? best : null;
+    /* لازم كلمتين مفتاحيتين على الأقل، أو كلمة واحدة واضحة (٦ حروف أو أكتر) */
+    return (bestHits >= 2 || bestScore >= 6) ? best : null;
   }
   function askKey(q) { return String(q || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
   function askCacheGet(q) {
