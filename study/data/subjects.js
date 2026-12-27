@@ -2221,7 +2221,12 @@ window.SUBJECTS = [
         "n": 8,
         "name": "ثورة ٢٥ يناير ٢٠١١ و٣٠ يونيو ٢٠١٣",
         "exam": 108,
-        "parts": [],
+        "parts": [
+          { "t": "الجزء ١: أسباب ٢٥ يناير وأحداثها", "dur": "2:34", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@51593a9/videos/hist-8-1.mp4", "poster": "videos/hist-8-1-shot.jpg" },
+          { "t": "الجزء ٢: المرحلة الانتقالية و٢٠١٢", "dur": "2:27", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@51593a9/videos/hist-8-2.mp4", "poster": "videos/hist-8-2-shot.jpg" },
+          { "t": "الجزء ٣: ٣٠ يونيو", "dur": "2:08", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@51593a9/videos/hist-8-3.mp4", "poster": "videos/hist-8-3-shot.jpg" },
+          { "t": "الجزء ٤: ما بعد ٢٠١٣ والدروس", "dur": "2:55", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@51593a9/videos/hist-8-4.mp4", "poster": "videos/hist-8-4-shot.jpg" }
+        ],
         "pdf": {
           "t": "ملزمة يناير ٢٠١١ ويونيو ٢٠١٣ — ١٢ صفحة + امتحان ٢٠ سؤال",
           "url": "files/hist-ch8-booklet.pdf"
