@@ -2409,8 +2409,261 @@ window.ASK_LIB = window.ASK_LIB || [];
     'مثال: مخروط نفس قاعدة الأسطوانة وارتفاعها = ثلث حجمها.\n\n' +
     'سؤال يتأكد إنك فهمت: ليه الهرم ثلث المجسم اللي جواه؟');
 
+
+  /* ===== English — 25 إجابة: الشرح بالعربي والمصطلحات بالإنجليزي ===== */
+  e('english', 1, 'Unit 1',
+    ['الوحدة', 'الأولى', 'يونت', 'unit', 'قواعد', 'زمن'],
+    'قواعد الوحدة الأولى بتركّز على الفرق بين Present Perfect و Past Simple.\n\n' +
+    '1) Past Simple: حدث انتهى في وقت محدد في الماضي، مع كلمات زي yesterday و last week.\n' +
+    '2) Present Perfect: حدث في الماضي لكن أثره أو وقته غير محدد، مع since و for و just و already.\n' +
+    '3) لو السؤال فيه «متى؟» محدد ← Past Simple.\n' +
+    '4) ولو السؤال عن تجربة أو نتيجة حاضرة ← Present Perfect.\n\n' +
+    'مثال: I visited Aswan last year (Past Simple) · I have visited Aswan twice (Present Perfect).\n\n' +
+    'سؤال يتأكد إنك فهمت: ليه «I have seen him yesterday» غلط؟');
+
+  e('english', 1, 'Unit 1',
+    ['كلمات', 'مفردات', 'vocabulary', 'معاني', 'يونت', 'unit'],
+    'أهم مفردات الوحدة الأولى في موضوع السفر والرحلات.\n\n' +
+    '1) journey: الرحلة الطويلة · trip: رحلة قصيرة.\n' +
+    '2) destination: مكان الوصول · luggage: الأمتعة.\n' +
+    '3) book a ticket: يحجز تذكرة · board a plane: يستقل الطيارة.\n' +
+    '4) delay: تأخير · arrival: الوصول · departure: المغادرة.\n\n' +
+    'مثال: The flight was delayed, so our arrival was late.\n\n' +
+    'سؤال يتأكد إنك فهمت: إيه الفرق بين journey و trip في جملة؟');
+
+  e('english', 1, 'Unit 1',
+    ['reading', 'قطعة', 'فهم', 'يونت', 'unit', 'قراءة'],
+    'أسئلة Reading في الوحدة الأولى بتيجي على الفكرة والاستنتاج.\n\n' +
+    '1) اقرأ السؤال الأول قبل القطعة عشان تعرف بتدور على إيه.\n' +
+    '2) حدد الكلمات المفتاحية في السؤال ودوّر عليها في النص.\n' +
+    '3) أسئلة «according to the passage» إجابتها من النص حرفيًا أو بمعناه.\n' +
+    '4) وأسئلة «the writer means» محتاجة فهم مش نقل.\n\n' +
+    'مثال: لو السؤال عن سبب تأخير الرحلة، دوّر على كلمة because أو due to في النص.\n\n' +
+    'سؤال يتأكد إنك فهمت: إيه اللي بتعمله أول ما تشوف سؤال Reading؟');
+
+  e('english', 1, 'Unit 1',
+    ['writing', 'كتابة', 'paragraph', 'باراجراف', 'يونت', 'unit'],
+    'كتابة Paragraph في الوحدة الأولى عن رحلة أو تجربة.\n\n' +
+    '1) ابدأ بجملة Topic Sentence فيها الفكرة الأساسية.\n' +
+    '2) بعدها 3 أو 4 جمل Supporting Sentences بتفاصيل وأمثلة.\n' +
+    '3) استخدم روابط: First، Then، After that، Finally.\n' +
+    '4) واختم بجملة Concluding Sentence.\n\n' +
+    'مثال: Last summer, I travelled to Alexandria with my family. First, we visited the library...\n\n' +
+    'سؤال يتأكد إنك فهمت: ليه الجملة الأولى أهم جملة في الباراجراف؟');
+
+  e('english', 2, 'Unit 2',
+    ['الوحدة', 'التانية', 'يونت', 'unit', 'passive', 'مجهول'],
+    'قواعد الوحدة التانية بتركّز على Passive Voice.\n\n' +
+    '1) الصيغة: am/is/are/was/were + past participle.\n' +
+    '2) بنستخدمها لما الفاعل مجهول أو غير مهم.\n' +
+    '3) المفعول بيبقى فاعل: They built the bridge ← The bridge was built.\n' +
+    '4) ولو الفاعل مهم بنضيف by + الفاعل.\n\n' +
+    'مثال: The letter was written by Ali.\n\n' +
+    'سؤال يتأكد إنك فهمت: إمتى تختار Passive بدل Active؟');
+
+  e('english', 2, 'Unit 2',
+    ['كلمات', 'مفردات', 'vocabulary', 'يونت', 'unit', 'وظايف'],
+    'مفردات الوحدة التانية عن الوظائف والعمل.\n\n' +
+    '1) employer: صاحب العمل · employee: الموظف.\n' +
+    '2) salary: الراتب · wage: الأجر اليومي.\n' +
+    '3) apply for a job: يتقدم لوظيفة · interview: مقابلة.\n' +
+    '4) experience: خبرة · qualification: مؤهل.\n\n' +
+    'مثال: He applied for a job and had an interview last week.\n\n' +
+    'سؤال يتأكد إنك فهمت: إيه الفرق بين salary و wage؟');
+
+  e('english', 2, 'Unit 2',
+    ['reading', 'قطعة', 'فهم', 'يونت', 'unit', 'قراءة'],
+    'أسئلة Reading في الوحدة التانية عن العمل والمهارات.\n\n' +
+    '1) حدد الفكرة العامة من العنوان وأول فقرة.\n' +
+    '2) أسئلة التفاصيل إجابتها في النص مباشرة.\n' +
+    '3) أسئلة «why» بتبدأ غالبًا بـ because في النص.\n' +
+    '4) وأسئلة «the opposite of» محتاجة تعرف معنى الكلمة في السياق.\n\n' +
+    'مثال: كلمة «difficult» في النص ممكن يكون عكسها «easy» في السؤال.\n\n' +
+    'سؤال يتأكد إنك فهمت: إزاي تلاقي الفكرة العامة بسرعة؟');
+
+  e('english', 2, 'Unit 2',
+    ['writing', 'كتابة', 'report', 'تقرير', 'يونت', 'unit'],
+    'كتابة Report في الوحدة التانية ليها شكل ثابت.\n\n' +
+    '1) عنوان واضح ومقدمة قصيرة بالهدف.\n' +
+    '2) بعدها Findings: النتائج أو الأرقام.\n' +
+    '3) وبعدها Recommendations: التوصيات.\n' +
+    '4) واستخدم لغة رسمية بلا اختصارات.\n\n' +
+    'مثال: The report shows that most students prefer online learning. Therefore, we recommend...\n\n' +
+    'سؤال يتأكد إنك فهمت: إيه الفرق بين التقرير والباراجراف العادي؟');
+
+  e('english', 3, 'Unit 3',
+    ['الوحدة', 'التالتة', 'يونت', 'unit', 'reported', 'كلام'],
+    'قواعد الوحدة التالتة عن Reported Speech.\n\n' +
+    '1) بنغيّر الزمن خطوة للماضي: present ← past، past ← past perfect.\n' +
+    '2) والضمائر بتتغير حسب المتكلم.\n' +
+    '3) والكلمات الزمنية: now ← then، today ← that day، tomorrow ← the next day.\n' +
+    '4) والسؤال بيتحول لصيغة الخبر.\n\n' +
+    'مثال: «I am tired» ← He said (that) he was tired.\n\n' +
+    'سؤال يتأكد إنك فهمت: ليه بنغيّر الزمن في الكلام المنقول؟');
+
+  e('english', 3, 'Unit 3',
+    ['كلمات', 'مفردات', 'vocabulary', 'يونت', 'unit', 'إعلام'],
+    'مفردات الوحدة التالتة عن الإعلام والتواصل.\n\n' +
+    '1) broadcast: يبث · headline: العنوان الرئيسي.\n' +
+    '2) source: المصدر · reliable: موثوق.\n' +
+    '3) advertisement: إعلان · viewer: مشاهد.\n' +
+    '4) fake news: أخبار مزيفة · journalist: صحفي.\n\n' +
+    'مثال: Always check the source before you believe the headline.\n\n' +
+    'سؤال يتأكد إنك فهمت: إزاي تعرف مصدر موثوق من غير موثوق؟');
+
+  e('english', 3, 'Unit 3',
+    ['reading', 'قطعة', 'فهم', 'يونت', 'unit', 'قراءة'],
+    'أسئلة Reading في الوحدة التالتة عن الإعلام.\n\n' +
+    '1) اقرأ بسرعة Skimming للفكرة، وبعدين Scanning للتفاصيل.\n' +
+    '2) أسئلة «the writer agrees that» محتاجة فهم رأي الكاتب.\n' +
+    '3) خد بالك من الكلمات اللي بتغيّر المعنى: however، although، despite.\n' +
+    '4) وأسئلة الاستنتاج مابتبقاش منقولة حرفيًا.\n\n' +
+    'مثال: وجود «however» معناه إن الجملة اللي بعدها بتخالف اللي قبلها.\n\n' +
+    'سؤال يتأكد إنك فهمت: إيه وظيفة however في النص؟');
+
+  e('english', 3, 'Unit 3',
+    ['writing', 'كتابة', 'opinion', 'رأي', 'يونت', 'unit'],
+    'كتابة Opinion Paragraph في الوحدة التالتة.\n\n' +
+    '1) ابدأ برأيك صريح: In my opinion, I believe that.\n' +
+    '2) ادّي سببين على الأقل مع أمثلة.\n' +
+    '3) استخدم روابط: Firstly، Secondly، Moreover.\n' +
+    '4) واختم بإعادة رأيك بصيغة تانية.\n\n' +
+    'مثال: In my opinion, social media has more benefits than harms. Firstly, it connects people...\n\n' +
+    'سؤال يتأكد إنك فهمت: ليه الرأي محتاج سبب مش تكرار؟');
+
+  e('english', 4, 'Unit 4',
+    ['الوحدة', 'الرابعة', 'يونت', 'unit', 'conditionals', 'شرط'],
+    'قواعد الوحدة الرابعة عن Conditionals.\n\n' +
+    '1) First Conditional: If + present simple, will + infinitive (احتمال واقعي).\n' +
+    '2) Second Conditional: If + past simple, would + infinitive (افتراض غير واقعي).\n' +
+    '3) Third Conditional: If + past perfect, would have + past participle (ندم على الماضي).\n' +
+    '4) وخد بالك: مفيش will بعد if في الحالة الأولى.\n\n' +
+    'مثال: If I had studied, I would have passed.\n\n' +
+    'سؤال يتأكد إنك فهمت: ليه «If I will go» غلط؟');
+
+  e('english', 4, 'Unit 4',
+    ['كلمات', 'مفردات', 'vocabulary', 'يونت', 'unit', 'بحر'],
+    'مفردات الوحدة الرابعة عن البحر والبيئة.\n\n' +
+    '1) marine: بحري · species: أنواع.\n' +
+    '2) pollution: تلوث · plastic waste: نفايات بلاستيك.\n' +
+    '3) endangered: مهدد بالانقراض · habitat: الموطن.\n' +
+    '4) protect: يحمي · reduce: يقلل.\n\n' +
+    'مثال: Many marine species are endangered because of pollution.\n\n' +
+    'سؤال يتأكد إنك فهمت: إيه معنى endangered في جملة عن الحيوانات؟');
+
+  e('english', 4, 'Unit 4',
+    ['reading', 'قطعة', 'فهم', 'يونت', 'unit', 'قراءة'],
+    'أسئلة Reading في الوحدة الرابعة عن البيئة البحرية.\n\n' +
+    '1) ابدأ بالعنوان والصور لفهم الموضوع.\n' +
+    '2) أسئلة الأرقام والنسب محتاجة Scanning دقيق.\n' +
+    '3) أسئلة «according to the passage» إجابتها من النص.\n' +
+    '4) وأسئلة «what can we do» إجابتها من التوصيات في النص.\n\n' +
+    'مثال: لو النص بيقول «governments should ban plastic bags»، الإجابة من الجملة دي.\n\n' +
+    'سؤال يتأكد إنك فهمت: إمتى تستخدم Scanning بدل Skimming؟');
+
+  e('english', 4, 'Unit 4',
+    ['writing', 'كتابة', 'article', 'مقال', 'يونت', 'unit'],
+    'كتابة Article في الوحدة الرابعة عن قضية بيئية.\n\n' +
+    '1) عنوان جاذب ومقدمة فيها المشكلة.\n' +
+    '2) جسم فيه أسباب ونتائج.\n' +
+    '3) حلول عملية في الخاتمة.\n' +
+    '4) واستخدم لغة واضحة وجمل قصيرة.\n\n' +
+    'مثال: عنوان زي «Saving Our Seas» ثم المشكلة ثم الحلول.\n\n' +
+    'سؤال يتأكد إنك فهمت: ليه المقال محتاج حلول مش شكوى بس؟');
+
+  e('english', 5, 'Unit 5',
+    ['الوحدة', 'الخامسة', 'يونت', 'unit', 'relative', 'وصل'],
+    'قواعد الوحدة الخامسة عن Relative Clauses.\n\n' +
+    '1) who للأشخاص · which للأشياء · where للأماكن · whose للملكية.\n' +
+    '2) Defining: معلومة ضرورية بلا فواصل.\n' +
+    '3) Non-defining: معلومة إضافية بفاصلتين.\n' +
+    '4) وthat بتستخدم في Defining بس.\n\n' +
+    'مثال: The man who helped me was a doctor. / Cairo, which is the capital, is crowded.\n\n' +
+    'سؤال يتأكد إنك فهمت: إيه الفرق في المعنى لما نشيل الفواصل؟');
+
+  e('english', 5, 'Unit 5',
+    ['كلمات', 'مفردات', 'vocabulary', 'يونت', 'unit', 'صحة'],
+    'مفردات الوحدة الخامسة عن الصحة واللياقة.\n\n' +
+    '1) fitness: لياقة · diet: نظام غذائي.\n' +
+    '2) exercise: تمرين · injury: إصابة.\n' +
+    '3) treatment: علاج · recovery: تعافٍ.\n' +
+    '4) balanced: متوازن · regularly: بانتظام.\n\n' +
+    'مثال: Regular exercise and a balanced diet improve your fitness.\n\n' +
+    'سؤال يتأكد إنك فهمت: إيه معنى balanced diet بالعربي؟');
+
+  e('english', 5, 'Unit 5',
+    ['reading', 'قطعة', 'فهم', 'يونت', 'unit', 'قراءة'],
+    'أسئلة Reading في الوحدة الخامسة عن الصحة.\n\n' +
+    '1) حدد رأي الكاتب من الكلمات: believe، suggest، warn.\n' +
+    '2) أسئلة «the main idea» إجابتها أشمل جملة في النص.\n' +
+    '3) أسئلة «the pronoun refers to» ارجع للجملة اللي قبلها.\n' +
+    '4) وماتختارش إجابة فيها معلومة صح لكن مش في النص.\n\n' +
+    'مثال: لو السؤال عن «it refers to»، دوّر على الاسم المفرد اللي قبله.\n\n' +
+    'سؤال يتأكد إنك فهمت: ليه الإجابة الصحيحة لازم تكون من النص؟');
+
+  e('english', 5, 'Unit 5',
+    ['writing', 'كتابة', 'advice', 'نصيحة', 'يونت', 'unit'],
+    'كتابة نصائح Advice في الوحدة الخامسة.\n\n' +
+    '1) استخدم should و ought to و had better.\n' +
+    '2) ابدأ بالمشكلة ثم النصيحة ثم السبب.\n' +
+    '3) استخدم روابط: First، Also، Finally.\n' +
+    '4) وخلي النصيحة عملية مش عامة.\n\n' +
+    'مثال: You should sleep early because it improves your concentration.\n\n' +
+    'سؤال يتأكد إنك فهمت: إيه الفرق بين should و must في النصيحة؟');
+
+  e('english', 6, 'Unit 6',
+    ['الوحدة', 'السادسة', 'يونت', 'unit', 'modals', 'أفعال'],
+    'قواعد الوحدة السادسة عن Modal Verbs.\n\n' +
+    '1) can/could: قدرة أو طلب · may/might: احتمال أو إذن.\n' +
+    '2) must: إلزام قوي · have to: إلزام خارجي.\n' +
+    '3) should: نصيحة · needn\u2019t: عدم ضرورة.\n' +
+    '4) وبعد الـ modal الفعل بيجي مصدر بدون to.\n\n' +
+    'مثال: You must wear a seat belt. / You don\u2019t have to come early.\n\n' +
+    'سؤال يتأكد إنك فهمت: إيه الفرق بين must و have to؟');
+
+  e('english', 6, 'Unit 6',
+    ['كلمات', 'مفردات', 'vocabulary', 'يونت', 'unit', 'مجتمع'],
+    'مفردات الوحدة السادسة عن الحياة الاجتماعية.\n\n' +
+    '1) hang out: يخرج مع أصحابه · get on well: يتفق.\n' +
+    '2) invitation: دعوة · celebrate: يحتفل.\n' +
+    '3) neighbour: الجار · relationship: علاقة.\n' +
+    '4) volunteer: يتطوع · community: مجتمع.\n\n' +
+    'مثال: I get on well with my neighbours, so we celebrate together.\n\n' +
+    'سؤال يتأكد إنك فهمت: إيه معنى get on well مع شخص؟');
+
+  e('english', 6, 'Unit 6',
+    ['reading', 'قطعة', 'فهم', 'يونت', 'unit', 'قراءة'],
+    'أسئلة Reading في الوحدة السادسة عن العلاقات.\n\n' +
+    '1) اقرأ السؤال وحدد نوعه: تفصيل أم استنتاج أم معنى كلمة.\n' +
+    '2) أسئلة المعنى: استخدم السياق مش الترجمة الحرفية.\n' +
+    '3) أسئلة «not mentioned» بتدور على اللي مش موجود في النص.\n' +
+    '4) وراجع الإجابة في النص قبل ما تختار.\n\n' +
+    'مثال: كلمة «close» في نص عن الأصدقاء معناها قريب معنويًا مش مسافة.\n\n' +
+    'سؤال يتأكد إنك فهمت: إزاي تعرف إجابة «not mentioned»؟');
+
+  e('english', 6, 'Unit 6',
+    ['writing', 'كتابة', 'review', 'يونت', 'unit', 'مراجعة'],
+    'كتابة Review في الوحدة السادسة (كتاب أو فيلم أو مكان).\n\n' +
+    '1) ابدأ بمعلومات أساسية: إيه اللي بتراجعه.\n' +
+    '2) بعدها رأيك في نقاط: إيجابيات وسلبيات.\n' +
+    '3) ادّي سبب لكل رأي.\n' +
+    '4) واختم بتوصية للقارئ.\n\n' +
+    'مثال: I really enjoyed this book because the story is exciting. I recommend it for...\n\n' +
+    'سؤال يتأكد إنك فهمت: ليه المراجعة محتاجة سلبيات كمان؟');
+
+  e('english', 6, 'Unit 6',
+    ['أخطاء', 'شائعة', 'mistakes', 'يونت', 'unit', 'مراجعة'],
+    'أشهر أخطاء الإنجليزي في الامتحان.\n\n' +
+    '1) نسيان الـ s في المضارع مع he/she/it.\n' +
+    '2) استخدام since مع مدة زمنية بدل for.\n' +
+    '3) كتابة will بعد if في الشرط الأول.\n' +
+    '4) نسيان past participle في Passive و Present Perfect.\n\n' +
+    'مثال: He go to school ← الصح He goes to school.\n\n' +
+    'سؤال يتأكد إنك فهمت: إيه أشهر خطأ بتعمله انت؟');
+
   /* تحسين تلقائي: كلمات النية اللي موجودة في نص الإجابة تتضاف لكلمات الدرس */
   (window.ASK_LIB || []).forEach(function (it) {
+    if (it.s === 'english') { it.k = it.k || []; ['الوحدة', 'يونت', 'unit'].forEach(function (w) { if (it.k.indexOf(w) < 0) it.k.push(w); }); }
     var words = ['أسباب', 'نتائج', 'نتيجة', 'أهمية', 'أنواع', 'فرق', 'مشكلة', 'حل'];
     it.k = it.k || [];
     for (var i = 0; i < words.length; i++) {

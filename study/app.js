@@ -1401,9 +1401,17 @@
 
 /* ---------- اسأل ذاكرلي ---------- */
   /* تنضيف رد المساعد: نشيل رموز Markdown اللي بتظهر للطالب */
-  function askClean(t) {
+  function askClean(t, keepLatin) {
     var s = String(t == null ? '' : t);
     s = s.replace(/\r/g, '');
+    if (keepLatin) {
+      /* مادة الإنجليزي: بنسيب الحروف اللاتينية وبس بنشيل النجوم والرموز الزايدة */
+      s = s.replace(/[*#`_^~|<>]/g, '');
+      s = s.replace(/[ \t]{2,}/g, ' ');
+      s = s.replace(/[ \t]+$/gm, '');
+      s = s.replace(/\n{3,}/g, '\n\n');
+      return s.trim();
+    }
     s = s.replace(/[*#"'`_^~|<>(){}\[\]]/g, '');      /* رموز إنجليزية */
     s = s.replace(/[A-Za-z0-9]*[A-Za-z][A-Za-z0-9]*/g, '');  /* أي كلمة فيها حرف لاتيني تتشال بالكامل (H2O, biotic, DNA) */
     s = s.replace(/[ \t]{2,}/g, ' ');
@@ -1445,7 +1453,7 @@
     var lib = window.ASK_LIB || [];
     if (!lib.length) return null;
     var INTENT = ['أسباب', 'نتائج', 'أهمية', 'أنواع', 'فرق', 'مشكلة', 'حل'];
-    var words = String(q || '').replace(/[^\u0600-\u06FF0-9\s]/g, ' ').split(/\s+/)
+    var words = String(q || '').replace(/[^\u0600-\u06FFA-Za-z0-9\s]/g, ' ').split(/\s+/)
       .filter(function (w) { return w.length > 2 || /^[0-9\u0660-\u0669]+$/.test(w); }).map(askNorm);
     if (!words.length) return null;
     /* سؤال عام زي «منهج الأحياء» يروح للموديل يسأل عن الدرس، مش إجابة درس عشوائي */
@@ -1462,6 +1470,14 @@
             score += Math.min(words[j].length, keys[x].length);
             keyLen = Math.max(keyLen, keys[x].length); hits++; break;
           }
+        }
+      }
+      /* مادة الإنجليزي: بنطابق الكلمات اللاتينية على نص الإجابة نفسها */
+      if (it.s === 'english') {
+        for (var L = 0; L < words.length; L++) {
+          var lw = words[L];
+          if (!/^[A-Za-z]{3,}$/.test(lw)) continue;
+          if (String(it.a || '').toLowerCase().indexOf(lw.toLowerCase()) >= 0) { score += lw.length; hits++; }
         }
       }
       if (hits === 0) continue;                        /* لازم كلمة محتوى واحدة على الأقل */
@@ -1550,8 +1566,10 @@
       out.innerHTML = '<div class="askwait">ذاكرلي بيقرا سؤالك…</div>';
       function showAnswer(t, fromCache, fromLib) {
         btn.disabled = false; btn.textContent = 'اسأل تاني';
+        /* الإنجليزي بس هو اللي بيظهر بحروفه اللاتينية */
+        var keepLatin = (fromLib && lib && lib.s === 'english') || /[A-Za-z]/.test(q);
         out.innerHTML = (fromLib ? '<div class="askhint asklibtag">من شرح المنصة</div>' : (fromCache ? '<div class="askhint">إجابة محفوظة من سؤال زي ده.</div>' : '')) +
-          '<div class="askans">' + esc(askClean(t)).replace(/\n/g, '<br>') + '</div>' +
+          '<div class="askans">' + esc(askClean(t, keepLatin)).replace(/\n/g, '<br>') + '</div>' +
           '<button class="btn btn-lime btn-block" id="askagain" type="button">اسأل سؤال تاني</button>';
         var ag = document.getElementById('askagain');
         if (ag) ag.addEventListener('click', function () { document.getElementById('askq').value = ''; document.getElementById('askq').focus(); out.innerHTML = ''; });
