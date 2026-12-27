@@ -373,6 +373,17 @@
           '</div>' +
         '</section>' +
 
+        '<section class="howto">' +
+          '<div class="sec-head">' +
+            '<span class="kicker tang">دقيقة واحدة</span>' +
+            '<h2 class="display">إزاي تستخدم ذاكرلي؟</h2>' +
+            '<p>فيديو قصير: تعمل حسابك وتختار مسارك، تلاقي الملزمة والامتحان، وتستخدم «واقف فين؟» و«اسأل ذاكرلي».</p>' +
+          '</div>' +
+          '<div class="howto-wrap">' +
+            '<video class="howto-vid" src="https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@a32ddf3/videos/zakerly-howto.mp4" poster="videos/zakerly-howto-shot.jpg" controls playsinline preload="none"></video>' +
+          '</div>' +
+        '</section>' +
+
         '<div class="marquee"><div class="mq-track">' + mq + '</div></div>' +
 
         '<section class="sec">' +

@@ -1254,3 +1254,9 @@ html.pal-3{
 .annt b{font-size:15.5px}
 .annt span{font-size:13px;color:#5b5170;line-height:1.6}
 .anngo{flex:0 0 auto;opacity:.7}
+
+/* فيديو «إزاي تستخدم ذاكرلي» في أول صفحة */
+.howto{padding:8px 16px 26px;max-width:1180px;margin:0 auto}
+.howto-wrap{display:flex;justify-content:center;margin-top:14px}
+.howto-vid{width:100%;max-width:360px;aspect-ratio:9/16;border-radius:24px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);background:#12101f;object-fit:cover}
+@media (max-width:420px){.howto-vid{max-width:100%}}
