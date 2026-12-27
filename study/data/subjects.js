@@ -2116,7 +2116,12 @@ window.SUBJECTS = [
         "n": 1,
         "name": "الحملة الفرنسية على مصر والشام",
         "exam": 101,
-        "parts": [],
+        "parts": [
+          { "t": "الجزء ١: أسباب الحملة", "dur": "2:52", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8a4c84f/videos/hist-1-1.mp4", "poster": "videos/hist-1-1-shot.jpg" },
+          { "t": "الجزء ٢: النزول والمعارك وأبو قير", "dur": "2:29", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8a4c84f/videos/hist-1-2.mp4", "poster": "videos/hist-1-2-shot.jpg" },
+          { "t": "الجزء ٣: الحكم والثورة وحملة الشام", "dur": "2:44", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8a4c84f/videos/hist-1-3.mp4", "poster": "videos/hist-1-3-shot.jpg" },
+          { "t": "الجزء ٤: الجلاء والنتايج", "dur": "2:54", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8a4c84f/videos/hist-1-4.mp4", "poster": "videos/hist-1-4-shot.jpg" }
+        ],
         "pdf": {
           "t": "ملزمة الحملة الفرنسية على مصر والشام — ١٤ صفحة + امتحان ٢٥ سؤال",
           "url": "files/hist-ch1-booklet.pdf"
