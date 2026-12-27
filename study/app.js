@@ -1469,7 +1469,8 @@
         if (INTENT.indexOf(words[j]) >= 0) continue;   /* كلمات النية بتتحسب لوحدها */
         for (var x = 0; x < keys.length; x++) {
           if (keys[x].indexOf(words[j]) >= 0 || words[j].indexOf(keys[x]) >= 0) {
-            score += Math.min(words[j].length, keys[x].length);
+            var isNum = /^[0-9]+$/.test(words[j]) || /^[0-9]+$/.test(keys[x]);
+            score += isNum ? 6 : Math.min(words[j].length, keys[x].length);
             keyLen = Math.max(keyLen, keys[x].length); hits++; break;
           }
         }
