@@ -1437,8 +1437,8 @@
   /* مكتبة إجابات المنصة: بندوّر بالكلمات المفتاحية واسم الدرس الأول */
   function askNorm(w) {
     var x = String(w || '');
-    if (x.length > 3 && /^[وف]/.test(x)) x = x.slice(1);
-    if (x.length > 3 && /^ال/.test(x)) x = x.slice(2);
+    if (/^وال/.test(x)) x = x.slice(1);   /* والإدارة ← الإدارة */
+    if (/^ال/.test(x) && x.length > 4) x = x.slice(2);
     return x;
   }
   function askLibFind(q) {
@@ -1448,6 +1448,8 @@
     var words = String(q || '').replace(/[^\u0600-\u06FF0-9\s]/g, ' ').split(/\s+/)
       .filter(function (w) { return w.length > 2 || /^[0-9\u0660-\u0669]+$/.test(w); }).map(askNorm);
     if (!words.length) return null;
+    /* سؤال عام زي «منهج الأحياء» يروح للموديل يسأل عن الدرس، مش إجابة درس عشوائي */
+    if (words.length <= 3 && words.indexOf('منهج') >= 0) return null;
     var best = null, bestScore = 0, bestHits = 0, bestKeyLen = 0;
     for (var i = 0; i < lib.length; i++) {
       var it = lib[i];
@@ -1473,7 +1475,7 @@
       if (score > bestScore) { bestScore = score; best = it; bestHits = hits; bestKeyLen = keyLen; }
     }
     /* كلمة واحدة تكفي لو السؤال قصير والكلمة المطابقة اسم واضح (٤ حروف أو أكتر) */
-    return (bestHits >= 2 || bestScore >= 6 || (words.length <= 2 && bestKeyLen >= 4)) ? best : null;
+    return (bestHits >= 2 || bestScore >= 6 || (words.length <= 2 && bestKeyLen >= 3)) ? best : null;
   }
   function askKey(q) { return String(q || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
   function askCacheGet(q) {
