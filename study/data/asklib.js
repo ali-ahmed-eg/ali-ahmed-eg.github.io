@@ -2663,7 +2663,7 @@ window.ASK_LIB = window.ASK_LIB || [];
 
   /* تحسين تلقائي: كلمات النية اللي موجودة في نص الإجابة تتضاف لكلمات الدرس */
   (window.ASK_LIB || []).forEach(function (it) {
-    if (it.s === 'english') { it.k = it.k || []; ['الوحدة', 'يونت', 'unit'].forEach(function (w) { if (it.k.indexOf(w) < 0) it.k.push(w); }); }
+    if (it.s === 'english') { it.k = it.k || []; ['الوحدة', 'يونت', 'unit', String(it.c)].forEach(function (w) { if (it.k.indexOf(w) < 0) it.k.push(w); }); }
     var words = ['أسباب', 'نتائج', 'نتيجة', 'أهمية', 'أنواع', 'فرق', 'مشكلة', 'حل'];
     it.k = it.k || [];
     for (var i = 0; i < words.length; i++) {
