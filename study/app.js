@@ -1444,7 +1444,8 @@
   function askLibFind(q) {
     var lib = window.ASK_LIB || [];
     if (!lib.length) return null;
-    var words = String(q || '').replace(/[^\u0600-\u06FF\s]/g, ' ').split(/\s+/)
+    var INTENT = ['أسباب', 'نتائج', 'أهمية', 'أنواع', 'فرق', 'مشكلة', 'حل'];
+    var words = String(q || '').replace(/[^\u0600-\u06FF0-9\s]/g, ' ').split(/\s+/)
       .filter(function (w) { return w.length > 2 || /^[0-9\u0660-\u0669]+$/.test(w); }).map(askNorm);
     if (!words.length) return null;
     var best = null, bestScore = 0, bestHits = 0;
@@ -1453,15 +1454,23 @@
       var keys = (it.k || []).map(askNorm);
       var score = 0, hits = 0;
       for (var j = 0; j < words.length; j++) {
+        if (INTENT.indexOf(words[j]) >= 0) continue;   /* كلمات النية بتتحسب لوحدها */
         for (var x = 0; x < keys.length; x++) {
           if (keys[x].indexOf(words[j]) >= 0 || words[j].indexOf(keys[x]) >= 0) {
             score += Math.min(words[j].length, keys[x].length); hits++; break;
           }
         }
       }
+      if (hits === 0) continue;                        /* لازم كلمة محتوى واحدة على الأقل */
+      for (var n = 0; n < INTENT.length; n++) {
+        if (words.indexOf(INTENT[n]) < 0) continue;
+        if (String(it.a || '').indexOf(INTENT[n]) >= 0) score += 3;
+        for (var y = 0; y < keys.length; y++) {
+          if (keys[y].indexOf(INTENT[n]) >= 0) { score += 5; break; }   /* كلمة النية موجودة في كلمات الدرس نفسه */
+        }
+      }
       if (score > bestScore) { bestScore = score; best = it; bestHits = hits; }
     }
-    /* لازم كلمتين مفتاحيتين على الأقل، أو كلمة واحدة واضحة (٦ حروف أو أكتر) */
     return (bestHits >= 2 || bestScore >= 6) ? best : null;
   }
   function askKey(q) { return String(q || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
