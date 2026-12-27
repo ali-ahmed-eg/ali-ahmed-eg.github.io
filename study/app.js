@@ -1448,16 +1448,17 @@
     var words = String(q || '').replace(/[^\u0600-\u06FF0-9\s]/g, ' ').split(/\s+/)
       .filter(function (w) { return w.length > 2 || /^[0-9\u0660-\u0669]+$/.test(w); }).map(askNorm);
     if (!words.length) return null;
-    var best = null, bestScore = 0, bestHits = 0;
+    var best = null, bestScore = 0, bestHits = 0, bestKeyLen = 0;
     for (var i = 0; i < lib.length; i++) {
       var it = lib[i];
       var keys = (it.k || []).map(askNorm);
-      var score = 0, hits = 0;
+      var score = 0, hits = 0, keyLen = 0;
       for (var j = 0; j < words.length; j++) {
         if (INTENT.indexOf(words[j]) >= 0) continue;   /* كلمات النية بتتحسب لوحدها */
         for (var x = 0; x < keys.length; x++) {
           if (keys[x].indexOf(words[j]) >= 0 || words[j].indexOf(keys[x]) >= 0) {
-            score += Math.min(words[j].length, keys[x].length); hits++; break;
+            score += Math.min(words[j].length, keys[x].length);
+            keyLen = Math.max(keyLen, keys[x].length); hits++; break;
           }
         }
       }
@@ -1469,9 +1470,10 @@
           if (keys[y].indexOf(INTENT[n]) >= 0) { score += 5; break; }   /* كلمة النية موجودة في كلمات الدرس نفسه */
         }
       }
-      if (score > bestScore) { bestScore = score; best = it; bestHits = hits; }
+      if (score > bestScore) { bestScore = score; best = it; bestHits = hits; bestKeyLen = keyLen; }
     }
-    return (bestHits >= 2 || bestScore >= 6) ? best : null;
+    /* كلمة واحدة تكفي لو السؤال قصير والكلمة المطابقة اسم واضح (٤ حروف أو أكتر) */
+    return (bestHits >= 2 || bestScore >= 6 || (words.length <= 2 && bestKeyLen >= 4)) ? best : null;
   }
   function askKey(q) { return String(q || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
   function askCacheGet(q) {
