@@ -273,7 +273,7 @@ window.SUBJECTS = [
     "id": "biology",
     "code": "BIO",
     "name": "الأحياء",
-    "tracks": ["science"],
+    "tracks": ["science", "azhar"],
     "chapters": [
       {
         "probs": [
@@ -609,7 +609,7 @@ window.SUBJECTS = [
     "id": "chemistry",
     "code": "CH",
     "name": "الكيمياء",
-    "tracks": ["science", "math"],
+    "tracks": ["science", "math", "azhar"],
     "chapters": [
       {
         "review": {
@@ -1002,7 +1002,7 @@ window.SUBJECTS = [
     "id": "physics",
     "code": "PH",
     "name": "الفيزياء",
-    "tracks": ["science", "math"],
+    "tracks": ["science", "math", "azhar"],
     "chapters": [
       {
         "probs": [
@@ -1631,7 +1631,8 @@ window.SUBJECTS = [
     "code": "MA",
     "name": "الرياضيات",
     "tracks": [
-      "math"
+      "math",
+      "azhar"
     ],
     "chapters": [
       {
@@ -2196,7 +2197,7 @@ window.SUBJECTS = [
   {
     "id": "geography",
     "name": "الجغرافيا",
-    "tracks": ["literary"],
+    "tracks": ["literary", "azhar"],
     "chapters": [
       {
         "n": 1,
@@ -2340,7 +2341,7 @@ window.SUBJECTS = [
     "id": "statistics",
     "code": "ST",
     "name": "الإحصاء",
-    "tracks": ["literary"],
+    "tracks": ["literary", "azhar"],
     "chapters": [
       {
         "n": 1,
@@ -2533,113 +2534,4 @@ window.SUBJECTS = [
         }
       }
     ]
-  },
-  {
-    "id": "math-azhar",
-    "code": "MA",
-    "name": "الرياضيات",
-    "tracks": ["azhar"],
-    "chapters": [
-      {
-        "n": 1,
-        "name": "مدخل إلى النهايات والاتصال",
-        "exam": 702,
-        "parts": [],
-        "pdf": {
-          "t": "ملزمة مدخل إلى النهايات والاتصال — ١٢ صفحة + امتحان ٢٠ سؤال",
-          "url": "files/math-ch1-booklet.pdf"
-        }
-      }
-    ]
-  },
-  {
-    "id": "azgeo",
-    "code": "AG",
-    "name": "الجغرافيا (أزهر)",
-    "tracks": ["azhar"],
-    "chapters": [
-      {
-        "n": 1,
-        "name": "مدخل إلى الجغرافيا الاقتصادية",
-        "exam": 703,
-        "parts": [],
-        "pdf": {
-          "t": "ملزمة مدخل إلى الجغرافيا الاقتصادية — ١٢ صفحة + امتحان ٢٠ سؤال",
-          "url": "files/azgeo-ch1-booklet.pdf"
-        }
-      }
-    ]
-  },
-  {
-    "id": "azstat",
-    "code": "AS",
-    "name": "الإحصاء (أزهر)",
-    "tracks": ["azhar"],
-    "chapters": [
-      {
-        "n": 1,
-        "name": "مدخل إلى الإحصاء ومقاييس النزعة المركزية",
-        "exam": 704,
-        "parts": [],
-        "pdf": {
-          "t": "ملزمة مدخل إلى الإحصاء ومقاييس النزعة المركزية — ١٢ صفحة + امتحان ٢٠ سؤال",
-          "url": "files/azstat-ch1-booklet.pdf"
-        }
-      }
-    ]
-  },
-  {
-    "id": "bio-azhar",
-    "code": "BI",
-    "name": "الأحياء (أزهر)",
-    "tracks": ["azhar"],
-    "chapters": [
-      {
-        "n": 1,
-        "name": "مدخل إلى علم الأحياء والخلية",
-        "exam": 705,
-        "parts": [],
-        "pdf": {
-          "t": "ملزمة مدخل إلى علم الأحياء والخلية — ١٢ صفحة + امتحان ٢٠ سؤال",
-          "url": "files/bio-ch1-booklet.pdf"
-        }
-      }
-    ]
-  },
-  {
-    "id": "chem-azhar",
-    "code": "CH",
-    "name": "الكيمياء (أزهر)",
-    "tracks": ["azhar"],
-    "chapters": [
-      {
-        "n": 1,
-        "name": "مدخل إلى الكيمياء والتركيب الذري",
-        "exam": 706,
-        "parts": [],
-        "pdf": {
-          "t": "ملزمة مدخل إلى الكيمياء والتركيب الذري — ١٢ صفحة + امتحان ٢٠ سؤال",
-          "url": "files/chem-ch1-booklet.pdf"
-        }
-      }
-    ]
-  },
-  {
-    "id": "phys-azhar",
-    "code": "PH",
-    "name": "الفيزياء (أزهر)",
-    "tracks": ["azhar"],
-    "chapters": [
-      {
-        "n": 1,
-        "name": "مدخل إلى الفيزياء والحركة",
-        "exam": 707,
-        "parts": [],
-        "pdf": {
-          "t": "ملزمة مدخل إلى الفيزياء والحركة — ١٢ صفحة + امتحان ٢٠ سؤال",
-          "url": "files/phys-ch1-booklet.pdf"
-        }
-      }
-    ]
-  }
-];
+  },];
