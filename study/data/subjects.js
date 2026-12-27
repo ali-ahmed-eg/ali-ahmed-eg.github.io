@@ -1716,7 +1716,10 @@ window.SUBJECTS = [
                   "t": "إيجاد الحد المشتمل على سⁿ من مفكوك ذات الحدين",
                   "u": "الوحدة الأولى: نظرية ذات الحدين",
                   "code": "٢-١",
-                  "exam": 51
+                  "exam": 51,
+                  "dur": "12:20",
+                  "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@41ed3de/videos/math-1-2.mp4",
+                  "poster": "videos/math-1-2-shot.jpg"
             },
             {
                   "t": "النسبة بين حدين متتاليين من مفكوك ذات الحدين",
