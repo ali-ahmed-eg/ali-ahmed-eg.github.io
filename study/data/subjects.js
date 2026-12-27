@@ -2131,7 +2131,12 @@ window.SUBJECTS = [
         "n": 2,
         "name": "بناء الدولة الحديثة في مصر",
         "exam": 102,
-        "parts": [],
+        "parts": [
+          { "t": "الجزء ١: من ضابط لملك", "dur": "2:38", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@008b70f/videos/hist-2-1.mp4", "poster": "videos/hist-2-1-shot.jpg" },
+          { "t": "الجزء ٢: الإصلاح العسكري والتوسع", "dur": "2:28", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@008b70f/videos/hist-2-2.mp4", "poster": "videos/hist-2-2-shot.jpg" },
+          { "t": "الجزء ٣: الزراعة والصناعة والتعليم", "dur": "2:23", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@008b70f/videos/hist-2-3.mp4", "poster": "videos/hist-2-3-shot.jpg" },
+          { "t": "الجزء ٤: لندن ١٨٤٠ والديون والاحتلال", "dur": "2:58", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@008b70f/videos/hist-2-4.mp4", "poster": "videos/hist-2-4-shot.jpg" }
+        ],
         "pdf": {
           "t": "ملزمة بناء الدولة الحديثة في مصر — ١٢ صفحة + امتحان ٢٠ سؤال",
           "url": "files/hist-ch2-booklet.pdf"
