@@ -2623,5 +2623,23 @@ window.SUBJECTS = [
         }
       }
     ]
+  },
+  {
+    "id": "phys-azhar",
+    "code": "PH",
+    "name": "الفيزياء (أزهر)",
+    "tracks": ["azhar"],
+    "chapters": [
+      {
+        "n": 1,
+        "name": "مدخل إلى الفيزياء والحركة",
+        "exam": 707,
+        "parts": [],
+        "pdf": {
+          "t": "ملزمة مدخل إلى الفيزياء والحركة — ١٢ صفحة + امتحان ٢٠ سؤال",
+          "url": "files/phys-ch1-booklet.pdf"
+        }
+      }
+    ]
   }
 ];
