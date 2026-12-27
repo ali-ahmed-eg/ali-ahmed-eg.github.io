@@ -2176,7 +2176,12 @@ window.SUBJECTS = [
         "n": 5,
         "name": "التوسع الاستعماري في البلاد العربية قبل الحرب العالمية الأولى",
         "exam": 105,
-        "parts": [],
+        "parts": [
+          { "t": "الجزء ١: أسباب التوسع", "dur": "2:14", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@3724f52/videos/hist-5-1.mp4", "poster": "videos/hist-5-1-shot.jpg" },
+          { "t": "الجزء ٢: الجزائر وتونس", "dur": "2:45", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@3724f52/videos/hist-5-2.mp4", "poster": "videos/hist-5-2-shot.jpg" },
+          { "t": "الجزء ٣: مصر ١٨٨٢", "dur": "2:26", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@3724f52/videos/hist-5-3.mp4", "poster": "videos/hist-5-3-shot.jpg" },
+          { "t": "الجزء ٤: ليبيا ومراكش والمقاومة", "dur": "4:01", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@3724f52/videos/hist-5-4.mp4", "poster": "videos/hist-5-4-shot.jpg" }
+        ],
         "pdf": {
           "t": "ملزمة التوسع الاستعماري قبل الحرب الأولى — ١٢ صفحة + امتحان ٢٠ سؤال",
           "url": "files/hist-ch5-booklet.pdf"
