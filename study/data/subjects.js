@@ -2146,7 +2146,12 @@ window.SUBJECTS = [
         "n": 3,
         "name": "مصر منذ الثورة العربية حتى الحرب العالمية الأولى",
         "exam": 103,
-        "parts": [],
+        "parts": [
+          { "t": "الجزء ١: الحماية والحرب العالمية الأولى", "dur": "3:33", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@6bcb487/videos/hist-3-1.mp4", "poster": "videos/hist-3-1-shot.jpg" },
+          { "t": "الجزء ٢: الثورة العربية وثورة ١٩١٩", "dur": "3:04", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@6bcb487/videos/hist-3-2.mp4", "poster": "videos/hist-3-2-shot.jpg" },
+          { "t": "الجزء ٣: أحداث ١٩١٩ ولجنة ملنر", "dur": "2:41", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@6bcb487/videos/hist-3-3.mp4", "poster": "videos/hist-3-3-shot.jpg" },
+          { "t": "الجزء ٤: الاستقلال الناقص ودستور ١٩٢٣", "dur": "3:04", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@6bcb487/videos/hist-3-4.mp4", "poster": "videos/hist-3-4-shot.jpg" }
+        ],
         "pdf": {
           "t": "ملزمة مصر والثورة العربية والحرب الأولى — ١٢ صفحة + امتحان ٢٠ سؤال",
           "url": "files/hist-ch3-booklet.pdf"
