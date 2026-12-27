@@ -2161,7 +2161,12 @@ window.SUBJECTS = [
         "n": 4,
         "name": "مصر بعد الحرب العالمية الأولى",
         "exam": 104,
-        "parts": [],
+        "parts": [
+          { "t": "الجزء ١: من ١٩٢٢ لمعاهدة ١٩٣٦", "dur": "3:33", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@15aac96/videos/hist-4-1.mp4", "poster": "videos/hist-4-1-shot.jpg" },
+          { "t": "الجزء ٢: الحرب العالمية الثانية و١٩٤٨", "dur": "2:37", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@15aac96/videos/hist-4-2.mp4", "poster": "videos/hist-4-2-shot.jpg" },
+          { "t": "الجزء ٣: ٢٣ يوليو والإنجازات", "dur": "2:39", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@15aac96/videos/hist-4-3.mp4", "poster": "videos/hist-4-3-shot.jpg" },
+          { "t": "الجزء ٤: ٥٦ و٦٧ و٧٣ والسلام", "dur": "3:48", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@15aac96/videos/hist-4-4.mp4", "poster": "videos/hist-4-4-shot.jpg" }
+        ],
         "pdf": {
           "t": "ملزمة مصر بعد الحرب العالمية الأولى — ١٣ صفحة + امتحان ٢٠ سؤال",
           "url": "files/hist-ch4-booklet.pdf"
