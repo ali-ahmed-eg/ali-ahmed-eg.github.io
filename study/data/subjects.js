@@ -2210,7 +2210,7 @@ window.SUBJECTS = [
           { "t": "الجزء ١: جامعة الدول العربية", "dur": "2:54", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@3bcbcb2/videos/hist-7-1.mp4", "poster": "videos/hist-7-1-shot.jpg" },
           { "t": "الجزء ٢: مصر وفلسطين", "dur": "3:16", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@3bcbcb2/videos/hist-7-2.mp4", "poster": "videos/hist-7-2-shot.jpg" },
           { "t": "الجزء ٣: كامب ديفيد والمواقف العربية", "dur": "2:23", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@3bcbcb2/videos/hist-7-3.mp4", "poster": "videos/hist-7-3-shot.jpg" },
-          { "t": "الجزء ٤: التعاون العربي وتحدياته", "dur": "2:49", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@3bcbcb2/videos/hist-7-4.mp4", "poster": "videos/hist-7-4-shot.jpg" }
+          { "t": "الجزء ٤: التعاون العربي وتحدياته", "dur": "2:49", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c3dc144/videos/hist-7-4b.mp4", "poster": "videos/hist-7-4-shot.jpg" }
         ],
         "pdf": {
           "t": "ملزمة مصر وقضايا العالم العربي المعاصر — ١٢ صفحة + امتحان ٢٠ سؤال",
