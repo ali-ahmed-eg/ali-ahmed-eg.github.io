@@ -273,7 +273,7 @@ window.SUBJECTS = [
     "id": "biology",
     "code": "BIO",
     "name": "الأحياء",
-    "tracks": [ "science", "azhar-science" ],
+    "tracks": [ "science", "azhar-med" ],
     "chapters": [
       {
         "probs": [
@@ -609,7 +609,7 @@ window.SUBJECTS = [
     "id": "chemistry",
     "code": "CH",
     "name": "الكيمياء",
-    "tracks": [ "science", "math", "azhar-science" ],
+    "tracks": [ "science", "math", "azhar-med" ],
     "chapters": [
       {
         "review": {
@@ -1002,7 +1002,7 @@ window.SUBJECTS = [
     "id": "physics",
     "code": "PH",
     "name": "الفيزياء",
-    "tracks": [ "science", "math" ],
+    "tracks": [ "science", "math", "azhar-eng" ],
     "chapters": [
       {
         "probs": [
@@ -1630,7 +1630,7 @@ window.SUBJECTS = [
     "id": "math",
     "code": "MA",
     "name": "الرياضيات",
-    "tracks": [ "math", "azhar-literary" ],
+    "tracks": [ "math", "azhar-eng", "azhar-lit" ],
     "chapters": [
       {
         "n": 1,
@@ -2194,7 +2194,7 @@ window.SUBJECTS = [
   {
     "id": "geography",
     "name": "الجغرافيا",
-    "tracks": [ "literary", "azhar-literary" ],
+    "tracks": [ "literary", "azhar-lit" ],
     "chapters": [
       {
         "n": 1,
@@ -2338,7 +2338,7 @@ window.SUBJECTS = [
     "id": "statistics",
     "code": "ST",
     "name": "الإحصاء",
-    "tracks": [ "literary", "azhar-literary" ],
+    "tracks": [ "literary", "azhar-lit" ],
     "chapters": [
       {
         "n": 1,
@@ -2356,7 +2356,7 @@ window.SUBJECTS = [
     "id": "quran",
     "code": "QR",
     "name": "القرآن الكريم",
-    "tracks": [ "azhar-science", "azhar-literary" ],
+    "tracks": [ "azhar-med", "azhar-eng", "azhar-lit" ],
     "chapters": [
       {
         "n": 1,
@@ -2374,7 +2374,7 @@ window.SUBJECTS = [
     "id": "tawheed",
     "code": "TW",
     "name": "التوحيد",
-    "tracks": [ "azhar-science", "azhar-literary" ],
+    "tracks": [ "azhar-med", "azhar-eng", "azhar-lit" ],
     "chapters": [
       {
         "n": 1,
@@ -2392,7 +2392,7 @@ window.SUBJECTS = [
     "id": "tafseer",
     "code": "TF",
     "name": "التفسير",
-    "tracks": [ "azhar-science", "azhar-literary" ],
+    "tracks": [ "azhar-med", "azhar-eng", "azhar-lit" ],
     "chapters": [
       {
         "n": 1,
@@ -2410,7 +2410,7 @@ window.SUBJECTS = [
     "id": "hadeeth",
     "code": "HD",
     "name": "الحديث",
-    "tracks": [ "azhar-science", "azhar-literary" ],
+    "tracks": [ "azhar-med", "azhar-eng", "azhar-lit" ],
     "chapters": [
       {
         "n": 1,
@@ -2428,7 +2428,7 @@ window.SUBJECTS = [
     "id": "fiqh",
     "code": "FQ",
     "name": "الفقه",
-    "tracks": [ "azhar-science", "azhar-literary" ],
+    "tracks": [ "azhar-med", "azhar-eng", "azhar-lit" ],
     "chapters": [
       {
         "n": 1,
@@ -2446,7 +2446,7 @@ window.SUBJECTS = [
     "id": "nahw",
     "code": "NH",
     "name": "النحو",
-    "tracks": [ "azhar-science", "azhar-literary" ],
+    "tracks": [ "azhar-med", "azhar-eng", "azhar-lit" ],
     "chapters": [
       {
         "n": 1,
@@ -2464,7 +2464,7 @@ window.SUBJECTS = [
     "id": "sarf",
     "code": "SR",
     "name": "الصرف",
-    "tracks": [ "azhar-science", "azhar-literary" ],
+    "tracks": [ "azhar-med", "azhar-eng", "azhar-lit" ],
     "chapters": [
       {
         "n": 1,
@@ -2482,7 +2482,7 @@ window.SUBJECTS = [
     "id": "balagha",
     "code": "BL",
     "name": "البلاغة",
-    "tracks": [ "azhar-science", "azhar-literary" ],
+    "tracks": [ "azhar-med", "azhar-eng", "azhar-lit" ],
     "chapters": [
       {
         "n": 1,
@@ -2500,7 +2500,7 @@ window.SUBJECTS = [
     "id": "adab",
     "code": "AD",
     "name": "الأدب وفنون الكتابة",
-    "tracks": [ "azhar-science", "azhar-literary" ],
+    "tracks": [ "azhar-med", "azhar-eng", "azhar-lit" ],
     "chapters": [
       {
         "n": 1,
@@ -2518,7 +2518,7 @@ window.SUBJECTS = [
     "id": "econ",
     "code": "EC",
     "name": "الاقتصاد",
-    "tracks": [ "azhar-literary" ],
+    "tracks": [ "azhar-lit" ],
     "chapters": [
       {
         "n": 1,
