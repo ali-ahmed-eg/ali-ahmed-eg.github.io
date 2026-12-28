@@ -589,6 +589,7 @@ window.CAMPS = [
         ],
         "min": 20,
         "exam": 106,
+        "films": {"solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c5bad37/videos/hist-solve-6.mp4", "solveMin": 12},
         "booklet": "files/hist-ch6-booklet.pdf"
       },
       {
