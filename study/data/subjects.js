@@ -2318,7 +2318,9 @@ window.SUBJECTS = [
         "n": 7,
         "name": "التكتلات الاقتصادية",
         "exam": 207,
-        "parts": [],
+        "parts": [
+          { "t": "التكتلات الاقتصادية — الفيلم الكامل", "dur": "10:07", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c782dbc/videos/geo-7.mp4", "poster": "videos/geo-7-shot.jpg" }
+        ],
         "pdf": {
           "t": "ملزمة التكتلات الاقتصادية — ١٢ صفحة + امتحان ٢٠ سؤال",
           "url": "files/geo-u3-booklet.pdf"
