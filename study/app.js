@@ -1280,7 +1280,7 @@
   }
 
   /* ---------- الإشعارات: بتتولد من نشر الدروس نفسه ---------- */
-  /* كل فيلم ليه وقت نشر كامل في publish-dates (تاريخ + ساعة). الدروس اللي نزلت في نفس المادة
+  /* كل فيديو ليه وقت نشر كامل في publish-dates (تاريخ + ساعة). الدروس اللي نزلت في نفس المادة
      خلال ساعة من أول واحد بتتجمع في إشعار واحد. التواريخ القديمة (يوم بس) مش بتعمل إشعار. */
   var NOTIF_WINDOW = 3600000;
   function notifList() {
@@ -2137,14 +2137,14 @@
       var probs = c.probs.filter(hasFilm);
       if (probs.length) {
         h += '<h2 class="sec-t">مسائل محلولة (' + probs.length + ')</h2>' +
-          '<div class="srcnote">' + (partsAll.length ? 'حل أسئلة الباب خطوة بخطوة، جزء ورا جزء.' : 'فيلم الشرح لسه بينزل — اللي تحت ده حل الأسئلة على مستوى الامتحان.') + '</div>' +
+          '<div class="srcnote">' + (partsAll.length ? 'حل أسئلة الباب خطوة بخطوة، جزء ورا جزء.' : 'فيديو الشرح لسه بينزل — اللي تحت ده حل الأسئلة على مستوى الامتحان.') + '</div>' +
           vlistHTML(probs, sid) + '<div class="vwrap"></div>';
       }
     }
-    /* الفرع اللي لسه مفيهوش فيلم: بنعرض وحداته ودروسه بترتيب كتاب الوزارة، من غير أي درس فاضي */
+    /* الفرع اللي لسه مفيهوش فيديو: بنعرض وحداته ودروسه بترتيب كتاب الوزارة، من غير أي درس فاضي */
     if (c.units && c.units.length && !partsAll.length) {
       h += '<h2 class="sec-t">وحدات الفرع (' + c.units.length + ')</h2>' +
-        '<div class="srcnote">الوحدات والدروس بترتيب كتاب الوزارة. الدرس بيتفتح هنا أول ما فيلمه يخلص.</div>' +
+        '<div class="srcnote">الوحدات والدروس بترتيب كتاب الوزارة. الدرس بيتفتح هنا أول ما فيديوه يخلص.</div>' +
         '<div class="panel">' +
         c.units.map(function (u) {
           return '<div class="unitrow"><b>' + esc(u.name) + '</b>' +
@@ -2404,7 +2404,7 @@
     return '<div class="paywall">' +
       '<span class="pw-ic">' + IC_LOCK + '</span>' +
       '<b>المعسكرات بالاشتراك</b>' +
-      '<p>' + ar(c.price) + ' جنيه مرة واحدة — كل معسكرات منتصف العام في كل المواد، ودائم على حسابك. فيلم الشرح، فيلم الحل، الملزمة، وامتحان كل معسكر.</p>' +
+      '<p>' + ar(c.price) + ' جنيه مرة واحدة — كل معسكرات منتصف العام في كل المواد، ودائم على حسابك. فيديو الشرح، فيديو الحل، الملزمة، وامتحان كل معسكر.</p>' +
       '<a class="btn btn-cobalt btn-block" href="#/subscribe">اشترك دلوقتي</a>' +
       waGroupBtn() +
       '</div>';
@@ -2579,7 +2579,7 @@
         '<div class="subhero">' +
           '<span class="kicker lime-k">معسكرات منتصف العام</span>' +
           '<h1>انت مشترك ✓</h1>' +
-          '<p>كل معسكرات منتصف العام في كل المواد مفتوحة على حسابك — الحالية واللي تيجي بعد كده. فيلم الشرح، فيلم الحل، الملزمة، وامتحان كل معسكر.</p>' +
+          '<p>كل معسكرات منتصف العام في كل المواد مفتوحة على حسابك — الحالية واللي تيجي بعد كده. فيديو الشرح، فيديو الحل، الملزمة، وامتحان كل معسكر.</p>' +
           '<div class="price"><b>✓</b><span>مفعّل</span><small>' + (when ? 'الاشتراك اتفعّل ' + esc(when) : 'الاشتراك شغال على الحساب ده') + ' — ومش محتاج كود تاني</small></div>' +
         '</div>' +
         '<a class="btn btn-cobalt btn-block" href="#/camps">روح للمعسكرات</a>' +
@@ -2598,7 +2598,7 @@
       '<div class="subhero">' +
         '<span class="kicker lime-k">معسكرات منتصف العام</span>' +
         '<h1>اشترك في المعسكرات</h1>' +
-        '<p>كل معسكرات منتصف العام في كل المواد — أحياء وجيولوجيا، وكيمياء، وفيزيا، وعربي، وإنجليزي، ورياضة — وأي مادة تيجي بعد كده. فيلم شرح لكل باب، فيلم حل، الملزمة PDF، وامتحان على كل معسكر مع عدّاد تقدّم وشهادة.</p>' +
+        '<p>كل معسكرات منتصف العام في كل المواد — أحياء وجيولوجيا، وكيمياء، وفيزيا، وعربي، وإنجليزي، ورياضة — وأي مادة تيجي بعد كده. فيديو شرح لكل باب، فيديو حل، الملزمة PDF، وامتحان على كل معسكر مع عدّاد تقدّم وشهادة.</p>' +
         '<div class="price"><b>' + ar(c.price) + '</b><span>جنيه</span><small>مرة واحدة — كل المواد، ودائم على حسابك</small></div>' +
       '</div>' +
       '<h2 class="sec-t">خطوات الاشتراك</h2>' +
@@ -2764,8 +2764,8 @@
           '<b>' + esc(campDayTitle(cp, d)) + '</b><span>' + (chn0 ? esc(chn0.name) + ' · ' : '') + 'امتحان ' + ar((((((window.CONTENT || {}).camps || {})[d.exam] || {}).exam || {}).questions || []).length) + ' سؤال</span></div></div>' +
         campFailHtml() +
         '<div class="lockprev">' +
-          '<div class="lp-row"><span class="lp-ic">' + PI.play + '</span><span class="lp-tx"><b>فيلم الشرح — الباب كامل</b><small>مقفول · بيتفتح مع الاشتراك</small></span><span class="lp-lock">' + IC_LOCK + '</span></div>' +
-          '<div class="lp-row"><span class="lp-ic">' + PI.play + '</span><span class="lp-tx"><b>فيلم الحل والمسائل</b><small>مقفول · بيتفتح مع الاشتراك</small></span><span class="lp-lock">' + IC_LOCK + '</span></div>' +
+          '<div class="lp-row"><span class="lp-ic">' + PI.play + '</span><span class="lp-tx"><b>فيديو الشرح — الباب كامل</b><small>مقفول · بيتفتح مع الاشتراك</small></span><span class="lp-lock">' + IC_LOCK + '</span></div>' +
+          '<div class="lp-row"><span class="lp-ic">' + PI.play + '</span><span class="lp-tx"><b>فيديو الحل والمسائل</b><small>مقفول · بيتفتح مع الاشتراك</small></span><span class="lp-lock">' + IC_LOCK + '</span></div>' +
           (chn0 && chn0.pdf ? '<div class="lp-row"><span class="lp-ic">PDF</span><span class="lp-tx"><b>' + esc(chn0.pdf.t) + '</b><small>مقفولة · بتتفتح مع الاشتراك</small></span><span class="lp-lock">' + IC_LOCK + '</span></div>' : '') +
         '</div>' +
         campPaywallHtml(cp) +
@@ -2810,11 +2810,11 @@
 
     var fl = d.films || cp.films;
     if (fl) {
-      h += '<h2 class="sec-t">فيلم المعسكر</h2>' +
-        '<div class="filmrow" data-film="' + esc(fl.explain) + '" data-title="فيلم الشرح — ' + esc(campDayTitle(cp, d)) + '">' +
-          '<span class="fr-ic">' + PI.play + '</span><span class="fr-tx"><b>فيلم الشرح — الباب كامل</b><small>' + ar(fl.explainMin || 0) + ' دقيقة · كل أجزاء الباب في فيلم واحد</small></span><span class="fr-go">شاهد</span></div>' +
-        '<div class="filmrow" data-film="' + esc(fl.solve) + '" data-title="فيلم الحل — ' + esc(campDayTitle(cp, d)) + '">' +
-          '<span class="fr-ic">' + PI.play + '</span><span class="fr-tx"><b>فيلم الحل والمسائل</b><small>' + ar(fl.solveMin || 0) + ' دقيقة · حل خطوة بخطوة ومراجعة الباب</small></span><span class="fr-go">شاهد</span></div>' +
+      h += '<h2 class="sec-t">فيديو المعسكر</h2>' +
+        '<div class="filmrow" data-film="' + esc(fl.explain) + '" data-title="فيديو الشرح — ' + esc(campDayTitle(cp, d)) + '">' +
+          '<span class="fr-ic">' + PI.play + '</span><span class="fr-tx"><b>فيديو الشرح — الباب كامل</b><small>' + ar(fl.explainMin || 0) + ' دقيقة · كل أجزاء الباب في فيديو واحد</small></span><span class="fr-go">شاهد</span></div>' +
+        '<div class="filmrow" data-film="' + esc(fl.solve) + '" data-title="فيديو الحل — ' + esc(campDayTitle(cp, d)) + '">' +
+          '<span class="fr-ic">' + PI.play + '</span><span class="fr-tx"><b>فيديو الحل والمسائل</b><small>' + ar(fl.solveMin || 0) + ' دقيقة · حل خطوة بخطوة ومراجعة الباب</small></span><span class="fr-go">شاهد</span></div>' +
         '<div class="vwrap" id="campfilm"></div>';
     }
     if (d.booklet) {

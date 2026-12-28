@@ -1174,7 +1174,7 @@ window.SUBJECTS = [
       {
         "parts": [
           {
-            "t": "مراجعة الباب الرابع: دوائر التيار المتردد (الفيلم القديم)",
+            "t": "مراجعة الباب الرابع: دوائر التيار المتردد (الفيديو القديم)",
             "dur": "22:12",
             "exam": 20,
             "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@bec7381/videos/phys-4-1.mp4",
@@ -2247,7 +2247,7 @@ window.SUBJECTS = [
         "name": "الدولة في الجغرافيا السياسية",
         "exam": 201,
         "parts": [
-          { "t": "الدولة في الجغرافيا السياسية — الفيلم الكامل", "dur": "10:08", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@77ea6dd/videos/geo-1.mp4", "poster": "videos/geo-1-shot.jpg" }
+          { "t": "الدولة في الجغرافيا السياسية — الفيديو الكامل", "dur": "10:08", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@77ea6dd/videos/geo-1.mp4", "poster": "videos/geo-1-shot.jpg" }
         ],
         "pdf": {
           "t": "ملزمة الدولة في الجغرافيا السياسية — ١٢ صفحة + امتحان ٢٠ سؤال",
@@ -2259,7 +2259,7 @@ window.SUBJECTS = [
         "name": "أنواع الدولة والنظام السياسي والانتخابي",
         "exam": 202,
         "parts": [
-          { "t": "أنواع الدولة والنظام السياسي والانتخابي — الفيلم الكامل", "dur": "9:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@51bbeed/videos/geo-2.mp4", "poster": "videos/geo-2-shot.jpg" }
+          { "t": "أنواع الدولة والنظام السياسي والانتخابي — الفيديو الكامل", "dur": "9:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@51bbeed/videos/geo-2.mp4", "poster": "videos/geo-2-shot.jpg" }
         ],
         "pdf": {
           "t": "ملزمة أنواع الدولة والنظام الانتخابي — ١٢ صفحة + امتحان ٢٠ سؤال",
@@ -2271,7 +2271,7 @@ window.SUBJECTS = [
         "name": "الحدود السياسية: مفهومها وأنواعها",
         "exam": 203,
         "parts": [
-          { "t": "الحدود السياسية: مفهومها وأنواعها — الفيلم الكامل", "dur": "10:03", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@b181b1e/videos/geo-3.mp4", "poster": "videos/geo-3-shot.jpg" }
+          { "t": "الحدود السياسية: مفهومها وأنواعها — الفيديو الكامل", "dur": "10:03", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@b181b1e/videos/geo-3.mp4", "poster": "videos/geo-3-shot.jpg" }
         ],
         "pdf": {
           "t": "ملزمة الحدود السياسية — ١٢ صفحة + امتحان ٢٠ سؤال",
@@ -2283,7 +2283,7 @@ window.SUBJECTS = [
         "name": "تطور خريطة العالم السياسية والمشكلات المرتبطة بها",
         "exam": 204,
         "parts": [
-          { "t": "تطور خريطة العالم السياسية — الفيلم الكامل", "dur": "10:59", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@58aa779/videos/geo-4.mp4", "poster": "videos/geo-4-shot.jpg" }
+          { "t": "تطور خريطة العالم السياسية — الفيديو الكامل", "dur": "10:59", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@58aa779/videos/geo-4.mp4", "poster": "videos/geo-4-shot.jpg" }
         ],
         "pdf": {
           "t": "ملزمة تطور خريطة العالم السياسية — ١٢ صفحة + امتحان ٢٠ سؤال",
@@ -2295,7 +2295,7 @@ window.SUBJECTS = [
         "name": "مشكلات اقتصادية ذات بعد سياسي",
         "exam": 205,
         "parts": [
-          { "t": "مشكلات اقتصادية ذات بعد سياسي — الفيلم الكامل", "dur": "9:36", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@1870f3b/videos/geo-5.mp4", "poster": "videos/geo-5-shot.jpg" }
+          { "t": "مشكلات اقتصادية ذات بعد سياسي — الفيديو الكامل", "dur": "9:36", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@1870f3b/videos/geo-5.mp4", "poster": "videos/geo-5-shot.jpg" }
         ],
         "pdf": {
           "t": "ملزمة المشكلات الاقتصادية ذات البعد السياسي — ١٢ صفحة + امتحان ٢٠ سؤال",
@@ -2307,7 +2307,7 @@ window.SUBJECTS = [
         "name": "مشكلات اجتماعية ذات بعد سياسي",
         "exam": 206,
         "parts": [
-          { "t": "مشكلات اجتماعية ذات بعد سياسي — الفيلم الكامل", "dur": "10:10", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@d612a09/videos/geo-6.mp4", "poster": "videos/geo-6-shot.jpg" }
+          { "t": "مشكلات اجتماعية ذات بعد سياسي — الفيديو الكامل", "dur": "10:10", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@d612a09/videos/geo-6.mp4", "poster": "videos/geo-6-shot.jpg" }
         ],
         "pdf": {
           "t": "ملزمة المشكلات الاجتماعية ذات البعد السياسي — ١٢ صفحة + امتحان ٢٠ سؤال",
@@ -2319,7 +2319,7 @@ window.SUBJECTS = [
         "name": "التكتلات الاقتصادية",
         "exam": 207,
         "parts": [
-          { "t": "التكتلات الاقتصادية — الفيلم الكامل", "dur": "10:07", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c782dbc/videos/geo-7.mp4", "poster": "videos/geo-7-shot.jpg" }
+          { "t": "التكتلات الاقتصادية — الفيديو الكامل", "dur": "10:07", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c782dbc/videos/geo-7.mp4", "poster": "videos/geo-7-shot.jpg" }
         ],
         "pdf": {
           "t": "ملزمة التكتلات الاقتصادية — ١٢ صفحة + امتحان ٢٠ سؤال",
@@ -2331,7 +2331,7 @@ window.SUBJECTS = [
         "name": "الأحلاف العسكرية",
         "exam": 208,
         "parts": [
-          { "t": "الأحلاف العسكرية — الفيلم الكامل", "dur": "10:09", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@01dc5d4/videos/geo-8.mp4", "poster": "videos/geo-8-shot.jpg" }
+          { "t": "الأحلاف العسكرية — الفيديو الكامل", "dur": "10:09", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@01dc5d4/videos/geo-8.mp4", "poster": "videos/geo-8-shot.jpg" }
         ],
         "pdf": {
           "t": "ملزمة الأحلاف العسكرية — ١٢ صفحة + امتحان ٢٠ سؤال",
@@ -2343,7 +2343,7 @@ window.SUBJECTS = [
         "name": "ماهية العلاقات الدولية",
         "exam": 209,
         "parts": [
-          { "t": "ماهية العلاقات الدولية — الفيلم الكامل", "dur": "9:53", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@be25a4e/videos/geo-9.mp4", "poster": "videos/geo-9-shot.jpg" }
+          { "t": "ماهية العلاقات الدولية — الفيديو الكامل", "dur": "9:53", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@be25a4e/videos/geo-9.mp4", "poster": "videos/geo-9-shot.jpg" }
         ],
         "pdf": {
           "t": "ملزمة ماهية العلاقات الدولية — ١٢ صفحة + امتحان ٢٠ سؤال",
@@ -2355,7 +2355,7 @@ window.SUBJECTS = [
         "name": "النظام العالمي الجديد",
         "exam": 210,
         "parts": [
-          { "t": "النظام العالمي الجديد — الفيلم الكامل", "dur": "9:52", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c75dc44/videos/geo-10.mp4", "poster": "videos/geo-10-shot.jpg" }
+          { "t": "النظام العالمي الجديد — الفيديو الكامل", "dur": "9:52", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c75dc44/videos/geo-10.mp4", "poster": "videos/geo-10-shot.jpg" }
         ],
         "pdf": {
           "t": "ملزمة النظام العالمي الجديد — ١٢ صفحة + امتحان ٢٠ سؤال",
