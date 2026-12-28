@@ -2270,7 +2270,9 @@ window.SUBJECTS = [
         "n": 3,
         "name": "الحدود السياسية: مفهومها وأنواعها",
         "exam": 203,
-        "parts": [],
+        "parts": [
+          { "t": "الحدود السياسية: مفهومها وأنواعها — الفيلم الكامل", "dur": "10:03", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@b181b1e/videos/geo-3.mp4", "poster": "videos/geo-3-shot.jpg" }
+        ],
         "pdf": {
           "t": "ملزمة الحدود السياسية — ١٢ صفحة + امتحان ٢٠ سؤال",
           "url": "files/geo-u2-booklet.pdf"
