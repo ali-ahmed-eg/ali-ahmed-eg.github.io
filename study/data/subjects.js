@@ -2255,7 +2255,9 @@ window.SUBJECTS = [
         "n": 2,
         "name": "أنواع الدولة والنظام السياسي والانتخابي",
         "exam": 202,
-        "parts": [],
+        "parts": [
+          { "t": "أنواع الدولة والنظام السياسي والانتخابي — الفيلم الكامل", "dur": "9:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@51bbeed/videos/geo-2.mp4", "poster": "videos/geo-2-shot.jpg" }
+        ],
         "pdf": {
           "t": "ملزمة أنواع الدولة والنظام الانتخابي — ١٢ صفحة + امتحان ٢٠ سؤال",
           "url": "files/geo-u1b-booklet.pdf"
