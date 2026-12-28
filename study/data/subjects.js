@@ -2306,7 +2306,9 @@ window.SUBJECTS = [
         "n": 6,
         "name": "مشكلات اجتماعية ذات بعد سياسي",
         "exam": 206,
-        "parts": [],
+        "parts": [
+          { "t": "مشكلات اجتماعية ذات بعد سياسي — الفيلم الكامل", "dur": "10:10", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@d612a09/videos/geo-6.mp4", "poster": "videos/geo-6-shot.jpg" }
+        ],
         "pdf": {
           "t": "ملزمة المشكلات الاجتماعية ذات البعد السياسي — ١٢ صفحة + امتحان ٢٠ سؤال",
           "url": "files/geo-u2d-booklet.pdf"
