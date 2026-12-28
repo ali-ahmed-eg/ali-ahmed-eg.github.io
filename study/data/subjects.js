@@ -1725,7 +1725,10 @@ window.SUBJECTS = [
                   "t": "النسبة بين حدين متتاليين من مفكوك ذات الحدين",
                   "u": "الوحدة الأولى: نظرية ذات الحدين",
                   "code": "٣-١",
-                  "exam": 52
+                  "exam": 52,
+                  "dur": "12:10",
+                  "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@686cb0e/videos/math-3-1.mp4",
+                  "poster": "videos/poster-3-1.jpg"
             },
             {
                   "t": "الصورة المثلثية للعدد المركب",
