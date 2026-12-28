@@ -18,6 +18,7 @@
     '.qz-btn.ghost{background:var(--paper)}',
     '.qz-btn:disabled{opacity:.55;cursor:default;box-shadow:none}',
     '.qz-lab{font-size:13px;color:var(--muted);margin-inline-end:4px}',
+    '.qz-bsm{text-align:center;font-family:"QuranText","Aref Ruqaa",serif;font-size:26px;line-height:2;color:var(--ink);margin:16px 0 6px}',
     '.qz-ayah{background:var(--paper);border:2px solid var(--ink);border-radius:20px;padding:16px 16px 12px;margin:12px 0;box-shadow:var(--sh-sm)}',
     '.qz-ayah.playing{border-color:var(--cobalt);box-shadow:0 0 0 3px var(--cobalt-soft),var(--sh-sm)}',
     '.qz-ayah .top{display:flex;align-items:center;gap:10px;margin-bottom:10px}',
@@ -172,11 +173,23 @@
       '</div>' +
       '<div id="qzlist"' + (hide ? ' class="qz-hide"' : '') + '>';
 
+    var bsm = '';
+    var firstA = L.ayahs[0];
+    if (firstA) {
+      var ft = firstA.t.split(' ');
+      var w0 = (ft[0] || '').replace(/[\u064B-\u065F\u0670]/g, '');
+      if (w0 === 'بسم' && ft.length > 4) {
+        bsm = ft.slice(0, 4).join(' ');
+      }
+    }
+    if (bsm) {
+      h += '<div class="qz-bsm">' + esc(bsm) + '</div>';
+    }
     L.ayahs.forEach(function (a, i) {
       h += '<div class="qz-ayah" id="qza' + a.n + '">' +
         '<div class="top"><span class="qz-num">' + ar(a.n) + '</span>' +
         '<button type="button" class="qz-play" data-i="' + i + '" aria-label="تشغيل">' + PLAY + '</button></div>' +
-        '<div class="qz-txt" data-n="' + a.n + '">' + esc(a.t) + '</div>' +
+        '<div class="qz-txt" data-n="' + a.n + '">' + esc(bsm && i === 0 ? a.t.split(' ').slice(4).join(' ') : a.t) + '</div>' +
         '<button type="button" class="qz-tog" data-taf="' + a.n + '">التفسير</button>' +
         '<div class="qz-taf"><b>التفسير الميسّر</b>' + esc(a.f) + '</div>' +
         '</div>';
