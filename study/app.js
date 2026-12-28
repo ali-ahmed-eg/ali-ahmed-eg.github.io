@@ -115,6 +115,14 @@
     if (j) { try { localStorage.setItem(WA_BANNER_KEY, '1'); } catch (err2) {} }
   });
   function waLink(text) { return 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(text); }
+  /* زرار «كلمني على واتساب» للاشتراك — بيروح على رقم مستر علي ومعاه كود الطالب */
+  function waSubLink() {
+    var u = (window.Store && Store.currentUser && Store.currentUser()) || {};
+    return waLink('عايز أشترك في معسكرات ذاكرلي' + (u.code ? ' — كود الطالب: ' + u.code : ''));
+  }
+  function waSubBtn(cls) {
+    return '<a class="' + (cls || 'btn btn-cobalt btn-block') + '" href="' + waSubLink() + '" target="_blank" rel="noopener">✆ كلمني على واتساب</a>';
+  }
   function waHelp() {
     var u = (window.Store && Store.currentUser && Store.currentUser()) || {};
     var t = 'نسيت باسورد حسابي على المنصة';
@@ -1096,7 +1104,9 @@
         '<span style="font-size:13.5px;color:var(--muted)">خلّصت ' + ar(st.done) + ' من ' + ar(st.total) + ' باب</span></span>' +
         '<span style="font-size:15.5px;font-weight:900;color:var(--cobalt-d)">' + ar(pct) + '٪</span></a>';
     });
-    h += '</div></div>';
+    h += '</div>' +
+      '<p style="color:var(--muted);margin:16px 4px 10px;font-size:15px;line-height:1.7">عايز تشترك في المعسكرات؟ كلمنا على واتساب وهنبعتلك كود على حسابك.</p>' +
+      waSubBtn() + '</div>';
     app.innerHTML = h;
     window.scrollTo(0, 0);
   }
@@ -2552,7 +2562,10 @@
     h += '<div class="camps">' +
       (live.length ? live.map(campCard).join('') : '') +
       (soon.length ? '<div class="campsec-h">معسكرات بتتجهّز</div>' + soon.map(campCardSoon).join('') : '') +
-      (!list.length ? '<div class="empty"><b>مفيش معسكرات لسه</b></div>' : '') + '</div>';
+      (!list.length ? '<div class="empty"><b>مفيش معسكرات لسه</b></div>' : '') + '</div>' +
+      '<div class="sec-t" style="margin-top:18px">عايز تشترك أو عندك سؤال؟</div>' +
+      '<p style="color:var(--muted);font-size:14.5px;line-height:1.8;margin:0 0 10px">كلمنا على واتساب، وهنبعتلك كود الاشتراك على حسابك.</p>' +
+      waSubBtn();
     app.innerHTML = h + '</div>';
     window.scrollTo(0, 0);
   }
