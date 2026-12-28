@@ -2330,7 +2330,9 @@ window.SUBJECTS = [
         "n": 8,
         "name": "الأحلاف العسكرية",
         "exam": 208,
-        "parts": [],
+        "parts": [
+          { "t": "الأحلاف العسكرية — الفيلم الكامل", "dur": "10:09", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@01dc5d4/videos/geo-8.mp4", "poster": "videos/geo-8-shot.jpg" }
+        ],
         "pdf": {
           "t": "ملزمة الأحلاف العسكرية — ١٢ صفحة + امتحان ٢٠ سؤال",
           "url": "files/geo-u3b-booklet.pdf"
