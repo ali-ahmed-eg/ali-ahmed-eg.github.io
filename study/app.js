@@ -285,8 +285,8 @@
     if (seg[0] === 'forgot') return renderForgot();
     /* لودو مع صاحبك: الرابط بالكود بيفتح من غير حساب — صاحبك مش لازم يعمل حساب عشان يلعب */
     if (seg[0] === 'break') return renderBreak(seg[1] || '');
-    /* قسم القرآن الكريم: مفتوح من غير حساب — قسم تعليمي مالوش بيانات طلبة */
-    if (seg[0] === 'quran') { if (window.Quran && window.Quran.render) return window.Quran.render(seg); }
+    /* قسم القرآن والتفسير: مفتوحين من غير حساب — أقسام تعليمية مالها بيانات طلبة */
+    if (seg[0] === 'quran' || seg[0] === 'tafseer') { if (window.Quran && window.Quran.render) return window.Quran.render(seg); }
     if (!authed()) { go('#/'); return; }
     /* أول مرة بعد الدخول: بنجيب بيانات لوحة الطلبة والنقاط من السيرفر وبعدين نرسم تاني */
     if (!campAccessAsked) { campLoadAccess(function () { route(); }); return; }
@@ -1948,10 +1948,14 @@
       '<h2 class="sec-t">الأبواب</h2>' +
       '<div class="clist">';
     /* القرآن الكريم: مدخل لدروس التلاوة والتفسير قبل أبواب المادة */
-    if (sid === 'quran') {
-      h += '<a class="ccard" href="#/quran"><span class="ccnum">ق</span>' +
-        '<span class="cc-body"><b>دروس القرآن الكريم — آية آية</b>' +
-        '<span class="cc-meta"><span class="chip">تلاوة قارئ</span><span class="chip grey">تفسير ميسّر</span><span class="chip grey">اختبار تسميع</span></span></span>' +
+    if (sid === 'quran' || sid === 'tafseer') {
+      var qzT = sid === 'tafseer' ? 'التفسير — شرح مبسط' : 'دروس القرآن الكريم — آية آية';
+      var qzC = sid === 'tafseer'
+        ? '<span class="chip">شرح مبسط</span><span class="chip grey">تفسير الميسّر</span><span class="chip grey">اختبار معاني</span>'
+        : '<span class="chip">تلاوة قارئ</span><span class="chip grey">تفسير ميسّر</span><span class="chip grey">اختبار تسميع</span>';
+      h += '<a class="ccard" href="#/' + sid + '"><span class="ccnum">' + (sid === 'tafseer' ? 'ت' : 'ق') + '</span>' +
+        '<span class="cc-body"><b>' + qzT + '</b>' +
+        '<span class="cc-meta">' + qzC + '</span></span>' +
         '<span class="cc-arrow">' + IC.next + '</span></a>';
     }
     shownChapters(s).forEach(function (c) {

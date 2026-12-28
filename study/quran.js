@@ -18,6 +18,9 @@
     '.qz-btn.ghost{background:var(--paper)}',
     '.qz-btn:disabled{opacity:.55;cursor:default;box-shadow:none}',
     '.qz-lab{font-size:13px;color:var(--muted);margin-inline-end:4px}',
+    '.qz-note{background:var(--butter);border:2px solid var(--ink);border-radius:14px;padding:10px 12px;margin-top:12px;font-size:13.5px;line-height:1.9;color:var(--ink)}',
+    '.qz-brief{background:var(--cream);border-top:1.5px dashed var(--dot);margin-top:12px;padding-top:10px;font-size:14.5px;line-height:2.05;color:var(--ink)}',
+    '.qz-brief b{display:block;font-family:var(--disp);font-size:15px;margin-bottom:6px;color:var(--cobalt-d)}',
     '.qz-bsm{text-align:center;font-family:"QuranText","Aref Ruqaa",serif;font-size:26px;line-height:2;color:var(--ink);margin:16px 0 6px}',
     '.qz-ayah{background:var(--paper);border:2px solid var(--ink);border-radius:20px;padding:16px 16px 12px;margin:12px 0;box-shadow:var(--sh-sm)}',
     '.qz-ayah.playing{border-color:var(--cobalt);box-shadow:0 0 0 3px var(--cobalt-soft),var(--sh-sm)}',
@@ -67,9 +70,23 @@
   function ls(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }
   function ss(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
-  var D = window.QURAN || { reciters: [], lessons: [] };
-  var REC = D.reciters || [];
-  var rec = ls('qz-rec', (REC[0] || {}).id || 'alafasy');
+  var D = { reciters: [], lessons: [] };
+  var CUR = { base: '#/quran', title: 'القرآن الكريم', kicker: 'مسار الأزهر', intro: '', sources: '', disclaimer: '', footer: '' };
+  function pick(seg) {
+    var t = !!(seg && seg[0] === 'tafseer');
+    D = (t ? window.TAFSEER : window.QURAN) || { reciters: [], lessons: [] };
+    CUR = {
+      base: t ? '#/tafseer' : '#/quran',
+      title: D.title || (t ? 'التفسير' : 'القرآن الكريم'),
+      kicker: D.kicker || (t ? 'شرح مبسط' : 'مسار الأزهر'),
+      intro: D.intro || 'كل درس: الآيات آية آية بتلاوة قارئ، والتفسير الميسّر تحت كل آية، واختبار تسميع ومعاني في آخر الدرس.',
+      sources: D.sources || '',
+      disclaimer: D.disclaimer || '',
+      footer: D.footer || ''
+    };
+  }
+  function recs() { return D.reciters || []; }
+  var rec = ls('qz-rec', 'alafasy');
   var hide = ls('qz-hide', '0') === '1';
   var audio = null, playing = -1, queue = [], lessonNow = null;
 
@@ -129,24 +146,23 @@
   function index() {
     stop();
     var app = document.getElementById('app');
-    var h = '<div class="app qz-page">' + appbar('القرآن الكريم', '#/') +
+    var h = '<div class="app qz-page">' + appbar(CUR.title, '#/') +
       '<div class="qz-hero">' +
-        '<span class="kicker cobalt">مسار الأزهر</span>' +
-        '<h1>القرآن الكريم</h1>' +
-        '<p>كل درس: الآيات آية آية بتلاوة قارئ، والتفسير الميسّر تحت كل آية، واختبار تسميع ومعاني في آخر الدرس.</p>' +
-        '<div class="qz-src"><b>التلاوة:</b> ' + REC.map(function (r) { return esc(r.name); }).join(' · ') +
-        ' — تسجيلات آية بآية.<br><b>النص:</b> رسم المصحف العثماني من مشروع تنزيل (tanzil.net) عن طريق alquran.cloud، ومقابَل حرف بحرف على نسخة Quran.com.<br>' +
-        '<b>التفسير:</b> «الميسّر» الصادر عن مجمع الملك فهد لطباعة المصحف الشريف.</div>' +
+        '<span class="kicker cobalt">' + esc(CUR.kicker) + '</span>' +
+        '<h1>' + esc(CUR.title) + '</h1>' +
+        '<p>' + esc(CUR.intro) + '</p>' +
+        (CUR.sources ? '<div class="qz-src">' + CUR.sources + '</div>' : '') +
+        (CUR.disclaimer ? '<div class="qz-note">' + esc(CUR.disclaimer) + '</div>' : '') +
       '</div>' +
       '<h2 class="sec-t">الدروس</h2>';
     (D.lessons || []).forEach(function (L, i) {
       var best = ls('qz-best-' + L.id, '');
-      h += '<a class="qz-entry" href="#/quran/' + L.id + '">' +
+      h += '<a class="qz-entry" href="' + CUR.base + '/' + L.id + '">' +
         '<span class="ic">' + ar(i + 1) + '</span>' +
         '<span><b>' + esc(L.name) + '</b><span>' + esc(L.sub) + ' · ' + ar(L.ayahs.length) + ' آية · اختبار ' + ar((L.quiz || []).length) + ' سؤال' +
         (best ? ' · أحسن نتيجة ' + esc(best) : '') + '</span></span></a>';
     });
-    h += '<div class="qz-src">الترتيب على مقرر الحفظ في خطة الأزهر. باقي الدروس بتنزل ورا بعض بالترتيب.</div></div>';
+    h += '<div class="qz-src">' + (CUR.footer ? esc(CUR.footer) : 'الترتيب على مقرر الحفظ في خطة الأزهر. باقي الدروس بتنزل ورا بعض بالترتيب.') + '</div></div>';
     app.innerHTML = h;
     window.scrollTo(0, 0);
   }
@@ -155,15 +171,17 @@
     stop();
     lessonNow = L;
     var app = document.getElementById('app');
-    var h = '<div class="app qz-page">' + appbar(L.name, '#/quran') +
+    var h = '<div class="app qz-page">' + appbar(L.name, CUR.base) +
       '<div class="qz-hero">' +
         '<span class="kicker cobalt">' + esc(L.kicker || 'درس') + '</span>' +
         '<h1>' + esc(L.name) + '</h1>' +
         '<p>' + esc(L.sub) + '</p>' +
+        (L.brief ? '<div class="qz-brief"><b>شرح مبسط للدرس</b>' + esc(L.brief) + '</div>' : '') +
+        (CUR.disclaimer ? '<div class="qz-note">' + esc(CUR.disclaimer) + '</div>' : '') +
       '</div>' +
       '<div class="qz-bar">' +
         '<span class="qz-lab">القارئ:</span>' +
-        REC.map(function (r) {
+        recs().map(function (r) {
           return '<button type="button" class="qz-chip' + (r.id === rec ? ' on' : '') + '" data-rec="' + r.id + '">' + esc(r.name) + '</button>';
         }).join('') +
       '</div>' +
@@ -191,7 +209,7 @@
         '<button type="button" class="qz-play" data-i="' + i + '" aria-label="تشغيل">' + PLAY + '</button></div>' +
         '<div class="qz-txt" data-n="' + a.n + '">' + esc(bsm && i === 0 ? a.t.split(' ').slice(4).join(' ') : a.t) + '</div>' +
         '<button type="button" class="qz-tog" data-taf="' + a.n + '">التفسير</button>' +
-        '<div class="qz-taf"><b>التفسير الميسّر</b>' + esc(a.f) + '</div>' +
+        '<div class="qz-taf"><b>التفسير الميسّر</b>' + (a.fx ? 'الشرح مذكور مع الآية اللي قبلها.' : esc(a.f)) + '</div>' +
         '</div>';
     });
     h += '</div>';
@@ -215,7 +233,7 @@
     }
 
     h += '<div class="qz-src">النص القرآني برسم المصحف: مشروع تنزيل (tanzil.net) عبر alquran.cloud، ومقابَل على نسخة Quran.com. التفسير: «الميسّر» — مجمع الملك فهد. التلاوة: ' +
-      REC.map(function (r) { return esc(r.name); }).join(' / ') + ' (تسجيلات آية بآية).</div></div>';
+      recs().map(function (r) { return esc(r.name); }).join(' / ') + ' (تسجيلات آية بآية).</div></div>';
 
     app.innerHTML = h;
     window.scrollTo(0, 0);
@@ -324,6 +342,7 @@
   window.Quran = {
     render: function (seg) {
       inject();
+      pick(seg);
       document.body.className = 'theme-light';
       document.documentElement.setAttribute('data-theme', 'theme-light');
       var id = seg && seg[1];
