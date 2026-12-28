@@ -2577,8 +2577,8 @@
         '</div>';
     }
     var h = '<div class="dsteps"><div class="ds-h"><b>خطوات اليوم</b><span>' + ar(campStepsCount(d.n)) + ' من ٣</span></div>';
-    h += row(st.ex, '▶', 'اتفرج على فيلم الشرح', (fl.explain ? ar(fl.explainMin || 0) + ' دقيقة' : 'فيديو الباب'), 'ex');
-    h += row(st.so, '▶', 'اتفرج على فيلم الحل', (fl.solve ? ar(fl.solveMin || 0) + ' دقيقة' : 'حل أسئلة الباب'), 'so');
+    h += row(st.ex, '▶', 'اتفرج على فيديو الشرح', (fl.explain ? ar(fl.explainMin || 0) + ' دقيقة' : 'فيديو الباب'), 'ex');
+    h += row(st.so, '▶', 'اتفرج على فيديو الحل', (fl.solve ? ar(fl.solveMin || 0) + ' دقيقة' : 'حل أسئلة الباب'), 'so');
     h += row(st.exam, '✎', 'اعمل امتحان اليوم', st.best != null ? ('أحسن نتيجة ' + ar(st.best) + '/' + ar(st.total || 0) + (st.exam ? ' ✓' : ' · محتاج ٥٠٪ على الأقل')) : 'امتحان ' + ar((((campEx(cp, d) || {}).exam || {}).questions || []).length) + ' سؤال', 'exam',
       '<a class="ds-btn go" href="#/camps/' + esc(cp.id) + '/d/' + d.n + '/exam">' + (st.best != null ? 'عيد' : 'ابدأ') + '</a>');
     if (campDayComplete(d.n)) {
@@ -2946,7 +2946,7 @@
         '<div class="camplocked">' + IC_LOCK +
           '<b>اليوم ده لسه مقفول</b>' +
           (!campPrevDone(d.n)
-            ? '<p>عشان يفتح، خلّص خطوات اليوم اللي قبله: اتفرج على فيلم الشرح، واتفرج على فيلم الحل، واعمل امتحان اليوم — وتعدّي ٥٠٪.</p>'
+            ? '<p>عشان يفتح، خلّص خطوات اليوم اللي قبله: اتفرج على فيديو الشرح، واتفرج على فيديو الحل، واعمل امتحان اليوم — وتعدّي ٥٠٪.</p>'
             : '<p>بيفتح ' + esc(campDateTxt(campDayDate(cp, d.n))) + ' الساعة ٦ الصبح بتوقيت مصر. كل يوم بيفتح في يومه، والأيام اللي فاتت بتفضل مفتوحة.</p>') +
           '<span class="cl-date">' + (campPrevDone(d.n) ? 'يفتح ' + esc(campDateTxt(campDayDate(cp, d.n))) + ' · ٦:٠٠ ص' : 'خطوات اليوم ' + ar(d.n - 1) + ': ' + ar(campStepsCount(d.n - 1)) + ' من ٣') + '</span>' +
           '<a class="btn" href="#/camps/' + esc(cp.id) + (campPrevDone(d.n) ? '' : '/d/' + (d.n - 1)) + '">' + (campPrevDone(d.n) ? 'ارجع للمعسكر' : 'روح لليوم اللي قبله') + '</a>' +
@@ -2976,7 +2976,7 @@
 
     var fl = d.films || cp.films;
     if (fl && (fl.explain || fl.solve)) {
-      /* فيلم الشرح بيتعرض من أجزاء الباب، فمش بنكرره هنا لو اليوم عنده فيلم حل بس */
+      /* فيديو الشرح بيتعرض من أجزاء الباب، فمش بنكرره هنا لو اليوم عنده فيديو حل بس */
       h += '<h2 class="sec-t">' + ((fl.explain && fl.solve) ? 'فيديو المعسكر' : 'فيديو الحل والمسائل') + '</h2>';
       if (fl.explain) {
         h += '<div class="filmrow" data-step="ex" data-film="' + esc(fl.explain) + '" data-title="فيديو الشرح — ' + esc(campDayTitle(cp, d)) + '">' +
