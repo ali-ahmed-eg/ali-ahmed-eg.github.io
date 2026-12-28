@@ -110,6 +110,7 @@ window.CAMPS = [
 ];
 window.CAMPS = window.CAMPS.concat([
   {
+    "status": "soon",
     "id": "midyear-chem",
     "name": "معسكر منتصف العام",
     "sub": "كيمياء",
@@ -118,6 +119,7 @@ window.CAMPS = window.CAMPS.concat([
     "blurb": "نفس النظام: معسكر كل يوم باب كامل، شرح وحل وامتحان وملزمة."
   },
   {
+    "status": "soon",
     "id": "midyear-physics",
     "name": "معسكر منتصف العام",
     "sub": "فيزياء",
@@ -126,6 +128,7 @@ window.CAMPS = window.CAMPS.concat([
     "blurb": "مراجعة مكثفة على أبواب الترم الأول، مسألة ورا مسألة."
   },
   {
+    "status": "soon",
     "id": "midyear-arabic",
     "name": "معسكر منتصف العام",
     "sub": "لغة عربية",
@@ -134,6 +137,7 @@ window.CAMPS = window.CAMPS.concat([
     "blurb": "نحو وبلاغة وأدب ونصوص، معسكر كل يوم."
   },
   {
+    "status": "soon",
     "id": "midyear-english",
     "name": "معسكر منتصف العام",
     "sub": "إنجليزي",
@@ -142,6 +146,7 @@ window.CAMPS = window.CAMPS.concat([
     "blurb": "قواعد وكلمات وقطع، معسكر كل يوم."
   },
   {
+    "status": "soon",
     "id": "midyear-math",
     "name": "معسكر منتصف العام",
     "sub": "رياضيات",
