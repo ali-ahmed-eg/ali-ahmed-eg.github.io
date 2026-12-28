@@ -416,6 +416,7 @@ window.CAMPS = [
         ],
         "min": 20,
         "exam": 205,
+        "films": {"solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@50cc965/videos/geo-solve-5.mp4", "solveMin": 11},
         "booklet": "files/geo-u2c-booklet.pdf"
       },
       {
@@ -428,6 +429,7 @@ window.CAMPS = [
         ],
         "min": 20,
         "exam": 206,
+        "films": {"solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@50cc965/videos/geo-solve-6.mp4", "solveMin": 11},
         "booklet": "files/geo-u2d-booklet.pdf"
       },
       {
