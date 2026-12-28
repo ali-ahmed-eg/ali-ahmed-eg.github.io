@@ -2184,6 +2184,8 @@
     }
     setTheme('theme-exam');
     var ex = c.exam || {}, qs = ex.questions || [];
+    var mcqN = qs.filter(function (q) { return !(q.essay || !q.o || !q.o.length); }).length;
+    var essN = qs.length - mcqN;
     var ch = null; (s.chapters || []).forEach(function (x) { if (x.exam === n) ch = x; });
     var lesson = null;
     if (!ch) { (s.chapters || []).forEach(function (x) { (x.parts || []).forEach(function (pt) { if (pt.exam === n) lesson = { title: pt.t, chapter: x.name }; }); }); }
@@ -2206,11 +2208,11 @@
     var body = document.getElementById('body');
     body.innerHTML = '<div class="exintro"><div class="exam-intro">' +
         '<h2>جاهز تبدأ؟</h2>' +
-        '<p>' + (st && st.best != null ? 'أحسن نتيجة ليك ' + ar(st.best) + ' من ' + ar(st.total) + '. تقدر تعيده في أي وقت.' : 'اقرا السؤال كويس واختار الإجابة الصح. الوقت بيبدأ أول ما تدوس ابدأ.') + '</p>' +
+        '<p>' + (st && st.best != null ? 'أحسن نتيجة ليك ' + ar(st.best) + ' من ' + ar(st.total) + '. تقدر تعيده في أي وقت.' : 'اقرا السؤال كويس واختار الإجابة الصح.' + (essN ? ' وفي آخر الامتحان ' + ar(essN) + ' سؤال مقالي بتكتب إجابتك فيه.' : '') + ' الوقت بيبدأ أول ما تدوس ابدأ.') + '</p>' +
         '<div class="exstats">' +
           '<div><b>' + qs.length + '</b><span>سؤال</span></div>' +
           '<div><b>' + (ex.minutes || 15) + '</b><span>دقيقة</span></div>' +
-          '<div><b>' + (qs.length * 10) + '</b><span>نقطة</span></div>' +
+          '<div><b>' + (mcqN * 10) + '</b><span>نقطة</span></div>' +
         '</div>' +
       '</div></div><div class="nextbar"><button class="btn" id="start">ابدأ الامتحان</button></div>';
     document.getElementById('start').addEventListener('click', function () { runExam(body, sid, n, prepQuestions(qs, ex), ex); });
@@ -2223,19 +2225,24 @@
   }
   /* امتحان التسميع: ترتيب الأسئلة والاختيارات بيتلخبط كل محاولة */
   function prepQuestions(qs, ex) {
-    var list = qs.map(function (q) { return { q: q.q, e: q.e, o: q.o.slice(), c: q.c }; });
+    var list = qs.map(function (q) {
+      if (q.essay || !q.o || !q.o.length) return { q: q.q, e: q.e, a: q.a || '', essay: true };
+      return { q: q.q, e: q.e, o: q.o.slice(), c: q.c };
+    });
     /* كل امتحان على المنصة بيترتب من جديد كل محاولة: الأسئلة والاختيارات */
 
     list = list.map(function (q) {
+      if (q.essay) return q;
       var idx = q.o.map(function (_, k) { return k; });
       idx = shuffleArr(idx);
       return { q: q.q, e: q.e, o: idx.map(function (k) { return q.o[k]; }), c: idx.indexOf(q.c) };
     });
-    return shuffleArr(list);
+    /* الأسئلة المقالية بتتحط في آخر الامتحان دايماً */
+    return shuffleArr(list.filter(function (q) { return !q.essay; })).concat(list.filter(function (q) { return q.essay; }));
   }
 
   function runExam(body, sid, n, qs, ex) {
-    var total = qs.length, mins = ex.minutes || 15, i = 0, ans = new Array(total).fill(-1), left = mins * 60;
+    var total = qs.length, mins = ex.minutes || 15, i = 0, ans = new Array(total).fill(-1), txt = new Array(total).fill(''), left = mins * 60;
     var letters = ['أ', 'ب', 'ج', 'د', 'هـ', 'و', 'ز', 'ح', 'ط', 'ي'];
     body.innerHTML = '<div class="exam-hd"><span class="timer" id="tmrw"><span class="dot"></span><span id="tmr">' + ar(fmtTime(left)) + '</span></span>' +
       '<span class="qcnt"><b id="cntn">' + ar(1) + '</b> من ' + ar(total) + '</span></div>' +
@@ -2252,40 +2259,51 @@
     function draw() {
       document.getElementById('cntn').textContent = ar(i + 1);
       document.getElementById('qp').style.width = Math.round((i + 1) / total * 100) + '%';
-      document.getElementById('qt').innerHTML = qs[i].q;
-      document.getElementById('op').innerHTML = qs[i].o.map(function (o, k) {
-        return '<button class="opt' + (ans[i] === k ? ' sel' : '') + '" data-k="' + k + '"><span class="kbd">' + letters[k] + '</span><span dir="auto">' + o + '</span></button>';
-      }).join('');
-      Array.prototype.forEach.call(document.querySelectorAll('.opt'), function (b) {
-        b.addEventListener('click', function () { ans[i] = parseInt(b.getAttribute('data-k'), 10); draw(); });
-      });
+      var q = qs[i];
+      document.getElementById('qt').innerHTML = q.q + (q.essay ? ' <span style="display:inline-block;font-size:12px;padding:3px 10px;border-radius:999px;background:rgba(255,210,63,.18);color:#ffd23f;vertical-align:middle">سؤال مقالي</span>' : '');
+      if (q.essay) {
+        document.getElementById('op').innerHTML = '<textarea id="esx" dir="auto" rows="7" placeholder="اكتب إجابتك هنا…" style="width:100%;box-sizing:border-box;margin-top:14px;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:inherit;font:inherit;line-height:1.9;resize:vertical">' + esc(txt[i] || '') + '</textarea>';
+        var ta = document.getElementById('esx');
+        ta.addEventListener('input', function () { txt[i] = ta.value; });
+      } else {
+        document.getElementById('op').innerHTML = q.o.map(function (o, k) {
+          return '<button class="opt' + (ans[i] === k ? ' sel' : '') + '" data-k="' + k + '"><span class="kbd">' + letters[k] + '</span><span dir="auto">' + o + '</span></button>';
+        }).join('');
+        Array.prototype.forEach.call(document.querySelectorAll('.opt'), function (b) {
+          b.addEventListener('click', function () { ans[i] = parseInt(b.getAttribute('data-k'), 10); draw(); });
+        });
+      }
       document.getElementById('nx').textContent = i === total - 1 ? 'سلّم' : 'التالي';
       arFix(document.getElementById('app') || document.body);
     }
     document.getElementById('nx').addEventListener('click', function () {
       if (i < total - 1) { i++; draw(); return; }
-      var miss = ans.filter(function (a) { return a < 0; }).length;
+      var miss = 0; qs.forEach(function (q, k) { if (!q.essay && ans[k] < 0) miss++; });
       if (miss && !confirm('فاضل ' + miss + ' سؤال. تسلّم؟')) return;
       clearInterval(examTimer); examTimer = null; finish();
     });
     draw();
 
     function finish() {
-      var score = 0, wrong = [];
-      qs.forEach(function (q, k) { if (ans[k] === q.c) score++; else wrong.push({ q: q, a: ans[k] }); });
+      var score = 0, wrong = [], essays = [], mcqTotal = 0;
+      qs.forEach(function (q, k) {
+        if (q.essay) { essays.push({ q: q, t: (txt[k] || '').trim() }); return; }
+        mcqTotal++;
+        if (ans[k] === q.c) score++; else wrong.push({ q: q, a: ans[k] });
+      });
       var p = P(sid, n);
-      if (!p.exam || score > p.exam.best) p.exam = { best: score, total: total, at: new Date().toISOString() };
+      if (!p.exam || score > p.exam.best) p.exam = { best: score, total: mcqTotal, at: new Date().toISOString() };
       else p.exam.at = new Date().toISOString();
       save();
       var hd = document.querySelector('.lhead'); if (hd) hd.style.display = 'none';
-      var pct = Math.round(score / total * 100);
+      var pct = mcqTotal ? Math.round(score / mcqTotal * 100) : 0;
       var r = 74, c2 = 2 * Math.PI * r, off = c2 * (1 - pct / 100);
       var h = '<div class="res">' +
         '<div class="resring"><svg width="172" height="172" viewBox="0 0 172 172" aria-hidden="true">' +
           '<circle cx="86" cy="86" r="' + r + '" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="12"/>' +
           '<circle cx="86" cy="86" r="' + r + '" fill="none" stroke="url(#g1)" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + c2.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/>' +
           '<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#4bf7a1"/></linearGradient></defs>' +
-        '</svg><div class="rt"><b>' + ar(score) + '/' + ar(total) + '</b><span>' + ar(pct) + '٪</span></div></div>' +
+        '</svg><div class="rt"><b>' + ar(score) + '/' + ar(mcqTotal) + '</b><span>' + ar(pct) + '٪</span></div></div>' +
         '<div class="resline">' + (pct >= 80 ? 'ممتاز، كمّل كده' : pct >= 50 ? 'كويس، راجع اللي غلط' : 'راجع الباب تاني') + '</div>' +
         '<div class="pts">★ +' + ar(score * 10) + ' نقطة</div>' +
       '</div>';
@@ -2296,6 +2314,14 @@
             '<p class="aa" dir="auto">الصح: ' + w.q.o[w.q.c] + '</p>' + (w.q.e ? '<p class="why">' + w.q.e + '</p>' : '') + '</div>';
         }).join('');
       }
+      if (essays.length) {
+        h += '<div class="revhead">الأسئلة المقالية (' + ar(essays.length) + ') — قارن إجابتك بالنموذج</div>' + essays.map(function (w, k) {
+          return '<div class="rev"><p class="qq" dir="auto">' + ar(k + 1) + '. ' + w.q.q + '</p>' +
+            '<p class="why" dir="auto">' + (w.t ? 'إجابتك: ' + esc(w.t) : 'سيبتها فاضية') + '</p>' +
+            (w.q.a ? '<p class="aa" dir="auto">الإجابة النموذجية: ' + w.q.a + '</p>' : '') +
+            (w.q.e ? '<p class="why" dir="auto">' + w.q.e + '</p>' : '') + '</div>';
+        }).join('');
+      }
       body.innerHTML = h;
       arFix(body);
       var bar = document.createElement('div');
@@ -2303,7 +2329,7 @@
       bar.innerHTML = '<button class="btn" id="code">كود التسليم</button>';
       body.appendChild(bar);
       document.getElementById('code').addEventListener('click', function () {
-        var code = makeCode(sid, n, score, total);
+        var code = makeCode(sid, n, score, mcqTotal);
         P(sid, n).shamel = { code: code, at: new Date().toISOString() }; save();
         var d = document.createElement('div');
         d.className = 'codebox';
