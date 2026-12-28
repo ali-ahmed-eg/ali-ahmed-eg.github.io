@@ -509,7 +509,7 @@ window.CAMPS = [
         ],
         "min": 20,
         "exam": 101,
-        "films": {"solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@3b3d013/videos/hist-solve-1.mp4", "solveMin": 12},
+        "films": {"solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@0b6f10f/videos/hist-solve-1-v2.mp4", "solveMin": 12},
         "booklet": "files/hist-ch1-booklet.pdf"
       },
       {
@@ -525,6 +525,7 @@ window.CAMPS = [
         ],
         "min": 20,
         "exam": 102,
+        "films": {"solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@0b6f10f/videos/hist-solve-2.mp4", "solveMin": 13},
         "booklet": "files/hist-ch2-booklet.pdf"
       },
       {
