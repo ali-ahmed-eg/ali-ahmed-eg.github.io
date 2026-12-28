@@ -1718,8 +1718,8 @@ window.SUBJECTS = [
                   "code": "٢-١",
                   "exam": 51,
                   "dur": "12:20",
-                  "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@41ed3de/videos/math-1-2.mp4",
-                  "poster": "videos/math-1-2-shot.jpg"
+                  "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@3f3669f/videos/math-1-2-v3.mp4",
+                  "poster": "videos/poster-1-2-v3.jpg"
             },
             {
                   "t": "النسبة بين حدين متتاليين من مفكوك ذات الحدين",
