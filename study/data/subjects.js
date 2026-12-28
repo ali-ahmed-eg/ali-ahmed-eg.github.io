@@ -2282,7 +2282,9 @@ window.SUBJECTS = [
         "n": 4,
         "name": "تطور خريطة العالم السياسية والمشكلات المرتبطة بها",
         "exam": 204,
-        "parts": [],
+        "parts": [
+          { "t": "تطور خريطة العالم السياسية — الفيلم الكامل", "dur": "10:59", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@58aa779/videos/geo-4.mp4", "poster": "videos/geo-4-shot.jpg" }
+        ],
         "pdf": {
           "t": "ملزمة تطور خريطة العالم السياسية — ١٢ صفحة + امتحان ٢٠ سؤال",
           "url": "files/geo-u2b-booklet.pdf"
