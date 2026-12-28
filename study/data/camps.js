@@ -813,5 +813,63 @@ window.CAMPS = [
         "booklet": "files/english-u6-booklet.pdf"
       }
     ]
-  }
+  },
+  {
+  "id": "midyear-stats",
+  "name": "معسكر منتصف العام",
+  "sub": "إحصاء",
+  "subject": "statistics",
+  "start": "2027-02-12",
+  "end": "2027-02-16",
+  "openHour": 6,
+  "blurb": "٥ أيام من ١٢ لـ ١٦ فبراير: كل يوم باب كامل بفيديو الحل والامتحان والملزمة.",
+  "days": [
+    {
+      "n": 1,
+      "date": "2027-02-12",
+      "title": "معسكر الارتباط والانحدار",
+      "ch": 1,
+      "parts": [],
+      "min": 12,
+      "exam": 5011,
+      "films": {
+        "solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@f7fe251/videos/stat-solve-1.mp4",
+        "solveMin": 12
+      },
+      "booklet": "files/stat-d1-booklet.pdf"
+    },
+    {
+      "n": 2,
+      "date": "2027-02-13",
+      "title": "معسكر مقاييس متقدمة في الإحصاء",
+      "ch": 2,
+      "parts": [],
+      "exam": 5012
+    },
+    {
+      "n": 3,
+      "date": "2027-02-14",
+      "title": "معسكر الاحتمال",
+      "ch": 3,
+      "parts": [],
+      "exam": 5013
+    },
+    {
+      "n": 4,
+      "date": "2027-02-15",
+      "title": "معسكر المتغيرات العشوائية والتوزيعات",
+      "ch": 4,
+      "parts": [],
+      "exam": 5014
+    },
+    {
+      "n": 5,
+      "date": "2027-02-16",
+      "title": "معسكر التوزيع الطبيعي والتقدير",
+      "ch": 5,
+      "parts": [],
+      "exam": 5015
+    }
+  ]
+}
 ];
