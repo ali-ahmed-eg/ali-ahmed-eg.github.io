@@ -72,7 +72,8 @@
   function anyFilm(x) { return Array.isArray(x) ? x.some(hasFilm) : hasFilm(x); }
   function chapShown(sid, c) { return c.map === true || chQ(sid, c) > 0 || (c.parts || []).some(hasFilm) || anyFilm(c.review) || (c.probs || []).some(hasFilm); }
   function shownChapters(s) { return (s.chapters || []).filter(function (c) { return !c.hidden && chapShown(s.id, c); }); }
-  function subjShown(s) { return shownChapters(s).length > 0; }
+  /* مادة مخفية من القوايم (زي الفلسفة وعلم النفس بعد تغيير منهج الأدبي) — المحتوى بيفضل موجود بالرابط */
+  function subjShown(s) { return !(s && s.hidden) && shownChapters(s).length > 0; }
   function shownSubjects() { return (window.SUBJECTS || []).filter(function (s) { return trackOk(s) && subjShown(s); }); }
   function points() {
     var n = 0;

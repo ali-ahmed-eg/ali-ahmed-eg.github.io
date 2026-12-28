@@ -2369,6 +2369,7 @@ window.SUBJECTS = [
     "code": "PH",
     "name": "الفلسفة والمنطق",
     "tracks": ["literary"],
+    "hidden": true,
     "chapters": [
       {
         "n": 1,
@@ -2387,6 +2388,7 @@ window.SUBJECTS = [
     "code": "PS",
     "name": "علم النفس والاجتماع",
     "tracks": ["literary"],
+    "hidden": true,
     "chapters": [
       {
         "n": 1,
