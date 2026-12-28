@@ -3243,6 +3243,16 @@
       '</div>';
   }
 
+  /* اسم الأسبوع الحالي من التاريخ نفسه — مش نص ثابت */
+  function weekLabel() {
+    var now = new Date();
+    var d = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+    var back = (d.getUTCDay() + 1) % 7;             /* الأسبوع بيبدأ السبت */
+    var sat = new Date(d.getTime() - back * 86400000);
+    var end = new Date(sat.getTime() + 6 * 86400000);
+    return 'أسبوع ' + CAMP_WD[sat.getUTCDay()] + ' ' + ar(sat.getUTCDate()) + ' ' + CAMP_MONTHS[sat.getUTCMonth()] +
+           ' — ' + CAMP_WD[end.getUTCDay()] + ' ' + ar(end.getUTCDate()) + ' ' + CAMP_MONTHS[end.getUTCMonth()];
+  }
   /* ---------- النقاط والشارات ولوحة الشرف ---------- */
   function renderHonor() {
     setTheme('theme-light');
@@ -3255,7 +3265,7 @@
         '<a class="mk mkp" href="#/home" aria-label="ذاكرلي"></a>' +
       '</header>' +
       '<div class="page-head">' +
-        '<span class="kicker">أسبوع ٢١ ديسمبر</span>' +
+        '<span class="kicker">' + weekLabel() + '</span>' +
         '<h1 class="display">لوحة الشرف</h1>' +
         '<p>كل شرح أو رد بيساعد حد بيجيبلك نقاط وشارات. الترتيب بيتصفّر كل أسبوع.</p>' +
       '</div>' +
