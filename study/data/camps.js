@@ -442,6 +442,7 @@ window.CAMPS = [
         ],
         "min": 20,
         "exam": 207,
+        "films": {"solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c815506/videos/geo-solve-7.mp4", "solveMin": 11},
         "booklet": "files/geo-u3-booklet.pdf"
       },
       {
