@@ -2372,7 +2372,7 @@
 
   /* ---------- اشتراك المعسكرات ---------- */
   function CCFG() { return window.CAMP_CONFIG || { price: 50, vodafone: '', whatsapp: '', firstFree: false, ownerOpen: true }; }
-  var campPaid = false, campAccessAsked = false, campAccessFail = false, campSince = '';
+  var campPaid = false, campAccessAsked = false, campAccessFail = false, campSince = '', campOwner = false;
   function campLoadAccess(cb) {
     if (campAccessAsked) { if (cb) cb(campPaid); return; }
     campAccessAsked = true;
@@ -2390,7 +2390,7 @@
         return;
       }
       ownerCheck(function (isOwner) {
-        if (isOwner) { campPaid = true; campSince = ''; }
+        if (isOwner) { campPaid = true; campOwner = true; campSince = ''; }
         if (cb) cb(campPaid);
       });
     }, function () { campAccessFail = true; campPaid = false; if (cb) cb(false); });
@@ -2472,7 +2472,7 @@
   function campIsNew(cp) { var i = campTodayIndex(cp); return i <= 3; }
   var IC_LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg>';
   /* كل يوم بيفتح في يومه: الأيام اللي فاتت مفتوحة، واللي جاي مقفول لحد تاريخه */
-  function campDayOpen(cp, n) { return Date.now() >= campOpenAt(cp, n); }
+  function campDayOpen(cp, n) { return campOwner || Date.now() >= campOpenAt(cp, n); }
   function campDayLocked(cp, n) { return (!campDayOpen(cp, n) && !campDone(n)) || !campPrevDone(n); }
   function campP(n) { var s = DB.camps || {}; return s['p' + n] || {}; }
   function campEx(cp, d) {
