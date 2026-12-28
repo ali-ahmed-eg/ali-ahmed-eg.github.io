@@ -1087,7 +1087,7 @@
     setTheme('theme-dash');
     var h = '<div class="dash">' +
       '<div class="strip"><a class="ic" href="#/home">' + IC.back + '</a><span class="strip-brand">اشتراكاتي</span></div>' +
-      '<p style="color:var(--muted);margin:6px 4px 12px;font-size:15px;line-height:1.7">كل حاجة على المنصة مفتوحة ومجانية دلوقتي. مفيش اشتراك ولا فلوس ولا حاجة مقفولة.</p>' +
+      '<p style="color:var(--muted);margin:6px 4px 12px;font-size:15px;line-height:1.7">الدروس والملازم والامتحانات كلها مجانية. المعسكرات بالاشتراك — ٥٠ جنيه مرة واحدة.</p>' +
       '<div style="background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink);color:var(--ink)">';
     shownSubjects().forEach(function (s) {
       var st = subjStats(s), pct = st.total ? Math.round(st.done / st.total * 100) : 0;
