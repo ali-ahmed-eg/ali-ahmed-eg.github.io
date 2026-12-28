@@ -352,7 +352,7 @@ window.CAMPS = [
     "start": "2027-01-09",
     "end": "2027-01-18",
     "openHour": 6,
-    "blurb": "١٠ معسكرات من ٩ لـ ١٨ يناير: كل يوم باب كامل بفيديوه والامتحان والملزمة.",
+    "blurb": "١٠ معسكرات من ٩ لـ ١٨ يناير: كل يوم باب كامل بفيديو الشرح وفيديو الحل والامتحان والملزمة.",
     "days": [
       {
         "n": 1,
@@ -364,6 +364,7 @@ window.CAMPS = [
         ],
         "min": 20,
         "exam": 201,
+        "films": {"solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@49fb6ec/videos/geo-solve-1-v3.mp4", "solveMin": 11},
         "booklet": "files/geo-u1-booklet.pdf"
       },
       {

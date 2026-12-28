@@ -2813,13 +2813,18 @@
       '</div>' + (done ? '<span class="badge-hero">خلصت</span>' : '') + '</div>';
 
     var fl = d.films || cp.films;
-    if (fl) {
-      h += '<h2 class="sec-t">فيديو المعسكر</h2>' +
-        '<div class="filmrow" data-film="' + esc(fl.explain) + '" data-title="فيديو الشرح — ' + esc(campDayTitle(cp, d)) + '">' +
-          '<span class="fr-ic">' + PI.play + '</span><span class="fr-tx"><b>فيديو الشرح — الباب كامل</b><small>' + ar(fl.explainMin || 0) + ' دقيقة · كل أجزاء الباب في فيديو واحد</small></span><span class="fr-go">شاهد</span></div>' +
-        '<div class="filmrow" data-film="' + esc(fl.solve) + '" data-title="فيديو الحل — ' + esc(campDayTitle(cp, d)) + '">' +
-          '<span class="fr-ic">' + PI.play + '</span><span class="fr-tx"><b>فيديو الحل والمسائل</b><small>' + ar(fl.solveMin || 0) + ' دقيقة · حل خطوة بخطوة ومراجعة الباب</small></span><span class="fr-go">شاهد</span></div>' +
-        '<div class="vwrap" id="campfilm"></div>';
+    if (fl && (fl.explain || fl.solve)) {
+      /* فيلم الشرح بيتعرض من أجزاء الباب، فمش بنكرره هنا لو اليوم عنده فيلم حل بس */
+      h += '<h2 class="sec-t">' + ((fl.explain && fl.solve) ? 'فيديو المعسكر' : 'فيديو الحل والمسائل') + '</h2>';
+      if (fl.explain) {
+        h += '<div class="filmrow" data-film="' + esc(fl.explain) + '" data-title="فيديو الشرح — ' + esc(campDayTitle(cp, d)) + '">' +
+          '<span class="fr-ic">' + PI.play + '</span><span class="fr-tx"><b>فيديو الشرح — الباب كامل</b><small>' + ar(fl.explainMin || 0) + ' دقيقة · كل أجزاء الباب في فيديو واحد</small></span><span class="fr-go">شاهد</span></div>';
+      }
+      if (fl.solve) {
+        h += '<div class="filmrow" data-film="' + esc(fl.solve) + '" data-title="فيديو الحل — ' + esc(campDayTitle(cp, d)) + '">' +
+          '<span class="fr-ic">' + PI.play + '</span><span class="fr-tx"><b>فيديو الحل والمسائل</b><small>' + ar(fl.solveMin || 0) + ' دقيقة · حل أسئلة الباب سؤال بسؤال</small></span><span class="fr-go">شاهد</span></div>';
+      }
+      h += '<div class="vwrap" id="campfilm"></div>';
     }
     if (d.booklet) {
       h += '<h2 class="sec-t">ملزمة المعسكر</h2>' +
