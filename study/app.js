@@ -2506,19 +2506,26 @@
       if (c) c.parentNode.removeChild(c);
     });
   }
+  /* كارت واحد لكل المعسكرات: الطالب بيدخل صفحة المعسكرات ويشوف اللي في مساره بس */
   function campBanner() {
-    var cp = campsList()[0];
-    if (!cp) return '';
-    var pr = campProgress(cp), idx = campTodayIndex(cp);
-    var state = idx < 1 ? 'بيبدأ ' + campDateTxt(campStart(cp)) : 'المعسكر ' + ar(Math.min(idx, pr.total)) + ' من ' + ar(pr.total);
-    return '<a class="campbanner" href="#/camps/' + esc(cp.id) + '">' +
-      '<div class="cb-top"><span class="cb-k">معسكر</span>' + (campIsNew(cp) ? '<span class="camp-new">جديد</span>' : '') +
-        '<span class="cb-state">' + esc(state) + '</span></div>' +
-      '<b>' + esc(cp.name) + ' — ' + esc(cp.sub) + '</b>' +
-      '<span class="cb-dates">' + campDateTxt(campStart(cp)) + ' ← ' + campDateTxt(campDayDate(cp, pr.total)) + ' · ' + ar(pr.total) + ' معسكر · كل معسكر بيفتح ٦ الصبح</span>' +
-      '<div class="cbar"><i style="width:' + pr.pct + '%"></i></div>' +
-      '<span class="cb-cta">' + (idx >= 1 ? (pr.done ? 'كمّل المعسكر ←' : 'ادخل معسكر النهاردة ←') : 'شوف المعسكر ←') + '</span>' +
-      '</a>';
+    var list = campsList();
+    if (!list.length) return '';
+    var n = list.filter(function (c) { return c.status !== 'soon'; }).length || list.length;
+    var done = 0, total = 0;
+    list.forEach(function (c) { var pr = campProgress(c); done += pr.done; total += pr.total; });
+    var pct = total ? Math.round(done / total * 100) : 0;
+    var paid = campPaid || CCFG().firstFree || !CCFG().enabled;
+    return '<div class="campbanner">' +
+      '<a class="cb-link" href="#/camps">' +
+      '<div class="cb-top"><span class="cb-k">معسكرات</span>' + (campIsNew(list[0]) ? '<span class="camp-new">جديد</span>' : '') +
+        '<span class="cb-state">' + ar(n) + ' معسكرات — واحد في كل مادة</span></div>' +
+      '<b>معسكرات منتصف العام</b>' +
+      '<span class="cb-dates">أحياء، كيمياء، فيزياء، رياضيات، جغرافيا، تاريخ، عربي، إنجليزي · كل معسكر بيفتح ٦ الصبح</span>' +
+      '<div class="cbar"><i style="width:' + pct + '%"></i></div>' +
+      '<span class="cb-cta">ادخل المعسكرات ←</span>' +
+      '</a>' +
+      (paid ? '' : '<a class="cb-sub" href="#/subscribe">اشترك في المعسكرات</a>') +
+      '</div>';
   }
 
   function renderCamps() {
