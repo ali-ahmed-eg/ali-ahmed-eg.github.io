@@ -2453,10 +2453,14 @@
   function campDayOpen(cp, n) { return Date.now() >= campOpenAt(cp, n); }
   function campDayLocked(cp, n) { return !campDayOpen(cp, n) && !campDone(n); }
   function campP(n) { var s = DB.camps || {}; return s['p' + n] || {}; }
+  function campEx(cp, d) {
+    var C = window.CONTENT || {};
+    return ((C.camps || {})[d.exam]) || ((C[(cp && cp.subject) || ''] || {})[d.exam]) || {};
+  }
   function campDone(n) { var e = campP(n).exam; return !!(e && e.best != null); }
   function campQTotal(cp) {
-    var n = 0, all = (window.CONTENT || {}).camps || {};
-    (cp.days || []).forEach(function (d) { n += (((all[d.exam] || {}).exam || {}).questions || []).length; });
+    var n = 0;
+    (cp.days || []).forEach(function (d) { n += (((campEx(cp, d) || {}).exam || {}).questions || []).length; });
     return n;
   }
   function campProgress(cp) {
@@ -2733,7 +2737,7 @@
   function campDayRow(cp, d, idx) {
     var done = campDone(d.n), isToday = idx === d.n, locked = campDayLocked(cp, d.n);
     var chn = d.ch ? chap(cp.subject, d.ch) : null;
-    var ex = ((window.CONTENT || {}).camps || {})[d.exam] || {};
+    var ex = campEx(cp, d);
     var qn = ((ex.exam || {}).questions || []).length;
     var inner = '<span class="cdn">' + (locked ? IC_LOCK : (done ? '✓' : ar(d.n))) + '</span>' +
       '<span class="cdinfo"><b>' + esc(campDayTitle(cp, d)) + '</b>' +
@@ -2772,7 +2776,7 @@
           '<a class="mk mkp" href="#/home" aria-label="ذاكرلي"></a>' +
         '</header>' +
         '<div class="lhead"><div class="lhi"><span class="kicker">' + esc(campDateTxt(campDayDate(cp, d.n))) + '</span>' +
-          '<b>' + esc(campDayTitle(cp, d)) + '</b><span>' + (chn0 ? esc(chn0.name) + ' · ' : '') + 'امتحان ' + ar((((((window.CONTENT || {}).camps || {})[d.exam] || {}).exam || {}).questions || []).length) + ' سؤال</span></div></div>' +
+          '<b>' + esc(campDayTitle(cp, d)) + '</b><span>' + (chn0 ? esc(chn0.name) + ' · ' : '') + 'امتحان ' + ar((((campEx(cp, d) || {}).exam || {}).questions || []).length) + ' سؤال</span></div></div>' +
         campFailHtml() +
         '<div class="lockprev">' +
           '<div class="lp-row"><span class="lp-ic">' + PI.play + '</span><span class="lp-tx"><b>فيديو الشرح — الباب كامل</b><small>مقفول · بيتفتح مع الاشتراك</small></span><span class="lp-lock">' + IC_LOCK + '</span></div>' +
@@ -2802,7 +2806,7 @@
     }
     var chn = d.ch ? chap(cp.subject, d.ch) : null;
     var parts = (chn && d.parts) ? d.parts.map(function (pn) { return chn.parts[pn - 1]; }).filter(Boolean) : [];
-    var ex = (((window.CONTENT || {}).camps || {})[d.exam] || {}).exam || null;
+    var ex = ((campEx(cp, d) || {}).exam) || null;
     var qn = ((ex || {}).questions || []).length;
     var st = campP(d.n).exam;
     var done = !!(st && st.best != null);
@@ -2904,7 +2908,7 @@
     var d = cp.days.filter(function (x) { return x.n === n; })[0];
     if (!d) return renderCamp(cp.id);
     if (campDayLocked(cp, d.n)) return renderCampDay(cp.id, d.n);
-    var ex = (((window.CONTENT || {}).camps || {})[d.exam] || {}).exam || null;
+    var ex = ((campEx(cp, d) || {}).exam) || null;
     var qs = (ex || {}).questions || [];
     setTheme('theme-exam');
     var backH = '#/camps/' + cp.id + '/d/' + d.n;
