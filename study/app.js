@@ -804,6 +804,7 @@
   }
 
   function renderDash() {
+    setTimeout(campDailyNotify, 1500);
     setTheme('theme-dash');
     var st = allStats();
     var u = (window.Store && Store.currentUser()) || {};
@@ -2461,13 +2462,128 @@
   var IC_LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg>';
   /* كل يوم بيفتح في يومه: الأيام اللي فاتت مفتوحة، واللي جاي مقفول لحد تاريخه */
   function campDayOpen(cp, n) { return Date.now() >= campOpenAt(cp, n); }
-  function campDayLocked(cp, n) { return !campDayOpen(cp, n) && !campDone(n); }
+  function campDayLocked(cp, n) { return (!campDayOpen(cp, n) && !campDone(n)) || !campPrevDone(n); }
   function campP(n) { var s = DB.camps || {}; return s['p' + n] || {}; }
   function campEx(cp, d) {
     var C = window.CONTENT || {};
     return ((C.camps || {})[d.exam]) || ((C[(cp && cp.subject) || ''] || {})[d.exam]) || {};
   }
   function campDone(n) { var e = campP(n).exam; return !!(e && e.best != null); }
+
+  /* ---------- خطوات اليوم + القفل بالسلسلة + عدّاد الأيام ---------- */
+  function campSteps(n) {
+    var p = campP(n), st = p.steps || {}, e = p.exam;
+    var passed = !!(e && e.best != null && e.total && (e.best / e.total) >= 0.5);
+    return { ex: !!st.ex, so: !!st.so, exam: passed, best: e && e.best != null ? e.best : null, total: e ? e.total : null };
+  }
+  function campStepsCount(n) { var s = campSteps(n); return (s.ex ? 1 : 0) + (s.so ? 1 : 0) + (s.exam ? 1 : 0); }
+  function campDayComplete(n) { return campStepsCount(n) === 3; }
+  function campPrevDone(n) { return n <= 1 ? true : campDayComplete(n - 1); }
+  function campDayKey(dt) { return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0'); }
+  function campMarkStep(n, key) {
+    var all = DB.camps || (DB.camps = {});
+    var p = all['p' + n] || (all['p' + n] = {});
+    p.steps = p.steps || {};
+    if (p.steps[key]) return;
+    p.steps[key] = true;
+    if (campDayComplete(n)) campTouchStreak();
+    save();
+    try { route(); } catch (e) {}
+  }
+  function campStreak() {
+    var st = (DB.camps || {}).streak || { n: 0, last: null };
+    if (!st.last) return { n: 0, last: null };
+    var last = new Date(st.last + 'T00:00:00');
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var gap = Math.round((today - last) / 86400000);
+    return { n: gap > 1 ? 0 : st.n, last: st.last, gap: gap };
+  }
+  function campTouchStreak() {
+    var all = DB.camps || (DB.camps = {});
+    var st = all.streak || { n: 0, last: null };
+    var now = new Date(), key = campDayKey(now);
+    if (st.last === key) return;
+    var y = new Date(now.getTime() - 86400000);
+    st.n = (st.last === campDayKey(y)) ? (st.n + 1) : 1;
+    st.last = key;
+    all.streak = st;
+  }
+  /* إشعار يومي في ساعة يختارها الطالب — افتراضي ٦ الصبح */
+  function campNotifCfg() {
+    var c = (DB.camps || {}).notif;
+    if (!c) c = { h: 6, on: true };
+    if (typeof c.h !== 'number') c.h = 6;
+    if (c.on == null) c.on = true;
+    return c;
+  }
+  function campNotifSet(h, on) {
+    var all = DB.camps || (DB.camps = {});
+    all.notif = { h: h, on: on !== false, last: (all.notif || {}).last || null };
+    save();
+    try { route(); } catch (e) {}
+  }
+  function campTodayDay(cp) { var i = campTodayIndex(cp); return (cp.days || []).filter(function (d) { return d.n === i; })[0] || null; }
+  function campTodayPending() {
+    var list = campsList().filter(function (c) { return c.status !== 'soon'; });
+    for (var i = 0; i < list.length; i++) {
+      var d = campTodayDay(list[i]);
+      if (d && !campDayComplete(d.n)) return { cp: list[i], d: d };
+    }
+    return null;
+  }
+  function campDailyNotify() {
+    try {
+      if (!authed()) return;
+      var c = campNotifCfg();
+      if (!c.on) return;
+      var now = new Date(), today = campDayKey(now);
+      if (c.last === today) return;
+      if (now.getHours() < c.h) return;
+      var pend = campTodayPending();
+      if (!pend) return;
+      var all = DB.camps || (DB.camps = {});
+      all.notif = { h: c.h, on: c.on, last: today };
+      save();
+      if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+        try {
+          new Notification('ذاكرلي — معسكر النهاردة', { body: 'يوم ' + ar(pend.d.n) + ': ' + campDayTitle(pend.cp, pend.d) + ' — خطواتك ' + ar(campStepsCount(pend.d.n)) + ' من ٣', icon: 'icons/icon-192.png', tag: 'camp-day' });
+        } catch (e) {}
+      }
+    } catch (e) {}
+  }
+  function campNotifRow() {
+    var c = campNotifCfg();
+    var hours = '';
+    for (var h = 5; h <= 23; h++) hours += '<option value="' + h + '"' + (c.h === h ? ' selected' : '') + '>' + ar(h) + ':٠٠</option>';
+    return '<div class="notifrow"><span class="nr-ic">⏰</span><span class="nr-tx"><b>تذكير المعسكر اليومي</b><small>هنفكّرك بخطوات يومك في الساعة اللي تختارها</small></span>' +
+      '<select id="notifh" class="nr-sel">' + hours + '</select>' +
+      '<button type="button" class="nr-btn' + (c.on ? ' on' : '') + '" id="notifon">' + (c.on ? 'شغال' : 'مقفول') + '</button></div>';
+  }
+  function campStepsHtml(cp, d) {
+    var st = campSteps(d.n);
+    var fl = d.films || cp.films || {};
+    function row(done, icon, title, sub, key, extra) {
+      return '<div class="dstep' + (done ? ' on' : '') + '">' +
+        '<span class="ds-chk">' + (done ? '✓' : '') + '</span>' +
+        '<span class="ds-tx"><b>' + title + '</b><small>' + sub + '</small></span>' +
+        (done ? '<span class="ds-done">اتعمل</span>'
+              : (extra || '<button type="button" class="ds-btn" data-step="' + key + '">علّم كخلاص</button>')) +
+        '</div>';
+    }
+    var h = '<div class="dsteps"><div class="ds-h"><b>خطوات اليوم</b><span>' + ar(campStepsCount(d.n)) + ' من ٣</span></div>';
+    h += row(st.ex, '▶', 'اتفرج على فيلم الشرح', (fl.explain ? ar(fl.explainMin || 0) + ' دقيقة' : 'فيديو الباب'), 'ex');
+    h += row(st.so, '▶', 'اتفرج على فيلم الحل', (fl.solve ? ar(fl.solveMin || 0) + ' دقيقة' : 'حل أسئلة الباب'), 'so');
+    h += row(st.exam, '✎', 'اعمل امتحان اليوم', st.best != null ? ('أحسن نتيجة ' + ar(st.best) + '/' + ar(st.total || 0) + (st.exam ? ' ✓' : ' · محتاج ٥٠٪ على الأقل')) : 'امتحان ' + ar((((campEx(cp, d) || {}).exam || {}).questions || []).length) + ' سؤال', 'exam',
+      '<a class="ds-btn go" href="#/camps/' + esc(cp.id) + '/d/' + d.n + '/exam">' + (st.best != null ? 'عيد' : 'ابدأ') + '</a>');
+    if (campDayComplete(d.n)) {
+      var nxt = (cp.days || []).filter(function (x) { return x.n === d.n + 1; })[0];
+      h += '<div class="ds-note ok">خلصت خطوات اليوم ✓' + (nxt ? ' — يوم ' + ar(nxt.n) + ' اتفتح.' : ' — خلصت المعسكر كله.') + '</div>';
+    } else {
+      h += '<div class="ds-note">اليوم اللي بعده مش بيفتح غير لما التلاتة يتعلموا.</div>';
+    }
+    h += '</div>';
+    return h;
+  }
   function campQTotal(cp) {
     var n = 0;
     (cp.days || []).forEach(function (d) { n += (((campEx(cp, d) || {}).exam || {}).questions || []).length; });
@@ -2538,6 +2654,7 @@
       '<div class="cbar"><i style="width:' + pct + '%"></i></div>' +
       '<span class="cb-cta">ادخل المعسكرات ←</span>' +
       '</a>' +
+      (campStreak().n ? '<div class="cb-streak">🔥 أيام ورا بعض: <b>' + ar(campStreak().n) + '</b></div>' : '') +
       (paid ? '' : '<a class="cb-sub" href="#/subscribe">اشترك في المعسكرات</a>') +
       '</div>';
   }
@@ -2555,7 +2672,9 @@
         '<span class="kicker">مراجعة مكثفة قبل الامتحان</span>' +
         '<h1 class="display">المعسكرات</h1>' +
         '<p>المعسكرات ورا بعض: كل معسكر باب كامل في يومه — شرح كامل، فيديو حل، امتحان المعسكر، والملزمة. وآخر معسكر امتحانين شاملين وامتحان المعسكر الشامل. كل معسكر بيفتح ٦ الصبح يومه.</p>' +
-      '</div>';
+      '</div>' +
+      '<div class="streakbar"><span class="stk-ic">🔥</span><span class="stk-tx"><b>' + ar(campStreak().n) + ' يوم ورا بعض</b><small>' + (campStreak().n ? 'كمّل النهاردة عشان السلسلة متقطعش' : 'ابدأ سلسلتك: خلّص خطوات يوم واحد النهاردة') + '</small></span></div>' +
+      campNotifRow();
     h += campFailHtml();
     var live = list.filter(function (c) { return c.status !== 'soon'; });
     var soon = list.filter(function (c) { return c.status === 'soon'; });
@@ -2567,6 +2686,16 @@
       '<p style="color:var(--muted);font-size:14.5px;line-height:1.8;margin:0 0 10px">كلمنا على واتساب، وهنبعتلك كود الاشتراك على حسابك.</p>' +
       waSubBtn();
     app.innerHTML = h + '</div>';
+    var nsel = document.getElementById('notifh');
+    if (nsel) nsel.addEventListener('change', function () { campNotifSet(+this.value, campNotifCfg().on); });
+    var non = document.getElementById('notifon');
+    if (non) non.addEventListener('click', function () {
+      var c = campNotifCfg();
+      if (!c.on && typeof Notification !== 'undefined' && Notification.permission === 'default') {
+        try { Notification.requestPermission().then(function () { campNotifSet(c.h, true); }); return; } catch (e) {}
+      }
+      campNotifSet(c.h, !c.on);
+    });
     window.scrollTo(0, 0);
   }
 
@@ -2754,7 +2883,7 @@
     var qn = ((ex.exam || {}).questions || []).length;
     var inner = '<span class="cdn">' + (locked ? IC_LOCK : (done ? '✓' : ar(d.n))) + '</span>' +
       '<span class="cdinfo"><b>' + esc(campDayTitle(cp, d)) + '</b>' +
-        '<small>' + campDateTxt(campDayDate(cp, d.n)) + (chn ? ' · ' + esc(chn.name) : '') + ' · امتحان ' + ar(qn) + ' سؤال' + (d.booklet ? ' · ملزمة PDF' : '') + '</small></span>' +
+        '<small>' + campDateTxt(campDayDate(cp, d.n)) + (chn ? ' · ' + esc(chn.name) : '') + ' · خطوات ' + ar(campStepsCount(d.n)) + '/٣' + (d.booklet ? ' · ملزمة PDF' : '') + '</small></span>' +
       (locked ? '<span class="chip lock">بتفتح ' + esc(campDateTxt(campDayDate(cp, d.n))) + ' ٦ص</span>'
               : isToday ? '<span class="chip ready">النهاردة</span>' : (done ? '<span class="chip done">خلصت</span>' : ''));
     if (locked) return '<div class="campday locked">' + inner + '</div>';
@@ -2809,10 +2938,12 @@
           '<a class="mk mkp" href="#/home" aria-label="ذاكرلي"></a>' +
         '</header>' +
         '<div class="camplocked">' + IC_LOCK +
-          '<b>المعسكر ده لسه مقفول</b>' +
-          '<p>بيفتح ' + esc(campDateTxt(campDayDate(cp, d.n))) + ' الساعة ٦ الصبح بتوقيت مصر. كل يوم بيفتح في يومه، والأيام اللي فاتت بتفضل مفتوحة.</p>' +
-          '<span class="cl-date">يفتح ' + esc(campDateTxt(campDayDate(cp, d.n))) + ' · ٦:٠٠ ص</span>' +
-          '<a class="btn" href="#/camps/' + esc(cp.id) + '">ارجع للمعسكر</a>' +
+          '<b>اليوم ده لسه مقفول</b>' +
+          (!campPrevDone(d.n)
+            ? '<p>عشان يفتح، خلّص خطوات اليوم اللي قبله: اتفرج على فيلم الشرح، واتفرج على فيلم الحل، واعمل امتحان اليوم — وتعدّي ٥٠٪.</p>'
+            : '<p>بيفتح ' + esc(campDateTxt(campDayDate(cp, d.n))) + ' الساعة ٦ الصبح بتوقيت مصر. كل يوم بيفتح في يومه، والأيام اللي فاتت بتفضل مفتوحة.</p>') +
+          '<span class="cl-date">' + (campPrevDone(d.n) ? 'يفتح ' + esc(campDateTxt(campDayDate(cp, d.n))) + ' · ٦:٠٠ ص' : 'خطوات اليوم ' + ar(d.n - 1) + ': ' + ar(campStepsCount(d.n - 1)) + ' من ٣') + '</span>' +
+          '<a class="btn" href="#/camps/' + esc(cp.id) + (campPrevDone(d.n) ? '' : '/d/' + (d.n - 1)) + '">' + (campPrevDone(d.n) ? 'ارجع للمعسكر' : 'روح لليوم اللي قبله') + '</a>' +
         '</div></div>';
       window.scrollTo(0, 0);
       return;
@@ -2834,18 +2965,19 @@
         '<span class="kicker lime-k">' + esc(campDateTxt(campDayDate(cp, d.n))) + '</span>' +
         '<b>' + esc(campDayTitle(cp, d)) + '</b>' +
         '<span>' + (chn ? esc(chn.name) + ' · ' : '') + (mins ? ar(mins) + ' دقيقة فيديو · ' : '') + 'امتحان ' + ar(qn) + ' سؤال</span>' +
-      '</div>' + (done ? '<span class="badge-hero">خلصت</span>' : '') + '</div>';
+      '</div>' + (done ? '<span class="badge-hero">خلصت</span>' : '') + '</div>' +
+      campStepsHtml(cp, d);
 
     var fl = d.films || cp.films;
     if (fl && (fl.explain || fl.solve)) {
       /* فيلم الشرح بيتعرض من أجزاء الباب، فمش بنكرره هنا لو اليوم عنده فيلم حل بس */
       h += '<h2 class="sec-t">' + ((fl.explain && fl.solve) ? 'فيديو المعسكر' : 'فيديو الحل والمسائل') + '</h2>';
       if (fl.explain) {
-        h += '<div class="filmrow" data-film="' + esc(fl.explain) + '" data-title="فيديو الشرح — ' + esc(campDayTitle(cp, d)) + '">' +
+        h += '<div class="filmrow" data-step="ex" data-film="' + esc(fl.explain) + '" data-title="فيديو الشرح — ' + esc(campDayTitle(cp, d)) + '">' +
           '<span class="fr-ic">' + PI.play + '</span><span class="fr-tx"><b>فيديو الشرح — الباب كامل</b><small>' + ar(fl.explainMin || 0) + ' دقيقة · كل أجزاء الباب في فيديو واحد</small></span><span class="fr-go">شاهد</span></div>';
       }
       if (fl.solve) {
-        h += '<div class="filmrow" data-film="' + esc(fl.solve) + '" data-title="فيديو الحل — ' + esc(campDayTitle(cp, d)) + '">' +
+        h += '<div class="filmrow" data-step="so" data-film="' + esc(fl.solve) + '" data-title="فيديو الحل — ' + esc(campDayTitle(cp, d)) + '">' +
           '<span class="fr-ic">' + PI.play + '</span><span class="fr-tx"><b>فيديو الحل والمسائل</b><small>' + ar(fl.solveMin || 0) + ' دقيقة · حل أسئلة الباب سؤال بسؤال</small></span><span class="fr-go">شاهد</span></div>';
       }
       h += '<div class="vwrap" id="campfilm"></div>';
@@ -2903,10 +3035,15 @@
       '</div>';
     app.innerHTML = h + '</div>';
     wirePlayers();
+    Array.prototype.forEach.call(document.querySelectorAll('.ds-btn[data-step]'), function (b) {
+      b.addEventListener('click', function () { campMarkStep(d.n, b.getAttribute('data-step')); });
+    });
     Array.prototype.forEach.call(document.querySelectorAll('.filmrow'), function (row) {
       row.addEventListener('click', function () {
         var box = document.getElementById('campfilm');
         if (!box) return;
+        var step = row.getAttribute('data-step');
+        if (step) setTimeout(function () { campMarkStep(d.n, step); }, 800);
         var src = row.getAttribute('data-film') || '';
         box.innerHTML = '<div class="player"><video controls playsinline preload="metadata" autoplay src="' + esc(src) + '"></video></div>';
         try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}

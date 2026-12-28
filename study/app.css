@@ -1265,3 +1265,34 @@ html.pal-3{
 .campbanner .cb-link{display:block;text-decoration:none;color:var(--ink)}
 .campbanner .cb-sub{display:block;margin-top:10px;text-align:center;background:var(--ink);color:var(--cream,#fbf7ee);font-weight:800;font-size:16px;border-radius:12px;padding:11px 14px;text-decoration:none}
 .campbanner .cb-sub:active{transform:translate(1px,1px)}
+
+/* ---------- خطوات اليوم والسلسلة ---------- */
+.dsteps{background:#fbf7ee;border:2.5px solid #1d1a24;border-radius:18px;padding:12px 14px;margin:14px 0 6px;box-shadow:3px 3px 0 #1d1a24}
+.dsteps .ds-h{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#6b6480;font-weight:800;margin-bottom:8px}
+.dsteps .ds-h b{font-size:16px;color:#1d1a24}
+.dstep{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1.5px dashed #e2d9c6}
+.dstep:first-of-type{border-top:0}
+.ds-chk{width:26px;height:26px;flex:0 0 auto;border-radius:9px;border:2px solid #cfc5ae;display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;background:#fff}
+.dstep.on .ds-chk{background:#2f9e44;border-color:#2f9e44}
+.ds-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.ds-tx b{font-size:15px;color:#1d1a24}
+.ds-tx small{font-size:12.5px;color:#6b6480;margin-top:2px}
+.ds-btn{border:2px solid #1d1a24;background:#fff;border-radius:12px;padding:7px 12px;font:inherit;font-size:13px;font-weight:800;color:#1d1a24;cursor:pointer;white-space:nowrap}
+.ds-btn.go{background:#2f6df6;border-color:#2f6df6;color:#fff;text-decoration:none}
+.ds-done{font-size:12.5px;font-weight:800;color:#2f9e44}
+.ds-note{margin-top:10px;font-size:12.5px;color:#6b6480;background:#f4efe2;border-radius:10px;padding:8px 10px}
+.ds-note.ok{background:#e9f7e2;color:#1e5b0c;font-weight:800}
+.cb-streak{margin-top:8px;font-size:13px;font-weight:800;color:#7a4a00;background:#fff3d6;border-radius:999px;display:inline-block;padding:4px 12px}
+.streakbar{display:flex;align-items:center;gap:10px;background:#fff3d6;border:2.5px solid #1d1a24;border-radius:16px;padding:10px 14px;margin:12px 0 4px;box-shadow:3px 3px 0 #1d1a24}
+.streakbar .stk-ic{font-size:22px}
+.streakbar .stk-tx{display:flex;flex-direction:column}
+.streakbar .stk-tx b{font-size:15px;color:#1d1a24}
+.streakbar .stk-tx small{font-size:12.5px;color:#6b6480}
+.notifrow{display:flex;align-items:center;gap:10px;background:#fff;border:2.5px solid #1d1a24;border-radius:16px;padding:10px 14px;margin:10px 0 4px;box-shadow:3px 3px 0 #1d1a24;flex-wrap:wrap}
+.notifrow .nr-ic{font-size:20px}
+.notifrow .nr-tx{flex:1;min-width:140px;display:flex;flex-direction:column}
+.notifrow .nr-tx b{font-size:14.5px;color:#1d1a24}
+.notifrow .nr-tx small{font-size:12px;color:#6b6480}
+.nr-sel{border:2px solid #1d1a24;border-radius:10px;padding:6px 8px;font:inherit;font-size:13px;font-weight:800;background:#fff}
+.nr-btn{border:2px solid #1d1a24;background:#eee;border-radius:10px;padding:6px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.nr-btn.on{background:#2f9e44;border-color:#2f9e44;color:#fff}
