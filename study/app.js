@@ -2377,12 +2377,22 @@
     if (campAccessAsked) { if (cb) cb(campPaid); return; }
     campAccessAsked = true;
     if (!window.Store || !Store.rpc || !Store.currentUser()) { if (cb) cb(false); return; }
+    /* صاحب المنصة بيدخل كل المعسكرات من غير اشتراك — بنعرفه من دالة الإحصائيات
+       اللي السيرفر بيرجّعها للمالك بس (غير كده بترجع خطأ صلاحية) */
+    function ownerCheck(then) {
+      Store.rpc('owner_visits', {}).then(function () { then(true); }, function () { then(false); });
+    }
     Store.rpc('camp_has_access', { p_camp: 'all' }).then(function (v) {
       campAccessFail = false; campPaid = !!v;
       if (campPaid) {
         try { Store.campSince().then(function (d) { campSince = d || ''; }, function () {}); } catch (e) {}
+        if (cb) cb(true);
+        return;
       }
-      if (cb) cb(campPaid);
+      ownerCheck(function (isOwner) {
+        if (isOwner) { campPaid = true; campSince = ''; }
+        if (cb) cb(campPaid);
+      });
     }, function () { campAccessFail = true; campPaid = false; if (cb) cb(false); });
   }
   function campRetry() {
