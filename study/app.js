@@ -132,7 +132,7 @@
   function todayKey() { var d = new Date(); return ('0' + d.getDate()).slice(-2) + ('0' + (d.getMonth() + 1)).slice(-2); }
   function makeCode(sid, n, score, total) {
     var s = subj(sid), pre = (s && s.code) || 'XX';
-    var body = 'AH-' + pre + 'P' + n + '-' + score + '/' + total + '-' + todayKey();
+    var body = 'AH-' + pre + 'P' + n + '-' + ar(score) + '/' + ar(total) + '-' + todayKey();
     var sum = 0; for (var i = 0; i < body.length; i++) sum = (sum * 31 + body.charCodeAt(i)) % 1296;
     return body + '-' + ('0' + sum.toString(36).toUpperCase()).slice(-2);
   }
@@ -236,7 +236,7 @@
     return '<svg class="ring ' + (cls || '') + '" width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '" aria-hidden="true">' +
       '<circle cx="' + m + '" cy="' + m + '" r="' + r + '" fill="none" stroke="' + (track || 'rgba(255,255,255,.22)') + '" stroke-width="' + stroke + '"/>' +
       '<circle cx="' + m + '" cy="' + m + '" r="' + r + '" fill="none" stroke="currentColor" stroke-width="' + stroke + '" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" transform="rotate(-90 ' + m + ' ' + m + ')"/>' +
-      '<text class="ring-t" x="' + m + '" y="' + (m + 1) + '" text-anchor="middle" dominant-baseline="middle">' + pct + '%</text></svg>';
+      '<text class="ring-t" x="' + m + '" y="' + (m + 1) + '" text-anchor="middle" dominant-baseline="middle">' + ar(pct) + '٪</text></svg>';
   }
   function examPct(sid, c) {
     if (c.exam == null) return 0;
@@ -815,8 +815,8 @@
         installHTML() +
         '<div class="dh-stats">' +
           '<div class="dh-stat hi"><b>' + points() + '</b><span>نقاطك</span></div>' +
-          '<div class="dh-stat"><b>' + st.done + '/' + st.total + '</b><span>فصول خلصتها</span></div>' +
-          '<div class="dh-stat"><b>' + st.best + '%</b><span>أفضل نتيجة</span></div>' +
+          '<div class="dh-stat"><b>' + ar(st.done) + '/' + ar(st.total) + '</b><span>فصول خلصتها</span></div>' +
+          '<div class="dh-stat"><b>' + ar(st.best) + '٪</b><span>أفضل نتيجة</span></div>' +
         '</div>' +
       '</section>' +
       waGroupBtn('wa-wide') +
@@ -927,8 +927,8 @@
       '<div class="dcode"><span>رقم الدخول</span><b dir="ltr">' + (u.phone ? '01•••••' + String(u.phone).slice(-4) : '—') + '</b></div>' +
       '<div class="achievements">' +
         '<div class="ach"><span class="spark">★</span><b>' + points() + '</b><span>نقاطك</span></div>' +
-        '<div class="ach"><b>' + st.done + '/' + st.total + '</b><span>فصول خلصتها</span></div>' +
-        '<div class="ach"><b>' + st.best + '%</b><span>أفضل نتيجة</span></div>' +
+        '<div class="ach"><b>' + ar(st.done) + '/' + ar(st.total) + '</b><span>فصول خلصتها</span></div>' +
+        '<div class="ach"><b>' + ar(st.best) + '٪</b><span>أفضل نتيجة</span></div>' +
       '</div>' +
       '<div id="medet" style="background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;padding:14px 16px;margin:12px 0;box-shadow:3px 3px 0 var(--ink);color:var(--ink)">' +
         '<div class="merow"><span>المحافظة</span><b id="megov" style="color:var(--ink)">…</b></div>' +
@@ -998,8 +998,8 @@
         return '<div style="display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:2px solid var(--butter)">' +
           '<span style="flex:1;min-width:0"><b style="display:block;font-size:15.5px">' + esc(r.name) + '</b>' +
           '<span style="font-size:13.5px;color:var(--muted)">' + esc(r.subj) + ' · ' + esc(r.kind) + (r.at ? ' · ' + fmtDate(r.at) : '') + '</span></span>' +
-          '<b style="font-size:16.5px;color:var(--cobalt-d)">' + r.best + '/' + (r.total == null ? '—' : r.total) + '</b>' +
-          '<span style="font-size:13.5px;color:var(--muted);min-width:34px;text-align:left">' + pct + '%</span></div>';
+          '<b style="font-size:16.5px;color:var(--cobalt-d)">' + ar(r.best) + '/' + (r.total == null ? '—' : ar(r.total)) + '</b>' +
+          '<span style="font-size:13.5px;color:var(--muted);min-width:34px;text-align:left">' + ar(pct) + '٪</span></div>';
       }).join('');
     }
 
@@ -1094,7 +1094,7 @@
       h += '<a href="#/s/' + s.id + '" style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:2px solid var(--butter);text-decoration:none;color:inherit">' +
         '<span style="flex:1;min-width:0"><b style="display:block;font-size:15.5px">' + esc(s.name) + '</b>' +
         '<span style="font-size:13.5px;color:var(--muted)">خلّصت ' + ar(st.done) + ' من ' + ar(st.total) + ' باب</span></span>' +
-        '<span style="font-size:15.5px;font-weight:900;color:var(--cobalt-d)">' + pct + '%</span></a>';
+        '<span style="font-size:15.5px;font-weight:900;color:var(--cobalt-d)">' + ar(pct) + '٪</span></a>';
     });
     h += '</div></div>';
     app.innerHTML = h;
@@ -1206,8 +1206,8 @@
       save();
       var pct = Math.round(score / total * 100);
       wrap.innerHTML = '<div style="text-align:center;padding:6px 0 4px">' +
-          '<b style="font-size:35px;color:var(--cobalt-d)">' + score + '/' + total + '</b>' +
-          '<div style="color:var(--muted);font-size:14.5px;margin-top:4px">' + pct + '% صح</div></div>' +
+          '<b style="font-size:35px;color:var(--cobalt-d)">' + ar(score) + '/' + ar(total) + '</b>' +
+          '<div style="color:var(--muted);font-size:14.5px;margin-top:4px">' + ar(pct) + '٪ صح</div></div>' +
         '<div style="margin-top:14px">' + qs.map(function (q, k) {
           var ok = ans[k] === q.c;
           return '<div style="padding:8px 0;border-bottom:2px solid var(--butter);font-size:14.5px">' +
@@ -1834,7 +1834,7 @@
         '</div>' +
         '<div class="sc-bar"><i style="width:' + pct + '%"></i></div>' +
         '<div class="sc-meta">' +
-          '<span class="chip' + (pct ? ' lime' : '') + '">' + (pct ? 'خلّصت ' + pct + '%' : 'لسه ما بدأتش') + '</span>' +
+          '<span class="chip' + (pct ? ' lime' : '') + '">' + (pct ? 'خلّصت ' + ar(pct) + '٪' : 'لسه ما بدأتش') + '</span>' +
           (sst.done ? '<span class="chip grey">' + ar(sst.done) + ' من ' + ar(sst.total) + ' خلصوا</span>' : '') +
         '</div></a>';
     });
