@@ -2833,6 +2833,12 @@
         return '<div class="camprev-row"><span class="cr-t">' + esc(p.t) + '</span><span class="cr-d">' + esc(p.dur || '') + '</span></div>';
       }).join('') + '</div>' +
       '<h2 class="sec-t">فيديو الشرح</h2>' + vlistHTML(parts, cp.subject) + '<div class="vwrap"></div>';
+      if (chn && (chn.probs || []).length) {
+        var probs = chn.probs.filter(function (p) { return p.file || p.vid || (p.files && p.files.length); });
+        if (probs.length) {
+          h += '<h2 class="sec-t">مسائل محلولة</h2>' + vlistHTML(probs, cp.subject) + '<div class="vwrap"></div>';
+        }
+      }
     } else if (d.kind === 'review') {
       h += '<h2 class="sec-t">النهاردة مراجعة</h2><div class="srcnote">راجع ملازم الأبواب الأربعة بسرعة، وبعدين اقفل اليوم بامتحان المراجعة.</div>' +
         '<div class="camprev">' + (d.chs || []).map(function (cn) {
