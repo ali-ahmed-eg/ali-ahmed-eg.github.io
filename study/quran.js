@@ -172,10 +172,10 @@
       '</div>' +
       '<div id="qzlist"' + (hide ? ' class="qz-hide"' : '') + '>';
 
-    L.ayahs.forEach(function (a) {
+    L.ayahs.forEach(function (a, i) {
       h += '<div class="qz-ayah" id="qza' + a.n + '">' +
         '<div class="top"><span class="qz-num">' + ar(a.n) + '</span>' +
-        '<button type="button" class="qz-play" data-i="' + a.n + '" aria-label="تشغيل">' + PLAY + '</button></div>' +
+        '<button type="button" class="qz-play" data-i="' + i + '" aria-label="تشغيل">' + PLAY + '</button></div>' +
         '<div class="qz-txt" data-n="' + a.n + '">' + esc(a.t) + '</div>' +
         '<button type="button" class="qz-tog" data-taf="' + a.n + '">التفسير</button>' +
         '<div class="qz-taf"><b>التفسير الميسّر</b>' + esc(a.f) + '</div>' +
@@ -226,7 +226,7 @@
     app.onclick = function (e) {
       var t = e.target;
       var pb = t.closest ? t.closest('.qz-play') : null;
-      if (pb) { playAyah(parseInt(pb.getAttribute('data-i'), 10) - 1); return; }
+      if (pb) { playAyah(parseInt(pb.getAttribute('data-i'), 10)); return; }
       var tg = t.closest ? t.closest('.qz-tog') : null;
       if (tg) {
         var card = tg.parentNode;
