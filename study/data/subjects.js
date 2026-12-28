@@ -2342,7 +2342,9 @@ window.SUBJECTS = [
         "n": 9,
         "name": "ماهية العلاقات الدولية",
         "exam": 209,
-        "parts": [],
+        "parts": [
+          { "t": "ماهية العلاقات الدولية — الفيلم الكامل", "dur": "9:53", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@be25a4e/videos/geo-9.mp4", "poster": "videos/geo-9-shot.jpg" }
+        ],
         "pdf": {
           "t": "ملزمة ماهية العلاقات الدولية — ١٢ صفحة + امتحان ٢٠ سؤال",
           "url": "files/geo-u4-booklet.pdf"
