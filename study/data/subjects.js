@@ -2354,7 +2354,9 @@ window.SUBJECTS = [
         "n": 10,
         "name": "النظام العالمي الجديد",
         "exam": 210,
-        "parts": [],
+        "parts": [
+          { "t": "النظام العالمي الجديد — الفيلم الكامل", "dur": "9:52", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c75dc44/videos/geo-10.mp4", "poster": "videos/geo-10-shot.jpg" }
+        ],
         "pdf": {
           "t": "ملزمة النظام العالمي الجديد — ١٢ صفحة + امتحان ٢٠ سؤال",
           "url": "files/geo-u4b-booklet.pdf"
