@@ -285,6 +285,8 @@
     if (seg[0] === 'forgot') return renderForgot();
     /* لودو مع صاحبك: الرابط بالكود بيفتح من غير حساب — صاحبك مش لازم يعمل حساب عشان يلعب */
     if (seg[0] === 'break') return renderBreak(seg[1] || '');
+    /* قسم القرآن الكريم: مفتوح من غير حساب — قسم تعليمي مالوش بيانات طلبة */
+    if (seg[0] === 'quran') { if (window.Quran && window.Quran.render) return window.Quran.render(seg); }
     if (!authed()) { go('#/'); return; }
     /* أول مرة بعد الدخول: بنجيب بيانات لوحة الطلبة والنقاط من السيرفر وبعدين نرسم تاني */
     if (!campAccessAsked) { campLoadAccess(function () { route(); }); return; }
@@ -306,8 +308,6 @@
     if (seg[0] === 'study') return renderStudy();
     if (seg[0] === 'sprint') return renderSprint();
     if (seg[0] === 'plan') return renderPlan();
-    /* قسم القرآن الكريم: صفحته في quran.js */
-    if (seg[0] === 'quran') { if (window.Quran && window.Quran.render) return window.Quran.render(seg); }
     if (seg[0] === 'ask') return renderAsk();
     if (seg[0] === 'camps') {
       if (seg[1] && seg[2] === 'd' && seg[3]) {

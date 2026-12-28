@@ -128,7 +128,7 @@
   function index() {
     stop();
     var app = document.getElementById('app');
-    var h = '<div class="app qz-page">' + appbar('القرآن الكريم', '#/s/quran') +
+    var h = '<div class="app qz-page">' + appbar('القرآن الكريم', '#/') +
       '<div class="qz-hero">' +
         '<span class="kicker cobalt">مسار الأزهر</span>' +
         '<h1>القرآن الكريم</h1>' +
