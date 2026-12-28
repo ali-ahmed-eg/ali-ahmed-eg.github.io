@@ -2559,6 +2559,11 @@
       '<select id="notifh" class="nr-sel">' + hours + '</select>' +
       '<button type="button" class="nr-btn' + (c.on ? ' on' : '') + '" id="notifon">' + (c.on ? 'شغال' : 'مقفول') + '</button></div>';
   }
+  /* باب اليوم من قايمة المواد الخام — مش من مواد المسار، عشان صفحة اليوم تفتح لأي طالب */
+  function campChap(cp, n) {
+    var s = subjRaw(cp.subject);
+    return (s && s.chapters && s.chapters[n - 1]) ? s.chapters[n - 1] : null;
+  }
   function campStepsHtml(cp, d) {
     var st = campSteps(d.n);
     var fl = d.films || cp.films || {};
@@ -2878,7 +2883,7 @@
 
   function campDayRow(cp, d, idx) {
     var done = campDone(d.n), isToday = idx === d.n, locked = campDayLocked(cp, d.n);
-    var chn = d.ch ? chap(cp.subject, d.ch) : null;
+    var chn = d.ch ? campChap(cp, d.ch) : null;
     var ex = campEx(cp, d);
     var qn = ((ex.exam || {}).questions || []).length;
     var inner = '<span class="cdn">' + (locked ? IC_LOCK : (done ? '✓' : ar(d.n))) + '</span>' +
@@ -2910,7 +2915,7 @@
     setTheme('theme-light');
     if (!campUnlocked(d)) {
       setTheme('theme-light');
-      var chn0 = d.ch ? chap(cp.subject, d.ch) : null;
+      var chn0 = d.ch ? campChap(cp, d.ch) : null;
       app.innerHTML = '<div class="app">' +
         '<header class="appbar">' +
           '<a class="ic" href="#/camps/' + esc(cp.id) + '" aria-label="رجوع">' + PI.back + '</a>' +
@@ -2948,7 +2953,7 @@
       window.scrollTo(0, 0);
       return;
     }
-    var chn = d.ch ? chap(cp.subject, d.ch) : null;
+    var chn = d.ch ? campChap(cp, d.ch) : null;
     var parts = (chn && d.parts) ? d.parts.map(function (pn) { return chn.parts[pn - 1]; }).filter(Boolean) : [];
     var ex = ((campEx(cp, d) || {}).exam) || null;
     var qn = ((ex || {}).questions || []).length;
@@ -3008,7 +3013,7 @@
           return '<a class="camprev-row link" href="#/s/' + esc(cp.subject) + '/c/' + c.n + '"><span class="cr-t">' + esc(c.name) + '</span><span class="cr-d">الباب ' + ar(c.n) + '</span></a>';
         }).join('') + '</div>';
     } else {
-      h += '<h2 class="sec-t">النهاردة الامتحان الشامل</h2><div class="srcnote">امتحان شامل على الأبواب الأربعة: دعامة وحركة، تنسيق هرموني، تكاثر، والأحياء وعلوم الأرض.</div>';
+      h += '<h2 class="sec-t">النهاردة امتحان اليوم</h2><div class="srcnote">امتحان على محتوى اليوم: ' + esc(campDayTitle(cp, d)) + ' — ' + ar(qn) + ' سؤال.</div>';
     }
 
     if (chn && chn.pdf) {
