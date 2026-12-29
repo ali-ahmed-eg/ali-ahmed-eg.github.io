@@ -857,7 +857,11 @@ window.CAMPS = [
       "title": "معسكر الاحتمال",
       "ch": 3,
       "parts": [],
-      "exam": 5013
+      "exam": 5013,
+      "films": {
+        "solve": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/stat-d3-v2/stat-d3-solve.mp4",
+        "solveMin": 11
+      }
     }
   ]
 }
