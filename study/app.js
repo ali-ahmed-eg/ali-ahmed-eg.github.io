@@ -2407,8 +2407,15 @@
     function ownerCheck(then) {
       Store.rpc('owner_visits', {}).then(function () { then(true); }, function () { then(false); });
     }
+    var _u0 = (Store.currentUser && Store.currentUser()) || null;
+    var _ck = _u0 && _u0.id ? ('alowa-campok-' + _u0.id) : '';
     Store.rpc('camp_has_access', { p_camp: 'all' }).then(function (v) {
       campAccessFail = false; campPaid = !!v;
+      /* كاش محلي بعد تأكيد السيرفر: لو السيرفر وقع أو الصلاحية اتأخرت، الطالب اللي دفع مايتقفلش */
+      try {
+        if (campPaid && _ck) localStorage.setItem(_ck, '1');
+        if (!campPaid && _ck && localStorage.getItem(_ck) === '1') { campPaid = true; }
+      } catch (e) {}
       if (campPaid) {
         try { Store.campSince().then(function (d) { campSince = d || ''; }, function () {}); } catch (e) {}
       }
@@ -2426,7 +2433,11 @@
         }
         if (cb) cb(campPaid);
       });
-    }, function () { campAccessFail = true; campPaid = false; if (cb) cb(false); });
+    }, function () {
+      campAccessFail = true; campPaid = false;
+      try { if (_ck && localStorage.getItem(_ck) === '1') { campPaid = true; campAccessFail = false; } } catch (e) {}
+      if (cb) cb(campPaid);
+    });
   }
   function campRetry() {
     campAccessAsked = false; campAccessFail = false; campPaid = false;
@@ -2879,7 +2890,15 @@
           campPaid = true;
           msg.className = 'cmsg ok';
           msg.textContent = 'تمام، الاشتراك اتفعّل على حسابك';
-          setTimeout(function () { go('#/camps/midyear-bio-geo'); }, 900);
+          /* بنتأكد إن التفعيل اتسجل على السيرفر فعلًا، مش على الجهاز بس */
+          Store.rpc('camp_has_access', { p_camp: 'all' }).then(function (v) {
+            try {
+              var uu = (Store.currentUser && Store.currentUser()) || null;
+              if (v && uu && uu.id) localStorage.setItem('alowa-campok-' + uu.id, '1');
+            } catch (e) {}
+            if (!v) { msg.className = 'cmsg err'; msg.textContent = 'الكود اتقبل بس الاشتراك لسه ما اتسجلش على الحساب — ابعتلنا رقم تليفونك على واتساب ونظبطه فورًا'; }
+          }, function () {});
+          setTimeout(function () { go('#/camps/midyear-bio-geo'); }, 1600);
           return;
         }
         msg.className = 'cmsg err';
