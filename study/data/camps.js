@@ -845,6 +845,10 @@ window.CAMPS = [
       "ch": 2,
       "parts": [],
       "exam": 5012,
+      "films": {
+        "explain": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@52d2e0b/videos/stat-d2-explain.mp4",
+        "explainMin": 5
+      },
       "booklet": "files/stat-d2-booklet.pdf"
     },
     {
