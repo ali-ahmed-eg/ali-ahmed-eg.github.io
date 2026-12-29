@@ -478,7 +478,7 @@ body.theme-exam .crumbs span{color:var(--ink)}
 .opt>span[dir="auto"]{text-align:start;flex:1 1 auto;min-width:0}
 .rev p[dir="auto"]{text-align:start}
 .opt{display:flex;align-items:center;gap:11px;width:100%;text-align:right;background:var(--paper);border:2.5px solid var(--ink);
-  border-radius:16px;padding:13px 14px;font-size:16px;line-height:1.65;color:var(--ink);font-weight:700;
+  border-radius:16px;padding:13px 14px;font-size:18px;line-height:1.7;color:var(--ink);font-weight:700;
   box-shadow:2px 2px 0 rgba(17,14,31,.14);transition:transform .12s,box-shadow .12s,background .12s}
 .opt:active{transform:translate(2px,2px);box-shadow:none}
 .opt .kbd{width:26px;height:26px;border-radius:8px;background:var(--butter);border:2px solid var(--ink);color:var(--ink);
