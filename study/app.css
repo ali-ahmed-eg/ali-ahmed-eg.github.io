@@ -1272,7 +1272,10 @@ html.pal-3{
 .dsteps .ds-h b{font-size:16px;color:#1d1a24}
 .dstep{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1.5px dashed #e2d9c6}
 .dstep:first-of-type{border-top:0}
-.dstep.soon{opacity:.62}
+.dstep.soon{opacity:.72}
+.dstep.soon .ds-tx{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.dstep.soon .ds-tx b{display:block;font-size:15px;color:#1d1a24}
+.dstep.soon .ds-tx small{display:block;font-size:12.5px;color:#6b6480;margin-top:2px}
 .dstep.soon .ds-done{background:#e9e3d6;color:#6b6480;border-color:#d8cfbd}
 .ds-chk{width:26px;height:26px;flex:0 0 auto;border-radius:9px;border:2px solid #cfc5ae;display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;background:#fff}
 .dstep.on .ds-chk{background:#2f9e44;border-color:#2f9e44}
