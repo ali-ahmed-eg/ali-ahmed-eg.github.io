@@ -6,7 +6,13 @@
   function save() { try { Store.setProgress(DB); } catch (e) {} }
   function authed() { return !!(window.Store && Store.currentUser()); }
   function S(sid) { if (!DB[sid]) DB[sid] = {}; return DB[sid]; }
-  function P(sid, n) { var s = S(sid); if (!s['p' + n]) s['p' + n] = {}; return s['p' + n]; }
+  var campScope = '';
+  function P(sid, n) {
+    var s = S(sid);
+    var k = 'p' + ((sid === 'camps' && campScope) ? campScope + ':' : '') + n;
+    if (!s[k]) s[k] = {};
+    return s[k];
+  }
   function subjRaw(id) { return (window.SUBJECTS || []).filter(function (s) { return s.id === id; })[0]; }
   /* المسار: علوم أو رياضة أو أدبي — اللي مساره مش محدد بيشوف علوم */
   var TRACKS = [['science', 'علوم'], ['math', 'رياضة'], ['literary', 'أدبي'], ['azhar-med', 'أزهر طب'], ['azhar-eng', 'أزهر هندسة'], ['azhar-lit', 'أزهر آداب']];
@@ -2536,13 +2542,20 @@
   var IC_LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg>';
   /* كل يوم بيفتح في يومه: الأيام اللي فاتت مفتوحة، واللي جاي مقفول لحد تاريخه */
   function campDayOpen(cp, n) { return campOwner || Date.now() >= campOpenAt(cp, n); }
-  function campDayLocked(cp, n) { if (campOwner) return false; return (!campDayOpen(cp, n) && !campDone(n)) || !campPrevDone(cp, n); }
-  function campP(n) { var s = DB.camps || {}; return s['p' + n] || {}; }
+  function campDayLocked(cp, n) { if (campOwner) return false; return (!campDayOpen(cp, n) && !campDone(n, cp)) || !campPrevDone(cp, n); }
+  /* تقدّم كل معسكر منفصل: المفتاح = معرف المعسكر + رقم اليوم */
+  function campP(n, cp0) {
+    var s = DB.camps || {};
+    var cp = cp0 || null;
+    if (!cp) { var ctx = campDayCtx(n); cp = ctx ? ctx.cp : null; }
+    var k = 'p' + (cp && cp.id ? cp.id + ':' : '') + n;
+    return s[k] || {};
+  }
   function campEx(cp, d) {
     var C = window.CONTENT || {};
     return ((C.camps || {})[d.exam]) || ((C[(cp && cp.subject) || ''] || {})[d.exam]) || {};
   }
-  function campDone(n) { var e = campP(n).exam; return !!(e && e.best != null); }
+  function campDone(n, cp0) { var e = campP(n, cp0).exam; return !!(e && e.best != null); }
 
   /* ---------- خطوات اليوم + القفل بالسلسلة + عدّاد الأيام ---------- */
   /* اليوم اللي بعده بيفتح لما خطوات اليوم اللي قبله تخلص — بس الخطوات المتاحة بس.
@@ -2564,7 +2577,8 @@
     return { ex: !!fl.explain, so: !!fl.solve, exam: qn > 0, qn: qn };
   }
   function campSteps(n, cp0, d0) {
-    var p = campP(n), st = p.steps || {}, e = p.exam, av = campAvail(n, cp0, d0);
+    var cpS = cp0 || (campDayCtx(n) || {}).cp || null;
+    var p = campP(n, cpS), st = p.steps || {}, e = p.exam, av = campAvail(n, cp0, d0);
     var passed = !!(e && e.best != null && e.total && (e.best / e.total) >= 0.5);
     /* بعد ٣ محاولات من غير نجاح: بنعدّي الطالب عشان امتحان بايظ مايحبسوش */
     var gaveUp = !!(e && !passed && (e.tries || 0) >= 3);
@@ -2582,9 +2596,31 @@
   }
   function campPrevDone(cp, n) { if (n <= 1) return true; var d = ((cp && cp.days) || []).filter(function (x) { return x.n === n - 1; })[0]; return campDayComplete(n - 1, cp, d); }
   function campDayKey(dt) { return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0'); }
-  function campMarkStep(n, key) {
+  /* ترحيل قديم: التقدم كان متخزن برقم اليوم بس. بننقله للمعسكر الشغال دلوقتي لو واحد بس */
+  function campMigrateLegacy() {
+    try {
+      var all = DB.camps; if (!all) return;
+      var now = Date.now();
+      var active = campsList().filter(function (cp) {
+        return cp.status !== 'soon' && (cp.days || []).length && campStart(cp).getTime() <= now;
+      });
+      if (active.length !== 1) return;
+      var cp = active[0], changed = false;
+      Object.keys(all).forEach(function (k) {
+        var m = /^p(\d+)$/.exec(k);
+        if (!m) return;
+        var nk = 'p' + cp.id + ':' + m[1];
+        if (!all[nk]) { all[nk] = all[k]; changed = true; }
+        delete all[k];
+      });
+      if (changed) save();
+    } catch (e) {}
+  }
+
+  function campMarkStep(n, key, cpId) {
     var all = DB.camps || (DB.camps = {});
-    var p = all['p' + n] || (all['p' + n] = {});
+    var k = 'p' + (cpId ? cpId + ':' : '') + n;
+    var p = all[k] || (all[k] = {});
     p.steps = p.steps || {};
     if (p.steps[key]) return;
     p.steps[key] = true;
@@ -2708,7 +2744,7 @@
   function campProgress(cp) {
     var done = 0, best = 0, total = 0;
     (cp.days || []).forEach(function (d) {
-      var e = campP(d.n).exam;
+      var e = campP(d.n, cp).exam;
       if (e && e.best != null) { done++; best += e.best; total += (e.total || 0); }
     });
     var n = (cp.days || []).length || 1;
@@ -2936,7 +2972,7 @@
     setTheme('theme-light');
     var pr = campProgress(cp), idx = campTodayIndex(cp), next = null, nextLocked = null;
     cp.days.forEach(function (d) {
-      if (!next && campDayOpen(cp, d.n) && !campDone(d.n)) next = d;
+      if (!next && campDayOpen(cp, d.n) && !campDone(d.n, cp)) next = d;
       if (!nextLocked && campDayLocked(cp, d.n)) nextLocked = d;
     });
     var h = '<div class="app">' +
@@ -3005,7 +3041,7 @@
   }
 
   function campDayRow(cp, d, idx) {
-    var done = campDone(d.n), isToday = idx === d.n, locked = campDayLocked(cp, d.n);
+    var done = campDone(d.n, cp), isToday = idx === d.n, locked = campDayLocked(cp, d.n);
     var chn = d.ch ? campChap(cp, d.ch) : null;
     var ex = campEx(cp, d);
     var qn = ((ex.exam || {}).questions || []).length;
@@ -3082,7 +3118,7 @@
     var fl = d.films || cp.films;
     var ex = ((campEx(cp, d) || {}).exam) || null;
     var qn = ((ex || {}).questions || []).length;
-    var st = campP(d.n).exam;
+    var st = campP(d.n, cp).exam;
     var done = !!(st && st.best != null);
     var mins = parts.reduce(function (m, p) { return m + durMin(p.dur); }, 0);
     if (fl && (fl.explain || fl.solve)) mins = (fl.explainMin || 0) + (fl.solveMin || 0);
@@ -3168,14 +3204,14 @@
     app.innerHTML = h + '</div>';
     wirePlayers();
     Array.prototype.forEach.call(document.querySelectorAll('.ds-btn[data-step]'), function (b) {
-      b.addEventListener('click', function () { campMarkStep(d.n, b.getAttribute('data-step')); });
+      b.addEventListener('click', function () { campMarkStep(d.n, b.getAttribute('data-step'), cp.id); });
     });
     Array.prototype.forEach.call(document.querySelectorAll('.filmrow'), function (row) {
       row.addEventListener('click', function () {
         var box = document.getElementById('campfilm');
         if (!box) return;
         var step = row.getAttribute('data-step');
-        if (step) setTimeout(function () { campMarkStep(d.n, step); }, 800);
+        if (step) setTimeout(function () { campMarkStep(d.n, step, cp.id); }, 800);
         var src = row.getAttribute('data-film') || '';
         box.innerHTML = '<div class="player"><video controls playsinline preload="metadata" autoplay src="' + esc(src) + '"></video></div>';
         try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
@@ -3194,7 +3230,8 @@
     var qs = (ex || {}).questions || [];
     setTheme('theme-exam');
     var backH = '#/camps/' + cp.id + '/d/' + d.n;
-    var st = campP(d.n).exam;
+    campScope = cp.id;
+    var st = campP(d.n, cp).exam;
     var h = '<div class="app">' +
       '<header class="appbar">' +
         '<a class="ic" href="' + backH + '" aria-label="رجوع">' + PI.back + '</a>' +
@@ -3265,6 +3302,7 @@
   }
   Store.ready().then(function () {
     DB = Store.getProgress() || {};
+    campMigrateLegacy();
     route();
     arFix(app);
     askPhone();

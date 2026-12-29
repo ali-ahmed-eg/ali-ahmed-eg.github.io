@@ -1,5 +1,5 @@
 /* ذاكرلي — شبكة الأول: البيلد الجديد مايتخباش ورا كاش قديم */
-var CACHE = 'alowa-v575';
+var CACHE = 'alowa-v576';
 var SHELL = [
   'index.html',
   'app.css?v=464',
