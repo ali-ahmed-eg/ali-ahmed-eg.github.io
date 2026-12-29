@@ -844,7 +844,8 @@ window.CAMPS = [
       "title": "معسكر مقاييس متقدمة في الإحصاء",
       "ch": 2,
       "parts": [],
-      "exam": 5012
+      "exam": 5012,
+      "booklet": "files/stat-d2-booklet.pdf"
     },
     {
       "n": 3,
