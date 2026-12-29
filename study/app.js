@@ -2431,6 +2431,25 @@
             if (own && ph && (ph === own || ph.slice(-9) === own.slice(-9))) { campOwner = true; campPaid = true; campSince = ''; }
           } catch (e) {}
         }
+        /* أرقام مفتوحة مؤقتًا من الإعدادات (بصمة الرقم، مش الرقم نفسه) */
+        var _cfg = CCFG();
+        if (!campPaid && _cfg.paidHashes && _cfg.paidHashes.length && Store.currentUser()) {
+          try {
+            var ph = String((Store.currentUser() || {}).phone || '').replace(/\D/g, '');
+            var cands = [ph, ph.replace(/^0/, '20')];
+            var enc = new TextEncoder();
+            Promise.all(cands.map(function (x) {
+              return crypto.subtle.digest('SHA-256', enc.encode(x)).then(function (b) {
+                return Array.prototype.map.call(new Uint8Array(b), function (y) { return ('0' + y.toString(16)).slice(-2); }).join('').slice(0, 32);
+              });
+            })).then(function (hs) {
+              var hit = hs.some(function (h) { return _cfg.paidHashes.indexOf(h) >= 0; });
+              if (hit) { campPaid = true; campSince = 'مؤقت'; }
+              if (cb) cb(campPaid);
+            }, function () { if (cb) cb(campPaid); });
+            return;
+          } catch (e) {}
+        }
         if (cb) cb(campPaid);
       });
     }, function () {
