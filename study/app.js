@@ -2384,7 +2384,19 @@
   }
 
   /* ---------- اشتراك المعسكرات ---------- */
-  function CCFG() { return window.CAMP_CONFIG || { price: 50, vodafone: '', whatsapp: '', firstFree: false, ownerOpen: true }; }
+  function CCFG() {
+    var c = window.CAMP_CONFIG || { price: 50, vodafone: '', whatsapp: '', firstFree: false, ownerOpen: true };
+    /* سعر بميعاد: أي طالب جديد بعد الميعاد بيدفع السعر الجديد، واللي اشترك قبل كده زي ما هو */
+    try {
+      var sch = c.priceSchedule || [], p = c.price, now = Date.now(), changed = false;
+      for (var i = 0; i < sch.length; i++) {
+        var t = Date.parse(sch[i].at);
+        if (!isNaN(t) && now >= t && typeof sch[i].price === 'number' && sch[i].price !== p) { p = sch[i].price; changed = true; }
+      }
+      if (changed) { var o = {}; for (var k in c) o[k] = c[k]; o.price = p; return o; }
+    } catch (e) {}
+    return c;
+  }
   var campPaid = false, campAccessAsked = false, campAccessFail = false, campSince = '', campOwner = false;
   function campLoadAccess(cb) {
     if (campAccessAsked) { if (cb) cb(campPaid); return; }
