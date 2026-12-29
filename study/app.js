@@ -2965,11 +2965,13 @@
     }
     var chn = d.ch ? campChap(cp, d.ch) : null;
     var parts = (chn && d.parts) ? d.parts.map(function (pn) { return chn.parts[pn - 1]; }).filter(Boolean) : [];
+    var fl = d.films || cp.films;
     var ex = ((campEx(cp, d) || {}).exam) || null;
     var qn = ((ex || {}).questions || []).length;
     var st = campP(d.n).exam;
     var done = !!(st && st.best != null);
     var mins = parts.reduce(function (m, p) { return m + durMin(p.dur); }, 0);
+    if (fl && (fl.explain || fl.solve)) mins = (fl.explainMin || 0) + (fl.solveMin || 0);
     var h = '<div class="app">' +
       '<header class="appbar">' +
         '<a class="ic" href="#/camps/' + esc(cp.id) + '" aria-label="رجوع">' + PI.back + '</a>' +
@@ -2983,7 +2985,6 @@
       '</div>' + (done ? '<span class="badge-hero">خلصت</span>' : '') + '</div>' +
       campStepsHtml(cp, d);
 
-    var fl = d.films || cp.films;
     if (fl && (fl.explain || fl.solve)) {
       /* فيديو الشرح بيتعرض من أجزاء الباب، فمش بنكرره هنا لو اليوم عنده فيديو حل بس */
       h += '<h2 class="sec-t">' + ((fl.explain && fl.solve) ? 'فيديو المعسكر' : 'فيديو الحل والمسائل') + '</h2>';
@@ -3004,7 +3005,8 @@
         '<span class="dl-tx"><b>ملزمة المعسكر ' + ar(d.n) + ' — PDF</b><small>شرح كامل + رسومات + أسئلة وإجابات</small></span>' +
         '<span class="dl-go">تحميل</span></a>';
     }
-    if (parts.length) {
+    var _hasFilm = !!(fl && (fl.explain || fl.solve));
+    if (parts.length && !_hasFilm) {
       h += '<h2 class="sec-t">محتوى المعسكر</h2><div class="camprev">' + parts.map(function (p) {
         return '<div class="camprev-row"><span class="cr-t">' + esc(p.t) + '</span><span class="cr-d">' + esc(p.dur || '') + '</span></div>';
       }).join('') + '</div>' +
