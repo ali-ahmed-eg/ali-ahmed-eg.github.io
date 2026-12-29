@@ -863,7 +863,8 @@ window.CAMPS = [
         "explainMin": 10,
         "solve": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/stat-d3-v2/stat-d3-solve.mp4",
         "solveMin": 11
-      }
+      },
+      "booklet": "files/stat-d3-booklet.pdf"
     }
   ]
 }
