@@ -85,6 +85,10 @@ window.CAMPS = [
     ],
     "exam": 4,
     "booklet": "files/camp4-booklet.pdf",
+    "films": {
+     "solve": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camps-midyear-v1/camp4-solve.mp4",
+     "solveMin": 15
+    },
     "min": 20
    },
    {
