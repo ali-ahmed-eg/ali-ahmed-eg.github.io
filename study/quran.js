@@ -187,14 +187,22 @@
         (CUR.sources ? '<div class="qz-src">' + CUR.sources + '</div>' : '') +
         (CUR.disclaimer ? '<div class="qz-note">' + esc(CUR.disclaimer) + '</div>' : '') +
       '</div>' +
-      '<h2 class="sec-t">الدروس</h2>';
-    (D.lessons || []).forEach(function (L, i) {
+      '';
+    function entry(L, n) {
       var best = ls('qz-best-' + L.id, '');
-      h += '<a class="qz-entry" href="' + CUR.base + '/' + L.id + '">' +
-        '<span class="ic">' + ar(i + 1) + '</span>' +
-        '<span><b>' + esc(L.name) + '</b><span>' + esc(L.sub) + ' · ' + ar(L.ayahs.length) + ' آية · اختبار ' + ar((L.quiz || []).length) + ' سؤال' +
+      return '<a class="qz-entry" href="' + CUR.base + '/' + L.id + '">' +
+        '<span class="ic">' + ar(n) + '</span>' +
+        '<span><b>' + esc(L.name) + '</b><span>' + esc(L.sub) + ' · ' + ar(L.ayahs.length) + ' آية' + ((L.quiz || []).length ? ' · اختبار ' + ar((L.quiz || []).length) + ' سؤال' : '') +
         (best ? ' · أحسن نتيجة ' + esc(best) : '') + '</span></span></a>';
-    });
+    }
+    var mainL = (D.lessons || []).filter(function (L) { return (L.section || 'main') !== 'basics'; });
+    var baseL = (D.lessons || []).filter(function (L) { return (L.section || 'main') === 'basics'; });
+    h += '<h2 class="sec-t">الدروس</h2>';
+    mainL.forEach(function (L, i) { h += entry(L, i + 1); });
+    if (baseL.length) {
+      h += '<h2 class="sec-t">أساسيات ومراجعة</h2>';
+      baseL.forEach(function (L, i) { h += entry(L, i + 1); });
+    }
     h += '<div class="qz-src">' + (CUR.footer ? esc(CUR.footer) : 'الترتيب على مقرر الحفظ في خطة الأزهر. باقي الدروس بتنزل ورا بعض بالترتيب.') + '</div></div>';
     app.innerHTML = h;
     window.scrollTo(0, 0);
