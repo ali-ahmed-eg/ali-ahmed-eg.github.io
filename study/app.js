@@ -2415,6 +2415,15 @@
       /* بنسأل على صاحب المنصة في كل الأحوال، لأن الاستثناء لازم يفتح الأيام كمان مش الاشتراك بس */
       ownerCheck(function (isOwner) {
         if (isOwner) { campOwner = true; campPaid = true; campSince = ''; }
+        /* احتياطي: رقم صاحب المنصة نفسه بيفتح من غير كود حتى لو فحص المالك فشل */
+        if (!campPaid) {
+          try {
+            var own = String((CCFG().ownerPhone || CCFG().whatsapp) || '').replace(/\D/g, '');
+            var uu = Store.currentUser && Store.currentUser();
+            var ph = String((uu && uu.phone) || '').replace(/\D/g, '');
+            if (own && ph && (ph === own || ph.slice(-9) === own.slice(-9))) { campOwner = true; campPaid = true; campSince = ''; }
+          } catch (e) {}
+        }
         if (cb) cb(campPaid);
       });
     }, function () { campAccessFail = true; campPaid = false; if (cb) cb(false); });
@@ -2861,7 +2870,7 @@
       else toast(c.vodafone);
     };
     document.getElementById('credeem').onclick = function () {
-      var val = (document.getElementById('ccode').value || '').trim();
+      var val = (document.getElementById('ccode').value || '').trim().toUpperCase().replace(/\s+/g, '');
       var msg = document.getElementById('cmsg');
       if (!val) { msg.className = 'cmsg err'; msg.textContent = 'اكتب الكود الأول'; return; }
       msg.className = 'cmsg'; msg.textContent = 'بنتأكد من الكود...';
