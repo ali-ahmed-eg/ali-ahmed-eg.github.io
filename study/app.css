@@ -1274,6 +1274,8 @@ html.pal-3{
 .dstep:first-of-type{border-top:0}
 .dstep.soon{opacity:.72}
 .dstep.soon .ds-tx{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.dstep.soon .ds-tx{background:none !important;border:0 !important;padding:0 !important;border-radius:0 !important;box-shadow:none !important}
+.dstep.soon .ds-chk{background:#f3efe4 !important;border-color:#d8cfbd !important;color:#8a836f !important}
 .dstep.soon .ds-tx b{display:block;font-size:15px;color:#1d1a24}
 .dstep.soon .ds-tx small{display:block;font-size:12.5px;color:#6b6480;margin-top:2px}
 .dstep.soon .ds-done{background:#e9e3d6;color:#6b6480;border-color:#d8cfbd}
