@@ -2902,7 +2902,11 @@
           return;
         }
         msg.className = 'cmsg err';
-        msg.textContent = res === 'used' ? 'الكود ده مستخدم قبل كده' : res === 'bad' ? 'الكود غلط، راجع الحروف' : res === 'login' ? 'سجّل دخول الأول' : 'مش قادر أتحقق من الكود دلوقتي، جرّب تاني';
+        msg.textContent = res === 'used' ? 'الكود ده مستخدم قبل كده — لو إنت اللي دفعته ودفعت تاني، ابعتلنا رقمك على واتساب' : res === 'bad' ? 'الكود غلط، راجع الحروف' : res === 'login' ? 'سجّل دخول الأول وبعدها اكتب الكود تاني' : 'مش قادر أتحقق من الكود دلوقتي، جرّب تاني';
+        if (res === 'login') {
+          var _lb = document.getElementById('cmsg');
+          if (_lb) { _lb.innerHTML = _lb.textContent + ' <a href="#/login" style="color:#1d4ed8;font-weight:800;text-decoration:underline">دخول</a>'; }
+        }
       }, function () { msg.className = 'cmsg err'; msg.textContent = 'مش قادر أتحقق من الكود دلوقتي، جرّب تاني'; });
     };
   }
