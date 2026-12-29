@@ -452,7 +452,7 @@
 
     getOpened: function () { return opened || {}; },
 
-    /* بيتسجل لما الطالب يبدأ يشوف الفيلم، مش لما الصفحة تفتح */
+    /* بيتسجل لما الطالب يبدأ يشوف الفيديو، مش لما الصفحة تفتح */
     markOpened: function (key, title) {
       if (!session || !key) return Promise.resolve(false);
       var now = new Date().toISOString();
