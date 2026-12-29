@@ -79,7 +79,7 @@
       base: t ? '#/tafseer' : '#/quran',
       title: D.title || (t ? 'التفسير' : 'القرآن الكريم'),
       kicker: D.kicker || (t ? 'شرح مبسط' : 'مسار الأزهر'),
-      intro: D.intro || 'كل درس: الآيات آية آية بتلاوة قارئ، والتفسير من «تيسير تفسير النسفي» (طبعة ٢٠٢٦/٢٠٢٧) تحت كل آية، واختبار تسميع ومعاني في آخر الدرس.',
+      intro: D.intro || 'كل درس: الآيات آية آية بتلاوة قارئ، وشرح مبسط للآية تحت كل آية، واختبار تسميع ومعاني في آخر الدرس.',
       sources: D.sources || '',
       disclaimer: D.disclaimer || '',
       footer: D.footer || ''
@@ -250,7 +250,7 @@
         '<button type="button" class="qz-play" data-i="' + i + '" aria-label="تشغيل">' + PLAY + '</button></div>' +
         '<div class="qz-txt" data-n="' + a.n + '">' + esc(bsm && i === 0 ? a.t.split(' ').slice(4).join(' ') : a.t) + '</div>' +
         '<button type="button" class="qz-tog" data-taf="' + a.n + '">التفسير</button>' +
-        '<div class="qz-taf"><b>تيسير تفسير النسفي</b>' + (a.fx ? 'الشرح مذكور مع الآية اللي قبلها.' : esc(a.f)) + '</div>' +
+        '<div class="qz-taf"><b>شرح مبسط للآية</b>' + (a.fx ? 'الشرح مذكور مع الآية اللي قبلها.' : esc(a.f)) + '</div>' +
         '</div>';
     });
     h += '</div>';
