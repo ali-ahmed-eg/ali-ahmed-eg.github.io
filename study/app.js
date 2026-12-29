@@ -1963,7 +1963,7 @@
     if (sid === 'quran' || sid === 'tafseer') {
       var qzT = sid === 'tafseer' ? 'التفسير — شرح مبسط' : 'دروس القرآن الكريم — آية آية';
       var qzC = sid === 'tafseer'
-        ? '<span class="chip">شرح مبسط</span><span class="chip grey">تفسير الميسّر</span><span class="chip grey">اختبار معاني</span>'
+        ? '<span class="chip">شرح مبسط</span><span class="chip grey">تيسير تفسير النسفي</span><span class="chip grey">اختبار معاني</span>'
         : '<span class="chip">تلاوة قارئ</span><span class="chip grey">تفسير ميسّر</span><span class="chip grey">اختبار تسميع</span>';
       h += '<a class="ccard" href="#/' + sid + '"><span class="ccnum">' + (sid === 'tafseer' ? 'ت' : 'ق') + '</span>' +
         '<span class="cc-body"><b>' + qzT + '</b>' +
