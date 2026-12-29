@@ -2386,11 +2386,10 @@
       campAccessFail = false; campPaid = !!v;
       if (campPaid) {
         try { Store.campSince().then(function (d) { campSince = d || ''; }, function () {}); } catch (e) {}
-        if (cb) cb(true);
-        return;
       }
+      /* بنسأل على صاحب المنصة في كل الأحوال، لأن الاستثناء لازم يفتح الأيام كمان مش الاشتراك بس */
       ownerCheck(function (isOwner) {
-        if (isOwner) { campPaid = true; campOwner = true; campSince = ''; }
+        if (isOwner) { campOwner = true; campPaid = true; campSince = ''; }
         if (cb) cb(campPaid);
       });
     }, function () { campAccessFail = true; campPaid = false; if (cb) cb(false); });
