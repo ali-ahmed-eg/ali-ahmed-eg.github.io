@@ -3018,7 +3018,7 @@
       '<div class="lhead"><div class="lhi">' +
         '<span class="kicker lime-k">' + esc(campDateTxt(campDayDate(cp, d.n))) + '</span>' +
         '<b>' + esc(campDayTitle(cp, d)) + '</b>' +
-        '<span>' + (chn ? esc(chn.name) + ' · ' : '') + (mins ? ar(mins) + ' دقيقة فيديو · ' : '') + 'امتحان ' + ar(qn) + ' سؤال</span>' +
+        '<span>' + (chn ? esc(chn.name) + ' · ' : '') + (mins ? ar(mins) + ' دقيقة فيديو' : '') + (qn ? (mins ? ' · ' : '') + 'امتحان ' + ar(qn) + ' سؤال' : '') + '</span>' +
       '</div>' + (done ? '<span class="badge-hero">خلصت</span>' : '') + '</div>' +
       campStepsHtml(cp, d);
 
@@ -3062,7 +3062,7 @@
           return '<a class="camprev-row link" href="#/s/' + esc(cp.subject) + '/c/' + c.n + '"><span class="cr-t">' + esc(c.name) + '</span><span class="cr-d">الباب ' + ar(c.n) + '</span></a>';
         }).join('') + '</div>';
     } else {
-      h += '<h2 class="sec-t">النهاردة امتحان اليوم</h2><div class="srcnote">امتحان على محتوى اليوم: ' + esc(campDayTitle(cp, d)) + ' — ' + ar(qn) + ' سؤال.</div>';
+      if (qn) h += '<h2 class="sec-t">النهاردة امتحان اليوم</h2><div class="srcnote">امتحان على محتوى اليوم: ' + esc(campDayTitle(cp, d)) + ' — ' + ar(qn) + ' سؤال.</div>';
     }
 
     if (chn && chn.pdf) {
@@ -3070,7 +3070,7 @@
         '<span class="pi">PDF</span><span class="pn">' + esc(chn.pdf.t) + '</span><span class="pa">تحميل</span></a>';
     }
 
-    h += '<h2 class="sec-t">امتحان المعسكر</h2>' +
+    if (qn) h += '<h2 class="sec-t">امتحان المعسكر</h2>' +
       '<div class="task"><span class="ti">' + IC.exam + '</span>' +
         '<span class="tname">' + (d.kind === 'final' ? 'الامتحان الشامل' : 'امتحان المعسكر ' + ar(d.n)) + ' — ' + ar(qn) + ' سؤال<small>' +
           (done ? 'أحسن نتيجة ' + ar(st.best) + '/' + ar(st.total) : 'جاهز · ' + ar((ex || {}).minutes || 12) + ' دقيقة') + '</small></span>' +
