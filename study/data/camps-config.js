@@ -10,4 +10,5 @@ window.CAMP_CONFIG = {
   whatsapp: '01226585929',   /* رقم واتساب الدعم — بيفتح على رقم مستر علي */
   firstFree: false,           /* المعسكر الأول مجاني للكل */
   ownerOpen: true,           /* حساب صاحب المنصة مفتوح دايمًا */
+  paidHashes: ['a8e2a58bc53d4d585c71514251b973c6','95ad39234de97475209b1bbf7690acd3'],
 };
