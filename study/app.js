@@ -2472,7 +2472,7 @@
   var IC_LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg>';
   /* كل يوم بيفتح في يومه: الأيام اللي فاتت مفتوحة، واللي جاي مقفول لحد تاريخه */
   function campDayOpen(cp, n) { return campOwner || Date.now() >= campOpenAt(cp, n); }
-  function campDayLocked(cp, n) { return (!campDayOpen(cp, n) && !campDone(n)) || !campPrevDone(n); }
+  function campDayLocked(cp, n) { if (campOwner) return false; return (!campDayOpen(cp, n) && !campDone(n)) || !campPrevDone(n); }
   function campP(n) { var s = DB.camps || {}; return s['p' + n] || {}; }
   function campEx(cp, d) {
     var C = window.CONTENT || {};
