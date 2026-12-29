@@ -2317,8 +2317,21 @@
         if (ans[k] === q.c) score++; else wrong.push({ q: q, a: ans[k] });
       });
       var p = P(sid, n);
-      if (!p.exam || score > p.exam.best) p.exam = { best: score, total: mcqTotal, at: new Date().toISOString() };
-      else p.exam.at = new Date().toISOString();
+      if (!p.exam) p.exam = { best: score, total: mcqTotal, at: new Date().toISOString(), tries: 1 };
+      else {
+        p.exam.tries = (p.exam.tries || 1) + 1;
+        if (score > p.exam.best) { p.exam.best = score; p.exam.total = mcqTotal; }
+        p.exam.at = new Date().toISOString();
+      }
+      /* شبكة أمان: بعد ٣ محاولات اليوم اللي بعده بيفتح، والامتحان بيتسجل إنه محتاج مراجعة */
+      if (sid === 'camps' && p.exam.total && (p.exam.best / p.exam.total) < 0.5 && (p.exam.tries || 0) >= 3) {
+        if (!p.exam.review) {
+          p.exam.review = true;
+          if (!DB.camps) DB.camps = {};
+          var rv = DB.camps.review || (DB.camps.review = []);
+          rv.push({ day: n, best: p.exam.best, total: p.exam.total, at: new Date().toISOString() });
+        }
+      }
       save();
       var hd = document.querySelector('.lhead'); if (hd) hd.style.display = 'none';
       var pct = mcqTotal ? Math.round(score / mcqTotal * 100) : 0;
@@ -2502,7 +2515,9 @@
   function campSteps(n, cp0, d0) {
     var p = campP(n), st = p.steps || {}, e = p.exam, av = campAvail(n, cp0, d0);
     var passed = !!(e && e.best != null && e.total && (e.best / e.total) >= 0.5);
-    return { ex: !!st.ex, so: !!st.so, exam: passed, best: e && e.best != null ? e.best : null, total: e ? e.total : null, av: av };
+    /* بعد ٣ محاولات من غير نجاح: بنعدّي الطالب عشان امتحان بايظ مايحبسوش */
+    var gaveUp = !!(e && !passed && (e.tries || 0) >= 3);
+    return { ex: !!st.ex, so: !!st.so, exam: (passed || gaveUp), best: e && e.best != null ? e.best : null, total: e ? e.total : null, av: av, tries: e && e.tries ? e.tries : 0, review: !!(e && e.review), passed: passed };
   }
   function campStepsNeed(n, cp0, d0) { var a = campAvail(n, cp0, d0); return (a.ex ? 1 : 0) + (a.so ? 1 : 0) + (a.exam ? 1 : 0); }
   function campStepsCount(n, cp0, d0) {
@@ -2622,7 +2637,7 @@
                : soon('▶', 'فيديو الشرح');
     h += av.so ? row(st.so, '▶', 'اتفرج على فيديو الحل', ar(fl.solveMin || 0) + ' دقيقة', 'so')
                : soon('▶', 'فيديو الحل');
-    h += av.exam ? row(st.exam, '✎', 'اعمل امتحان اليوم', st.best != null ? ('أحسن نتيجة ' + ar(st.best) + '/' + ar(st.total || 0) + (st.exam ? ' ✓' : ' · محتاج ٥٠٪ على الأقل')) : 'امتحان ' + ar(av.qn) + ' سؤال', 'exam',
+    h += av.exam ? row(st.exam, '✎', 'اعمل امتحان اليوم', st.best != null ? ('أحسن نتيجة ' + ar(st.best) + '/' + ar(st.total || 0) + (st.passed ? ' ✓' : (st.review ? ' · محتاج مراجعة' : ' · محتاج ٥٠٪ على الأقل · محاولة ' + ar(Math.min(st.tries + 1, 3)) + ' من ٣'))) : 'امتحان ' + ar(av.qn) + ' سؤال', 'exam',
       '<a class="ds-btn go" href="#/camps/' + esc(cp.id) + '/d/' + d.n + '/exam">' + (st.best != null ? 'عيد' : 'ابدأ') + '</a>')
                : soon('✎', 'امتحان اليوم');
     if (campDayComplete(d.n, cp, d)) {
