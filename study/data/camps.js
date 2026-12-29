@@ -101,6 +101,10 @@ window.CAMPS = [
     ],
     "exam": 5,
     "booklet": "files/camp5-booklet.pdf",
+    "films": {
+     "solve": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camps-midyear-v1/camp5-solve.mp4",
+     "solveMin": 19
+    },
     "min": 20
    },
    {
@@ -350,18 +354,18 @@ window.CAMPS = [
  },
  {
   "id": "midyear-geo",
-  "name": "معسكر منتصف العام",
+  "name": "معسكر جغرافيا — الجزء الأول",
   "sub": "جغرافيا",
   "subject": "geography",
   "start": "2027-01-01",
-  "end": "2027-01-10",
+  "end": "2027-01-05",
   "openHour": 6,
-  "blurb": "١٠ معسكرات من ١ لـ ١٠ يناير: كل يوم باب كامل بفيديو الشرح وفيديو الحل والامتحان والملزمة.",
+  "blurb": "٥ معسكرات من ١ لـ ٥ يناير على توزيع الترم الأول الرسمي: الدرس التمهيدي + ٨ دروس (الوحدة الأولى كاملة + أول ٤ دروس من الوحدة التانية). كل يوم فيديو شرح وفيديو حل وامتحان وملزمة.",
   "days": [
    {
     "n": 1,
     "date": "2027-01-01",
-    "title": "معسكر الدولة في الجغرافيا السياسية",
+    "title": "معسكر الدولة والمقومات (الدرس التمهيدي + الدولة + المقومات الطبيعية والبشرية)",
     "ch": 1,
     "parts": [
      1
@@ -409,7 +413,7 @@ window.CAMPS = [
    {
     "n": 4,
     "date": "2027-01-04",
-    "title": "معسكر تطور خريطة العالم السياسية والمشكلات المرتبطة بها",
+    "title": "معسكر تطور خريطة العالم السياسية",
     "ch": 4,
     "parts": [
      1
@@ -437,98 +441,18 @@ window.CAMPS = [
      "solveMin": 11
     },
     "booklet": "files/geo-u2c-booklet.pdf"
-   },
-   {
-    "n": 6,
-    "date": "2027-01-06",
-    "title": "معسكر مشكلات اجتماعية ذات بعد سياسي",
-    "ch": 6,
-    "parts": [
-     1
-    ],
-    "min": 20,
-    "exam": 206,
-    "films": {
-     "solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@50cc965/videos/geo-solve-6.mp4",
-     "solveMin": 11
-    },
-    "booklet": "files/geo-u2d-booklet.pdf"
-   },
-   {
-    "n": 7,
-    "date": "2027-01-07",
-    "title": "معسكر التكتلات الاقتصادية",
-    "ch": 7,
-    "parts": [
-     1
-    ],
-    "min": 20,
-    "exam": 207,
-    "films": {
-     "solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c815506/videos/geo-solve-7.mp4",
-     "solveMin": 11
-    },
-    "booklet": "files/geo-u3-booklet.pdf"
-   },
-   {
-    "n": 8,
-    "date": "2027-01-08",
-    "title": "معسكر الأحلاف العسكرية",
-    "ch": 8,
-    "parts": [
-     1
-    ],
-    "min": 20,
-    "exam": 208,
-    "films": {
-     "solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@a046143/videos/geo-solve-8.mp4",
-     "solveMin": 11
-    },
-    "booklet": "files/geo-u3b-booklet.pdf"
-   },
-   {
-    "n": 9,
-    "date": "2027-01-09",
-    "title": "معسكر ماهية العلاقات الدولية",
-    "ch": 9,
-    "parts": [
-     1
-    ],
-    "min": 20,
-    "exam": 209,
-    "films": {
-     "solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@76cb3bc/videos/geo-solve-9.mp4",
-     "solveMin": 11
-    },
-    "booklet": "files/geo-u4-booklet.pdf"
-   },
-   {
-    "n": 10,
-    "date": "2027-01-10",
-    "title": "معسكر النظام العالمي الجديد",
-    "ch": 10,
-    "parts": [
-     1
-    ],
-    "min": 20,
-    "exam": 210,
-    "films": {
-     "solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@31038b1/videos/geo-solve-10.mp4",
-     "solveMin": 12
-    },
-    "booklet": "files/geo-u4b-booklet.pdf"
    }
   ]
  },
  {
   "id": "midyear-history",
-  "name": "معسكر منتصف العام",
+  "name": "معسكر تاريخ — الجزء الأول",
   "sub": "تاريخ",
   "subject": "history",
-  "start": "2027-01-11",
-  "end": "2027-01-18",
+  "start": "2027-01-06",
+  "end": "2027-01-09",
   "openHour": 6,
-  "blurb": "٨ معسكرات من ١١ لـ ١٨ يناير: كل يوم باب كامل بفيديوه والامتحان والملزمة.",
+  "blurb": "٤ معسكرات من ٦ لـ ٩ يناير على فصول الترم الأول الأربعة، كل يوم فيديو شرح وفيديو حل وامتحان وملزمة.",
   "days": [
    {
     "n": 1,
@@ -605,99 +529,23 @@ window.CAMPS = [
      "solveMin": 13
     },
     "booklet": "files/hist-ch4-booklet.pdf"
-   },
-   {
-    "n": 5,
-    "date": "2027-01-15",
-    "title": "معسكر التوسع الاستعماري في البلاد العربية قبل الحرب العالمية الأولى",
-    "ch": 5,
-    "parts": [
-     1,
-     2,
-     3,
-     4
-    ],
-    "min": 20,
-    "exam": 105,
-    "films": {
-     "solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@e36775f/videos/hist-solve-5.mp4",
-     "solveMin": 11
-    },
-    "booklet": "files/hist-ch5-booklet.pdf"
-   },
-   {
-    "n": 6,
-    "date": "2027-01-16",
-    "title": "معسكر التوسع الاستعماري بعد الحرب العالمية الأولى وحتى الاستقلال",
-    "ch": 6,
-    "parts": [
-     1,
-     2,
-     3,
-     4
-    ],
-    "min": 20,
-    "exam": 106,
-    "films": {
-     "solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c5bad37/videos/hist-solve-6.mp4",
-     "solveMin": 12
-    },
-    "booklet": "files/hist-ch6-booklet.pdf"
-   },
-   {
-    "n": 7,
-    "date": "2027-01-17",
-    "title": "معسكر مصر وقضايا العالم العربي المعاصر",
-    "ch": 7,
-    "parts": [
-     1,
-     2,
-     3,
-     4
-    ],
-    "min": 20,
-    "exam": 107,
-    "films": {
-     "solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@cc18f10/videos/hist-solve-7.mp4",
-     "solveMin": 11
-    },
-    "booklet": "files/hist-ch7-booklet.pdf"
-   },
-   {
-    "n": 8,
-    "date": "2027-01-18",
-    "title": "معسكر ثورة ٢٥ يناير ٢٠١١ و٣٠ يونيو ٢٠١٣",
-    "ch": 8,
-    "parts": [
-     1,
-     2,
-     3,
-     4
-    ],
-    "min": 20,
-    "exam": 108,
-    "films": {
-     "solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@a96f935/videos/hist-solve-8.mp4",
-     "solveMin": 11
-    },
-    "booklet": "files/hist-ch8-booklet.pdf"
    }
   ]
  },
  {
   "id": "midyear-arabic",
-  "name": "معسكر منتصف العام",
+  "name": "معسكر عربي — الجزء الأول",
   "sub": "لغة عربية",
   "subject": "arabic",
-  "start": "2027-01-19",
-  "end": "2027-01-22",
+  "start": "2027-01-10",
+  "end": "2027-01-11",
   "openHour": 6,
-  "blurb": "٤ معسكرات من ١٩ لـ ٢٢ يناير: نحو وبلاغة وأدب وقصة — كل يوم بفيديوهات بابه والامتحان والملزمة.",
+  "blurb": "معسكرين من ١٠ لـ ١١ يناير على توزيع الترم الأول: النحو والبلاغة والنصوص والقراءة في يوم، والأدب وقصة الأيام في يوم.",
   "days": [
    {
     "n": 1,
     "date": "2027-01-19",
-    "title": "معسكر النحو",
+    "title": "معسكر النحو والبلاغة والنصوص والقراءة",
     "ch": 1,
     "parts": [
      1,
@@ -717,20 +565,8 @@ window.CAMPS = [
    },
    {
     "n": 2,
-    "date": "2027-01-20",
-    "title": "معسكر البلاغة",
-    "ch": 2,
-    "parts": [
-     1
-    ],
-    "min": 20,
-    "exam": 2,
-    "booklet": "files/arabic-ch2-booklet.pdf"
-   },
-   {
-    "n": 3,
     "date": "2027-01-21",
-    "title": "معسكر الأدب",
+    "title": "معسكر الأدب وقصة الأيام (الفصول ١–١١)",
     "ch": 3,
     "parts": [
      1,
@@ -747,37 +583,23 @@ window.CAMPS = [
     "min": 134,
     "exam": 3,
     "booklet": "files/arabic-ch3-booklet.pdf"
-   },
-   {
-    "n": 4,
-    "date": "2027-01-22",
-    "title": "معسكر القصة: الأيام لطه حسين",
-    "ch": 6,
-    "parts": [
-     1,
-     2,
-     3
-    ],
-    "min": 27,
-    "exam": 6,
-    "booklet": "files/arabic-ch6-booklet.pdf"
    }
   ]
  },
  {
   "id": "midyear-english",
-  "name": "معسكر منتصف العام",
+  "name": "معسكر إنجليزي — الجزء الأول",
   "sub": "إنجليزي",
   "subject": "english",
-  "start": "2027-01-23",
-  "end": "2027-01-28",
+  "start": "2027-01-12",
+  "end": "2027-01-14",
   "openHour": 6,
-  "blurb": "٦ معسكرات من ٢٣ لـ ٢٨ يناير: وحدة كل يوم بفيديوهاتها والامتحان والملزمة.",
+  "blurb": "٣ معسكرات من ١٢ لـ ١٤ يناير على وحدات الترم الأول الستة + فصول الرواية.",
   "days": [
    {
     "n": 1,
     "date": "2027-01-23",
-    "title": "معسكر Unit 1",
+    "title": "معسكر Unit 1 + Unit 2",
     "ch": 1,
     "parts": [
      1,
@@ -792,24 +614,8 @@ window.CAMPS = [
    },
    {
     "n": 2,
-    "date": "2027-01-24",
-    "title": "معسكر Unit 2",
-    "ch": 2,
-    "parts": [
-     1,
-     2,
-     3,
-     4,
-     5
-    ],
-    "min": 43,
-    "exam": 50,
-    "booklet": "files/english-u2-booklet.pdf"
-   },
-   {
-    "n": 3,
     "date": "2027-01-25",
-    "title": "معسكر Unit 3",
+    "title": "معسكر Unit 3 + Unit 4",
     "ch": 3,
     "parts": [
      1,
@@ -823,25 +629,9 @@ window.CAMPS = [
     "booklet": "files/english-u3-booklet.pdf"
    },
    {
-    "n": 4,
-    "date": "2027-01-26",
-    "title": "معسكر Unit 4: Marine life",
-    "ch": 5,
-    "parts": [
-     1,
-     2,
-     3,
-     4,
-     5
-    ],
-    "min": 44,
-    "exam": 4,
-    "booklet": "files/english-u4-booklet.pdf"
-   },
-   {
-    "n": 5,
+    "n": 3,
     "date": "2027-01-27",
-    "title": "معسكر Unit 5: From muscles to mindset",
+    "title": "معسكر Unit 5 + Unit 6 + الرواية",
     "ch": 6,
     "parts": [
      1,
@@ -853,32 +643,16 @@ window.CAMPS = [
     "min": 46,
     "exam": 5,
     "booklet": "files/english-u5-booklet.pdf"
-   },
-   {
-    "n": 6,
-    "date": "2027-01-28",
-    "title": "معسكر Unit 6: Let’s hang out",
-    "ch": 7,
-    "parts": [
-     1,
-     2,
-     3,
-     4,
-     5
-    ],
-    "min": 42,
-    "exam": 6,
-    "booklet": "files/english-u6-booklet.pdf"
    }
   ]
  },
  {
   "id": "midyear-stats",
-  "name": "معسكر منتصف العام",
+  "name": "معسكر إحصاء — الجزء الأول",
   "sub": "إحصاء",
   "subject": "statistics",
-  "start": "2027-01-29",
-  "end": "2027-01-31",
+  "start": "2027-01-15",
+  "end": "2027-01-17",
   "openHour": 6,
   "blurb": "٣ أيام من ٢٩ لـ ٣١ يناير: كل يوم باب كامل بفيديو الشرح وفيديو الحل والامتحان والملزمة — وحدات الترم الأول ١–٣.",
   "days": [
