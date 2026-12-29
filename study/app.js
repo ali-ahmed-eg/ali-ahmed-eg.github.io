@@ -3120,7 +3120,8 @@
         '<span class="dl-go">تحميل</span></a>';
     }
     var _hasFilm = !!(fl && (fl.explain || fl.solve));
-    if (parts.length && !_hasFilm) {
+    /* ممنوع نعرض دروس مادة الطالب جوه يوم المعسكر — يوم المعسكر مكوّناته بس */
+    if (false && parts.length && !_hasFilm) {
       h += '<h2 class="sec-t">محتوى المعسكر</h2><div class="camprev">' + parts.map(function (p) {
         return '<div class="camprev-row"><span class="cr-t">' + esc(p.t) + '</span><span class="cr-d">' + esc(p.dur || '') + '</span></div>';
       }).join('') + '</div>' +
