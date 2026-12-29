@@ -2472,7 +2472,7 @@
   var IC_LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg>';
   /* كل يوم بيفتح في يومه: الأيام اللي فاتت مفتوحة، واللي جاي مقفول لحد تاريخه */
   function campDayOpen(cp, n) { return campOwner || Date.now() >= campOpenAt(cp, n); }
-  function campDayLocked(cp, n) { if (campOwner) return false; return (!campDayOpen(cp, n) && !campDone(n)) || !campPrevDone(n); }
+  function campDayLocked(cp, n) { if (campOwner) return false; return (!campDayOpen(cp, n) && !campDone(n)) || !campPrevDone(cp, n); }
   function campP(n) { var s = DB.camps || {}; return s['p' + n] || {}; }
   function campEx(cp, d) {
     var C = window.CONTENT || {};
@@ -2491,30 +2491,30 @@
     }
     return null;
   }
-  function campAvail(n) {
-    var ctx = campDayCtx(n);
-    var d = ctx ? ctx.d : null, cp = ctx ? ctx.cp : null;
+  function campAvail(n, cp0, d0) {
+    var d = d0 || null, cp = cp0 || null;
+    if (!d || !cp) { var ctx = campDayCtx(n); if (!d) d = ctx ? ctx.d : null; if (!cp) cp = ctx ? ctx.cp : null; }
     var fl = (d && d.films) || (cp && cp.films) || {};
     var qn = 0;
     try { qn = (((campEx(cp || {}, d || {}) || {}).exam || {}).questions || []).length; } catch (e) { qn = 0; }
     return { ex: !!fl.explain, so: !!fl.solve, exam: qn > 0, qn: qn };
   }
-  function campSteps(n) {
-    var p = campP(n), st = p.steps || {}, e = p.exam, av = campAvail(n);
+  function campSteps(n, cp0, d0) {
+    var p = campP(n), st = p.steps || {}, e = p.exam, av = campAvail(n, cp0, d0);
     var passed = !!(e && e.best != null && e.total && (e.best / e.total) >= 0.5);
     return { ex: !!st.ex, so: !!st.so, exam: passed, best: e && e.best != null ? e.best : null, total: e ? e.total : null, av: av };
   }
-  function campStepsNeed(n) { var a = campAvail(n); return (a.ex ? 1 : 0) + (a.so ? 1 : 0) + (a.exam ? 1 : 0); }
-  function campStepsCount(n) {
-    var s = campSteps(n), a = s.av;
+  function campStepsNeed(n, cp0, d0) { var a = campAvail(n, cp0, d0); return (a.ex ? 1 : 0) + (a.so ? 1 : 0) + (a.exam ? 1 : 0); }
+  function campStepsCount(n, cp0, d0) {
+    var s = campSteps(n, cp0, d0), a = s.av;
     return ((a.ex && s.ex) ? 1 : 0) + ((a.so && s.so) ? 1 : 0) + ((a.exam && s.exam) ? 1 : 0);
   }
-  function campDayComplete(n) {
-    var need = campStepsNeed(n);
+  function campDayComplete(n, cp0, d0) {
+    var need = campStepsNeed(n, cp0, d0);
     if (!need) return true;
-    return campStepsCount(n) >= need;
+    return campStepsCount(n, cp0, d0) >= need;
   }
-  function campPrevDone(n) { return n <= 1 ? true : campDayComplete(n - 1); }
+  function campPrevDone(cp, n) { if (n <= 1) return true; var d = ((cp && cp.days) || []).filter(function (x) { return x.n === n - 1; })[0]; return campDayComplete(n - 1, cp, d); }
   function campDayKey(dt) { return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0'); }
   function campMarkStep(n, key) {
     var all = DB.camps || (DB.camps = {});
@@ -2563,7 +2563,7 @@
     var list = campsList().filter(function (c) { return c.status !== 'soon'; });
     for (var i = 0; i < list.length; i++) {
       var d = campTodayDay(list[i]);
-      if (d && !campDayComplete(d.n)) return { cp: list[i], d: d };
+      if (d && !campDayComplete(d.n, list[i], d)) return { cp: list[i], d: d };
     }
     return null;
   }
@@ -2582,7 +2582,7 @@
       save();
       if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
         try {
-          new Notification('ذاكرلي — معسكر النهاردة', { body: 'يوم ' + ar(pend.d.n) + ': ' + campDayTitle(pend.cp, pend.d) + ' — خطواتك ' + ar(campStepsCount(pend.d.n)) + ' من ' + ar(campStepsNeed(pend.d.n) || 0), icon: 'icons/icon-192.png', tag: 'camp-day' });
+          new Notification('ذاكرلي — معسكر النهاردة', { body: 'يوم ' + ar(pend.d.n) + ': ' + campDayTitle(pend.cp, pend.d) + ' — خطواتك ' + ar(campStepsCount(pend.d.n, pend.cp, pend.d)) + ' من ' + ar(campStepsNeed(pend.d.n, pend.cp, pend.d) || 0), icon: 'icons/icon-192.png', tag: 'camp-day' });
         } catch (e) {}
       }
     } catch (e) {}
@@ -2601,7 +2601,7 @@
     return (s && s.chapters && s.chapters[n - 1]) ? s.chapters[n - 1] : null;
   }
   function campStepsHtml(cp, d) {
-    var st = campSteps(d.n);
+    var st = campSteps(d.n, cp, d);
     var fl = d.films || cp.films || {};
     function row(done, icon, title, sub, key, extra) {
       return '<div class="dstep' + (done ? ' on' : '') + '">' +
@@ -2612,8 +2612,8 @@
         '</div>';
     }
     var av = st.av || { ex: !!fl.explain, so: !!fl.solve, exam: true };
-    var need = campStepsNeed(d.n);
-    var h = '<div class="dsteps"><div class="ds-h"><b>خطوات اليوم</b><span>' + (need ? ar(campStepsCount(d.n)) + ' من ' + ar(need) : 'مفيش خطوات متاحة النهاردة') + '</span></div>';
+    var need = campStepsNeed(d.n, cp, d);
+    var h = '<div class="dsteps"><div class="ds-h"><b>خطوات اليوم</b><span>' + (need ? ar(campStepsCount(d.n, cp, d)) + ' من ' + ar(need) : 'مفيش خطوات متاحة النهاردة') + '</span></div>';
     function soon(icon, title) {
       return '<div class="dstep soon"><span class="ds-chk">' + icon + '</span>' +
         '<span class="ds-tx"><b>' + title + '</b><small>هينزل قريب — مش مطلوب منك عشان تكمّل</small></span>' +
@@ -2626,7 +2626,7 @@
     h += av.exam ? row(st.exam, '✎', 'اعمل امتحان اليوم', st.best != null ? ('أحسن نتيجة ' + ar(st.best) + '/' + ar(st.total || 0) + (st.exam ? ' ✓' : ' · محتاج ٥٠٪ على الأقل')) : 'امتحان ' + ar(av.qn) + ' سؤال', 'exam',
       '<a class="ds-btn go" href="#/camps/' + esc(cp.id) + '/d/' + d.n + '/exam">' + (st.best != null ? 'عيد' : 'ابدأ') + '</a>')
                : soon('✎', 'امتحان اليوم');
-    if (campDayComplete(d.n)) {
+    if (campDayComplete(d.n, cp, d)) {
       var nxt = (cp.days || []).filter(function (x) { return x.n === d.n + 1; })[0];
       h += '<div class="ds-note ok">خلصت خطوات اليوم ✓' + (nxt ? ' — يوم ' + ar(nxt.n) + ' اتفتح.' : ' — خلصت المعسكر كله.') + '</div>';
     } else {
@@ -2934,7 +2934,7 @@
     var qn = ((ex.exam || {}).questions || []).length;
     var inner = '<span class="cdn">' + (locked ? IC_LOCK : (done ? '✓' : ar(d.n))) + '</span>' +
       '<span class="cdinfo"><b>' + esc(campDayTitle(cp, d)) + '</b>' +
-        '<small>' + campDateTxt(campDayDate(cp, d.n)) + (chn ? ' · ' + esc(chn.name) : '') + ' · خطوات ' + ar(campStepsCount(d.n)) + '/' + ar(campStepsNeed(d.n) || 0) + (d.booklet ? ' · ملزمة PDF' : '') + '</small></span>' +
+        '<small>' + campDateTxt(campDayDate(cp, d.n)) + (chn ? ' · ' + esc(chn.name) : '') + ' · خطوات ' + ar(campStepsCount(d.n, cp, d)) + '/' + ar(campStepsNeed(d.n, cp, d) || 0) + (d.booklet ? ' · ملزمة PDF' : '') + '</small></span>' +
       (locked ? '<span class="chip lock">بتفتح ' + esc(campDateTxt(campDayDate(cp, d.n))) + ' ٦ص</span>'
               : isToday ? '<span class="chip ready">النهاردة</span>' : (done ? '<span class="chip done">خلصت</span>' : ''));
     if (locked) return '<div class="campday locked">' + inner + '</div>';
@@ -2982,6 +2982,7 @@
       return;
     }
     if (campDayLocked(cp, d.n)) {
+      var prevD = ((cp.days) || []).filter(function (x) { return x.n === d.n - 1; })[0];
       app.innerHTML = '<div class="app">' +
         '<header class="appbar">' +
           '<a class="ic" href="#/camps/' + esc(cp.id) + '" aria-label="رجوع">' + PI.back + '</a>' +
@@ -2990,11 +2991,11 @@
         '</header>' +
         '<div class="camplocked">' + IC_LOCK +
           '<b>اليوم ده لسه مقفول</b>' +
-          (!campPrevDone(d.n)
+          (!campPrevDone(cp, d.n)
             ? '<p>عشان يفتح، خلّص خطوات اليوم اللي قبله المتاحة على المنصة — وتعدّي ٥٠٪ في امتحانه لو الامتحان نزل.</p>'
             : '<p>بيفتح ' + esc(campDateTxt(campDayDate(cp, d.n))) + ' الساعة ٦ الصبح بتوقيت مصر. كل يوم بيفتح في يومه، والأيام اللي فاتت بتفضل مفتوحة.</p>') +
-          '<span class="cl-date">' + (campPrevDone(d.n) ? 'يفتح ' + esc(campDateTxt(campDayDate(cp, d.n))) + ' · ٦:٠٠ ص' : 'خطوات اليوم ' + ar(d.n - 1) + ': ' + ar(campStepsCount(d.n - 1)) + ' من ' + ar(campStepsNeed(d.n - 1) || 0)) + '</span>' +
-          '<a class="btn" href="#/camps/' + esc(cp.id) + (campPrevDone(d.n) ? '' : '/d/' + (d.n - 1)) + '">' + (campPrevDone(d.n) ? 'ارجع للمعسكر' : 'روح لليوم اللي قبله') + '</a>' +
+          '<span class="cl-date">' + (campPrevDone(cp, d.n) ? 'يفتح ' + esc(campDateTxt(campDayDate(cp, d.n))) + ' · ٦:٠٠ ص' : 'خطوات اليوم ' + ar(d.n - 1) + ': ' + ar(campStepsCount(d.n - 1, cp, prevD)) + ' من ' + ar(campStepsNeed(d.n - 1, cp, prevD) || 0)) + '</span>' +
+          '<a class="btn" href="#/camps/' + esc(cp.id) + (campPrevDone(cp, d.n) ? '' : '/d/' + (d.n - 1)) + '">' + (campPrevDone(cp, d.n) ? 'ارجع للمعسكر' : 'روح لليوم اللي قبله') + '</a>' +
         '</div></div>';
       window.scrollTo(0, 0);
       return;
