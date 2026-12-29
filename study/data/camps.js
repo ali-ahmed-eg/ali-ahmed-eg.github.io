@@ -847,7 +847,9 @@ window.CAMPS = [
       "exam": 5012,
       "films": {
         "explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/stat-d2-v1/stat-d2-explain.mp4",
-        "explainMin": 13
+        "explainMin": 13,
+        "solve": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/stat-d2-solve-v4/stat-d2-solve.mp4",
+        "solveMin": 12
       },
       "booklet": "files/stat-d2-booklet.pdf"
     },
