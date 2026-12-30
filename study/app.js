@@ -2573,7 +2573,7 @@
      والفيزياء والعربي والإنجليزي لأن أرقام امتحاناتهم نفس الأرقام. */
   function campEx(cp, d) {
     var C = window.CONTENT || {};
-    var subj = (cp && cp.subject) || '';
+    var subj = (d && d.subj) || (cp && cp.subject) || '';
     var own = (C.camps || {})[(cp && cp.id) || ''];
     if (own && own[d.exam]) return own[d.exam];
     if (subj === 'biology' || subj === 'geology') {
@@ -2730,29 +2730,39 @@
       '<button type="button" class="nr-btn' + (c.on ? ' on' : '') + '" id="notifon">' + (c.on ? 'شغال' : 'مقفول') + '</button></div>';
   }
   /* باب اليوم من قايمة المواد الخام — مش من مواد المسار، عشان صفحة اليوم تفتح لأي طالب */
-  function campChap(cp, n) {
-    var s = subjRaw(cp.subject);
+  function campChap(cp, n, subj) {
+    var s = subjRaw(subj || (cp && cp.subject));
     return (s && s.chapters && s.chapters[n - 1]) ? s.chapters[n - 1] : null;
   }
   /* يوم المعسكر ممكن يغطي أكتر من باب في نفس اليوم:
      d.more = [{ ch: 2, parts: [1,2], films: { explain, explainMin, alt, solve, solveMin } }] */
   /* أفلام الدروس بتاعة باب معيّن — بتتستخدم في يوم معسكر مالوش فيلم معسكر طويل */
-  function campLessonFilms(cp, chN) {
-    var c = campChap(cp, chN);
+  function campLessonFilms(cp, chN, subj) {
+    var c = campChap(cp, chN, subj);
     if (!c) return null;
     var parts = (c.parts || []).filter(function (p) { return p.film || p.file; });
     if (!parts.length) return null;
     return { explainParts: parts.map(function (p) { return { u: p.film || p.file, min: durMin(p.dur), label: p.t || '' }; }) };
   }
+  /* يوم ممكن ياخد أفلام أكتر من باب (lessonChs: [1,2]) */
+  function campLessonFilmsMulti(cp, chs, subj) {
+    var all = [];
+    (chs || []).forEach(function (chN) {
+      var lf = campLessonFilms(cp, chN, subj);
+      if (lf && lf.explainParts) all = all.concat(lf.explainParts);
+    });
+    return all.length ? { explainParts: all } : null;
+  }
   function campDayBlocks(cp, d) {
     var own = (d && d.films) || (cp && cp.films) || null;
-    if (d && d.lessonCh && !(own && (own.explain || (own.explainParts && own.explainParts.length)))) {
-      var lf = campLessonFilms(cp, d.lessonCh);
+    var dsub = (d && d.subj) || (cp && cp.subject);
+    if (d && (d.lessonCh || (d.lessonChs && d.lessonChs.length)) && !(own && (own.explain || (own.explainParts && own.explainParts.length)))) {
+      var lf = (d.lessonChs && d.lessonChs.length) ? campLessonFilmsMulti(cp, d.lessonChs, dsub) : campLessonFilms(cp, d.lessonCh, dsub);
       if (lf) own = own ? { explainParts: lf.explainParts, solve: own.solve, solveMin: own.solveMin, alt: own.alt } : lf;
     }
-    var out = [{ ch: (d && d.ch) || null, parts: (d && d.parts) || null, films: own }];
+    var out = [{ ch: (d && d.ch) || null, parts: (d && d.parts) || null, films: own, subj: dsub }];
     ((d && d.more) || []).forEach(function (m) {
-      out.push({ ch: m.ch || null, parts: m.parts || null, films: m.films || null });
+      out.push({ ch: m.ch || null, parts: m.parts || null, films: m.films || null, subj: m.subj || dsub });
     });
     return out;
   }
@@ -2820,7 +2830,7 @@
     if (d.title) return d.title;
     if (d.kind === 'final') return 'الامتحان الشامل على الترم الأول';
     if (d.kind === 'review') return 'مراجعة عامة على الأبواب الأربعة';
-    var c = chap(cp.subject, d.ch);
+    var c = chap((d.subj || cp.subject), d.ch);
     if (!c) return '';
     return (d.parts || []).map(function (pn) { return (c.parts[pn - 1] || {}).t || ''; }).filter(Boolean).join(' + ');
   }
@@ -3110,8 +3120,8 @@
   function campDayRow(cp, d, idx) {
     /* «خلصت» مش معناها إنه دخل الامتحان — معناها إن اليوم اتكمّل (الامتحان اتعدّى) */
     var done = campDayComplete(d.n, cp, d), isToday = idx === d.n, locked = campDayLocked(cp, d.n);
-    var chn = d.ch ? campChap(cp, d.ch) : null;
-    var _cn = campDayBlocks(cp, d).map(function (b) { return b.ch ? (campChap(cp, b.ch) || {}).name : null; }).filter(Boolean);
+    var chn = d.ch ? campChap(cp, d.ch, d.subj) : null;
+    var _cn = campDayBlocks(cp, d).map(function (b) { return b.ch ? (campChap(cp, b.ch, b.subj) || {}).name : null; }).filter(Boolean);
     var ex = campEx(cp, d);
     var qn = ((ex.exam || {}).questions || []).length;
     var inner = '<span class="cdn">' + (locked ? IC_LOCK : (done ? '✓' : ar(d.n))) + '</span>' +
@@ -3138,8 +3148,8 @@
 
   /* صفحة القفل: نفس الصفحة ليوم المعسكر ولا امتحانه — الاتنين بيقفوا هنا من غير اشتراك */
   function campLockedPage(cp, d) {
-    var chn0 = d.ch ? campChap(cp, d.ch) : null;
-    var _cn0 = campDayBlocks(cp, d).map(function (b) { return b.ch ? (campChap(cp, b.ch) || {}).name : null; }).filter(Boolean);
+    var chn0 = d.ch ? campChap(cp, d.ch, d.subj) : null;
+    var _cn0 = campDayBlocks(cp, d).map(function (b) { return b.ch ? (campChap(cp, b.ch, b.subj) || {}).name : null; }).filter(Boolean);
     return '<div class="app">' +
       '<header class="appbar">' +
         '<a class="ic" href="#/camps/' + esc(cp.id) + '" aria-label="رجوع">' + PI.back + '</a>' +
@@ -3189,7 +3199,7 @@
     var chn = blocks[0].ch ? campChap(cp, blocks[0].ch) : null;
     var parts = (chn && blocks[0].parts) ? blocks[0].parts.map(function (pn) { return chn.parts[pn - 1]; }).filter(Boolean) : [];
     var fl = blocks[0].films || {};
-    var chNames = blocks.map(function (b) { return b.ch ? (campChap(cp, b.ch) || {}).name : null; }).filter(Boolean);
+    var chNames = blocks.map(function (b) { return b.ch ? (campChap(cp, b.ch, b.subj) || {}).name : null; }).filter(Boolean);
     var ex = ((campEx(cp, d) || {}).exam) || null;
     var qn = ((ex || {}).questions || []).length;
     var st = campP(d.n, cp).exam;
@@ -3218,7 +3228,7 @@
       h += '<h2 class="sec-t">' + (multi ? 'فيديو الأبواب' : ((anyEx && anySo) ? 'فيديو المعسكر' : 'فيديو الحل والمسائل')) + '</h2>';
       blocks.forEach(function (b) {
         var f = b.films || {};
-        var bch = b.ch ? campChap(cp, b.ch) : null;
+        var bch = b.ch ? campChap(cp, b.ch, b.subj) : null;
         var tag = (multi && bch) ? (' — ' + esc(bch.name)) : '';
         if (f.explainParts && f.explainParts.length) {
           f.explainParts.forEach(function (pt, i) {
@@ -3265,9 +3275,9 @@
     } else if (d.kind === 'review') {
       h += '<h2 class="sec-t">النهاردة مراجعة</h2><div class="srcnote">راجع ملازم الأبواب الأربعة بسرعة، وبعدين اقفل اليوم بامتحان المراجعة.</div>' +
         '<div class="camprev">' + (d.chs || []).map(function (cn) {
-          var c = chap(cp.subject, cn);
+          var c = chap((d.subj || cp.subject), cn);
           if (!c) return '';
-          return '<a class="camprev-row link" href="#/s/' + esc(cp.subject) + '/c/' + c.n + '"><span class="cr-t">' + esc(c.name) + '</span><span class="cr-d">الباب ' + ar(c.n) + '</span></a>';
+          return '<a class="camprev-row link" href="#/s/' + esc(d.subj || cp.subject) + '/c/' + c.n + '"><span class="cr-t">' + esc(c.name) + '</span><span class="cr-d">الباب ' + ar(c.n) + '</span></a>';
         }).join('') + '</div>';
     } else {
       if (qn) h += '<h2 class="sec-t">النهاردة امتحان اليوم</h2><div class="srcnote">امتحان على محتوى اليوم: ' + esc(campDayTitle(cp, d)) + ' — ' + ar(qn) + ' سؤال.</div>';
