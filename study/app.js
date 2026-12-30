@@ -89,11 +89,25 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
   /* زرار المساعدة على واتساب — رقم مستر علي */
   var WA_NUM = '201226585929';
-  var WA_GROUP = 'https://chat.whatsapp.com/K81geo6kPFU8RsBbHNgQKZ';
+  /* جروبات الواتساب: ولاد وبنات. اللينك بيتغير من هنا وبس.
+     لو نوع الطالب مش متسجل، مفيش لينك خالص — بنوريه رسالة محايدة. */
+  var WA_GROUPS = {
+    male: 'https://chat.whatsapp.com/K81geo6kPFU8RsBbHNgQKZ',
+    female: 'https://chat.whatsapp.com/KjLEYihN2hsEJKfoydc1K0?s=cl&p=a&iam=2',
+    any: ''
+  };
+  var WA_NEUTRAL = 'حدد نوعك في حسابك عشان نوصلك بجروبك';
+  function waGroupUrl() {
+    var u = (window.Store && Store.currentUser && Store.currentUser()) || {};
+    return WA_GROUPS[u.gender] || WA_GROUPS.any || '';
+  }
   var WA_GICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.87.52 3.62 1.42 5.12L2 22l5.18-1.58c1.44.78 3.08 1.22 4.86 1.22 5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2Zm5.72 13.9c-.24.68-1.4 1.3-1.94 1.36-.54.06-1.06.24-2.9-.6-2.2-1-3.6-3.3-3.72-3.46-.12-.16-.9-1.2-.9-2.28 0-1.08.56-1.6.76-1.82.2-.22.44-.28.58-.28.14 0 .28 0 .4.02.14.02.32-.04.5.38.18.42.62 1.5.68 1.62.06.12.1.26.02.42-.08.16-.12.26-.24.4-.12.14-.26.3-.36.4-.12.12-.24.26-.1.5.14.24.62 1.02 1.32 1.64.9.8 1.66 1.06 1.9 1.18.24.12.38.1.52-.06.14-.16.6-.7.76-.94.16-.24.32-.2.54-.12.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.58-.18 1.26Z"/></svg>';
   /* زرار جروب واتساب المنصة — بيفتح في تاب جديد */
   function waGroupBtn(extra) {
-    return '<a class="wagroup' + (extra ? ' ' + extra : '') + '" href="' + WA_GROUP + '" target="_blank" rel="noopener">' + WA_GICON + '<span>انضم لجروب ذاكرلي</span></a>';
+    var url = waGroupUrl();
+    var cls = 'wagroup' + (extra ? ' ' + extra : '');
+    if (!url) return '<a class="' + cls + '" href="#/me">' + WA_GICON + '<span>' + WA_NEUTRAL + '</span></a>';
+    return '<a class="' + cls + '" href="' + url + '" target="_blank" rel="noopener">' + WA_GICON + '<span>انضم لجروب ذاكرلي</span></a>';
   }
   var WA_GROUP_AT = Date.parse('2026-12-26T13:00:00Z');
   var NEW_FEATURES_AT = Date.parse('2026-12-26T21:00:00+02:00');
@@ -105,8 +119,10 @@
     if (seen) return '';
     return '<div class="wabanner" id="wabanner">' +
       '<span class="wb-ic">' + WA_GICON + '</span>' +
-      '<span class="wb-tx"><b>انضم لجروب ذاكرلي على واتساب</b><small>كل جديد ومهم يوصلك هناك الأول</small></span>' +
-      '<a class="wb-go" id="wajoin" href="' + WA_GROUP + '" target="_blank" rel="noopener">انضم</a>' +
+      '<span class="wb-tx"><b>' + (waGroupUrl() ? 'انضم لجروب ذاكرلي على واتساب' : 'جروبك على واتساب') + '</b><small>' + (waGroupUrl() ? 'كل جديد ومهم يوصلك هناك الأول' : WA_NEUTRAL) + '</small></span>' +
+      (waGroupUrl()
+        ? '<a class="wb-go" id="wajoin" href="' + waGroupUrl() + '" target="_blank" rel="noopener">انضم</a>'
+        : '<a class="wb-go" href="#/me">حسابي</a>') +
       '<button class="wb-x" id="wax" type="button" aria-label="اقفل">✕</button></div>';
   }
   document.addEventListener('click', function (e) {
@@ -1346,7 +1362,7 @@
       key: 'wa-group-2026-12-26',
       title: 'جروب ذاكرلي على واتساب اتعمل',
       body: 'انضم لجروب المنصة على واتساب — كل جديد يوصلك هناك',
-      href: WA_GROUP, ext: true });
+      href: waGroupUrl() || '#/me', ext: !!waGroupUrl() });
     out.sort(function (a, b) { return b.last - a.last; });
     return out.slice(0, 30);
   }

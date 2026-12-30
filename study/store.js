@@ -70,13 +70,13 @@
   }
 
   function profile(uid, fallbackName) {
-    return sb().from('students').select('display_name, student_code, track, phone').eq('id', uid).maybeSingle().then(function (r) {
+    return sb().from('students').select('display_name, student_code, track, phone, gender').eq('id', uid).maybeSingle().then(function (r) {
       if (r.error) throw new Error('مش قادر أقرا بيانات الحساب، جرب تاني');
       var row = r.data || {};
       return metaTrack().then(function (mt) {
         var tk = mt || row.track || '';
-        if (row.display_name || row.student_code) return { id: uid, name: norm(row.display_name), code: row.student_code || '', track: tk, phone: row.phone || '' };
-        return { id: uid, name: norm(fallbackName), code: '', track: tk, phone: '' };
+        if (row.display_name || row.student_code) return { id: uid, name: norm(row.display_name), code: row.student_code || '', track: tk, phone: row.phone || '', gender: row.gender || '' };
+        return { id: uid, name: norm(fallbackName), code: '', track: tk, phone: '', gender: row.gender || '' };
       });
     });
   }
@@ -241,7 +241,7 @@
         };
         return c.from('students').insert(row).then(function (ins) {
           if (ins.error) return fail('الحساب اتعمل بس بياناته ما اتحفظتش، جرب تدخل تاني');
-          session = { id: u.id, name: nm, code: code, email: ph + DOMAIN, phone: ph, track: tk };
+          session = { id: u.id, name: nm, code: code, email: ph + DOMAIN, phone: ph, track: tk, gender: norm(data.gender) || '' };
           progress = {};
           /* المسار بيتحفظ على السيرفر — لو فشل الحساب بيكمل بمسار علوم */
           if (tk === 'science' || tk === 'math') {
@@ -426,7 +426,7 @@
     },
 
     currentUser: function () {
-      return session ? { id: session.id, name: session.name, code: session.code, phone: session.phone || '', track: session.track || '' } : null;
+      return session ? { id: session.id, name: session.name, code: session.code, phone: session.phone || '', track: session.track || '', gender: session.gender || '' } : null;
     },
 
     /* تاريخ تفعيل اشتراك المعسكرات على الحساب ده (لو موجود) */
