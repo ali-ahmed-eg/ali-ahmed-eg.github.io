@@ -415,6 +415,11 @@ window.CAMPS = [
     "min": 20,
     "exam": 203,
     "films": {
+     "explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/day3-film-v1/day3-film-720p.mp4",
+     "explainMin": 25,
+     "alt": [
+      {"u": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/day3-film-v1/day3-film.mp4", "min": 25, "label": "جودة أعلى 1080p"}
+     ],
      "solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@f967204/videos/geo-solve-3.mp4",
      "solveMin": 11
     },
