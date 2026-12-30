@@ -145,6 +145,10 @@ window.CAMPS = [
     "n": 1,
     "date": "2027-01-08",
     "lessonCh": 1,
+    "films": {
+     "explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/chem1-explain-merged-v1/chem1-explain.mp4",
+     "explainMin": 94
+    },
     "title": "معسكر العناصر الانتقالية",
     "ch": 1,
     "parts": [
