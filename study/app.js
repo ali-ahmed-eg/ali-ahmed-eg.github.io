@@ -328,8 +328,10 @@
       if (seg[1] && seg[2] === 'd' && seg[3]) {
         var cdn = parseInt(seg[3], 10);
         if (seg[4] === 'exam') return renderCampExam(seg[1], cdn);
+        if (seg[4] === 'booklet') return renderCampBooklet(seg[1], cdn);
         return renderCampDay(seg[1], cdn);
       }
+      if (seg[1] && seg[2] === 'booklet') return renderCampBooklet(seg[1], 0);
       if (seg[1]) return renderCamp(seg[1]);
       return renderCamps();
     }
@@ -2551,9 +2553,19 @@
     var k = 'p' + (cp && cp.id ? cp.id + ':' : '') + n;
     return s[k] || {};
   }
+  /* بنك أسئلة اليوم: بنك المعسكر لو متسجل باسمه، وبعدها امتحان المادة اللي بنفس الرقم.
+     بنك الأحياء متسجل بأرقام الأيام (C.camps[1..7])، وكان بياخد مكان امتحانات الكيمياء
+     والفيزياء والعربي والإنجليزي لأن أرقام امتحاناتهم نفس الأرقام. */
   function campEx(cp, d) {
     var C = window.CONTENT || {};
-    return ((C.camps || {})[d.exam]) || ((C[(cp && cp.subject) || ''] || {})[d.exam]) || {};
+    var subj = (cp && cp.subject) || '';
+    var own = (C.camps || {})[(cp && cp.id) || ''];
+    if (own && own[d.exam]) return own[d.exam];
+    if (subj === 'biology' || subj === 'geology') {
+      var byDay = (C.camps || {})[d.exam];
+      if (byDay) return byDay;
+    }
+    return ((C[subj] || {})[d.exam]) || {};
   }
   function campDone(n, cp0) { var e = campP(n, cp0).exam; return !!(e && e.best != null); }
 
@@ -2745,7 +2757,8 @@
     var done = 0, best = 0, total = 0;
     (cp.days || []).forEach(function (d) {
       var e = campP(d.n, cp).exam;
-      if (e && e.best != null) { done++; best += e.best; total += (e.total || 0); }
+      if (e && e.best != null) { best += e.best; total += (e.total || 0); }
+      if (campDayComplete(d.n, cp, d)) done++;
     });
     var n = (cp.days || []).length || 1;
     return { done: done, total: n, best: best, qtotal: total, pct: Math.round(done / n * 100) };
@@ -2972,7 +2985,7 @@
     setTheme('theme-light');
     var pr = campProgress(cp), idx = campTodayIndex(cp), next = null, nextLocked = null;
     cp.days.forEach(function (d) {
-      if (!next && campDayOpen(cp, d.n) && !campDone(d.n, cp)) next = d;
+      if (!next && campDayOpen(cp, d.n) && !campDayComplete(d.n, cp, d)) next = d;
       if (!nextLocked && campDayLocked(cp, d.n)) nextLocked = d;
     });
     var h = '<div class="app">' +
@@ -3005,7 +3018,7 @@
     if (!campPaid && CCFG().enabled && !CCFG().firstFree) h += campPaywallHtml(cp);
     h += campFailHtml();
     if (cp.booklet) {
-      h += '<a class="campdl" href="' + esc(cp.booklet) + '" target="_blank" rel="noopener">' +
+      h += '<a class="campdl" href="#/camps/' + esc(cp.id) + '/booklet">' +
         '<span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10.5"/><path d="M7.6 10.4 12 14.8l4.4-4.4"/><path d="M4.5 18.5V19a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-.5"/></svg></span>' +
         '<span class="dl-tx"><b>ملزمة المعسكر — PDF</b><small>شرح كل يوم + أهم النقط + الأسئلة والإجابات</small></span>' +
         '<span class="dl-go">تحميل</span></a>';
@@ -3015,13 +3028,14 @@
       h += '<h2 class="sec-t">ملازم المعسكرات (' + ar(bls.length) + ')</h2><div style="display:grid;gap:0">' +
         bls.map(function (d) {
           /* ملزمة المعسكر الأول مفتوحة للكل، والباقي للمشتركين */
+          /* كل ملزمة بتعدي على صفحة التحقق — اللينك المباشر للـ PDF مايتعرضش هنا */
           if (!campPaid && d.n > 1 && CCFG().enabled) {
-            return '<a class="campdl locked" href="#/subscribe">' +
+            return '<a class="campdl locked" href="#/camps/' + esc(cp.id) + '/d/' + d.n + '/booklet">' +
               '<span class="dl-ic lock">' + IC_LOCK + '</span>' +
               '<span class="dl-tx"><b>ملزمة المعسكر ' + ar(d.n) + ' — ' + esc(campDayTitle(cp, d)) + '</b><small>بيفتح مع اشتراك المعسكرات · شرح + رسومات + أسئلة وإجابات</small></span>' +
               '<span class="dl-go lock">للمشتركين</span></a>';
           }
-          return '<a class="campdl" href="' + esc(d.booklet) + '" target="_blank" rel="noopener">' +
+          return '<a class="campdl" href="#/camps/' + esc(cp.id) + '/d/' + d.n + '/booklet">' +
             '<span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10.5"/><path d="M7.6 10.4 12 14.8l4.4-4.4"/><path d="M4.5 18.5V19a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-.5"/></svg></span>' +
             '<span class="dl-tx"><b>ملزمة المعسكر ' + ar(d.n) + ' — ' + esc(campDayTitle(cp, d)) + '</b><small>شرح + رسومات + أسئلة وإجابات · PDF</small></span>' +
             '<span class="dl-go">تحميل</span></a>';
@@ -3041,14 +3055,16 @@
   }
 
   function campDayRow(cp, d, idx) {
-    var done = campDone(d.n, cp), isToday = idx === d.n, locked = campDayLocked(cp, d.n);
+    /* «خلصت» مش معناها إنه دخل الامتحان — معناها إن اليوم اتكمّل (الامتحان اتعدّى) */
+    var done = campDayComplete(d.n, cp, d), isToday = idx === d.n, locked = campDayLocked(cp, d.n);
     var chn = d.ch ? campChap(cp, d.ch) : null;
     var ex = campEx(cp, d);
     var qn = ((ex.exam || {}).questions || []).length;
     var inner = '<span class="cdn">' + (locked ? IC_LOCK : (done ? '✓' : ar(d.n))) + '</span>' +
       '<span class="cdinfo"><b>' + esc(campDayTitle(cp, d)) + '</b>' +
         '<small>' + campDateTxt(campDayDate(cp, d.n)) + (chn ? ' · ' + esc(chn.name) : '') + ' · خطوات ' + ar(campStepsCount(d.n, cp, d)) + '/' + ar(campStepsNeed(d.n, cp, d) || 0) + (d.booklet ? ' · ملزمة PDF' : '') + '</small></span>' +
-      (locked ? '<span class="chip lock">بتفتح ' + esc(campDateTxt(campDayDate(cp, d.n))) + ' ٦ص</span>'
+      (locked ? (campDayOpen(cp, d.n) ? '<span class="chip lock">خلّص اليوم اللي قبله الأول</span>'
+                                     : '<span class="chip lock">بتفتح ' + esc(campDateTxt(campDayDate(cp, d.n))) + ' ٦ص</span>')
               : isToday ? '<span class="chip ready">النهاردة</span>' : (done ? '<span class="chip done">خلصت</span>' : ''));
     if (locked) return '<div class="campday locked">' + inner + '</div>';
     return '<a class="campday' + (done ? ' done' : '') + (isToday ? ' today' : '') + '" href="#/camps/' + esc(cp.id) + '/d/' + d.n + '">' + inner + '</a>';
@@ -3066,34 +3082,34 @@
       '</div>';
   }
 
+  /* صفحة القفل: نفس الصفحة ليوم المعسكر ولا امتحانه — الاتنين بيقفوا هنا من غير اشتراك */
+  function campLockedPage(cp, d) {
+    var chn0 = d.ch ? campChap(cp, d.ch) : null;
+    return '<div class="app">' +
+      '<header class="appbar">' +
+        '<a class="ic" href="#/camps/' + esc(cp.id) + '" aria-label="رجوع">' + PI.back + '</a>' +
+        '<span class="appbar-title">' + esc(campDayTitle(cp, d)) + '</span>' +
+        '<a class="mk mkp" href="#/home" aria-label="ذاكرلي"></a>' +
+      '</header>' +
+      '<div class="lhead"><div class="lhi"><span class="kicker">' + esc(campDateTxt(campDayDate(cp, d.n))) + '</span>' +
+        '<b>' + esc(campDayTitle(cp, d)) + '</b><span>' + (chn0 ? esc(chn0.name) + ' · ' : '') + 'امتحان ' + ar((((campEx(cp, d) || {}).exam || {}).questions || []).length) + ' سؤال</span></div></div>' +
+      campFailHtml() +
+      '<div class="lockprev">' +
+        '<div class="lp-row"><span class="lp-ic">' + PI.play + '</span><span class="lp-tx"><b>فيديو الشرح — الباب كامل</b><small>مقفول · بيتفتح مع الاشتراك</small></span><span class="lp-lock">' + IC_LOCK + '</span></div>' +
+        '<div class="lp-row"><span class="lp-ic">' + PI.play + '</span><span class="lp-tx"><b>فيديو الحل والمسائل</b><small>مقفول · بيتفتح مع الاشتراك</small></span><span class="lp-lock">' + IC_LOCK + '</span></div>' +
+        (chn0 && chn0.pdf ? '<div class="lp-row"><span class="lp-ic">PDF</span><span class="lp-tx"><b>' + esc(chn0.pdf.t) + '</b><small>مقفولة · بتتفتح مع الاشتراك</small></span><span class="lp-lock">' + IC_LOCK + '</span></div>' : '') +
+      '</div>' +
+      campPaywallHtml(cp) +
+      '</div>';
+  }
+
   function renderCampDay(id, n) {
     var cp = campById(id);
     if (!cp) return renderCamps();
     var d = cp.days.filter(function (x) { return x.n === n; })[0];
     if (!d) return renderCamp(cp.id);
     setTheme('theme-light');
-    if (!campUnlocked(d)) {
-      setTheme('theme-light');
-      var chn0 = d.ch ? campChap(cp, d.ch) : null;
-      app.innerHTML = '<div class="app">' +
-        '<header class="appbar">' +
-          '<a class="ic" href="#/camps/' + esc(cp.id) + '" aria-label="رجوع">' + PI.back + '</a>' +
-          '<span class="appbar-title">' + esc(campDayTitle(cp, d)) + '</span>' +
-          '<a class="mk mkp" href="#/home" aria-label="ذاكرلي"></a>' +
-        '</header>' +
-        '<div class="lhead"><div class="lhi"><span class="kicker">' + esc(campDateTxt(campDayDate(cp, d.n))) + '</span>' +
-          '<b>' + esc(campDayTitle(cp, d)) + '</b><span>' + (chn0 ? esc(chn0.name) + ' · ' : '') + 'امتحان ' + ar((((campEx(cp, d) || {}).exam || {}).questions || []).length) + ' سؤال</span></div></div>' +
-        campFailHtml() +
-        '<div class="lockprev">' +
-          '<div class="lp-row"><span class="lp-ic">' + PI.play + '</span><span class="lp-tx"><b>فيديو الشرح — الباب كامل</b><small>مقفول · بيتفتح مع الاشتراك</small></span><span class="lp-lock">' + IC_LOCK + '</span></div>' +
-          '<div class="lp-row"><span class="lp-ic">' + PI.play + '</span><span class="lp-tx"><b>فيديو الحل والمسائل</b><small>مقفول · بيتفتح مع الاشتراك</small></span><span class="lp-lock">' + IC_LOCK + '</span></div>' +
-          (chn0 && chn0.pdf ? '<div class="lp-row"><span class="lp-ic">PDF</span><span class="lp-tx"><b>' + esc(chn0.pdf.t) + '</b><small>مقفولة · بتتفتح مع الاشتراك</small></span><span class="lp-lock">' + IC_LOCK + '</span></div>' : '') +
-        '</div>' +
-        campPaywallHtml(cp) +
-        '</div>';
-      window.scrollTo(0, 0);
-      return;
-    }
+    if (!campUnlocked(d)) { app.innerHTML = campLockedPage(cp, d); window.scrollTo(0, 0); return; }
     if (campDayLocked(cp, d.n)) {
       var prevD = ((cp.days) || []).filter(function (x) { return x.n === d.n - 1; })[0];
       app.innerHTML = '<div class="app">' +
@@ -3119,7 +3135,8 @@
     var ex = ((campEx(cp, d) || {}).exam) || null;
     var qn = ((ex || {}).questions || []).length;
     var st = campP(d.n, cp).exam;
-    var done = !!(st && st.best != null);
+    var taken = !!(st && st.best != null);
+    var done = taken, finished = campDayComplete(d.n, cp, d);
     var mins = parts.reduce(function (m, p) { return m + durMin(p.dur); }, 0);
     if (fl && fl.explainParts && fl.explainParts.length) mins = fl.explainParts.reduce(function (m, p) { return m + (p.min || 0); }, 0) + (fl.solveMin || 0);
     else if (fl && (fl.explain || fl.solve)) mins = (fl.explainMin || 0) + (fl.solveMin || 0);
@@ -3133,7 +3150,7 @@
         '<span class="kicker lime-k">' + esc(campDateTxt(campDayDate(cp, d.n))) + '</span>' +
         '<b>' + esc(campDayTitle(cp, d)) + '</b>' +
         '<span>' + (chn ? esc(chn.name) + ' · ' : '') + (mins ? ar(mins) + ' دقيقة فيديو' : '') + (qn ? (mins ? ' · ' : '') + 'امتحان ' + ar(qn) + ' سؤال' : '') + '</span>' +
-      '</div>' + (done ? '<span class="badge-hero">خلصت</span>' : '') + '</div>' +
+      '</div>' + (finished ? '<span class="badge-hero">خلصت</span>' : '') + '</div>' +
       campStepsHtml(cp, d);
 
     if (fl && (fl.explain || (fl.explainParts && fl.explainParts.length) || fl.solve)) {
@@ -3162,7 +3179,7 @@
     }
     if (d.booklet) {
       h += '<h2 class="sec-t">ملزمة المعسكر</h2>' +
-        '<a class="campdl" href="' + esc(d.booklet) + '" target="_blank" rel="noopener">' +
+        '<a class="campdl" href="#/camps/' + esc(cp.id) + '/d/' + d.n + '/booklet">' +
         '<span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10.5"/><path d="M7.6 10.4 12 14.8l4.4-4.4"/><path d="M4.5 18.5V19a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-.5"/></svg></span>' +
         '<span class="dl-tx"><b>ملزمة المعسكر ' + ar(d.n) + ' — PDF</b><small>شرح كامل + رسومات + أسئلة وإجابات</small></span>' +
         '<span class="dl-go">تحميل</span></a>';
@@ -3200,7 +3217,7 @@
       '<div class="task"><span class="ti">' + IC.exam + '</span>' +
         '<span class="tname">' + (d.kind === 'final' ? 'الامتحان الشامل' : 'امتحان المعسكر ' + ar(d.n)) + ' — ' + ar(qn) + ' سؤال<small>' +
           (done ? 'أحسن نتيجة ' + ar(st.best) + '/' + ar(st.total) : 'جاهز · ' + ar((ex || {}).minutes || 12) + ' دقيقة') + '</small></span>' +
-        (done ? '<span class="chip done">خلصت</span>' : '<span class="chip ready">جاهز</span>') +
+        (finished ? '<span class="chip done">خلصت</span>' : (taken ? '<span class="chip ready">محتاج ٥٠٪</span>' : '<span class="chip ready">جاهز</span>')) +
         '<a class="btn-blue" href="#/camps/' + esc(cp.id) + '/d/' + d.n + '/exam">' + (done ? 'تاني' : 'ابدأ') + '</a></div>';
 
     if (chn && chn.exam != null) {
@@ -3232,11 +3249,81 @@
     window.scrollTo(0, 0);
   }
 
+  /* ---------- ملازم المعسكرات: كل تحميل بيعدي على التحقق ---------- */
+  /* الملف نفسه مايتعرضش في الصفحة غير بعد ما السيرفر يأكد الاشتراك.
+     ملزمة أول معسكر مفتوحة للكل زي الأول (نفس قاعدة العرض القديمة). */
+  function campBookletFree(d) {
+    var c = CCFG();
+    if (!c.enabled) return true;
+    if (c.firstFree) return true;
+    return !!(d && d.n === 1);
+  }
+  function renderCampBooklet(id, n) {
+    var cp = campById(id); if (!cp) return renderCamps();
+    var d = n ? (cp.days || []).filter(function (x) { return x.n === n; })[0] : null;
+    if (n && !d) return renderCamp(cp.id);
+    var file = d ? d.booklet : cp.booklet;
+    if (!file) return renderCamp(cp.id);
+    setTheme('theme-light');
+    var title = d ? ('ملزمة المعسكر ' + ar(d.n)) : ('ملزمة ' + cp.name);
+    var sub = d ? esc(campDayTitle(cp, d)) : esc(cp.sub || '');
+    var back = '#/camps/' + esc(cp.id) + (d ? '/d/' + d.n : '');
+    function page(body) {
+      return '<div class="app">' +
+        '<header class="appbar">' +
+          '<a class="ic" href="' + back + '" aria-label="رجوع">' + PI.back + '</a>' +
+          '<span class="appbar-title">' + title + '</span>' +
+          '<a class="mk mkp" href="#/home" aria-label="ذاكرلي"></a>' +
+        '</header>' + body + '</div>';
+    }
+    function paidCache() {
+      try {
+        var uu = (window.Store && Store.currentUser && Store.currentUser()) || null;
+        return !!(uu && uu.id && localStorage.getItem('alowa-campok-' + uu.id) === '1');
+      } catch (e) { return false; }
+    }
+    function openBooklet() {
+      app.innerHTML = page(
+        '<div class="lhead"><div class="lhi"><span class="kicker lime-k">ملزمة PDF</span><b>' + title + ' — ' + sub + '</b>' +
+        '<span>شرح كامل + رسومات + أسئلة وإجابات</span></div></div>' +
+        '<div class="campbk"><iframe src="' + esc(file) + '#view=FitH" title="' + title + '" loading="lazy"></iframe></div>' +
+        '<a class="btn btn-cobalt btn-block" href="' + esc(file) + '" target="_blank" rel="noopener" download>حمّل الملزمة PDF</a>' +
+        '<div class="subnote">لو الملزمة مش ظاهرة فوق، اضغط «حمّل الملزمة».</div>');
+      window.scrollTo(0, 0);
+    }
+    function refuse(msg) {
+      app.innerHTML = page(
+        '<div class="lhead"><div class="lhi"><span class="kicker">ملزمة معسكر</span>' +
+        '<b>' + title + ' — ' + sub + '</b><span>مقفولة · بتتفتح مع اشتراك المعسكرات</span></div></div>' +
+        (msg
+          ? '<div class="paywall" style="background:#fff4f2;border-color:#d94a3d"><b>' + esc(msg) + '</b><p>جرّب تاني بعد ما النت يرجع.</p><button class="btn btn-cobalt btn-block" id="bkretry" type="button">جرّب تاني</button></div>'
+          : campPaywallHtml(cp)));
+      window.scrollTo(0, 0);
+      var b = document.getElementById('bkretry');
+      if (b) b.addEventListener('click', function () { renderCampBooklet(id, n); });
+    }
+    if (campBookletFree(d)) return openBooklet();
+    /* بنسأل السيرفر في كل مرة: الاشتراك بيتأكد من الداتابيز مش من الصفحة */
+    app.innerHTML = page('<div class="srcnote">بنتأكد من اشتراكك على السيرفر…</div>');
+    window.scrollTo(0, 0);
+    if (!window.Store || !Store.rpc || !Store.currentUser()) return refuse('');
+    Store.rpc('camp_has_access', { p_camp: 'all' }).then(function (v) {
+      /* السيرفر قال «مش مشترك» → مفيش فتح، حتى لو فيه كاش قديم على الجهاز */
+      if (v) { campPaid = true; openBooklet(); return; }
+      refuse('');
+    }, function () {
+      if (paidCache()) { openBooklet(); return; }
+      refuse('مش قادر أتأكد من اشتراكك دلوقتي');
+    });
+  }
+
   function renderCampExam(id, n) {
     var cp = campById(id);
     if (!cp) return renderCamps();
     var d = cp.days.filter(function (x) { return x.n === n; })[0];
     if (!d) return renderCamp(cp.id);
+    /* امتحان المعسكر مقفول برضه من غير اشتراك — حتى لو الطالب دخل على لينك الامتحان مباشرة */
+    if (!campUnlocked(d)) { setTheme('theme-light'); app.innerHTML = campLockedPage(cp, d); window.scrollTo(0, 0); return; }
     if (campDayLocked(cp, d.n)) return renderCampDay(cp.id, d.n);
     var ex = ((campEx(cp, d) || {}).exam) || null;
     var qs = (ex || {}).questions || [];
