@@ -3258,6 +3258,12 @@
     if (c.firstFree) return true;
     return !!(d && d.n === 1);
   }
+
+  /* ملفات ملازم المعسكرات ٢–٧ بقت في باكت خاص على السيرفر (مش في الريبو) */
+  function campStorageKey(f) {
+    var m = /(?:^|\/)camp([1-7])-booklet\.pdf$/i.exec(String(f || ''));
+    return m ? ('camp' + m[1] + '-booklet.pdf') : '';
+  }
   function renderCampBooklet(id, n) {
     var cp = campById(id); if (!cp) return renderCamps();
     var d = n ? (cp.days || []).filter(function (x) { return x.n === n; })[0] : null;
@@ -3282,37 +3288,58 @@
         return !!(uu && uu.id && localStorage.getItem('alowa-campok-' + uu.id) === '1');
       } catch (e) { return false; }
     }
-    function openBooklet() {
+    var key = campStorageKey(file);
+    function openBooklet(url, signed) {
       app.innerHTML = page(
         '<div class="lhead"><div class="lhi"><span class="kicker lime-k">ملزمة PDF</span><b>' + title + ' — ' + sub + '</b>' +
         '<span>شرح كامل + رسومات + أسئلة وإجابات</span></div></div>' +
-        '<div class="campbk"><iframe src="' + esc(file) + '#view=FitH" title="' + title + '" loading="lazy"></iframe></div>' +
-        '<a class="btn btn-cobalt btn-block" href="' + esc(file) + '" target="_blank" rel="noopener" download>حمّل الملزمة PDF</a>' +
+        '<div class="campbk"><iframe src="' + esc(url) + '#view=FitH" title="' + title + '" loading="lazy"></iframe></div>' +
+        (signed
+          ? '<button class="btn btn-cobalt btn-block" id="bkdl" type="button">حمّل الملزمة PDF</button>'
+          : '<a class="btn btn-cobalt btn-block" href="' + esc(url) + '" target="_blank" rel="noopener" download>حمّل الملزمة PDF</a>') +
         '<div class="subnote">لو الملزمة مش ظاهرة فوق، اضغط «حمّل الملزمة».</div>');
       window.scrollTo(0, 0);
+      var dl = document.getElementById('bkdl');
+      if (dl) dl.addEventListener('click', function () {
+        /* اللينك المؤقت بيخلص — بنجيب واحد جديد وقت التحميل */
+        dl.disabled = true;
+        Store.signedUrl('camps', key, 900, key).then(function (u) {
+          dl.disabled = false;
+          window.open(u, '_blank', 'noopener');
+        }, function () {
+          dl.disabled = false;
+          dl.textContent = 'مش قادر أجهز التحميل دلوقتي — جرّب تاني';
+        });
+      });
     }
     function refuse(msg) {
       app.innerHTML = page(
         '<div class="lhead"><div class="lhi"><span class="kicker">ملزمة معسكر</span>' +
         '<b>' + title + ' — ' + sub + '</b><span>مقفولة · بتتفتح مع اشتراك المعسكرات</span></div></div>' +
         (msg
-          ? '<div class="paywall" style="background:#fff4f2;border-color:#d94a3d"><b>' + esc(msg) + '</b><p>جرّب تاني بعد ما النت يرجع.</p><button class="btn btn-cobalt btn-block" id="bkretry" type="button">جرّب تاني</button></div>'
+          ? '<div class="paywall errcard"><b>' + esc(msg) + '</b><p>جرّب تاني دلوقتي. لو المشكلة فضلت، ابعتلنا على واتساب الدعم.</p><button class="btn btn-block" id="bkretry" type="button">جرّب تاني</button></div>'
           : campPaywallHtml(cp)));
       window.scrollTo(0, 0);
       var b = document.getElementById('bkretry');
       if (b) b.addEventListener('click', function () { renderCampBooklet(id, n); });
     }
-    if (campBookletFree(d)) return openBooklet();
-    /* بنسأل السيرفر في كل مرة: الاشتراك بيتأكد من الداتابيز مش من الصفحة */
+    /* ملزمة أول معسكر مفتوحة للكل (زي ما هي)، وملازم المواد العادية ملفاتها في الريبو */
+    if (campBookletFree(d)) return openBooklet(file, false);
+    if (!key) return openBooklet(file, false);
+    /* ملازم ٢–٧ في باكت خاص: التحقق من الاشتراك على السيرفر ثم لينك مؤقت */
     app.innerHTML = page('<div class="srcnote">بنتأكد من اشتراكك على السيرفر…</div>');
     window.scrollTo(0, 0);
-    if (!window.Store || !Store.rpc || !Store.currentUser()) return refuse('');
+    if (!window.Store || !Store.rpc || !Store.signedUrl || !Store.currentUser()) return refuse('');
     Store.rpc('camp_has_access', { p_camp: 'all' }).then(function (v) {
-      /* السيرفر قال «مش مشترك» → مفيش فتح، حتى لو فيه كاش قديم على الجهاز */
-      if (v) { campPaid = true; openBooklet(); return; }
-      refuse('');
+      /* السيرفر قال «مش مشترك» → مفيش فتح، ومفيش لينك للملف خالص */
+      if (!v) { campPaid = false; refuse(''); return; }
+      campPaid = true;
+      return Store.signedUrl('camps', key, 900).then(function (u) {
+        openBooklet(u, true);
+      }, function () {
+        refuse('مش قادر أجهز الملزمة دلوقتي');
+      });
     }, function () {
-      if (paidCache()) { openBooklet(); return; }
       refuse('مش قادر أتأكد من اشتراكك دلوقتي');
     });
   }

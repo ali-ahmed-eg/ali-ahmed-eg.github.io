@@ -444,6 +444,19 @@
       return sb().rpc(fn, args || {}).then(function (r) { if (r.error) throw r.error; return r.data; });
     },
 
+    /* لينك مؤقت لملف في باكت خاص — السيرفر هو اللي بيولّده، ومابيديش لينك لحد مش مشترك */
+    signedUrl: function (bucket, path, secs, download) {
+      if (!session) return fail('ادخل بحسابك الأول');
+      var opt = download ? { download: download } : undefined;
+      return sb().storage.from(bucket).createSignedUrl(path, secs || 900, opt).then(function (r) {
+        if (r.error) throw r.error;
+        var u = (r.data && (r.data.signedUrl || r.data.signedURL)) || '';
+        if (!u) throw new Error('مفيش لينك');
+        if (u.charAt(0) === '/') u = URL_ + '/storage/v1' + u;
+        return u;
+      });
+    },
+
     getProgress: function () { return progress || {}; },
 
     getFeedback: function () { return feedback || {}; },

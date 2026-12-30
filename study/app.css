@@ -1173,6 +1173,10 @@ html.pal-3{
 .paywall b{display:block;font-family:var(--disp);font-size:20px;margin-bottom:6px}
 .paywall p{margin:0 0 14px;font-size:13.5px;line-height:1.8;color:rgba(250,246,238,.8)}
 .paywall .btn{background:var(--lime);color:var(--ink);border-color:var(--ink)}
+.paywall.errcard{background:#fff4f2;color:#8a2b22;border:var(--bw) solid #d94a3d}
+.paywall.errcard b{color:#8a2b22}
+.paywall.errcard p{color:rgba(138,43,34,.85)}
+.paywall.errcard .btn{background:#fff;color:#8a2b22;border-color:#d94a3d}
 .lockprev{display:flex;flex-direction:column;gap:9px;margin:14px 16px 0}
 .lp-row{display:flex;align-items:center;gap:12px;background:var(--butter);border:2px dashed var(--ink);border-radius:16px;padding:12px;opacity:.95}
 .lp-ic{flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:var(--paper);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-size:11px}
