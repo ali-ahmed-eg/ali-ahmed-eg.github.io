@@ -2599,11 +2599,10 @@
   function campAvail(n, cp0, d0) {
     var d = d0 || null, cp = cp0 || null;
     if (!d || !cp) { var ctx = campDayCtx(n); if (!d) d = ctx ? ctx.d : null; if (!cp) cp = ctx ? ctx.cp : null; }
-    var fl = (d && d.films) || (cp && cp.films) || {};
-    var ex = !!fl.explain, so = !!fl.solve;
-    ((d && d.more) || []).forEach(function (m) {
-      var f = (m && m.films) || {};
-      if (f.explain) ex = true;
+    var ex = false, so = false;
+    campDayBlocks(cp || {}, d || {}).forEach(function (b) {
+      var f = (b && b.films) || {};
+      if (f.explain || (f.explainParts && f.explainParts.length)) ex = true;
       if (f.solve) so = true;
     });
     var qn = 0;
@@ -2738,8 +2737,21 @@
   }
   /* يوم المعسكر ممكن يغطي أكتر من باب في نفس اليوم:
      d.more = [{ ch: 2, parts: [1,2], films: { explain, explainMin, alt, solve, solveMin } }] */
+  /* أفلام الدروس بتاعة باب معيّن — بتتستخدم في يوم معسكر مالوش فيلم معسكر طويل */
+  function campLessonFilms(cp, chN) {
+    var c = campChap(cp, chN);
+    if (!c) return null;
+    var parts = (c.parts || []).filter(function (p) { return p.film || p.file; });
+    if (!parts.length) return null;
+    return { explainParts: parts.map(function (p) { return { u: p.film || p.file, min: durMin(p.dur), label: p.t || '' }; }) };
+  }
   function campDayBlocks(cp, d) {
-    var out = [{ ch: (d && d.ch) || null, parts: (d && d.parts) || null, films: (d && d.films) || (cp && cp.films) || null }];
+    var own = (d && d.films) || (cp && cp.films) || null;
+    if (d && d.lessonCh && !(own && (own.explain || (own.explainParts && own.explainParts.length)))) {
+      var lf = campLessonFilms(cp, d.lessonCh);
+      if (lf) own = own ? { explainParts: lf.explainParts, solve: own.solve, solveMin: own.solveMin, alt: own.alt } : lf;
+    }
+    var out = [{ ch: (d && d.ch) || null, parts: (d && d.parts) || null, films: own }];
     ((d && d.more) || []).forEach(function (m) {
       out.push({ ch: m.ch || null, parts: m.parts || null, films: m.films || null });
     });
