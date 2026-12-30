@@ -4,6 +4,12 @@
 <meta name="robots" content="noindex,nofollow">
 <title>إحصائيات ذاكرلي</title>
 <link rel="stylesheet" href="app.css">
+<script src="data/camps-config.js"></script>
+<script>
+/* سعر المعسكر من نفس إعدادات المنصة — بيتغيّر بالميعاد لوحده */
+function campPrice(){var c=window.CAMP_CONFIG||{price:50,priceSchedule:[]},p=c.price,n=Date.now();(c.priceSchedule||[]).forEach(function(x){var t=Date.parse(x.at);if(!isNaN(t)&&n>=t&&typeof x.price==='number')p=x.price;});return p;}
+function arNum(v){return String(v==null?'':v).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
+</script>
 <style>
 .tabs .tab{border:2px solid #110e1f;background:#fff;border-radius:999px;padding:7px 16px;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
 .tabs .tab.on{background:#c9ff3b}
@@ -118,7 +124,7 @@ function load(){
       '<div class="cards"><div class="card"><b>'+total+'</b><span>طالب</span></div><div class="card"><b>'+withPhone+'</b><span>عندهم رقم</span></div>'+
       '<div class="card"><b>'+today+'</b><span>دخلوا النهاردة</span></div><div class="card"><b id="visits">—</b><span>زيارات النهاردة</span></div></div>'+
       '<div class="tabs" style="display:flex;gap:8px;margin:0 0 12px"><button class="tab on" id="tab-s" onclick="tab(0)">الطلبة</button><button class="tab" id="tab-c" onclick="tab(1)">أكواد الاشتراك</button></div>'+
-      '<div id="pane-codes" style="display:none"><div class="wcard" style="margin-bottom:14px"><div class="shdr" style="padding:0 0 10px"><span class="nm"><b>أكواد اشتراك المعسكرات</b><span>٥٠ جنيه — كود لكل طالب</span></span><button class="cbtn" onclick="newCampCode()">كود جديد</button></div><div id="campcodes" class="note">بيتحمّل…</div></div></div>'+
+      '<div id="pane-codes" style="display:none"><div class="wcard" style="margin-bottom:14px"><div class="shdr" style="padding:0 0 10px"><span class="nm"><b>أكواد اشتراك المعسكرات</b><span>'+arNum(campPrice())+' جنيه — كود لكل طالب</span></span><button class="cbtn" onclick="newCampCode()">كود جديد</button></div><div id="campcodes" class="note">بيتحمّل…</div></div></div>'+
       '<div id="pane-stats"><div class="wcard"><input class="search" id="q" placeholder="دوّر بالاسم أو الرقم أو الكود"><div id="list"></div></div>'+
       '<div id="sheet"></div></div><p class="note">البيانات دي لصاحب المنصة بس.</p>';
     render(ROWS);
@@ -170,7 +176,7 @@ function newCampCode(){
     if(r.status===403||(r.body&&r.body.code==='42501')){ box.innerHTML='<div class="sheet"><b style="color:#b42318">مفيش صلاحية</b></div>'; return; }
     var v=r.body;
     if(typeof v!=='string'){ box.innerHTML='<div class="sheet"><b style="color:#b42318">مش قادر أطلّع كود</b></div>'; return; }
-    box.innerHTML='<div class="sheet"><div class="note">كود اشتراك جديد</div><div style="font-size:26px;letter-spacing:3px;text-align:center;padding:10px 0" dir="ltr"><b>'+esc(v)+'</b></div><p class="note">ابعت الكود للطالب بعد ما يحوّل ٥٠ جنيه على فودافون كاش. الكود بيتفتح مرة واحدة على حسابه.</p></div>';
+    box.innerHTML='<div class="sheet"><div class="note">كود اشتراك جديد</div><div style="font-size:26px;letter-spacing:3px;text-align:center;padding:10px 0" dir="ltr"><b>'+esc(v)+'</b></div><p class="note">ابعت الكود للطالب بعد ما يحوّل '+arNum(campPrice())+' جنيه على فودافون كاش. الكود بيتفتح مرة واحدة على حسابه.</p></div>';
     campCodes();
   }).catch(function(){ var b=document.getElementById('sheet'); if(b) b.innerHTML='<div class="sheet"><b style="color:#b42318">مش قادر أوصل للسيرفر</b></div>'; });
 }

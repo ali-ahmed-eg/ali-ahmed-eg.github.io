@@ -1,9 +1,9 @@
 /* ذاكرلي — شبكة الأول: البيلد الجديد مايتخباش ورا كاش قديم */
-var CACHE = 'alowa-v589';
+var CACHE = 'alowa-v590';
 var SHELL = [
   'index.html',
   'app.css?v=464',
-  'app.js?v=589',
+  'app.js?v=590',
   'store.js?v=464',
   'extras.js?v=464',
   'ludo.js?v=464',
@@ -99,4 +99,4 @@ self.addEventListener('notificationclick', function (e) {
   }));
 });
 
-/* deploy-retrigger 1798304836 */
+/* deploy-retrigger 1798363836 */
