@@ -15,9 +15,10 @@
   }
   function subjRaw(id) { return (window.SUBJECTS || []).filter(function (s) { return s.id === id; })[0]; }
   /* المسار: علوم أو رياضة أو أدبي — اللي مساره مش محدد بيشوف علوم */
-  var TRACKS = [['science', 'علوم'], ['math', 'رياضة'], ['literary', 'أدبي'], ['azhar-med', 'أزهر طب'], ['azhar-eng', 'أزهر هندسة'], ['azhar-lit', 'أزهر آداب']];
-  var TRACK_KEYS = ['science', 'math', 'literary', 'azhar-med', 'azhar-eng', 'azhar-lit'];
-  var TRACK_OLD = { azhar: 'azhar-med', 'azhar-science': 'azhar-med', 'azhar-literary': 'azhar-lit' };
+  var TRACKS = [['science', 'علوم'], ['math', 'رياضة'], ['literary', 'أدبي'], ['azhar', 'أزهر']];
+  var TRACK_KEYS = ['science', 'math', 'literary', 'azhar'];
+  /* أزهر مسار واحد — أي قيمة قديمة من تقسيمات الأزهر القديمة بتتحول ليه */
+  var TRACK_OLD = { 'azhar-med': 'azhar', 'azhar-eng': 'azhar', 'azhar-lit': 'azhar', 'azhar-science': 'azhar', 'azhar-literary': 'azhar' };
   function TRACK_AR(t) { for (var i = 0; i < TRACKS.length; i++) if (TRACKS[i][0] === t) return TRACKS[i][1]; return 'علوم'; }
   function myTrack() {
     var u = (window.Store && Store.currentUser && Store.currentUser()) || {};
@@ -536,9 +537,7 @@
           '<select id="trk" class="codein txt"><option value="">اختار مسارك</option>' +
             '<option value="science">علوم — أحياء وكيمياء وفيزياء</option>' +
             '<option value="literary">أدبي — عربي وإنجليزي وتاريخ وجغرافيا وفلسفة وعلم نفس وإحصاء</option>' +
-            '<option value="azhar-med">أزهر — شعبة الطب: التسعة المشتركة + أحياء وكيمياء</option>' +
-            '<option value="azhar-eng">أزهر — شعبة الهندسة: التسعة المشتركة + رياضيات وفيزياء</option>' +
-            '<option value="azhar-lit">أزهر — شعبة الآداب وإدارة الأعمال: التسعة المشتركة + اقتصاد ورياضيات وجغرافيا وإحصاء</option>' +
+            '<option value="azhar">أزهر — كل مواد الأزهر مع بعض</option>' +
             '<option value="math">رياضة — رياضيات وكيمياء وفيزياء</option></select>' +
           '<em class="fmsg" id="e_trk"></em></div>' +
         '<div class="fld"><span>النوع</span>' +
@@ -971,7 +970,7 @@
         '<div class="merow"><span>اشتراك المعسكرات</span><b id="mecamp" style="color:var(--ink)">…</b></div>' +
         '<div class="merow"><span>مسارك</span>' +
           '<select id="metrk" class="codein txt" style="max-width:62%;padding:8px 10px;font-size:15px">' +
-            '<option value="science">علوم</option><option value="math">رياضة</option><option value="literary">أدبي</option><option value="azhar-med">أزهر طب</option><option value="azhar-eng">أزهر هندسة</option><option value="azhar-lit">أزهر آداب</option></select></div>' +
+            '<option value="science">علوم</option><option value="math">رياضة</option><option value="literary">أدبي</option><option value="azhar">أزهر</option></select></div>' +
       '</div>' +
       '<h2 class="sec-t" style="font-size:18px">امتحاناتك</h2>' +
       '<div id="meex" style="background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink);color:var(--ink)"></div>' +

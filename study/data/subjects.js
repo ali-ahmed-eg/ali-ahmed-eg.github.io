@@ -273,7 +273,7 @@ window.SUBJECTS = [
     "id": "biology",
     "code": "BIO",
     "name": "الأحياء",
-    "tracks": [ "science", "azhar-med" ],
+    "tracks": [ "science", "azhar" ],
     "chapters": [
       {
         "probs": [
@@ -609,7 +609,7 @@ window.SUBJECTS = [
     "id": "chemistry",
     "code": "CH",
     "name": "الكيمياء",
-    "tracks": [ "science", "math", "azhar-med" ],
+    "tracks": [ "science", "math", "azhar" ],
     "chapters": [
       {
         "review": {
@@ -1002,7 +1002,7 @@ window.SUBJECTS = [
     "id": "physics",
     "code": "PH",
     "name": "الفيزياء",
-    "tracks": [ "science", "math", "azhar-eng" ],
+    "tracks": [ "science", "math", "azhar" ],
     "chapters": [
       {
         "probs": [
@@ -1630,7 +1630,7 @@ window.SUBJECTS = [
     "id": "math",
     "code": "MA",
     "name": "الرياضيات",
-    "tracks": [ "math", "azhar-eng", "azhar-lit" ],
+    "tracks": [ "math", "azhar" ],
     "chapters": [
       {
         "n": 1,
@@ -2113,7 +2113,7 @@ window.SUBJECTS = [
   {
     "id": "history",
     "name": "التاريخ",
-    "tracks": ["literary"],
+    "tracks": [ "literary" ],
     "chapters": [
       {
         "n": 1,
@@ -2240,7 +2240,7 @@ window.SUBJECTS = [
   {
     "id": "geography",
     "name": "الجغرافيا",
-    "tracks": [ "literary", "azhar-lit" ],
+    "tracks": [ "literary", "azhar" ],
     "chapters": [
       {
         "n": 1,
@@ -2368,7 +2368,7 @@ window.SUBJECTS = [
     "id": "philosophy",
     "code": "PH",
     "name": "الفلسفة والمنطق",
-    "tracks": ["literary"],
+    "tracks": [ "literary" ],
     "hidden": true,
     "chapters": [
       {
@@ -2387,7 +2387,7 @@ window.SUBJECTS = [
     "id": "psychology",
     "code": "PS",
     "name": "علم النفس والاجتماع",
-    "tracks": ["literary"],
+    "tracks": [ "literary" ],
     "hidden": true,
     "chapters": [
       {
@@ -2406,7 +2406,7 @@ window.SUBJECTS = [
     "id": "statistics",
     "code": "ST",
     "name": "الإحصاء",
-    "tracks": [ "literary", "azhar-lit" ],
+    "tracks": [ "literary", "azhar" ],
     "chapters": [
       { "n": 1, "name": "الارتباط والانحدار", "exam": 5011, "parts": [], "pdf": { "t": "ملزمة اليوم الأول — الارتباط والانحدار (قوانين + أمثلة + ٢٠ سؤال + مفتاح)", "url": "files/stat-d1-booklet.pdf" } },
       { "n": 2, "name": "مقاييس متقدمة في الإحصاء", "exam": 5012, "parts": [] },
@@ -2419,7 +2419,7 @@ window.SUBJECTS = [
     "id": "quran",
     "code": "QR",
     "name": "القرآن الكريم",
-    "tracks": [ "azhar-med", "azhar-eng", "azhar-lit" ],
+    "tracks": [ "azhar" ],
     "chapters": [
       {
         "n": 1,
@@ -2437,7 +2437,7 @@ window.SUBJECTS = [
     "id": "tawheed",
     "code": "TW",
     "name": "التوحيد",
-    "tracks": [ "azhar-med", "azhar-eng", "azhar-lit" ],
+    "tracks": [ "azhar" ],
     "chapters": [
       {
         "n": 1,
@@ -2455,7 +2455,7 @@ window.SUBJECTS = [
     "id": "tafseer",
     "code": "TF",
     "name": "التفسير",
-    "tracks": [ "azhar-med", "azhar-eng", "azhar-lit" ],
+    "tracks": [ "azhar" ],
     "chapters": [
       {
         "n": 1,
@@ -2473,7 +2473,7 @@ window.SUBJECTS = [
     "id": "hadeeth",
     "code": "HD",
     "name": "الحديث",
-    "tracks": [ "azhar-med", "azhar-eng", "azhar-lit" ],
+    "tracks": [ "azhar" ],
     "chapters": [
       {
         "n": 1,
@@ -2491,7 +2491,7 @@ window.SUBJECTS = [
     "id": "fiqh",
     "code": "FQ",
     "name": "الفقه",
-    "tracks": [ "azhar-med", "azhar-eng", "azhar-lit" ],
+    "tracks": [ "azhar" ],
     "chapters": [
       {
         "n": 1,
@@ -2509,7 +2509,7 @@ window.SUBJECTS = [
     "id": "nahw",
     "code": "NH",
     "name": "النحو",
-    "tracks": [ "azhar-med", "azhar-eng", "azhar-lit" ],
+    "tracks": [ "azhar" ],
     "chapters": [
       {
         "n": 1,
@@ -2527,7 +2527,7 @@ window.SUBJECTS = [
     "id": "sarf",
     "code": "SR",
     "name": "الصرف",
-    "tracks": [ "azhar-med", "azhar-eng", "azhar-lit" ],
+    "tracks": [ "azhar" ],
     "chapters": [
       {
         "n": 1,
@@ -2545,7 +2545,7 @@ window.SUBJECTS = [
     "id": "balagha",
     "code": "BL",
     "name": "البلاغة",
-    "tracks": [ "azhar-med", "azhar-eng", "azhar-lit" ],
+    "tracks": [ "azhar" ],
     "chapters": [
       {
         "n": 1,
@@ -2563,7 +2563,7 @@ window.SUBJECTS = [
     "id": "adab",
     "code": "AD",
     "name": "الأدب وفنون الكتابة",
-    "tracks": [ "azhar-med", "azhar-eng", "azhar-lit" ],
+    "tracks": [ "azhar" ],
     "chapters": [
       {
         "n": 1,
@@ -2581,7 +2581,7 @@ window.SUBJECTS = [
     "id": "econ",
     "code": "EC",
     "name": "الاقتصاد",
-    "tracks": [ "azhar-lit" ],
+    "tracks": [ "azhar" ],
     "chapters": [
       {
         "n": 1,

@@ -63,9 +63,8 @@
     return sb().auth.getUser().then(function (r) {
       var m = (r && r.data && r.data.user && r.data.user.user_metadata) || {};
       var t = m.track;
-      if (t === 'azhar' || t === 'azhar-science') t = 'azhar-med';
-      if (t === 'azhar-literary') t = 'azhar-lit';
-      return (t === 'literary' || t === 'science' || t === 'math' || t === 'azhar-med' || t === 'azhar-eng' || t === 'azhar-lit') ? t : '';
+      if (t === 'azhar-med' || t === 'azhar-eng' || t === 'azhar-lit' || t === 'azhar-science' || t === 'azhar-literary') t = 'azhar';
+      return (t === 'literary' || t === 'science' || t === 'math' || t === 'azhar') ? t : '';
     }, function () { return ''; });
   }
 
@@ -218,8 +217,8 @@
       if (!nm) return fail('اكتب اسمك');
       if (!ph) return fail('اكتب رقم تليفون مصري صح');
       if (pw.length < 8) return fail('كلمة السر ٨ حروف على الأقل');
-      var rawTk = (data.track === 'azhar' || data.track === 'azhar-science') ? 'azhar-med' : (data.track === 'azhar-literary' ? 'azhar-lit' : data.track);
-      var tk = (rawTk === 'math' || rawTk === 'literary' || rawTk === 'azhar-med' || rawTk === 'azhar-eng' || rawTk === 'azhar-lit') ? rawTk : 'science';
+      var rawTk = /^azhar/.test(String(data.track || '')) ? 'azhar' : data.track;
+      var tk = (rawTk === 'math' || rawTk === 'literary' || rawTk === 'azhar') ? rawTk : 'science';
       var code = newCode();
       var c = sb();
       return c.auth.signUp({ email: ph + DOMAIN, password: pw, options: { data: { name: nm, track: tk } } }).then(function (r) {
@@ -411,9 +410,8 @@
     setTrack: function (raw) {
       if (!session) return fail('ادخل الأول');
       var tk = String(raw == null ? '' : raw);
-      if (tk === 'azhar' || tk === 'azhar-science') tk = 'azhar-med';
-      if (tk === 'azhar-literary') tk = 'azhar-lit';
-      if (tk !== 'science' && tk !== 'math' && tk !== 'literary' && tk !== 'azhar-med' && tk !== 'azhar-eng' && tk !== 'azhar-lit') return fail('اختار مسارك: علوم ولا رياضة ولا أدبي ولا أزهر طب ولا أزهر هندسة ولا أزهر آداب');
+      if (/^azhar/.test(tk)) tk = 'azhar';
+      if (tk !== 'science' && tk !== 'math' && tk !== 'literary' && tk !== 'azhar') return fail('اختار مسارك: علوم ولا رياضة ولا أدبي ولا أزهر');
       return sb().auth.updateUser({ data: { track: tk } }).then(function (r) {
         if (r.error) return fail('مش قادر أغيّر المسار، جرب تاني');
         session.track = tk;
