@@ -3121,7 +3121,8 @@
     var st = campP(d.n, cp).exam;
     var done = !!(st && st.best != null);
     var mins = parts.reduce(function (m, p) { return m + durMin(p.dur); }, 0);
-    if (fl && (fl.explain || fl.solve)) mins = (fl.explainMin || 0) + (fl.solveMin || 0);
+    if (fl && fl.explainParts && fl.explainParts.length) mins = fl.explainParts.reduce(function (m, p) { return m + (p.min || 0); }, 0) + (fl.solveMin || 0);
+    else if (fl && (fl.explain || fl.solve)) mins = (fl.explainMin || 0) + (fl.solveMin || 0);
     var h = '<div class="app">' +
       '<header class="appbar">' +
         '<a class="ic" href="#/camps/' + esc(cp.id) + '" aria-label="رجوع">' + PI.back + '</a>' +
@@ -3135,10 +3136,15 @@
       '</div>' + (done ? '<span class="badge-hero">خلصت</span>' : '') + '</div>' +
       campStepsHtml(cp, d);
 
-    if (fl && (fl.explain || fl.solve)) {
+    if (fl && (fl.explain || (fl.explainParts && fl.explainParts.length) || fl.solve)) {
       /* فيديو الشرح بيتعرض من أجزاء الباب، فمش بنكرره هنا لو اليوم عنده فيديو حل بس */
-      h += '<h2 class="sec-t">' + ((fl.explain && fl.solve) ? 'فيديو المعسكر' : 'فيديو الحل والمسائل') + '</h2>';
-      if (fl.explain) {
+      h += '<h2 class="sec-t">' + (((fl.explain || (fl.explainParts && fl.explainParts.length)) && fl.solve) ? 'فيديو المعسكر' : 'فيديو الحل والمسائل') + '</h2>';
+      if (fl.explainParts && fl.explainParts.length) {
+        fl.explainParts.forEach(function (pt, i) {
+          h += '<div class="filmrow" data-step="ex" data-film="' + esc(pt.u) + '" data-title="فيديو الشرح — الجزء ' + ar(i + 1) + ' — ' + esc(campDayTitle(cp, d)) + '">' +
+            '<span class="fr-ic">' + PI.play + '</span><span class="fr-tx"><b>فيديو الشرح — الجزء ' + ar(i + 1) + ' من ' + ar(fl.explainParts.length) + '</b><small>' + ar(pt.min || 0) + ' دقيقة · ' + esc(pt.label || '') + '</small></span><span class="fr-go">شاهد</span></div>';
+        });
+      } else if (fl.explain) {
         h += '<div class="filmrow" data-step="ex" data-film="' + esc(fl.explain) + '" data-title="فيديو الشرح — ' + esc(campDayTitle(cp, d)) + '">' +
           '<span class="fr-ic">' + PI.play + '</span><span class="fr-tx"><b>فيديو الشرح — الباب كامل</b><small>' + ar(fl.explainMin || 0) + ' دقيقة · كل أجزاء الباب في فيديو واحد</small></span><span class="fr-go">شاهد</span></div>';
       }
@@ -3155,7 +3161,7 @@
         '<span class="dl-tx"><b>ملزمة المعسكر ' + ar(d.n) + ' — PDF</b><small>شرح كامل + رسومات + أسئلة وإجابات</small></span>' +
         '<span class="dl-go">تحميل</span></a>';
     }
-    var _hasFilm = !!(fl && (fl.explain || fl.solve));
+    var _hasFilm = !!(fl && (fl.explain || (fl.explainParts && fl.explainParts.length) || fl.solve));
     /* ممنوع نعرض دروس مادة الطالب جوه يوم المعسكر — يوم المعسكر مكوّناته بس */
     if (false && parts.length && !_hasFilm) {
       h += '<h2 class="sec-t">محتوى المعسكر</h2><div class="camprev">' + parts.map(function (p) {

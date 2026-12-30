@@ -373,6 +373,11 @@ window.CAMPS = [
     "min": 20,
     "exam": 201,
     "films": {
+     "explainParts": [
+      {"u": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/geo1-explanation-v1/geo1-expl-1.mp4", "min": 39, "label": "التعريف والدولة والمقومات"},
+      {"u": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/geo1-explanation-v1/geo1-expl-2.mp4", "min": 43, "label": "الحدود والمشكلات والقوة"},
+      {"u": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/geo1-explanation-v1/geo1-expl-3.mp4", "min": 40, "label": "الطاقة والخريطة وأسلوب الإجابة"}
+     ],
      "solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@49fb6ec/videos/geo-solve-1-v3.mp4",
      "solveMin": 11
     },
