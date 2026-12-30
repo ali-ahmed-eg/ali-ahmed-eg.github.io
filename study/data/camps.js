@@ -600,6 +600,7 @@ window.CAMPS = [
     "title": "معسكر Unit 1 + Unit 2",
     "ch": 1,
     "parts": [1, 2, 3, 4, 5],
+    "more": [{"ch": 2, "parts": [1, 2, 3, 4, 5]}],
     "min": 57,
     "exam": 1,
     "booklet": "files/english-u1-booklet.pdf"
@@ -610,6 +611,7 @@ window.CAMPS = [
     "title": "معسكر Unit 3 + Unit 4",
     "ch": 3,
     "parts": [1, 2, 3, 4, 5],
+    "more": [{"ch": 5, "parts": [1, 2, 3, 4, 5]}],
     "min": 40,
     "exam": 3,
     "booklet": "files/english-u3-booklet.pdf"
@@ -620,6 +622,7 @@ window.CAMPS = [
     "title": "معسكر Unit 5 + Unit 6 + الرواية",
     "ch": 6,
     "parts": [1, 2, 3, 4, 5],
+    "more": [{"ch": 7, "parts": [1, 2, 3, 4, 5]}],
     "min": 46,
     "exam": 5,
     "booklet": "files/english-u5-booklet.pdf"
