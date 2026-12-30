@@ -3147,6 +3147,12 @@
       } else if (fl.explain) {
         h += '<div class="filmrow" data-step="ex" data-film="' + esc(fl.explain) + '" data-title="فيديو الشرح — ' + esc(campDayTitle(cp, d)) + '">' +
           '<span class="fr-ic">' + PI.play + '</span><span class="fr-tx"><b>فيديو الشرح — الباب كامل</b><small>' + ar(fl.explainMin || 0) + ' دقيقة · كل أجزاء الباب في فيديو واحد</small></span><span class="fr-go">شاهد</span></div>';
+        if (fl.alt && fl.alt.length) {
+          fl.alt.forEach(function (q) {
+            h += '<div class="filmrow" data-step="ex" data-film="' + esc(q.u) + '" data-title="فيديو الشرح — ' + esc(campDayTitle(cp, d)) + '">' +
+              '<span class="fr-ic">' + PI.play + '</span><span class="fr-tx"><b>فيديو الشرح — ' + esc(q.label || 'نسخة أعلى جودة') + '</b><small>' + ar(q.min || 0) + ' دقيقة · نفس الفيديو بجودة أعلى، للنت السريع</small></span><span class="fr-go">شاهد</span></div>';
+          });
+        }
       }
       if (fl.solve) {
         h += '<div class="filmrow" data-step="so" data-film="' + esc(fl.solve) + '" data-title="فيديو الحل — ' + esc(campDayTitle(cp, d)) + '">' +
