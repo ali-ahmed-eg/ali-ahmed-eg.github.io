@@ -3261,8 +3261,8 @@
 
   /* ملفات ملازم المعسكرات ٢–٧ بقت في باكت خاص على السيرفر (مش في الريبو) */
   function campStorageKey(f) {
-    var m = /(?:^|\/)camp([1-7])-booklet\.pdf$/i.exec(String(f || ''));
-    return m ? ('camp' + m[1] + '-booklet.pdf') : '';
+    var m = /(?:^|\/)([^\/]+-booklet\.pdf)$/i.exec(String(f || ''));
+    return m ? m[1] : '';
   }
   function renderCampBooklet(id, n) {
     var cp = campById(id); if (!cp) return renderCamps();
@@ -3323,23 +3323,27 @@
       var b = document.getElementById('bkretry');
       if (b) b.addEventListener('click', function () { renderCampBooklet(id, n); });
     }
-    /* ملزمة أول معسكر مفتوحة للكل (زي ما هي)، وملازم المواد العادية ملفاتها في الريبو */
+    /* ملزمة أول معسكر مفتوحة للكل (زي ما هي) */
     if (campBookletFree(d)) return openBooklet(file, false);
-    if (!key) return openBooklet(file, false);
-    /* ملازم ٢–٧ في باكت خاص: التحقق من الاشتراك على السيرفر ثم لينك مؤقت */
+    /* كل ملازم المعسكرات التانية: تحقق من الاشتراك على السيرفر الأول — القفل مايقلّش عن ٥٨٩ */
     app.innerHTML = page('<div class="srcnote">بنتأكد من اشتراكك على السيرفر…</div>');
     window.scrollTo(0, 0);
-    if (!window.Store || !Store.rpc || !Store.signedUrl || !Store.currentUser()) return refuse('');
+    if (!window.Store || !Store.rpc || !Store.currentUser()) return refuse('');
     Store.rpc('camp_has_access', { p_camp: 'all' }).then(function (v) {
       /* السيرفر قال «مش مشترك» → مفيش فتح، ومفيش لينك للملف خالص */
       if (!v) { campPaid = false; refuse(''); return; }
       campPaid = true;
+      /* الملفات كلها في باكت خاص: لينك مؤقت بدل اللينك المباشر */
+      if (!key) { openBooklet(file, false); return; }
+      if (!Store.signedUrl) { refuse('مش قادر أجهز الملزمة دلوقتي'); return; }
       return Store.signedUrl('camps', key, 900).then(function (u) {
         openBooklet(u, true);
       }, function () {
         refuse('مش قادر أجهز الملزمة دلوقتي');
       });
     }, function () {
+      /* السيرفر مش راد: المشترك اللي دفع قبل كده بيفتح الملازم اللي ملفاتها في الريبو زي ٥٨٩ */
+      if (!key && paidCache()) { openBooklet(file, false); return; }
       refuse('مش قادر أتأكد من اشتراكك دلوقتي');
     });
   }
