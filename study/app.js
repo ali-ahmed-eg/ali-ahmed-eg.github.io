@@ -2922,7 +2922,7 @@
       '</div>' +
       '<h2 class="sec-t">عندك كود؟</h2>' +
       '<div class="codebox">' +
-        '<input id="ccode" class="codein" placeholder="ZK-XXXX-XXXX" autocomplete="off" spellcheck="false" dir="ltr">' +
+        '<input id="ccode" class="codein" placeholder="A13151" autocomplete="off" spellcheck="false" dir="ltr">' +
         '<button class="btn btn-cobalt" id="credeem" type="button">فعّل الكود</button>' +
         '<div class="cmsg" id="cmsg"></div>' +
       '</div>' +
