@@ -4,7 +4,7 @@ var SHELL = [
   'index.html',
   'app.css?v=464',
   'app.js?v=598',
-  'store.js?v=464',
+  'store.js?v=598',
   'extras.js?v=464',
   'ludo.js?v=464',
   'data/publish-dates.js?v=464',
