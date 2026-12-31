@@ -1064,7 +1064,7 @@ window.SUBJECTS = [
         ],
         "pdf": {
           "t": "ملزمة الباب الأول: التيار الكهربي وقانون أوم",
-          "url": "files/physics-ch1-booklet.pdf"
+          "url": "files/physics-ch1-full.pdf"
         }
       },
       {
