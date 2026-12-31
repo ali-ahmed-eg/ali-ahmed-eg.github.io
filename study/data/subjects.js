@@ -364,8 +364,8 @@ window.SUBJECTS = [
         "name": "الباب الثاني: التنسيق الهرموني",
         "exam": 3,
         "pdf": {
-          "t": "ملزمة الفصل الثاني: التنسيق الهرموني",
-          "url": "files/biology-ch2-booklet.pdf"
+          "t": "ملزمة الفصل الثاني: التنسيق الهرموني (١٨ صفحة + امتحان ٢٥ سؤال)",
+          "url": "files/biology-ch2-full.pdf"
         },
         "parts": [
           {
