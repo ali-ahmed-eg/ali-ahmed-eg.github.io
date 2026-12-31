@@ -338,7 +338,7 @@ window.CAMPS = [
      "solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@42eaa6d/videos/geo-solve-1-v4.mp4",
      "solveMin": 11
     },
-    "booklet": "files/geo-u1-full.pdf"
+    "booklet": "files/geo-u1-full-v2.pdf"
    },
    {
     "n": 2,
@@ -1134,7 +1134,7 @@ window.CAMPS = [
     }
    ],
    "exam": 201,
-   "booklet": "files/geo-u1-full.pdf"
+   "booklet": "files/geo-u1-full-v2.pdf"
   },
   {
    "n": 42,
