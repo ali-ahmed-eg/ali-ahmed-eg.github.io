@@ -1,10 +1,10 @@
 /* ذاكرلي — شبكة الأول: البيلد الجديد مايتخباش ورا كاش قديم */
-var CACHE = 'alowa-v610';
+var CACHE = 'alowa-v611';
 var SHELL = [
   'index.html',
   'app.css?v=464',
-  'app.js?v=610',
-  'store.js?v=610',
+  'app.js?v=611',
+  'store.js?v=611',
   'extras.js?v=464',
   'ludo.js?v=464',
   'data/publish-dates.js?v=464',
