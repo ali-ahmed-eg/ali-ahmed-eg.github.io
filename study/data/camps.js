@@ -923,7 +923,7 @@ window.CAMPS = [
    "ch": 1,
    "lessonCh": 1,
    "exam": 2,
-   "booklet": "files/biology-ch1-booklet.pdf"
+   "booklet": "files/biology-ch1-full.pdf"
   },
   {
    "n": 22,
