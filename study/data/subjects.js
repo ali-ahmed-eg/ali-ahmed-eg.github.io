@@ -2268,8 +2268,8 @@ window.SUBJECTS = [
           { "t": "أنواع الدولة والنظام السياسي والانتخابي — الفيديو الكامل", "dur": "9:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@51bbeed/videos/geo-2.mp4", "poster": "videos/geo-2-shot.jpg" }
         ],
         "pdf": {
-          "t": "ملزمة أنواع الدولة والنظام الانتخابي — ١٢ صفحة + امتحان ٢٠ سؤال",
-          "url": "files/geo-u1b-booklet.pdf"
+          "t": "ملزمة أنواع الدولة والنظام الانتخابي — ١٤ صفحة + امتحان ٢٠ سؤال",
+          "url": "files/geo-u1b-full-v2.pdf"
         }
       },
       {

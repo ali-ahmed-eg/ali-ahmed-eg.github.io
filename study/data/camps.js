@@ -359,7 +359,7 @@ window.CAMPS = [
      "solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@193d4ec/videos/geo-solve-2-v2.mp4",
      "solveMin": 11
     },
-    "booklet": "files/geo-u1b-booklet.pdf"
+    "booklet": "files/geo-u1b-full-v2.pdf"
    },
    {
     "n": 3,
