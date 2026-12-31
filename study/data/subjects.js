@@ -2328,8 +2328,8 @@ window.SUBJECTS = [
           { "t": "التكتلات الاقتصادية — الفيديو الكامل", "dur": "10:07", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c782dbc/videos/geo-7.mp4", "poster": "videos/geo-7-shot.jpg" }
         ],
         "pdf": {
-          "t": "ملزمة التكتلات الاقتصادية — ١٢ صفحة + امتحان ٢٠ سؤال",
-          "url": "files/geo-u3-booklet.pdf"
+          "t": "ملزمة التكتلات الاقتصادية — ١٩ صفحة + مراحل التكامل + امتحان ٢٠ سؤال بمفاتيح",
+          "url": "files/geo-u3-full.pdf"
         }
       },
       {
