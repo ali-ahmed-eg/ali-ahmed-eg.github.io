@@ -3383,7 +3383,9 @@
         return !!(uu && uu.id && localStorage.getItem('alowa-campok-' + uu.id) === '1');
       } catch (e) { return false; }
     }
-    var key = campStorageKey(file);
+    /* الأحدث الأول: اسم الملف الحالي في الباكِت، وبعده اسم -booklet القديم كاحتياطي */
+    var key = campFileKey(file) || campStorageKey(file);
+    var keyOld = campStorageKey(file);
     function openBooklet(url, signed) {
       app.innerHTML = page(
         '<div class="lhead"><div class="lhi"><span class="kicker lime-k">ملزمة PDF</span><b>' + title + ' — ' + sub + '</b>' +
@@ -3434,12 +3436,11 @@
       if (!v) { campPaid = false; refuse(''); return; }
       campPaid = true;
       /* الملفات كلها في باكت خاص: لينك مؤقت بدل اللينك المباشر */
-      if (!key && !campFileKey(file)) { hideBooklet(); return; }
+      if (!key) { hideBooklet(); return; }
       /* الملف في الباكت الخاص بس: مفيش رجوع لنسخة الريبو، عشان اللينك المباشر مايفضلش شغّال */
-      var key2 = campFileKey(file);
       function hideOrTry2() {
-        if (!key2 || key2 === key || !Store.signedUrl) { hideBooklet(); return; }
-        Store.signedUrl('camps', key2, 900).then(function (u) {
+        if (!keyOld || keyOld === key || !Store.signedUrl) { hideBooklet(); return; }
+        Store.signedUrl('camps', keyOld, 900).then(function (u) {
           return fetch(u, { method: 'HEAD' }).then(function (r) {
             if (r && r.ok) openBooklet(u, true); else hideBooklet();
           }, function () { hideBooklet(); });
