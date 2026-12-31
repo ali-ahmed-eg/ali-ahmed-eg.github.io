@@ -2304,8 +2304,8 @@ window.SUBJECTS = [
           { "t": "مشكلات اقتصادية ذات بعد سياسي — الفيديو الكامل", "dur": "9:36", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@1870f3b/videos/geo-5.mp4", "poster": "videos/geo-5-shot.jpg" }
         ],
         "pdf": {
-          "t": "ملزمة المشكلات الاقتصادية ذات البعد السياسي — ١٢ صفحة + امتحان ٢٠ سؤال",
-          "url": "files/geo-u2c-booklet.pdf"
+          "t": "ملزمة المشكلات الاقتصادية ذات البعد السياسي — ١٧ صفحة + امتحان ٢٠ سؤال بمفاتيح",
+          "url": "files/geo-u2c-full.pdf"
         }
       },
       {
