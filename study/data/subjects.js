@@ -408,7 +408,7 @@ window.SUBJECTS = [
         },
         "pdf": {
           "t": "ملزمة الفصل الثالث: التكاثر",
-          "url": "files/biology-ch3-booklet.pdf"
+          "url": "files/biology-ch3-full.pdf"
         },
         "parts": [
           {
