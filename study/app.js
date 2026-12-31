@@ -1349,7 +1349,7 @@
       out.push({ sid: 'camps', subj: 'المعسكرات', start: s0, last: Math.min(now, s0 + 3 * 86400000), count: 1,
         key: 'camp:' + cp.id,
         title: 'معسكر جديد: ' + cp.name + ' — ' + cp.sub,
-        body: ar((cp.days || []).length) + ' معسكرات من ' + campDateTxt(campStart(cp)) + ' لـ ' + campDateTxt(campDayDate(cp, (cp.days || []).length)) + ' · كل معسكر بيفتح ٩ بالليل',
+        body: ar((cp.days || []).length) + ' معسكرات من ' + campDateTxt(campStart(cp)) + ' لـ ' + campDateTxt(campDayDate(cp, (cp.days || []).length)) + ' · كل معسكر بيفتح ٦ الصبح',
         href: '#/camps/' + cp.id });
     });
     out.push({ sid: 'new', subj: 'جديد في ذاكرلي', start: NEW_FEATURES_AT, last: NEW_FEATURES_AT, count: 1,
@@ -2534,7 +2534,7 @@
     return new Date(campStart(cp).getTime() + (n - 1) * 86400000);
   }
   function campDateTxt(d) { return CAMP_WD[d.getUTCDay()] + ' ' + ar(d.getUTCDate()) + ' ' + CAMP_MONTHS[d.getUTCMonth()]; }
-  /* كل يوم بيفتح ٩ بالليل بتوقيت مصر */
+  /* كل يوم بيفتح ٦ صباحاً بتوقيت مصر */
   function cairoOffsetMs(at) {
     try {
       var dtf = new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Cairo', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
@@ -2546,8 +2546,8 @@
   }
   function campOpenAt(cp, n) {
     var d = campDayDate(cp, n);
-    /* ساعة الفتح بتيجي من المعسكر نفسه (openHour في camps.js) — ٢١ يعني ٩ بالليل بتوقيت مصر */
-    var hh = (cp && typeof cp.openHour === 'number') ? cp.openHour : 21;
+    /* ساعة الفتح بتيجي من المعسكر نفسه (openHour في camps.js) — ٦ يعني ٦ الصبح بتوقيت مصر */
+    var hh = (cp && typeof cp.openHour === 'number') ? cp.openHour : 6;
     var guess = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), hh, 0, 0);
     return guess - cairoOffsetMs(guess);
   }
@@ -2680,7 +2680,7 @@
     st.last = key;
     all.streak = st;
   }
-  /* إشعار يومي في ساعة يختارها الطالب — افتراضي ٩ بالليل */
+  /* إشعار يومي في ساعة يختارها الطالب — افتراضي ٦ الصبح */
   function campNotifCfg() {
     var c = (DB.camps || {}).notif;
     if (!c) c = { h: 6, on: true };
@@ -2880,7 +2880,7 @@
       '<div class="cb-top"><span class="cb-k">معسكرات</span>' + (campIsNew(list[0]) ? '<span class="camp-new">جديد</span>' : '') +
         '<span class="cb-state">' + ar(n) + ' معسكرات — واحد في كل مادة</span></div>' +
       '<b>معسكرات منتصف العام</b>' +
-      '<span class="cb-dates">أحياء، كيمياء، فيزياء، رياضيات، جغرافيا، تاريخ، عربي، إنجليزي · كل معسكر بيفتح ٩ بالليل</span>' +
+      '<span class="cb-dates">أحياء، كيمياء، فيزياء، رياضيات، جغرافيا، تاريخ، عربي، إنجليزي · كل معسكر بيفتح ٦ الصبح</span>' +
       '<div class="cbar"><i style="width:' + pct + '%"></i></div>' +
       '<span class="cb-cta">ادخل المعسكرات ←</span>' +
       '</a>' +
@@ -2901,7 +2901,7 @@
       '<div class="page-head">' +
         '<span class="kicker">مراجعة مكثفة قبل الامتحان</span>' +
         '<h1 class="display">المعسكرات</h1>' +
-        '<p>المعسكرات ورا بعض: كل معسكر باب كامل في يومه — شرح كامل، فيديو حل، امتحان المعسكر، والملزمة. وآخر معسكر امتحانين شاملين وامتحان المعسكر الشامل. كل معسكر بيفتح ٩ بالليل يومه.</p>' +
+        '<p>المعسكرات ورا بعض: كل معسكر باب كامل في يومه — شرح كامل، فيديو حل، امتحان المعسكر، والملزمة. وآخر معسكر امتحانين شاملين وامتحان المعسكر الشامل. كل معسكر بيفتح ٦ الصبح يومه.</p>' +
       '</div>' +
       '<div class="streakbar"><span class="stk-ic">🔥</span><span class="stk-tx"><b>' + ar(campStreak().n) + ' يوم ورا بعض</b><small>' + (campStreak().n ? 'كمّل النهاردة عشان السلسلة متقطعش' : 'ابدأ سلسلتك: خلّص خطوات يوم واحد النهاردة') + '</small></span></div>' +
       campNotifRow();
@@ -2948,7 +2948,7 @@
       '<div class="campcard-top"><span class="kicker">' + esc(cp.sub) + '</span><span class="camp-soon-chip">قريب</span></div>' +
       '<h3>' + esc(cp.name) + ' — ' + esc(cp.sub) + '</h3>' +
       '<p>' + esc(cp.blurb || '') + '</p>' +
-      '<div class="campsoon-note">المحتوى بيتجهّز — أول ما يخلص هيفتح بنفس النظام: يوم بيوم، ٩ بالليل.</div>' +
+      '<div class="campsoon-note">المحتوى بيتجهّز — أول ما يخلص هيفتح بنفس النظام: يوم بيوم، ٦ الصبح.</div>' +
       '</div>';
   }
 
@@ -3064,7 +3064,7 @@
           '<div class="chinfo">' +
             '<span class="kicker cobalt">' + esc(cp.sub) + '</span>' + (campIsNew(cp) ? ' <span class="camp-new">جديد</span>' : '') +
             '<h1>' + esc(cp.name) + '</h1>' +
-            '<span class="chdates">' + campDateTxt(campStart(cp)) + ' ← ' + campDateTxt(campDayDate(cp, pr.total)) + ' · كل يوم بيفتح ٩ بالليل</span>' +
+            '<span class="chdates">' + campDateTxt(campStart(cp)) + ' ← ' + campDateTxt(campDayDate(cp, pr.total)) + ' · كل يوم بيفتح ٦ الصبح</span>' +
           '</div>' +
           '<div class="chring">' + ring(pr.pct, 84, 8, '', 'rgba(36,71,255,.16)') + '</div>' +
         '</div>' +
@@ -3077,7 +3077,7 @@
         '<div class="campctas">' +
         (next ? '<a class="btn btn-cobalt btn-block" href="#/camps/' + esc(cp.id) + '/d/' + next.n + '">' + (pr.done ? 'كمّل من اليوم ' + ar(next.n) : 'ابدأ من اليوم ' + ar(next.n)) + '</a>'
               : (pr.done >= pr.total ? '<div class="campdone">خلصت المعسكر كله — شوف شهادتك تحت</div>'
-                 : '<div class="camplock-note">' + IC_LOCK + '<span>مفيش معسكر مفتوح دلوقتي. أول معسكر جاي بيفتح ' + esc(nextLocked ? campDateTxt(campDayDate(cp, nextLocked.n)) : '—') + ' ٩ بالليل</span></div>')) +
+                 : '<div class="camplock-note">' + IC_LOCK + '<span>مفيش معسكر مفتوح دلوقتي. أول معسكر جاي بيفتح ' + esc(nextLocked ? campDateTxt(campDayDate(cp, nextLocked.n)) : '—') + ' ٦ الصبح</span></div>')) +
         waGroupBtn() + '</div>' +
       '</div>';
     if (!campPaid && CCFG().enabled && !CCFG().firstFree) h += campPaywallHtml(cp);
@@ -3136,7 +3136,7 @@
       '<span class="cdinfo"><b>' + esc(campDayTitle(cp, d)) + '</b>' +
         '<small>' + campDateTxt(campDayDate(cp, d.n)) + (_cn.length ? ' · ' + esc(_cn.join(' + ')) : '') + ' · خطوات ' + ar(campStepsCount(d.n, cp, d)) + '/' + ar(campStepsNeed(d.n, cp, d) || 0) + (d.booklet ? ' · ملزمة PDF' : '') + '</small></span>' +
       (locked ? (campDayOpen(cp, d.n) ? '<span class="chip lock">خلّص اليوم اللي قبله الأول</span>'
-                                     : '<span class="chip lock">بتفتح ' + esc(campDateTxt(campDayDate(cp, d.n))) + ' ٩م</span>')
+                                     : '<span class="chip lock">بتفتح ' + esc(campDateTxt(campDayDate(cp, d.n))) + ' ٦ص</span>')
               : isToday ? '<span class="chip ready">النهاردة</span>' : (done ? '<span class="chip done">خلصت</span>' : ''));
     if (locked) return '<div class="campday locked">' + inner + '</div>';
     return '<a class="campday' + (done ? ' done' : '') + (isToday ? ' today' : '') + '" href="#/camps/' + esc(cp.id) + '/d/' + d.n + '">' + inner + '</a>';
@@ -3195,8 +3195,8 @@
           '<b>اليوم ده لسه مقفول</b>' +
           (!campPrevDone(cp, d.n)
             ? '<p>عشان يفتح، خلّص خطوات اليوم اللي قبله المتاحة على المنصة — وتعدّي ٥٠٪ في امتحانه لو الامتحان نزل.</p>'
-            : '<p>بيفتح ' + esc(campDateTxt(campDayDate(cp, d.n))) + ' الساعة ٩ بالليل بتوقيت مصر. كل يوم بيفتح في يومه، والأيام اللي فاتت بتفضل مفتوحة.</p>') +
-          '<span class="cl-date">' + (campPrevDone(cp, d.n) ? 'يفتح ' + esc(campDateTxt(campDayDate(cp, d.n))) + ' · ٩:٠٠ م' : 'خطوات اليوم ' + ar(d.n - 1) + ': ' + ar(campStepsCount(d.n - 1, cp, prevD)) + ' من ' + ar(campStepsNeed(d.n - 1, cp, prevD) || 0)) + '</span>' +
+            : '<p>بيفتح ' + esc(campDateTxt(campDayDate(cp, d.n))) + ' الساعة ٦ الصبح بتوقيت مصر. كل يوم بيفتح في يومه، والأيام اللي فاتت بتفضل مفتوحة.</p>') +
+          '<span class="cl-date">' + (campPrevDone(cp, d.n) ? 'يفتح ' + esc(campDateTxt(campDayDate(cp, d.n))) + ' · ٦:٠٠ ص' : 'خطوات اليوم ' + ar(d.n - 1) + ': ' + ar(campStepsCount(d.n - 1, cp, prevD)) + ' من ' + ar(campStepsNeed(d.n - 1, cp, prevD) || 0)) + '</span>' +
           '<a class="btn" href="#/camps/' + esc(cp.id) + (campPrevDone(cp, d.n) ? '' : '/d/' + (d.n - 1)) + '">' + (campPrevDone(cp, d.n) ? 'ارجع للمعسكر' : 'روح لليوم اللي قبله') + '</a>' +
         '</div></div>';
       window.scrollTo(0, 0);
