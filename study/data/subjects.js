@@ -2132,8 +2132,8 @@ window.SUBJECTS = [
           { "t": "الجزء ٤: الجلاء والنتايج", "dur": "2:54", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8a4c84f/videos/hist-1-4.mp4", "poster": "videos/hist-1-4-shot.jpg" }
         ],
         "pdf": {
-          "t": "ملزمة الحملة الفرنسية على مصر والشام — ١٤ صفحة + امتحان ٢٥ سؤال",
-          "url": "files/hist-ch1-booklet.pdf"
+          "t": "ملزمة الحملة الفرنسية على مصر والشام — ٢١ صفحة + امتحان ٢٥ سؤال",
+          "url": "files/hist-ch1-full.pdf"
         }
       },
       {
