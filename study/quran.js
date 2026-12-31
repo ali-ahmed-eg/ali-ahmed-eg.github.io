@@ -192,7 +192,7 @@
       var best = ls('qz-best-' + L.id, '');
       return '<a class="qz-entry" href="' + CUR.base + '/' + L.id + '">' +
         '<span class="ic">' + ar(n) + '</span>' +
-        '<span><b>' + esc(L.name) + '</b><span>' + esc(L.sub) + ' · ' + ar(L.ayahs.length) + ' آية' + ((L.quiz || []).length ? ' · اختبار ' + ar((L.quiz || []).length) + ' سؤال' : '') +
+        '<span><b>' + esc(L.name) + '</b><span>' + esc(L.sub) + ' · ' + ar(L.ayahs.length) + ' آية' + ((L.quiz || []).length ? ' · ' + (L.quizTitle || 'اختبار') + ' ' + ar((L.quiz || []).length) + ' سؤال' : '') +
         (best ? ' · أحسن نتيجة ' + esc(best) : '') + '</span></span></a>';
     }
     var mainL = (D.lessons || []).filter(function (L) { return (L.section || 'main') !== 'basics'; });
@@ -256,8 +256,8 @@
     h += '</div>';
 
     if ((L.quiz || []).length) {
-      h += '<h2 class="sec-t">اختبار الدرس (' + ar(L.quiz.length) + ' سؤال)</h2>' +
-        '<div class="srcnote">تسميع ومعاني. اختار إجابة، وفي الآخر اضغط «صحّح» تشوف درجتك وليه كل إجابة صح أو غلط.</div>' +
+      h += '<h2 class="sec-t">' + esc(L.quizTitle || 'اختبار الدرس') + ' (' + ar(L.quiz.length) + ' سؤال)</h2>' +
+        '<div class="srcnote">' + esc(L.quizNote || 'تسميع ومعاني. اختار إجابة، وفي الآخر اضغط «صحّح» تشوف درجتك وليه كل إجابة صح أو غلط.') + '</div>' +
         '<div id="qzq">';
       L.quiz.forEach(function (q, qi) {
         h += '<div class="qz-q" id="qzq' + qi + '">' +
