@@ -2280,8 +2280,8 @@ window.SUBJECTS = [
           { "t": "الحدود السياسية: مفهومها وأنواعها — الفيديو الكامل", "dur": "10:03", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@b181b1e/videos/geo-3.mp4", "poster": "videos/geo-3-shot.jpg" }
         ],
         "pdf": {
-          "t": "ملزمة الحدود السياسية — ١٩ صفحة + امتحان ٢٠ سؤال بمفاتيح",
-          "url": "files/geo-u2-full.pdf"
+          "t": "ملزمة الحدود السياسية — ٢١ صفحة + امتحان ٢٠ سؤال بمفاتيح + أسئلة الوزارة",
+          "url": "files/geo-u2-full-v2.pdf"
         }
       },
       {
@@ -2292,8 +2292,8 @@ window.SUBJECTS = [
           { "t": "تطور خريطة العالم السياسية — الفيديو الكامل", "dur": "10:59", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@58aa779/videos/geo-4.mp4", "poster": "videos/geo-4-shot.jpg" }
         ],
         "pdf": {
-          "t": "ملزمة تطور خريطة العالم السياسية — ١٩ صفحة + خط زمني + امتحان ٢٠ سؤال بمفاتيح",
-          "url": "files/geo-u2b-full.pdf"
+          "t": "ملزمة تطور خريطة العالم السياسية — ٢١ صفحة + خط زمني + امتحان ٢٠ سؤال بمفاتيح + أسئلة الوزارة",
+          "url": "files/geo-u2b-full-v2.pdf"
         }
       },
       {
@@ -2304,8 +2304,8 @@ window.SUBJECTS = [
           { "t": "مشكلات اقتصادية ذات بعد سياسي — الفيديو الكامل", "dur": "9:36", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@1870f3b/videos/geo-5.mp4", "poster": "videos/geo-5-shot.jpg" }
         ],
         "pdf": {
-          "t": "ملزمة المشكلات الاقتصادية ذات البعد السياسي — ١٧ صفحة + امتحان ٢٠ سؤال بمفاتيح",
-          "url": "files/geo-u2c-full.pdf"
+          "t": "ملزمة المشكلات الاقتصادية ذات البعد السياسي — ١٨ صفحة + امتحان ٢٠ سؤال بمفاتيح + أسئلة الوزارة",
+          "url": "files/geo-u2c-full-v2.pdf"
         }
       },
       {

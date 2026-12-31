@@ -380,7 +380,7 @@ window.CAMPS = [
      "solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@e6f79c4/videos/geo-solve-3-v2.mp4",
      "solveMin": 11
     },
-    "booklet": "files/geo-u2-full.pdf"
+    "booklet": "files/geo-u2-full-v2.pdf"
    },
    {
     "n": 4,
@@ -399,7 +399,7 @@ window.CAMPS = [
      "solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@21bfd7d/videos/geo-solve-4.mp4",
      "solveMin": 11
     },
-    "booklet": "files/geo-u2b-full.pdf"
+    "booklet": "files/geo-u2b-full-v2.pdf"
    },
    {
     "n": 5,
@@ -415,7 +415,7 @@ window.CAMPS = [
      "solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@50cc965/videos/geo-solve-5.mp4",
      "solveMin": 11
     },
-    "booklet": "files/geo-u2c-full.pdf"
+    "booklet": "files/geo-u2c-full-v2.pdf"
    },
    {
     "n": 6,
@@ -1153,7 +1153,7 @@ window.CAMPS = [
     }
    ],
    "exam": 203,
-   "booklet": "files/geo-u2-full.pdf"
+   "booklet": "files/geo-u2-full-v2.pdf"
   },
   {
    "n": 43,
@@ -1172,7 +1172,7 @@ window.CAMPS = [
     }
    ],
    "exam": 205,
-   "booklet": "files/geo-u2c-full.pdf"
+   "booklet": "files/geo-u2c-full-v2.pdf"
   },
   {
    "n": 44,
