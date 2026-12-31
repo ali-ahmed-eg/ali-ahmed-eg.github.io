@@ -2162,8 +2162,8 @@ window.SUBJECTS = [
           { "t": "الجزء ٤: الاستقلال الناقص ودستور ١٩٢٣", "dur": "3:04", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@6bcb487/videos/hist-3-4.mp4", "poster": "videos/hist-3-4-shot.jpg" }
         ],
         "pdf": {
-          "t": "ملزمة مصر والثورة العربية والحرب الأولى — ١٢ صفحة + امتحان ٢٠ سؤال",
-          "url": "files/hist-ch3-booklet.pdf"
+          "t": "ملزمة مصر والثورة العربية والحرب الأولى — ١٩ صفحة + امتحان ٢٥ سؤال",
+          "url": "files/hist-ch3-full.pdf"
         }
       },
       {
