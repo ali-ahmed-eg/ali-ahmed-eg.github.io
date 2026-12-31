@@ -2237,8 +2237,8 @@ window.SUBJECTS = [
           { "t": "الجزء ٤: ما بعد ٢٠١٣ والدروس", "dur": "2:55", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@51593a9/videos/hist-8-4.mp4", "poster": "videos/hist-8-4-shot.jpg" }
         ],
         "pdf": {
-          "t": "ملزمة يناير ٢٠١١ ويونيو ٢٠١٣ — ١٢ صفحة + امتحان ٢٠ سؤال",
-          "url": "files/hist-ch8-booklet.pdf"
+          "t": "ملزمة يناير ٢٠١١ ويونيو ٢٠١٣ — ٢٠ صفحة + امتحان ٢٥ سؤال",
+          "url": "files/hist-ch8-full.pdf"
         }
       }
     ]
