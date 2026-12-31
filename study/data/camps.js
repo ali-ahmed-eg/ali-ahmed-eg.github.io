@@ -393,11 +393,9 @@ window.CAMPS = [
     "min": 20,
     "exam": 204,
     "films": {
-     "explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/day4-film-v1/day4-film-720p.mp4",
+     "explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/day4-film-v2/day4-film-720p.mp4",
      "explainMin": 26,
-     "alt": [
-      {"u": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/day4-film-v1/day4-film.mp4", "min": 26, "label": "جودة أعلى 1080p"}
-     ],
+     "alt": [],
      "solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@21bfd7d/videos/geo-solve-4.mp4",
      "solveMin": 11
     },
