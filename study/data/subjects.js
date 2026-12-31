@@ -2316,8 +2316,8 @@ window.SUBJECTS = [
           { "t": "مشكلات اجتماعية ذات بعد سياسي — الفيديو الكامل", "dur": "10:10", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@d612a09/videos/geo-6.mp4", "poster": "videos/geo-6-shot.jpg" }
         ],
         "pdf": {
-          "t": "ملزمة المشكلات الاجتماعية ذات البعد السياسي — ١٨ صفحة + امتحان ٢٠ سؤال بمفاتيح",
-          "url": "files/geo-u2d-full.pdf"
+          "t": "ملزمة المشكلات الاجتماعية ذات البعد السياسي — ٢٠ صفحة (فيها أسئلة وزارة حقيقية) + امتحان ٢٠ سؤال بمفاتيح",
+          "url": "files/geo-u2d-full-v2.pdf"
         }
       },
       {
@@ -2328,8 +2328,8 @@ window.SUBJECTS = [
           { "t": "التكتلات الاقتصادية — الفيديو الكامل", "dur": "10:07", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c782dbc/videos/geo-7.mp4", "poster": "videos/geo-7-shot.jpg" }
         ],
         "pdf": {
-          "t": "ملزمة التكتلات الاقتصادية — ١٩ صفحة + مراحل التكامل + امتحان ٢٠ سؤال بمفاتيح",
-          "url": "files/geo-u3-full.pdf"
+          "t": "ملزمة التكتلات الاقتصادية — ٢٢ صفحة (فيها أسئلة وزارة حقيقية) + مراحل التكامل + امتحان ٢٠ سؤال بمفاتيح",
+          "url": "files/geo-u3-full-v2.pdf"
         }
       },
       {
