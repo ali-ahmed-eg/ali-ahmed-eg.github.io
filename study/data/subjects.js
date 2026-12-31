@@ -2560,7 +2560,7 @@ window.SUBJECTS = [
         "parts": [],
         "pdf": {
           "t": "ملزمة مدخل إلى البلاغة والتشبيه — ١٢ صفحة + امتحان ٢٠ سؤال",
-          "url": "files/balagh-ch1-booklet.pdf"
+          "url": "files/balagh-ch1-full.pdf"
         }
       }
     ]

@@ -750,7 +750,7 @@ window.CAMPS = [
    "title": "معسكر البلاغة — اليوم الأول: الشرح والملزمة",
    "subj": "balagha",
    "exam": 608,
-   "booklet": "files/balagh-ch1-booklet.pdf"
+   "booklet": "files/balagh-ch1-full.pdf"
   },
   {
    "n": 4,
@@ -761,7 +761,7 @@ window.CAMPS = [
    "chs": [
     1
    ],
-   "booklet": "files/balagh-ch1-booklet.pdf"
+   "booklet": "files/balagh-ch1-full.pdf"
   },
   {
    "n": 5,

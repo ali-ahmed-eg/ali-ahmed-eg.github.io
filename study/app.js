@@ -3253,8 +3253,8 @@
       h += '<div class="vwrap" id="campfilm"></div>';
     }
     if (d.booklet) {
-      h += '<h2 class="sec-t">ملزمة المعسكر</h2>' +
-        '<a class="campdl" href="#/camps/' + esc(cp.id) + '/d/' + d.n + '/booklet">' +
+      h += '<h2 class="sec-t" id="bkh">ملزمة المعسكر</h2>' +
+        '<a class="campdl" id="bklnk" href="#/camps/' + esc(cp.id) + '/d/' + d.n + '/booklet">' +
         '<span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10.5"/><path d="M7.6 10.4 12 14.8l4.4-4.4"/><path d="M4.5 18.5V19a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-.5"/></svg></span>' +
         '<span class="dl-tx"><b>ملزمة المعسكر ' + ar(d.n) + ' — PDF</b><small>شرح كامل + رسومات + أسئلة وإجابات</small></span>' +
         '<span class="dl-go">تحميل</span></a>';
@@ -3307,6 +3307,17 @@
       '</div>';
     app.innerHTML = h + '</div>';
     wirePlayers();
+    /* ملزمة اليوم: لو الملف مش موجود فعلًا، البوتون بيتشال — الطالب مايشوفش حاجة مكسورة */
+    (function () {
+      var lnk = document.getElementById('bklnk');
+      if (!lnk || !d.booklet) return;
+      fetch(d.booklet, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+        if (r && r.ok) return;
+        lnk.parentNode.removeChild(lnk);
+        var hh = document.getElementById('bkh');
+        if (hh && hh.parentNode) hh.parentNode.removeChild(hh);
+      }, function () {});
+    })();
     Array.prototype.forEach.call(document.querySelectorAll('.ds-btn[data-step]'), function (b) {
       b.addEventListener('click', function () { campMarkStep(d.n, b.getAttribute('data-step'), cp.id); });
     });
@@ -3398,6 +3409,11 @@
       var b = document.getElementById('bkretry');
       if (b) b.addEventListener('click', function () { renderCampBooklet(id, n); });
     }
+    /* ملف الملزمة مش موجود أو مش قابل للتحضير: مانعرضش خطأ للطالب — بنخفي الملزمة وخلاص */
+    function hideBooklet() {
+      app.innerHTML = page('');
+      window.scrollTo(0, 0);
+    }
     /* ملزمة أول معسكر مفتوحة للكل (زي ما هي) */
     if (campBookletFree(d)) return openBooklet(file, false);
     /* كل ملازم المعسكرات التانية: تحقق من الاشتراك على السيرفر الأول — القفل مايقلّش عن ٥٨٩ */
@@ -3410,11 +3426,19 @@
       campPaid = true;
       /* الملفات كلها في باكت خاص: لينك مؤقت بدل اللينك المباشر */
       if (!key) { openBooklet(file, false); return; }
-      if (!Store.signedUrl) { refuse('مش قادر أجهز الملزمة دلوقتي'); return; }
+      /* الملف في الباكت الخاص؛ ولو مش موجود فيه بنفتح نسخة الريبو لو موجودة، وغير كده بنخفي الملزمة */
+      function repoFallback() {
+        return fetch(file, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+          if (r && r.ok) openBooklet(file, false); else hideBooklet();
+        }, function () { hideBooklet(); });
+      }
+      if (!Store.signedUrl) { repoFallback(); return; }
       return Store.signedUrl('camps', key, 900).then(function (u) {
-        openBooklet(u, true);
+        return fetch(u, { method: 'HEAD' }).then(function (r) {
+          if (r && r.ok) openBooklet(u, true); else repoFallback();
+        }, function () { repoFallback(); });
       }, function () {
-        refuse('مش قادر أجهز الملزمة دلوقتي');
+        repoFallback();
       });
     }, function () {
       /* السيرفر مش راد: المشترك اللي دفع قبل كده بيفتح الملازم اللي ملفاتها في الريبو زي ٥٨٩ */
