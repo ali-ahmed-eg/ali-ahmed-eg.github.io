@@ -8,43 +8,11 @@
 
   function now() { return Date.now(); }
   function uid(p) { return p + Math.random().toString(36).slice(2, 8); }
-  function NAMES() { return { s1: 'محمود سيد', s2: 'نور الدين حسن', s3: 'ملك إبراهيم', s4: 'أحمد طارق', s5: 'سلمى عبد الله', s6: 'يوسف الشريف', s7: 'هبة مصطفى' }; }
+  function NAMES() { return {}; }   /* مفيش أسماء تجريبية — الأسماء بتيجي من الحسابات الحقيقية */
 
   function seed() {
-    var t = now(), H = 3600e3;
-    var posts = [
-      { id: 'p1', kind: 'lesson', by: 's2', subject: 'biology', chapter: 'الباب الأول: الدعامة والحركة',
-        title: 'النسيج الداعم — الفرق بين الكولنشيمة والسكلرنشيمة في ٤ دقايق',
-        summary: 'شرح مختصر يوضح ليه الكولنشيمة بتدعم النبات الحي وهو لسه بينمو، والسكلرنشيمة بتدعم الأجزاء اللي بطلت تنمو.',
-        points: ['الكولنشيمة جدرها سليلوزية سميكة وغير منتظمة', 'السكلرنشيمة جدرها متخشبة وسميكة منتظمة', 'الخلايا السكلرنشيمية ميتة عند النضج'],
-        video: 'dQw4w9WgXcQ', views: 214, likes: ['s1', 's3', 's5'], saves: ['s1'], solved: false, at: t - 3 * H },
-      { id: 'p2', kind: 'request', by: 's3', subject: 'chemistry', chapter: 'الباب الثاني: الكيمياء الكهربية',
-        title: 'مش فاهم إزاي الخلية الجلفانية بتشتغل — حد يشرحلي بمثال؟',
-        summary: 'الخلية الجلفانية والخلايا الإلكتروليتية بيلخبطوا معايا، عايز مثال من الحياة وطريقة أفتكر بيهم اتجاه الإلكترونات.',
-        points: [], video: '', views: 96, likes: ['s1', 's6'], saves: [], solved: false, at: t - 9 * H },
-      { id: 'p3', kind: 'lesson', by: 's5', subject: 'arabic', chapter: 'النحو',
-        title: 'كان وأخواتها في ٦ دقايق — كل الأفعال الناسخة',
-        summary: 'جدول صغير بيجمع الأفعال الناسخة وإعراب الاسم والخبر، مع مثال على كل واحدة.',
-        points: ['كان، أصبح، أضحى، أمسى، ظل، بات', 'الاسم مرفوع والخبر منصوب', 'فيها أفعال ناسخة ناقصة'],
-        video: 'dQw4w9WgXcQ', views: 340, likes: ['s1', 's2', 's4', 's7'], saves: ['s1', 's2'], solved: false, at: t - 26 * H },
-      { id: 'p4', kind: 'request', by: 's6', subject: 'physics', chapter: 'الباب الأول: الحركة الدورانية',
-        title: 'مسألة على العزم — مش عارف أبدأ منين',
-        summary: 'عندي مسألة فيها قرص بيدور وقوة مؤثرة على طرفه، مش عارف أحسب العزم ولا التسارع الزاوي الأول.',
-        points: [], video: '', views: 61, likes: ['s5'], saves: [], solved: true, at: t - 40 * H },
-      { id: 'p5', kind: 'lesson', by: 's4', subject: 'english', chapter: 'Unit 4: Marine life',
-        title: 'Unit 4 vocabulary — أهم ٢٠ كلمة في الدرس',
-        summary: 'الكلمات اللي بتتكرر في الامتحانات مع معناها وجملة لكل واحدة.',
-        points: ['marine = بحري', 'species = أنواع', 'habitat = البيئة الطبيعية'],
-        video: 'dQw4w9WgXcQ', views: 128, likes: ['s3', 's6'], saves: [], solved: false, at: t - 52 * H }
-    ];
-    var replies = [
-      { id: 'r1', post: 'p2', by: 's2', body: 'الخلية الجلفانية بتحوّل طاقة كيميائية لكهربية: الأنود بيتأكسد (بيدي إلكترونات) والكاثود بيختزل. افتكرها «أنود = اللي بيتآكل».', video: '', helpful: true, at: t - 8 * H },
-      { id: 'r2', post: 'p2', by: 's6', body: 'وفي خلية التحليل العكس: بندي كهرباء من برّه عشان نفصل المواد.', video: 'https://youtu.be/dQw4w9WgXcQ', helpful: false, at: t - 7 * H },
-      { id: 'r3', post: 'p1', by: 's1', body: 'الله ينور — النقطة بتاعة «السكلرنشيمة ميتة» دي كانت في امتحان الباب.', video: '', helpful: true, at: t - 2 * H },
-      { id: 'r4', post: 'p1', by: 's5', body: 'ينفع أعرف الفرق في الرسم؟ بحس إن الرسم بيوضحها أحسن.', video: '', helpful: false, at: t - 1 * H },
-      { id: 'r5', post: 'p4', by: 's2', body: 'ابدأ بـ τ = r × F، وبعدين I من قانون القرص، وآخر خطوة α = τ / I.', video: '', helpful: true, at: t - 39 * H }
-    ];
-    return { v: 1, posts: posts, replies: replies, stations: {}, sprint: { best: 0, games: 0 } };
+    /* مفيش داتا تجريبية: المنصة بتبدأ فاضية واللي بيظهر هو اللي الطلبة الحقيقيين كتبوه */
+    return { v: 1, posts: [], replies: [], stations: {}, sprint: { best: 0, games: 0 } };
   }
 
   function load() {
@@ -271,12 +239,24 @@
       { k: 'مذاكر منتظم', d: 'خلّصت ٤ محطات من طريقة المذاكرة', on: P.stations >= 20, ic: 'book' }
     ];
   }
+  /* أوائل المنصة: من الحسابات الحقيقية بس، بالنقاط تنازليًا.
+     النقاط اللي بتتحسب هنا هي اللي بتتجمع على السيرفر (شروحات وردود وإعجابات) —
+     محطات المذاكرة والسبرنت محليين على جهاز كل طالب، فمش داخلين في ترتيب الناس. */
   function weekTop() {
-    var base = { s1: 120, s2: 265, s3: 180, s4: 95, s5: 210, s6: 150, s7: 75 };
-    var rows = Object.keys(base).map(function (k) { return { id: k, name: disp(k), pts: base[k] }; });
+    var p = db().posts || [], r = db().replies || [];
+    var by = {};
+    function add(id, n) {
+      if (!id || id === 'me') return;
+      by[id] = (by[id] || 0) + n;
+    }
+    p.forEach(function (x) {
+      add(x.by, (x.kind === 'lesson' ? 20 : 5) + ((x.likes || []).length) * 2);
+    });
+    r.forEach(function (x) { add(x.by, 10 + (x.helpful ? 15 : 0)); });
+    var rows = Object.keys(by).map(function (id) { return { id: id, name: disp(id), pts: by[id] }; });
     rows.push({ id: me().id, name: me().name, pts: points().total, me: true });
-    rows.sort(function (a, b) { return b.pts - a.pts; });
-    return rows.map(function (r, i) { r.rank = i + 1; return r; });
+    rows.sort(function (a, b) { return (b.pts - a.pts) || String(a.name).localeCompare(String(b.name)); });
+    return rows.map(function (x, i) { x.rank = i + 1; return x; });
   }
 
   var STEPS = [

@@ -1381,10 +1381,6 @@
       n.body = n.count === 1 ? f.lesson : n.items.slice(0, 3).map(function (x) { return x.lesson; }).join(' · ') + (n.count > 3 ? ' و' + (n.count - 3) + ' كمان' : '');
       n.href = '#/s/' + f.sid + '/c/' + f.cn;
     });
-    if (/[?&]ntest=1/.test(location.search + location.hash)) {
-      out.push({ sid: 'demo', subj: 'الإنجليزي', start: Date.now(), last: Date.now(), count: 3, key: 'demo-ntest',
-        title: '٣ دروس جديدة في الإنجليزي', body: 'تجربة الإشعارات · التجربة دي بتظهرلك انت بس', href: '#/home' });
-    }
     campsList().forEach(function (cp) {
       var s0 = campStart(cp).getTime(), now = Date.now();
       if (now < s0 - 7 * 86400000) return;
@@ -3977,8 +3973,7 @@
   /* ---------- النقاط والشارات ولوحة الشرف ---------- */
   function renderHonor() {
     setTheme('theme-light');
-    var P = X().points(), B = X().badges(), top = X().weekTop();
-    var meRow = top.filter(function (r) { return r.me; })[0];
+    var P = X().points(), B = X().badges();
     var h = '<div class="app">' +
       '<header class="appbar">' +
         '<a class="ic" href="#/board" aria-label="رجوع">' + PI.back + '</a>' +
@@ -3988,7 +3983,7 @@
       '<div class="page-head">' +
         '<span class="kicker">' + weekLabel() + '</span>' +
         '<h1 class="display">لوحة الشرف</h1>' +
-        '<p>كل شرح أو رد بيساعد حد بيجيبلك نقاط وشارات. الترتيب بيتصفّر كل أسبوع.</p>' +
+        '<p>الترتيب بدرجة امتحان الشامل، من غير أي أسماء أو درجات تجريبية. والشهادة بتنزل من عند اسمك.</p>' +
       '</div>' +
       '<div class="ptcard">' +
         '<div class="ptbig"><b>' + ar(P.total) + '</b><span>نقطة</span></div>' +
@@ -3998,25 +3993,178 @@
         '</div>' +
       '</div>' +
       '<div class="ptrules">شرح +٢٠ · رد +١٠ · إجابة مفيدة +١٥ · إعجاب +٢ · محطة مذاكرة +٥ · كل ١٠ نقط سبرنت +١</div>' +
-      '<div class="rankline">ترتيبك الأسبوع ده: <b>' + ar(meRow.rank) + '</b> من ' + ar(top.length) + '</div>' +
+      '<div id="honorlists"><div class="hempty">جاري تحميل الترتيب…</div></div>' +
       '<h2 class="sec-t">الشارات</h2>' +
       '<div class="badges">' + B.map(function (b) {
         return '<div class="badge' + (b.on ? ' on' : '') + '"><span class="bic">' + (IC[b.ic] || IC.medal) + '</span>' +
           '<b>' + esc(b.k) + '</b><small>' + esc(b.d) + '</small></div>';
       }).join('') + '</div>' +
-      '<h2 class="sec-t">أوائل المنصة</h2>' +
-      '<div class="toplist">' + top.slice(0, 8).map(function (r) {
-        return '<div class="toprow' + (r.me ? ' me' : '') + '">' +
-          '<span class="trank">' + ar(r.rank) + '</span>' +
-          '<span class="bav sm">' + esc(initial(r.name)) + '</span>' +
-          '<b>' + esc(r.name) + (r.me ? ' (إنت)' : '') + '</b>' +
-          '<span class="tpts">' + ar(r.pts) + ' نقطة</span></div>';
-      }).join('') + '</div>' +
       '<a class="btn btn-block honorlink" href="#/board">ارجع للوحة الطلبة</a>' +
       '</div>';
     app.innerHTML = h;
     window.scrollTo(0, 0);
+    loadHonorLists();
   }
+
+  /* ---------- أوائل الامتحانات + الشهادات ---------- */
+  var HONOR = { camp: [] };
+  function loadHonorLists() {
+    var box = document.getElementById('honorlists');
+    if (!box) return;
+    var p;
+    try { p = Store.rpc('honor_exams', { p_limit: 200, p_scope: 'camps' }); }
+    catch (e) { p = Promise.reject(e); }
+    p.catch(function () { return null; }).then(function (rows) {
+      var b = document.getElementById('honorlists');
+      if (!b) return;
+      HONOR.camp = rows || [];
+      b.innerHTML = honorSection('أوائل امتحان الشامل', 'camp', rows);
+      Array.prototype.forEach.call(b.querySelectorAll('[data-cert]'), function (btn) {
+        btn.onclick = function () { certSheet(btn.getAttribute('data-cert')); };
+      });
+    });
+  }
+
+  function honorSection(title, kind, rows) {
+    var head = '<h2 class="sec-t">' + title + '</h2>';
+    if (rows == null) return head + '<div class="hempty"><b>مش قادرين نجيب الترتيب دلوقتي</b><span>حدّث الصفحة وجرب تاني</span></div>';
+    if (!rows.length) {
+      return head + '<div class="hempty"><b>لسه محدش خلّص امتحان الشامل</b><span>الترتيب بيتحسب بدرجة الشامل بس — أول ما تخلصه اسمك ودرجتك يظهروا هنا على طول</span></div>';
+    }
+    var top = rows.slice(0, 10);
+    var me = rows.filter(function (r) { return r.is_me; })[0];
+    var html = head + '<div class="examlist">' + top.map(function (r) { return examRow(r, kind); }).join('') + '</div>';
+    if (me && me.rnk > top.length) {
+      html += '<div class="meline">ترتيبك: <b>' + ar(me.rnk) + '</b> من ' + ar(rows.length) + '</div>' + examRow(me, kind);
+    }
+    return html;
+  }
+
+  function examRow(r, kind) {
+    var pts = r.exams > 1 ? (ar(r.exams) + ' امتحان') : 'امتحان واحد';
+    return '<div class="examrow' + (r.is_me ? ' me' : '') + '">' +
+      '<span class="trank">' + ar(r.rnk) + '</span>' +
+      '<span class="bav sm">' + esc(initial(r.name)) + '</span>' +
+      '<div class="exmain"><b>' + esc(r.name) + (r.is_me ? ' (إنت)' : '') + '</b>' +
+        '<small>' + esc(examLabel(r.item_key)) + '</small></div>' +
+      '<div class="exscore"><b>' + ar(Math.round(r.pct)) + '٪</b><small>' + pts + '</small></div>' +
+      (r.is_me ? '<button class="certbtn" type="button" data-cert="camp">شهادتك</button>' : '') +
+      '</div>';
+  }
+
+  /* اسم الامتحان من مفتاحه: مادة/pN أو camps/معسكر:يوم */
+  function examLabel(key) {
+    var p = String(key || '').split('/'), sid = p[0], k = p[1] || '';
+    if (sid === 'camps') {
+      var m = k.split(':'), cid = String(m[0] || '');
+      var cl = window.CAMPS || [];
+      var cp = cl.filter(function (c) { return c.id === cid; })[0] || cl.filter(function (c) { return c.id === cid.replace(/^p/, ''); })[0];
+      return 'امتحان الشامل' + (cp ? ' — ' + cp.name : '') + (m[1] ? ' · يوم ' + ar(m[1]) : '');
+    }
+    var s = (window.SUBJECTS || []).filter(function (x) { return x.id === sid; })[0];
+    var sname = s ? s.name : sid;
+    if (k === 'practice' || k === 'ppractice') return sname + ' — تدريب';
+    var n = parseInt(String(k).replace(/^p/, ''), 10), nm = '';
+    if (isNaN(n)) return sname;
+    ((s && s.chapters) || []).forEach(function (c) { if (c.exam === n) nm = c.name; });
+    if (!nm) ((s && s.chapters) || []).forEach(function (c) {
+      (c.parts || []).forEach(function (pt) { if (pt.exam === n && !nm) nm = pt.t; });
+    });
+    return sname + ' — ' + (nm || ('امتحان ' + ar(n)));
+  }
+
+  function certRecord(kind) {
+    var rows = HONOR.camp;
+    return rows.filter(function (r) { return r.is_me; })[0] || null;
+  }
+  function certPlace(r) { return r === 1 ? 'الأول' : r === 2 ? 'التاني' : r === 3 ? 'التالت' : ''; }
+  function todayAr() {
+    var d = new Date(), M = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+    return ar(d.getDate()) + ' ' + M[d.getMonth()] + ' ' + ar(d.getFullYear());
+  }
+
+  function certSheet(kind) {
+    var rec = certRecord(kind);
+    if (!rec) return;
+    var fonts = [];
+    try {
+      fonts = [document.fonts.load('800 96px Rabie'), document.fonts.load('500 36px "thmanyah sans"'),
+               document.fonts.load('700 34px "thmanyah sans"')];
+    } catch (e) { fonts = []; }
+    Promise.all(fonts).catch(function () {}).then(function () {
+      var cv = certCanvas(rec, kind);
+      var url = cv.toDataURL('image/png');
+      var nm = 'شهادة-ذاكرلي-' + String(rec.name || '').replace(/\s+/g, '-') + '.png';
+      sheet('شهادتك', '<div class="certwrap"><img class="certimg" alt="شهادة" src="' + url + '"></div>' +
+        '<a class="btn btn-cobalt btn-block" id="certdl" download="' + esc(nm) + '" href="' + url + '">نزّل الشهادة</a>' +
+        '<p class="certnote">الشهادة باسمك انت بس، وفيها كود تحقق تقدر تبعت أي حد يتأكد منه.</p>');
+    });
+  }
+
+  function certCanvas(rec, kind) {
+    var W = 1080, H = 1440, g = null;
+    var cv = document.createElement('canvas');
+    cv.width = W; cv.height = H; g = cv.getContext('2d');
+    var COB = '#2447ff', INK = '#12203f', INK2 = '#4a5573', CREAM = '#faf6ee', LIME = '#c9f45b', BUTTER = '#f2e9d8';
+    g.fillStyle = CREAM; g.fillRect(0, 0, W, H);
+    g.strokeStyle = COB; g.lineWidth = 12; g.strokeRect(30, 30, W - 60, H - 60);
+    g.strokeStyle = INK; g.lineWidth = 3; g.strokeRect(56, 56, W - 112, H - 112);
+    g.fillStyle = LIME;
+    [[56, 56], [W - 56, 56], [56, H - 56], [W - 56, H - 56]].forEach(function (c) {
+      g.beginPath(); g.arc(c[0], c[1], 22, 0, Math.PI * 2); g.fill();
+    });
+    g.direction = 'rtl'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    function T(txt, x, y, size, color, fam, wt) {
+      g.font = (wt || 800) + ' ' + size + 'px ' + (fam || 'Rabie');
+      g.fillStyle = color; g.fillText(txt, x, y);
+    }
+    T('ذاكرلي', W / 2, 190, 62, COB, 'Rabie', 800);
+    g.fillStyle = COB; g.fillRect(W / 2 - 70, 214, 140, 6);
+    T('شهادة تفوق', W / 2, 350, 96, INK, 'Rabie', 800);
+    T('تُمنح هذه الشهادة إلى', W / 2, 440, 36, INK2, 'thmanyah sans', 500);
+    T(rec.name, W / 2, 570, 80, COB, 'Rabie', 800);
+    g.fillStyle = LIME; g.fillRect(W / 2 - 220, 606, 440, 10);
+    var place = certPlace(rec.rnk);
+    if (place) T('لحصوله على المركز ' + place, W / 2, 720, 46, INK, 'Rabie', 800);
+    else T('لحصوله على مركز من أوائل ' + (kind === 'camp' ? 'امتحان الشامل' : 'امتحانات الأبواب'), W / 2, 720, 40, INK, 'Rabie', 800);
+    if (place) T(kind === 'camp' ? 'في أوائل امتحان الشامل' : 'في أوائل امتحانات الأبواب', W / 2, 790, 36, INK2, 'thmanyah sans', 500);
+    /* كارت التفاصيل */
+    var cx = 110, cy = 860, cw = W - 220, chh = 250;
+    g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 3;
+    if (g.roundRect) { g.beginPath(); g.roundRect(cx, cy, cw, chh, 26); g.fill(); g.stroke(); }
+    else { g.fillRect(cx, cy, cw, chh); g.strokeRect(cx, cy, cw, chh); }
+    function fit(txt, maxW, size, wt) {
+      g.font = (wt || 700) + ' ' + size + 'px "thmanyah sans"';
+      var w = g.measureText(txt).width;
+      return w <= maxW ? size : Math.max(17, Math.floor(size * maxW / w));
+    }
+    function row(y, label, value) {
+      g.textAlign = 'right';
+      T(label, W - 170, y, 28, INK2, 'thmanyah sans', 500);
+      g.textAlign = 'left';
+      T(value, 170, y, fit(value, 560, 33, 700), INK, 'thmanyah sans', 700);
+      g.textAlign = 'center';
+    }
+    if (kind === 'camp') {
+      row(cy + 62, 'الامتحان', examLabel(rec.item_key));
+      row(cy + 130, 'الدرجة', ar(rec.score) + ' من ' + ar(rec.total) + '  ·  النسبة ' + ar(Math.round(rec.pct)) + '٪');
+    } else {
+      row(cy + 62, 'الامتحانات', ar(rec.exams) + (rec.exams > 2 ? ' امتحانات' : ' امتحان'));
+      row(cy + 130, 'المجموع', ar(rec.score) + ' من ' + ar(rec.total) + '  ·  النسبة ' + ar(Math.round(rec.pct)) + '٪');
+    }
+    row(cy + 198, 'المركز', ar(rec.rnk) + (place ? ' (' + place + ')' : '') + '  ·  ' + todayAr());
+    /* كود التحقق */
+    g.fillStyle = BUTTER;
+    if (g.roundRect) { g.beginPath(); g.roundRect(W / 2 - 210, 1160, 420, 76, 20); g.fill(); }
+    else { g.fillRect(W / 2 - 210, 1160, 420, 76); }
+    T('كود التحقق  ' + String(rec.code || ''), W / 2, 1210, 34, INK, 'thmanyah sans', 700);
+    g.direction = 'ltr';
+    T('ali-ahmed-eg.github.io/study', W / 2, 1290, 30, COB, 'thmanyah sans', 700);
+    g.direction = 'rtl';
+    T('شهادة صادرة من منصة ذاكرلي — تالتة ثانوي ٢٠٢٧', W / 2, 1340, 26, INK2, 'thmanyah sans', 500);
+    return cv;
+  }
+
   function ptLine(k, v) { return '<div class="ptrow"><span>' + k + '</span><b>' + ar(v || 0) + '</b></div>'; }
 
   /* ---------- طريقة المذاكرة ---------- */

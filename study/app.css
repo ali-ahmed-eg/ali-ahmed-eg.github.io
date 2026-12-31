@@ -1311,3 +1311,23 @@ html.pal-3{
 .nr-btn{border:2px solid #1d1a24;background:#eee;border-radius:10px;padding:6px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .nr-btn.on{background:#2f9e44;border-color:#2f9e44;color:#fff}
 
+
+/* ---------- أوائل الامتحانات والشهادات ---------- */
+.examlist{display:flex;flex-direction:column;gap:8px}
+.examrow{display:flex;align-items:center;gap:9px;background:var(--paper);border:2.5px solid var(--ink);border-radius:14px;padding:8px 11px}
+.examrow.me{background:var(--lime)}
+.examrow .trank{font-family:var(--disp);font-size:17.5px;width:22px;text-align:center;font-weight:800}
+.exmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.exmain b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.exmain small{font-size:11.5px;font-weight:700;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.exscore{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:52px}
+.exscore b{font-family:var(--disp);font-size:16px}
+.exscore small{font-size:10.5px;font-weight:800;color:var(--ink2)}
+.certbtn{border:2.5px solid var(--ink);background:var(--cobalt);color:#fff;border-radius:11px;padding:6px 10px;font:inherit;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap}
+.hempty{background:var(--paper);border:2.5px dashed var(--ink);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:3px;text-align:center}
+.hempty b{font-size:14.5px}
+.hempty span{font-size:12.5px;font-weight:700;color:var(--ink2)}
+.meline{margin:10px 0 6px;font-size:13px;font-weight:800;color:var(--ink2)}
+.certwrap{margin:4px 0 12px;border:2.5px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--cream)}
+.certimg{display:block;width:100%;height:auto}
+.certnote{font-size:12px;font-weight:700;color:var(--ink2);text-align:center;margin-top:8px}
