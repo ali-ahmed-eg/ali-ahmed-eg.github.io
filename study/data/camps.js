@@ -497,7 +497,7 @@ window.CAMPS = [
      "solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@0b6f10f/videos/hist-solve-2.mp4",
      "solveMin": 13
     },
-    "booklet": "files/hist-ch2-booklet.pdf"
+    "booklet": "files/hist-ch2-full.pdf"
    },
    {
     "n": 3,

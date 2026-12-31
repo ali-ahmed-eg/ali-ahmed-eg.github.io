@@ -2147,8 +2147,8 @@ window.SUBJECTS = [
           { "t": "الجزء ٤: لندن ١٨٤٠ والديون والاحتلال", "dur": "2:58", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@008b70f/videos/hist-2-4.mp4", "poster": "videos/hist-2-4-shot.jpg" }
         ],
         "pdf": {
-          "t": "ملزمة بناء الدولة الحديثة في مصر — ١٢ صفحة + امتحان ٢٠ سؤال",
-          "url": "files/hist-ch2-booklet.pdf"
+          "t": "ملزمة بناء الدولة الحديثة في مصر — ٢٠ صفحة + امتحان ٢٥ سؤال",
+          "url": "files/hist-ch2-full.pdf"
         }
       },
       {
