@@ -333,7 +333,7 @@ window.CAMPS = [
      "explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/day1-film-v2/day1-film-1080p.mp4",
      "explainMin": 42,
      "alt": [
-      {"u": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/day1-film-v1/day1-film-720p.mp4", "min": 32, "label": "جودة أقل 720p"}
+      {"u": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/day1-film-v1/day1-film-720p.mp4", "min": 40, "label": "جودة أقل 720p"}
      ],
      "solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@42eaa6d/videos/geo-solve-1-v4.mp4",
      "solveMin": 11
