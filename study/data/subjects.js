@@ -2222,8 +2222,8 @@ window.SUBJECTS = [
           { "t": "الجزء ٤: التعاون العربي وتحدياته", "dur": "2:49", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c3dc144/videos/hist-7-4b.mp4", "poster": "videos/hist-7-4-shot.jpg" }
         ],
         "pdf": {
-          "t": "ملزمة مصر وقضايا العالم العربي المعاصر — ١٢ صفحة + امتحان ٢٠ سؤال",
-          "url": "files/hist-ch7-booklet.pdf"
+          "t": "ملزمة مصر وقضايا العالم العربي المعاصر — ٢٠ صفحة + امتحان ٢٥ سؤال",
+          "url": "files/hist-ch7-full.pdf"
         }
       },
       {
