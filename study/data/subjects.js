@@ -764,8 +764,8 @@ window.SUBJECTS = [
         "name": "الباب الثالث: الاتزان الكيميائي",
         "exam": 3,
         "pdf": {
-          "t": "ملزمة الفصل الثالث: الاتزان الكيميائي",
-          "url": "files/chemistry-ch3-booklet.pdf"
+          "t": "ملزمة الفصل الثالث: الاتزان الكيميائي (١٥ صفحة + امتحان ٢٥ سؤال)",
+          "url": "files/chemistry-ch3-full.pdf"
         },
         "parts": [
           {
