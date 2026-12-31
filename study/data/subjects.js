@@ -949,7 +949,7 @@ window.SUBJECTS = [
         "exam": 5,
         "pdf": {
           "t": "ملزمة الباب الخامس: الكيمياء العضوية",
-          "url": "files/chemistry-ch5-booklet.pdf"
+          "url": "files/chemistry-ch5-full.pdf"
         },
         "parts": [
           {

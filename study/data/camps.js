@@ -1012,7 +1012,7 @@ window.CAMPS = [
    "ch": 5,
    "lessonCh": 5,
    "exam": 5,
-   "booklet": "files/chemistry-ch5-booklet.pdf"
+   "booklet": "files/chemistry-ch5-full.pdf"
   },
   {
    "n": 31,
