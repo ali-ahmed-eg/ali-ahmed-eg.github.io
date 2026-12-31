@@ -2316,8 +2316,8 @@ window.SUBJECTS = [
           { "t": "مشكلات اجتماعية ذات بعد سياسي — الفيديو الكامل", "dur": "10:10", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@d612a09/videos/geo-6.mp4", "poster": "videos/geo-6-shot.jpg" }
         ],
         "pdf": {
-          "t": "ملزمة المشكلات الاجتماعية ذات البعد السياسي — ١٢ صفحة + امتحان ٢٠ سؤال",
-          "url": "files/geo-u2d-booklet.pdf"
+          "t": "ملزمة المشكلات الاجتماعية ذات البعد السياسي — ١٨ صفحة + امتحان ٢٠ سؤال بمفاتيح",
+          "url": "files/geo-u2d-full.pdf"
         }
       },
       {

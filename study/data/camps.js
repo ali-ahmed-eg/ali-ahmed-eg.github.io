@@ -431,7 +431,7 @@ window.CAMPS = [
      "solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@50cc965/videos/geo-solve-6.mp4",
      "solveMin": 11
     },
-    "booklet": "files/geo-u2d-booklet.pdf"
+    "booklet": "files/geo-u2d-full.pdf"
    },
    {
     "n": 7,
