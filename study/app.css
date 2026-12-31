@@ -1330,4 +1330,5 @@ html.pal-3{
 .meline{margin:10px 0 6px;font-size:13px;font-weight:800;color:var(--ink2)}
 .certwrap{margin:4px 0 12px;border:2.5px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--cream)}
 .certimg{display:block;width:100%;height:auto}
+.certpdf{margin-top:10px}
 .certnote{font-size:12px;font-weight:700;color:var(--ink2);text-align:center;margin-top:8px}

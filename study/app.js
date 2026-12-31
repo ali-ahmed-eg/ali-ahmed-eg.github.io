@@ -4093,12 +4093,36 @@
     } catch (e) { fonts = []; }
     Promise.all(fonts).catch(function () {}).then(function () {
       var cv = certCanvas(rec, kind);
-      var url = cv.toDataURL('image/png');
       var nm = 'شهادة-ذاكرلي-' + String(rec.name || '').replace(/\s+/g, '-') + '.png';
-      sheet('شهادتك', '<div class="certwrap"><img class="certimg" alt="شهادة" src="' + url + '"></div>' +
-        '<a class="btn btn-cobalt btn-block" id="certdl" download="' + esc(nm) + '" href="' + url + '">نزّل الشهادة</a>' +
-        '<p class="certnote">الشهادة باسمك انت بس، وفيها كود تحقق تقدر تبعت أي حد يتأكد منه.</p>');
+      var fire = function (url) {
+        sheet('شهادتك', '<div class="certwrap"><img class="certimg" alt="شهادة" src="' + url + '"></div>' +
+          '<a class="btn btn-cobalt btn-block" id="certdl" download="' + esc(nm) + '" href="' + url + '">نزّل الشهادة (صورة)</a>' +
+          '<button class="btn btn-block certpdf" type="button" id="certpdf">نزّلها PDF</button>' +
+          '<p class="certnote">الشهادة باسمك انت بس، وفيها كود تحقق تقدر تبعت أي حد يتأكد منه.</p>', function (d) {
+            var pb = d.querySelector('#certpdf');
+            if (pb) pb.onclick = function () { certPrint(cv); };
+          });
+      };
+      if (cv.toBlob) {
+        cv.toBlob(function (blob) { fire(blob ? URL.createObjectURL(blob) : cv.toDataURL('image/png')); }, 'image/png');
+      } else {
+        fire(cv.toDataURL('image/png'));
+      }
     });
+  }
+
+  /* PDF: نفس الصورة على صفحة A4 وطبعها كـ PDF */
+  function certPrint(cv) {
+    try {
+      var url = cv.toDataURL('image/png');
+      var w = window.open('', '_blank');
+      if (!w) return;
+      w.document.write('<!doctype html><html dir="rtl"><head><meta charset="utf-8"><title>شهادة ذاكرلي</title>' +
+        '<style>@page{size:A4 portrait;margin:0}html,body{margin:0;padding:0;background:#fff}' +
+        'img{width:100%;display:block}</style></head><body><img src="' + url + '"' +
+        ' onload="setTimeout(function(){try{window.print()}catch(e){}},300)"></body></html>');
+      w.document.close();
+    } catch (e) {}
   }
 
   function certCanvas(rec, kind) {

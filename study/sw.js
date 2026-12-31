@@ -2,7 +2,7 @@
 var CACHE = 'alowa-v671';
 var SHELL = [
   'index.html',
-  'app.css?v=464',
+  'app.css?v=671',
   'app.js?v=671',
   'store.js?v=671',
   'extras.js?v=671',
