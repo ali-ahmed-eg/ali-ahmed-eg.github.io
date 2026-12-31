@@ -3307,17 +3307,8 @@
       '</div>';
     app.innerHTML = h + '</div>';
     wirePlayers();
-    /* ملزمة اليوم: لو الملف مش موجود فعلًا، البوتون بيتشال — الطالب مايشوفش حاجة مكسورة */
-    (function () {
-      var lnk = document.getElementById('bklnk');
-      if (!lnk || !d.booklet) return;
-      fetch(d.booklet, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
-        if (r && r.ok) return;
-        lnk.parentNode.removeChild(lnk);
-        var hh = document.getElementById('bkh');
-        if (hh && hh.parentNode) hh.parentNode.removeChild(hh);
-      }, function () {});
-    })();
+    /* ملزمة اليوم بقت في الباكت الخاص: مفيش فحص على لينك الريبو (بقى ٤٠٤ للكل)،
+       وراوت الملزمة نفسها بتخفي الصفحة لو الملف مش موجود بدل ما تعرض خطأ */
     Array.prototype.forEach.call(document.querySelectorAll('.ds-btn[data-step]'), function (b) {
       b.addEventListener('click', function () { campMarkStep(d.n, b.getAttribute('data-step'), cp.id); });
     });
