@@ -1529,7 +1529,7 @@ window.SUBJECTS = [
         "n": 6,
         "name": "Unit 5: From muscles to mindset",
         "pdf": {
-          "t": "ملزمة الوحدة الخامسة — From Muscles to Mindset",
+          "t": "ملزمة الوحدة الخامسة — From Muscles to Mindset (١٣ صفحة + الكاوزاتيف + امتحان بمفاتيح)",
           "url": "files/english-u5-booklet.pdf"
         },
         "exam": 5,
