@@ -20,6 +20,40 @@
   /* أزهر بقى مسارين: علمي وأدبي. القيم القديمة (طب/هندسة/آداب) بتتحول للمسار الصح */
   var TRACK_OLD = { 'azhar-med': 'azhar-science', 'azhar-eng': 'azhar-science', 'azhar-lit': 'azhar-literary', 'azhar-science': 'azhar-science', 'azhar-literary': 'azhar-literary' };
   function TRACK_AR(t) { for (var i = 0; i < TRACKS.length; i++) if (TRACKS[i][0] === t) return TRACKS[i][1]; if (t === 'azhar') return 'أزهر'; return 'علوم'; }
+
+  /* ---------- اشتراك المنصة: ١٥٠ جنيه/سنة شامل المعسكرات + ٣ دروس تجربة ---------- */
+  var PLAT = { ready: false, ok: false, free: 0, until: null, asked: false, FREE: 3 };
+  function platOK() { return !!PLAT.ok; }
+  /* قبل ما نوصل للسيرفر (أو لو فشل) بنفتح — الفشل الآمن إننا منقفلش على حد بالغلط */
+  function platLeft() { return PLAT.ready ? (PLAT.free || 0) : PLAT.FREE; }
+  function platLoad(cb) {
+    PLAT.asked = true;
+    if (!window.Store || !Store.rpc) { return cb && cb(); }
+    Store.rpc('platform_state', {}).then(function (st) {
+      st = st || {};
+      PLAT.ok = !!st.ok;
+      PLAT.free = (st.free_left == null ? 0 : st.free_left);
+      PLAT.until = st.until || null;
+      PLAT.ready = true;
+      cb && cb();
+    }, function () { PLAT.ok = false; PLAT.ready = false; cb && cb(); });
+  }
+  function platUntilTxt() {
+    try { return PLAT.until ? fmtDate(String(PLAT.until).slice(0, 10)) : ''; } catch (e) { return ''; }
+  }
+  function lockPage(title, sub) {
+    setTheme('theme-light');
+    app.innerHTML = '<div class="light">' + crumbs('الاشتراك') +
+      '<div class="lhead"><div class="lhi"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></div></div>' +
+      '<div style="background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;padding:16px;box-shadow:3px 3px 0 var(--ink);color:var(--ink);margin:12px 0">' +
+        '<b style="display:block;font-size:17px;margin-bottom:8px">منصة ذاكرلي باشتراك</b>' +
+        '<div style="font-size:15px;line-height:1.9">الاشتراك ' + ar(150) + ' جنيه للسنة كلها، وشامل المعسكرات.</div>' +
+        '<div style="font-size:15px;line-height:1.9">معاك ' + ar(PLAT.FREE) + ' دروس تجربة، واللي مشترك في المعسكر يقدر يكمّل محتوى السنة بـ' + ar(100) + ' جنيه بس.</div>' +
+      '</div>' +
+      '<div class="nextbar"><a class="btn btn-cobalt" href="#/subscribe">اشترك وافتح المحتوى</a></div>' +
+      '</div>';
+    window.scrollTo(0, 0);
+  }
   function myTrack() {
     var u = (window.Store && Store.currentUser && Store.currentUser()) || {};
     var t = TRACK_OLD[u.track] || u.track;
@@ -117,6 +151,7 @@
   }
   var WA_GROUP_AT = Date.parse('2026-12-26T13:00:00Z');
   var NEW_FEATURES_AT = Date.parse('2026-12-26T21:00:00+02:00');
+  var PLATFORM_NOTICE_AT = Date.parse('2026-12-31T23:15:00+02:00');
   var WA_BANNER_KEY = 'wa_group_banner_seen_v1';
   /* بانر جروب الواتساب: بيظهر لحد ما الطالب يدوس عليه أو يقفله */
   function waBanner() {
@@ -327,6 +362,7 @@
     if (!authed()) { go('#/'); return; }
     /* أول مرة بعد الدخول: بنجيب بيانات لوحة الطلبة والنقاط من السيرفر وبعدين نرسم تاني */
     if (!campAccessAsked) { campLoadAccess(function () { route(); }); return; }
+    if (!PLAT.asked) { platLoad(function () { route(); }); return; }
     if (!window.__xhyd && window.Extras && window.Extras.hydrate) {
       window.__xhyd = 1;
       window.Extras.hydrate().then(function (ok) { if (ok) { route(); arFix(app); } });
@@ -386,6 +422,7 @@
             '<h1 class="display">ذاكرلي <span class="hl">المنهج كله</span><br>في مكان واحد</h1>' +
             '<p class="tagline">افهم · حل · امتحن · واعرف درجتك</p>' +
             '<p class="lede">مرحباً بك. تالتة ثانوي: امتحان بعد كل باب، ودرجتك على طول.</p>' +
+            '<p class="lede" style="font-weight:800;background:#fff7e6;border:2px solid #f0c36d;border-radius:14px;padding:10px 12px;color:#7a5a00">المنصة باشتراك — ' + ar(150) + ' جنيه في السنة، شامل المعسكرات. ومعاك ' + ar(3) + ' دروس تجربة.</p>' +
             installHTML() +
             '<div class="cta-row">' +
               '<a class="btn btn-cobalt btn-lg" href="#/login">سجل دخولك <b>←</b></a>' +
@@ -474,7 +511,7 @@
 
         '<section class="cta-band">' +
           '<h2 class="display">ابدأ مذاكرتك دلوقتي</h2>' +
-          '<p>الحساب مجاني، وبيدخل برقم تليفونك.</p>' +
+          '<p>الحساب مجاني، وبيدخل برقم تليفونك. المنصة نفسها باشتراك — ' + ar(150) + ' جنيه في السنة شامل المعسكرات، ومعاك ' + ar(3) + ' دروس تجربة.</p>' +
           '<a class="btn btn-lg" href="#/login">سجل دخولك</a>' +
         '</section>' +
 
@@ -1126,7 +1163,7 @@
     setTheme('theme-dash');
     var h = '<div class="dash">' +
       '<div class="strip"><a class="ic" href="#/home">' + IC.back + '</a><span class="strip-brand">اشتراكاتي</span></div>' +
-      '<p style="color:var(--muted);margin:6px 4px 12px;font-size:15px;line-height:1.7">الدروس والملازم والامتحانات كلها مجانية. المعسكرات بالاشتراك — ' + ar(CCFG().price) + ' جنيه مرة واحدة.</p>' +
+      '<p style="color:var(--muted);margin:6px 4px 12px;font-size:15px;line-height:1.7">منصة ذاكرلي باشتراك — ' + ar(150) + ' جنيه للسنة كلها وشامل المعسكرات. معاك ' + ar(3) + ' دروس تجربة.</p>' +
       '<div style="background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink);color:var(--ink)">';
     shownSubjects().forEach(function (s) {
       var st = subjStats(s), pct = st.total ? Math.round(st.done / st.total * 100) : 0;
@@ -1358,6 +1395,11 @@
         body: ar((cp.days || []).length) + ' معسكرات من ' + campDateTxt(campStart(cp)) + ' لـ ' + campDateTxt(campDayDate(cp, (cp.days || []).length)) + ' · كل معسكر بيفتح ٦ الصبح',
         href: '#/camps/' + cp.id });
     });
+    out.push({ sid: 'pay', subj: 'اشتراك المنصة', start: PLATFORM_NOTICE_AT, last: PLATFORM_NOTICE_AT, count: 1,
+      key: 'platform-paid-2026-12-31',
+      title: 'منصة ذاكرلي بقت بفلوس',
+      body: 'الاشتراك ١٥٠ جنيه للسنة كلها وشامل المعسكرات. الفترة اللي فاتت كانت تجربة مجانية وخلصت، ومعاك ٣ دروس تجربة. واللي مشترك في المعسكر يقدر يكمّل محتوى السنة بـ١٠٠ جنيه بس.',
+      href: '#/subscribe' });
     out.push({ sid: 'new', subj: 'جديد في ذاكرلي', start: NEW_FEATURES_AT, last: NEW_FEATURES_AT, count: 1,
       key: 'new-features-2026-12-26',
       title: 'جديد في ذاكرلي: مسار أدبي · واقف فين؟ · اسأل ذاكرلي',
@@ -1887,6 +1929,14 @@
 
   /* ---------- أدوات الفيديوهات ---------- */
   function plist(p) { return (p.files && p.files.length) ? p.files : (p.file ? [p.file] : []); }
+  function pdfRowHTML(pdf) {
+    if (PLAT.ready && !platOK()) {
+      return '<a class="pdfrow" href="#/subscribe">' +
+        '<span class="pi">PDF</span><span class="pn">' + esc(pdf.t) + '</span><span class="pa">مقفول</span></a>';
+    }
+    return '<a class="pdfrow" href="' + esc(pdf.url) + '" target="_blank" rel="noopener">' +
+      '<span class="pi">PDF</span><span class="pn">' + esc(pdf.t) + '</span><span class="pa">تحميل</span></a>';
+  }
   function vlistHTML(parts, sid) {
     var h = '<div class="vlist">', lastU = '';
     (parts || []).forEach(function (p) {
@@ -1916,8 +1966,7 @@
         '<span class="vinfo"><span class="vname">' + esc(p.t) + '</span><span class="vmeta">' + (seen ? '\u0634\u0648\u0641\u062a \u00b7 ' : '') + (p.dur ? '\u23f1 ' + esc(p.dur) : '') + '</span></span>' +
         btn + '</div>';
       if (p.pdf) {
-        h += '<a class="pdfrow" href="' + esc(p.pdf.url) + '" target="_blank" rel="noopener">' +
-          '<span class="pi">PDF</span><span class="pn">' + esc(p.pdf.t) + '</span><span class="pa">تحميل</span></a>';
+        h += pdfRowHTML(p.pdf);
       }
       if (p.exam != null && sid && (p.file || plist(p).length)) {
         var pc = (content(sid, p.exam) || {}).exam || {}, pq = (pc.questions || []).length, pst = P(sid, p.exam).exam;
@@ -1934,6 +1983,10 @@
   function wirePlayers() {
     Array.prototype.forEach.call(document.querySelectorAll('.btn-blue[data-vid],.btn-blue[data-files]'), function (b) {
       b.addEventListener('click', function () {
+        if (!platOK() && platLeft() <= 0) {
+          lockPage('الدرس ده مقفول', 'معاك ' + ar(PLAT.FREE) + ' دروس تجربة بس — اشترك عشان تكمّل');
+          return;
+        }
         var vid = b.getAttribute('data-vid'), fl = (b.getAttribute('data-files') || '').split('|').filter(Boolean), poster = b.getAttribute('data-poster') || '', st0 = parseInt(b.getAttribute('data-start') || '0', 10);
         var list = b.parentNode && b.parentNode.parentNode;
         if (!list) return;
@@ -1951,6 +2004,7 @@
         var vkey = b.getAttribute('data-key') || '';
         if (vkey && window.Store && Store.markOpened) {
           Store.markOpened(vkey, b.getAttribute('data-title') || '');
+          if (!platOK() && PLAT.ready && PLAT.free > 0) { PLAT.free = PLAT.free - 1; }
           var vm = b.parentNode && b.parentNode.querySelector('.vmeta');
           if (vm && vm.textContent.indexOf('\u0634\u0648\u0641\u062a') < 0) {
             vm.textContent = '\u0634\u0648\u0641\u062a \u00b7 ' + vm.textContent;
@@ -2168,8 +2222,7 @@
           (rv.label ? '' : '<div class="srcnote">المراجعة ' + plist(rv).length + ' أجزاء بتشتغل ورا بعض · ' + esc(rv.dur || '') + '</div>') +
           vlistHTML([rv], sid) + '<div class="vwrap"></div>';
         if (rv.pdf) {
-          h += '<a class="pdfrow" href="' + esc(rv.pdf.url) + '" target="_blank" rel="noopener">' +
-            '<span class="pi">PDF</span><span class="pn">' + esc(rv.pdf.t) + '</span><span class="pa">تحميل</span></a>';
+          h += pdfRowHTML(rv.pdf);
         }
       });
     }
@@ -2219,6 +2272,7 @@
 
   /* ---------- امتحان ---------- */
   function renderExam(sid, n) {
+    if (PLAT.ready && !platOK()) { return lockPage('الامتحان مقفول', 'الامتحانات للمشتركين — اشترك عشان تمتحن وتشوف درجتك'); }
     var s = subj(sid), c = content(sid, n), p = part(sid, n);
     if (!s) { if (outOfTrack(sid)) return renderOutOfTrack(sid); return renderSubjects(); }
     if (!c || !((c.exam || {}).questions || []).length) {
@@ -2958,20 +3012,92 @@
       '</div>';
   }
 
+  /* كارت اشتراك المنصة فوق صفحة الاشتراك */
+  function platSubHTML() {
+    var c = CCFG();
+    var wa = (c.whatsapp || c.vodafone || '').replace(/[^0-9]/g, '');
+    var ucode = ((window.Store && Store.currentUser && Store.currentUser()) || {}).code || '';
+    if (platOK()) {
+      return '<div class="subhero">' +
+        '<span class="kicker lime-k">اشتراك المنصة</span>' +
+        '<h1>انت مشترك ✓</h1>' +
+        '<p>كل الدروس والملازم والامتحانات في كل المواد مفتوحة على حسابك — وكل المعسكرات كمان.</p>' +
+        '<div class="price"><b>✓</b><span>مفعّل</span><small>' + (platUntilTxt() ? 'الاشتراك لحد ' + esc(platUntilTxt()) : 'الاشتراك شغال على الحساب ده') + '</small></div>' +
+      '</div>';
+    }
+    return '<div class="subhero">' +
+        '<span class="kicker">اشتراك المنصة</span>' +
+        '<h1>افتح المنصة كلها</h1>' +
+        '<p>كل الدروس والملازم والامتحانات في كل المواد — وشامل المعسكرات كمان.</p>' +
+        '<div class="price"><b>' + ar(150) + '</b><span>جنيه</span><small>السنة كلها — شامل المعسكرات</small></div>' +
+        '<div style="background:#fff7e6;border:2px solid #f0c36d;border-radius:14px;padding:12px;margin:12px 0;font-size:14.5px;line-height:1.8;color:#7a5a00">' +
+          'معاك ' + ar(PLAT.FREE) + ' دروس تجربة' + (PLAT.ready ? ' — فاضل منها ' + ar(platLeft()) : '') + '.<br>' +
+          'مشترك في المعسكر؟ كمّل محتوى السنة بـ<b>' + ar(100) + ' جنيه بس</b> (كود ترقية).' +
+        '</div>' +
+      '</div>' +
+      '<h2 class="sec-t">خطوات الاشتراك</h2>' +
+      '<div class="steps">' +
+        '<div class="stp"><span>١</span><div><b>حوّل ' + ar(150) + ' جنيه على فودافون كاش</b><small>أو ' + ar(100) + ' جنيه لو مشترك في المعسكر (ترقية)</small></div></div>' +
+        '<div class="stp"><span>٢</span><div><b>الرقم</b><div class="paynum"><b dir="ltr">' + esc(c.vodafone || '') + '</b>' +
+          (c.vodafone ? '<button class="cpbtn" id="pnum" type="button">انسخ الرقم</button>' : '') + '</div></div></div>' +
+        '<div class="stp"><span>٣</span><div><b>ابعت صورة التحويل على واتساب الدعم</b>' +
+          (wa ? '<a class="wabtn" href="https://wa.me/2' + esc(wa) + '?text=' + encodeURIComponent('اشتراك منصة ذاكرلي — ' + ucode) + '" target="_blank" rel="noopener">افتح واتساب</a>' : '') + '</div></div>' +
+        '<div class="stp"><span>٤</span><div><b>هيوصلك كود — اكتبه تحت</b><small>الكود بيتفتح على حسابك مرة واحدة</small></div></div>' +
+      '</div>' +
+      '<h2 class="sec-t">عندك كود؟</h2>' +
+      '<div class="codebox">' +
+        '<input id="pcode" class="codein" placeholder="A13151" autocomplete="off" spellcheck="false" dir="ltr">' +
+        '<button class="btn btn-cobalt" id="predeem" type="button">فعّل الكود</button>' +
+        '<div class="cmsg" id="pmsg"></div>' +
+      '</div>' +
+      '<div class="subnote">الاشتراك بيفتح المنصة كلها على الحساب اللي بيدخل الكود لمدة سنة من يوم التفعيل — ومش بيتنقل لحساب تاني.</div>';
+  }
+  function wirePlat() {
+    var c = CCFG();
+    var cp = document.getElementById('pnum');
+    if (cp) cp.onclick = function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(c.vodafone).then(function () { toast('اتنسخ'); }, function () { toast(c.vodafone); });
+      else toast(c.vodafone);
+    };
+    var b = document.getElementById('predeem');
+    if (!b) return;
+    b.onclick = function () {
+      var val = (document.getElementById('pcode').value || '').trim().toUpperCase().replace(/\s+/g, '');
+      var msg = document.getElementById('pmsg');
+      if (!val) { msg.className = 'cmsg err'; msg.textContent = 'اكتب الكود الأول'; return; }
+      msg.className = 'cmsg'; msg.textContent = 'بنتأكد من الكود...';
+      Store.rpc('platform_redeem', { p_code: val }).then(function (res) {
+        if (res === 'ok' || res === 'mine') {
+          PLAT.ok = true;
+          msg.className = 'cmsg ok'; msg.textContent = 'تمام، اشتراك المنصة اتفعّل على حسابك';
+          platLoad(function () { setTimeout(function () { route(); }, 1400); });
+          return;
+        }
+        msg.className = 'cmsg err';
+        msg.textContent = res === 'used' ? 'الكود ده مستخدم قبل كده — لو إنت اللي دفعته، ابعتلنا رقمك على واتساب'
+          : res === 'bad' ? 'الكود غلط، راجع الحروف'
+          : res === 'login' ? 'سجّل دخول الأول وبعدها اكتب الكود تاني'
+          : 'مش قادر أتحقق من الكود دلوقتي، جرّب تاني';
+      }, function () { msg.className = 'cmsg err'; msg.textContent = 'مش قادر أتحقق من الكود دلوقتي، جرّب تاني'; });
+    };
+  }
+
   function renderSubscribe() {
     setTheme('theme-light');
     var c = CCFG();
+    var plat = platSubHTML();
     if (campPaid) {
       var when = campSince ? fmtDate(String(campSince).slice(0, 10)) : '';
       app.innerHTML = '<div class="app">' +
         '<header class="appbar">' +
           '<a class="ic" href="#/camps" aria-label="رجوع">' + PI.back + '</a>' +
-          '<span class="appbar-title">اشتراك المعسكرات</span>' +
+          '<span class="appbar-title">الاشتراك</span>' +
           '<a class="mk mkp" href="#/home" aria-label="ذاكرلي"></a>' +
         '</header>' +
+        plat +
         '<div class="subhero">' +
           '<span class="kicker lime-k">معسكرات منتصف العام</span>' +
-          '<h1>انت مشترك ✓</h1>' +
+          '<h1>انت مشترك في المعسكرات ✓</h1>' +
           '<p>كل معسكرات منتصف العام في كل المواد مفتوحة على حسابك — الحالية واللي تيجي بعد كده. فيديو الشرح، فيديو الحل، الملزمة، وامتحان كل معسكر.</p>' +
           '<div class="price"><b>✓</b><span>مفعّل</span><small>' + (when ? 'الاشتراك اتفعّل ' + esc(when) : 'الاشتراك شغال على الحساب ده') + ' — ومش محتاج كود تاني</small></div>' +
         '</div>' +
@@ -2979,18 +3105,20 @@
         '<div class="subnote">لو الاشتراك مش ظاهر جوه أي معسكر، اقفل الصفحة وافتحها تاني — أو اضغط «جرّب تاني» لو ظهرت لك رسالة إننا مش قادرين نتأكد.</div>' +
         '</div>';
       window.scrollTo(0, 0);
+      wirePlat();
       return;
     }
     var wa = (c.whatsapp || c.vodafone || '').replace(/[^0-9]/g, '');
     var h = '<div class="app">' +
       '<header class="appbar">' +
         '<a class="ic" href="#/camps" aria-label="رجوع">' + PI.back + '</a>' +
-        '<span class="appbar-title">اشتراك المعسكرات</span>' +
+        '<span class="appbar-title">الاشتراك</span>' +
         '<a class="mk mkp" href="#/home" aria-label="ذاكرلي"></a>' +
       '</header>' +
+      plat +
       '<div class="subhero">' +
-        '<span class="kicker lime-k">معسكرات منتصف العام</span>' +
-        '<h1>اشترك في المعسكرات</h1>' +
+        '<span class="kicker lime-k">معسكرات منتصف العام (اختياري)</span>' +
+        '<h1>المعسكرات لوحدها</h1>' +
         '<p>كل معسكرات منتصف العام في كل المواد — أحياء وجيولوجيا، وكيمياء، وفيزيا، وعربي، وإنجليزي، ورياضة — وأي مادة تيجي بعد كده. فيديو شرح لكل باب، فيديو حل، الملزمة PDF، وامتحان على كل معسكر مع عدّاد تقدّم وشهادة.</p>' +
         '<div class="price"><b>' + ar(c.price) + '</b><span>جنيه</span><small>مرة واحدة — كل المواد، ودائم على حسابك</small></div>' +
       '</div>' +
@@ -3014,6 +3142,7 @@
       '</div>';
     app.innerHTML = h;
     window.scrollTo(0, 0);
+    wirePlat();
     var cp = document.getElementById('cpnum');
     if (cp) cp.onclick = function () {
       if (navigator.clipboard) navigator.clipboard.writeText(c.vodafone).then(function () { toast('اتنسخ'); }, function () { toast(c.vodafone); });
