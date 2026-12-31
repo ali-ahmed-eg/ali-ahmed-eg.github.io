@@ -1365,7 +1365,7 @@ window.SUBJECTS = [
         "exam": 50,
         "name": "Unit 2",
         "pdf": {
-          "t": "ملزمة الوحدة التانية",
+          "t": "ملزمة الوحدة التانية — شرح ومفردات وقواعد وتمارين بمفاتيح (١٣ صفحة)",
           "url": "files/english-u2-booklet.pdf"
         },
         "parts": [
