@@ -258,8 +258,22 @@
       var c = sb();
       var raw = norm(ident);
       if (!raw) return fail('اكتب رقم تليفونك');
+      var pw = String(password == null ? '' : password);
       var email = identMail(raw);
-      return c.auth.signInWithPassword({ email: email, password: String(password == null ? '' : password) }).then(function (r) {
+      function tryLogin(mail) { return c.auth.signInWithPassword({ email: mail, password: pw }); }
+      /* الحساب ممكن يكون متعمل بكود والإيميل بتاعه ah-xxxx والرقم متسجل في بياناته بس،
+         فلو الدخول المباشر فشل بنسأل السيرفر عن الإيميل الحقيقي اللي ورا الرقم ده */
+      return tryLogin(email).then(function (r) {
+        if (!r.error || !isAuthErr(r.error.message)) return r;
+        return c.rpc('login_email', { p_input: raw }).then(function (q) {
+          var alt = (q && q.data) ? String(q.data) : '';
+          if (!alt || alt.toLowerCase() === email.toLowerCase()) return r;
+          return tryLogin(alt).then(function (r2) {
+            if (!r2.error) email = alt;
+            return r2;
+          });
+        }, function () { return r; });
+      }).then(function (r) {
         if (r.error) {
           if (isAuthErr(r.error.message)) return fail('الرقم أو كلمة السر غلط');
           return fail('مش قادر تدخل دلوقتي، جرب تاني');
