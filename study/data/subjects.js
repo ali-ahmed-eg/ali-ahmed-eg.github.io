@@ -2177,8 +2177,8 @@ window.SUBJECTS = [
           { "t": "الجزء ٤: ٥٦ و٦٧ و٧٣ والسلام", "dur": "3:48", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@15aac96/videos/hist-4-4.mp4", "poster": "videos/hist-4-4-shot.jpg" }
         ],
         "pdf": {
-          "t": "ملزمة مصر بعد الحرب العالمية الأولى — ١٣ صفحة + امتحان ٢٠ سؤال",
-          "url": "files/hist-ch4-booklet.pdf"
+          "t": "ملزمة مصر بعد الحرب العالمية الأولى — ١٩ صفحة + امتحان ٢٥ سؤال",
+          "url": "files/hist-ch4-full.pdf"
         }
       },
       {
