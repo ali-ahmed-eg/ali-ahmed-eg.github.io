@@ -327,7 +327,7 @@ window.CAMPS = [
     "parts": [
      1
     ],
-    "min": 20,
+    "min": 22,
     "exam": 201,
     "films": {
      "explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/day1-film-v2/day1-film-1080p.mp4",
