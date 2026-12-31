@@ -1,4 +1,12 @@
 User-agent: *
 Allow: /
 
+# صفحات مش المفروض تتأرشف
+Disallow: /study/stats-
+Disallow: /tools/
+Disallow: /maktaba/admin/
+Disallow: /maktaba/login/
+
 Sitemap: https://ali-ahmed-eg.github.io/sitemap.xml
+Sitemap: https://ali-ahmed-eg.github.io/maktaba/sitemap.xml
+Sitemap: https://ali-ahmed-eg.github.io/study/sitemap.xml
