@@ -4102,67 +4102,118 @@
   }
 
   function certCanvas(rec, kind) {
-    var W = 1080, H = 1440, g = null;
+    var W = 1080, H = 1440;
     var cv = document.createElement('canvas');
-    cv.width = W; cv.height = H; g = cv.getContext('2d');
-    var COB = '#2447ff', INK = '#12203f', INK2 = '#4a5573', CREAM = '#faf6ee', LIME = '#c9f45b', BUTTER = '#f2e9d8';
-    g.fillStyle = CREAM; g.fillRect(0, 0, W, H);
-    g.strokeStyle = COB; g.lineWidth = 12; g.strokeRect(30, 30, W - 60, H - 60);
-    g.strokeStyle = INK; g.lineWidth = 3; g.strokeRect(56, 56, W - 112, H - 112);
-    g.fillStyle = LIME;
-    [[56, 56], [W - 56, 56], [56, H - 56], [W - 56, H - 56]].forEach(function (c) {
-      g.beginPath(); g.arc(c[0], c[1], 22, 0, Math.PI * 2); g.fill();
-    });
-    g.direction = 'rtl'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-    function T(txt, x, y, size, color, fam, wt) {
-      g.font = (wt || 800) + ' ' + size + 'px ' + (fam || 'Rabie');
-      g.fillStyle = color; g.fillText(txt, x, y);
+    cv.width = W; cv.height = H;
+    var g = cv.getContext('2d');
+    var TEAL = '#0f766e', TEAL_D = '#0a5c56', INK = '#110e1f', INK2 = '#2a2540', MUT = '#5d5872',
+        BG = '#fdfaf4', PAPER = '#ffffff', BORDER = '#ece5d6', TANG = '#ff9f1c', BUTTER = '#f2e9d8';
+    function rr(x, y, w, h, r, fill, stroke, lw) {
+      g.beginPath();
+      if (g.roundRect) { g.roundRect(x, y, w, h, r); }
+      else {
+        g.moveTo(x + r, y);
+        g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+        g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r);
+        g.closePath();
+      }
+      if (fill) { g.fillStyle = fill; g.fill(); }
+      if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw || 1; g.stroke(); }
     }
-    T('ذاكرلي', W / 2, 190, 62, COB, 'Rabie', 800);
-    g.fillStyle = COB; g.fillRect(W / 2 - 70, 214, 140, 6);
-    T('شهادة تفوق', W / 2, 350, 96, INK, 'Rabie', 800);
-    T('تُمنح هذه الشهادة إلى', W / 2, 440, 36, INK2, 'thmanyah sans', 500);
-    T(rec.name, W / 2, 570, 80, COB, 'Rabie', 800);
-    g.fillStyle = LIME; g.fillRect(W / 2 - 220, 606, 440, 10);
-    var place = certPlace(rec.rnk);
-    if (place) T('لحصوله على المركز ' + place, W / 2, 720, 46, INK, 'Rabie', 800);
-    else T('لحصوله على مركز من أوائل ' + (kind === 'camp' ? 'امتحان الشامل' : 'امتحانات الأبواب'), W / 2, 720, 40, INK, 'Rabie', 800);
-    if (place) T(kind === 'camp' ? 'في أوائل امتحان الشامل' : 'في أوائل امتحانات الأبواب', W / 2, 790, 36, INK2, 'thmanyah sans', 500);
-    /* كارت التفاصيل */
-    var cx = 110, cy = 860, cw = W - 220, chh = 250;
-    g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 3;
-    if (g.roundRect) { g.beginPath(); g.roundRect(cx, cy, cw, chh, 26); g.fill(); g.stroke(); }
-    else { g.fillRect(cx, cy, cw, chh); g.strokeRect(cx, cy, cw, chh); }
-    function fit(txt, maxW, size, wt) {
-      g.font = (wt || 700) + ' ' + size + 'px "thmanyah sans"';
-      var w = g.measureText(txt).width;
-      return w <= maxW ? size : Math.max(17, Math.floor(size * maxW / w));
-    }
-    function row(y, label, value) {
-      g.textAlign = 'right';
-      T(label, W - 170, y, 28, INK2, 'thmanyah sans', 500);
-      g.textAlign = 'left';
-      T(value, 170, y, fit(value, 560, 33, 700), INK, 'thmanyah sans', 700);
+    function T(txt, x, y, size, color, fam, wt, align) {
+      g.font = (wt || 700) + ' ' + size + 'px ' + (fam || 'Rabie');
+      g.fillStyle = color;
+      g.textAlign = align || 'center';
+      g.fillText(txt, x, y);
       g.textAlign = 'center';
     }
-    if (kind === 'camp') {
-      row(cy + 62, 'الامتحان', examLabel(rec.item_key));
-      row(cy + 130, 'الدرجة', ar(rec.score) + ' من ' + ar(rec.total) + '  ·  النسبة ' + ar(Math.round(rec.pct)) + '٪');
-    } else {
-      row(cy + 62, 'الامتحانات', ar(rec.exams) + (rec.exams > 2 ? ' امتحانات' : ' امتحان'));
-      row(cy + 130, 'المجموع', ar(rec.score) + ' من ' + ar(rec.total) + '  ·  النسبة ' + ar(Math.round(rec.pct)) + '٪');
+    function tw(txt, size, fam, wt) {
+      g.font = (wt || 700) + ' ' + size + 'px ' + (fam || 'Rabie');
+      return g.measureText(txt).width;
     }
-    row(cy + 198, 'المركز', ar(rec.rnk) + (place ? ' (' + place + ')' : '') + '  ·  ' + todayAr());
-    /* كود التحقق */
-    g.fillStyle = BUTTER;
-    if (g.roundRect) { g.beginPath(); g.roundRect(W / 2 - 210, 1160, 420, 76, 20); g.fill(); }
-    else { g.fillRect(W / 2 - 210, 1160, 420, 76); }
-    T('كود التحقق  ' + String(rec.code || ''), W / 2, 1210, 34, INK, 'thmanyah sans', 700);
+    g.direction = 'rtl'; g.textBaseline = 'alphabetic';
+    /* خلفية + نقط خفيفة */
+    g.fillStyle = BG; g.fillRect(0, 0, W, H);
+    g.fillStyle = 'rgba(17,14,31,.035)';
+    for (var yy = 14; yy < H; yy += 28) {
+      for (var xx = 14; xx < W; xx += 28) { g.beginPath(); g.arc(xx, yy, 1, 0, 6.2832); g.fill(); }
+    }
+    /* الإطار */
+    rr(38, 38, W - 76, H - 76, 12, null, TEAL, 3);
+    rr(54, 54, W - 108, H - 108, 6, null, 'rgba(15,118,110,.35)', 1);
+    /* الرأس */
+    T('ذاكرلي', W / 2, 120, 38, TEAL, 'Rabie', 800);
+    rr(W / 2 - 28, 138, 56, 3, 1.5, TANG);
+    T('شهادة تفوق', W / 2, 252, 66, INK, 'Rabie', 800);
+    T('تُمنح هذه الشهادة إلى', W / 2, 308, 24, MUT, 'thmanyah sans', 500);
+    /* الاسم */
+    T(rec.name, W / 2, 442, 108, INK, 'Rabie', 800);
+    rr(W / 2 - 180, 472, 360, 1, 0.5, '#d9d2c2');
+    /* جملة المركز */
+    var place = certPlace(rec.rnk);
+    var s1 = 'لحصوله على', s2 = 'المركز ' + (place || ar(rec.rnk)), s3 = kind === 'camp' ? 'في أوائل امتحان الشامل' : 'في أوائل امتحانات الأبواب';
+    var w1 = tw(s1, 27, 'thmanyah sans', 500), w2 = tw(s2, 24, 'thmanyah sans', 800) + 44, w3 = tw(s3, 27, 'thmanyah sans', 500), gp = 12;
+    var xr = W / 2 + (w1 + w2 + w3 + gp * 2) / 2;
+    T(s1, xr, 540, 27, INK2, 'thmanyah sans', 500, 'right');
+    xr -= w1 + gp;
+    rr(xr - w2, 509, w2, 42, 21, TEAL);
+    T(s2, xr - w2 / 2, 538, 24, '#ffffff', 'thmanyah sans', 800);
+    xr -= w2 + gp;
+    T(s3, xr, 540, 27, INK2, 'thmanyah sans', 500, 'right');
+    T('بارك الله فيك، ونتمنى لك التوفيق في اللي جاي', W / 2, 594, 22, MUT, 'thmanyah sans', 500);
+    /* كروت البيانات */
+    var cx0 = 104, cx1 = W - 104, gc = 14, half = (cx1 - cx0 - gc) / 2;
+    function card(x, y, w, h, label, value, rowMode) {
+      rr(x, y, w, h, 16, PAPER, BORDER, 1);
+      if (rowMode) {
+        T(label, x + w - 24, y + h / 2 + 9, 19, MUT, 'thmanyah sans', 500, 'right');
+        T(value, x + 24, y + h / 2 + 9, 25, INK, 'thmanyah sans', 800, 'left');
+      } else {
+        T(label, x + w - 24, y + 38, 19, MUT, 'thmanyah sans', 500, 'right');
+        T(value, x + w - 24, y + 74, 25, INK, 'thmanyah sans', 800, 'right');
+      }
+    }
+    card(cx0, 640, cx1 - cx0, 96, 'الامتحان', examLabel(rec.item_key), true);
+    card(cx1 - half, 752, half, 108, 'الدرجة', ar(rec.score) + ' من ' + ar(rec.total), false);
+    card(cx0, 752, half, 108, 'النسبة', ar(Math.round(rec.pct)) + '٪', false);
+    card(cx1 - half, 874, half, 108, 'المركز', place || ar(rec.rnk), false);
+    card(cx0, 874, half, 108, 'التاريخ', todayAr(), false);
+    /* فاصل الفوتر */
+    rr(104, 1042, W - 208, 1, 0.5, 'rgba(15,118,110,.18)');
+    /* الختم */
+    seal(g, 104 + 96, 1220, 92, TEAL);
+    /* كود التحقق واللينك */
+    var mx = W - 104;
+    rr(mx - 238, 1160, 238, 46, 12, BUTTER);
+    T('كود التحقق · ' + String(rec.code || ''), mx - 119, 1190, 21, TEAL_D, 'thmanyah sans', 700);
     g.direction = 'ltr';
-    T('ali-ahmed-eg.github.io/study', W / 2, 1290, 30, COB, 'thmanyah sans', 700);
+    T('ali-ahmed-eg.github.io/study', mx, 1256, 21, TEAL, 'thmanyah sans', 700, 'right');
     g.direction = 'rtl';
-    T('شهادة صادرة من منصة ذاكرلي — تالتة ثانوي ٢٠٢٧', W / 2, 1340, 26, INK2, 'thmanyah sans', 500);
+    T('شهادة صادرة من منصة ذاكرلي — تالتة ثانوي ٢٠٢٧', mx, 1300, 18, MUT, 'thmanyah sans', 500, 'right');
     return cv;
+  }
+
+  /* ختم دائري: ذاكرلي · منصة تالتة ثانوي · ٢٠٢٦/٢٠٢٧ */
+  function seal(g, cx, cy, r, col) {
+    g.save();
+    g.translate(cx, cy);
+    g.rotate(-9 * Math.PI / 180);
+    g.strokeStyle = col; g.fillStyle = col;
+    g.lineWidth = r / 19; g.beginPath(); g.arc(0, 0, r, 0, 6.2832); g.stroke();
+    g.lineWidth = r / 58; g.beginPath(); g.arc(0, 0, r * 0.9, 0, 6.2832); g.stroke();
+    g.setLineDash([r / 30, r / 17]); g.lineWidth = r / 95;
+    g.beginPath(); g.arc(0, 0, r * 0.84, 0, 6.2832); g.stroke();
+    g.setLineDash([]);
+    g.textAlign = 'center'; g.direction = 'rtl';
+    g.font = '800 ' + Math.round(r * 0.35) + 'px Rabie';
+    g.fillText('ذاكرلي', 0, -r * 0.36);
+    g.font = '800 ' + Math.round(r * 0.78) + 'px Rabie';
+    g.fillText('ذ', 0, r * 0.26);
+    g.font = '700 ' + Math.round(r * 0.175) + 'px "thmanyah sans"';
+    g.fillText('منصة تالتة ثانوي', 0, r * 0.55);
+    g.fillText('٢٠٢٦ / ٢٠٢٧', 0, r * 0.74);
+    g.restore();
+    g.textAlign = 'center';
   }
 
   function ptLine(k, v) { return '<div class="ptrow"><span>' + k + '</span><b>' + ar(v || 0) + '</b></div>'; }
