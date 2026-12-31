@@ -3347,7 +3347,14 @@
 
   /* ملفات ملازم المعسكرات ٢–٧ بقت في باكت خاص على السيرفر (مش في الريبو) */
   function campStorageKey(f) {
-    var m = /(?:^|\/)([^\/]+-booklet\.pdf)$/i.exec(String(f || ''));
+    /* كل ملازم المعسكرات في الباكت الخاص. أسماء الملفات اتغيّرت من -booklet لـ -full،
+       فبنجرّب اسم الباكت القديم (-booklet.pdf) الأول، وبعده اسم الملف نفسه. */
+    var s = String(f || '');
+    var m = /(?:^|\/)([^\/]+?)(?:-full(?:-v\d+)?|-booklet)?\.pdf$/i.exec(s);
+    return m ? (m[1] + '-booklet.pdf') : '';
+  }
+  function campFileKey(f) {
+    var m = /(?:^|\/)([^\/]+\.pdf)$/i.exec(String(f || ''));
     return m ? m[1] : '';
   }
   function renderCampBooklet(id, n) {
@@ -3425,21 +3432,23 @@
       if (!v) { campPaid = false; refuse(''); return; }
       campPaid = true;
       /* الملفات كلها في باكت خاص: لينك مؤقت بدل اللينك المباشر */
-      if (!key) { openBooklet(file, false); return; }
-      /* الملف في الباكت الخاص؛ ولو مش موجود فيه بنفتح نسخة الريبو لو موجودة، وغير كده بنخفي الملزمة */
-      function repoFallback() {
-        return fetch(file, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
-          if (r && r.ok) openBooklet(file, false); else hideBooklet();
+      if (!key && !campFileKey(file)) { hideBooklet(); return; }
+      /* الملف في الباكت الخاص بس: مفيش رجوع لنسخة الريبو، عشان اللينك المباشر مايفضلش شغّال */
+      var key2 = campFileKey(file);
+      function hideOrTry2() {
+        if (!key2 || key2 === key || !Store.signedUrl) { hideBooklet(); return; }
+        Store.signedUrl('camps', key2, 900).then(function (u) {
+          return fetch(u, { method: 'HEAD' }).then(function (r) {
+            if (r && r.ok) openBooklet(u, true); else hideBooklet();
+          }, function () { hideBooklet(); });
         }, function () { hideBooklet(); });
       }
-      if (!Store.signedUrl) { repoFallback(); return; }
+      if (!Store.signedUrl) { hideBooklet(); return; }
       return Store.signedUrl('camps', key, 900).then(function (u) {
         return fetch(u, { method: 'HEAD' }).then(function (r) {
-          if (r && r.ok) openBooklet(u, true); else repoFallback();
-        }, function () { repoFallback(); });
-      }, function () {
-        repoFallback();
-      });
+          if (r && r.ok) openBooklet(u, true); else hideOrTry2();
+        }, function () { hideOrTry2(); });
+      }, function () { hideOrTry2(); });
     }, function () {
       /* السيرفر مش راد: المشترك اللي دفع قبل كده بيفتح الملازم اللي ملفاتها في الريبو زي ٥٨٩ */
       if (!key && paidCache()) { openBooklet(file, false); return; }
