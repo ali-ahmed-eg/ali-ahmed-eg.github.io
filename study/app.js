@@ -839,7 +839,6 @@
         bellHtml() +
         '<button class="ic" id="out" aria-label="خروج">' + PI.logout + '</button>' +
       '</header>' +
-      '<div class="greetimg"><img src="img/samar.jpg" alt="" width="1080" height="1080" loading="eager" decoding="async"></div>' +
       waBanner() +
       '<section class="dash-hero">' +
         '<div class="dh-top"><span class="kicker">تالتة ثانوي</span>' +

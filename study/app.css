@@ -1311,7 +1311,3 @@ html.pal-3{
 .nr-btn{border:2px solid #1d1a24;background:#eee;border-radius:10px;padding:6px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .nr-btn.on{background:#2f9e44;border-color:#2f9e44;color:#fff}
 
-/* صورة الترحيب في أول الصفحة الرئيسية */
-.greetimg{margin:12px 14px 16px;padding:0}
-.greetimg img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 6px 18px rgba(0,0,0,.10)}
-@media (min-width:760px){.greetimg{max-width:520px;margin:16px auto 20px}}
