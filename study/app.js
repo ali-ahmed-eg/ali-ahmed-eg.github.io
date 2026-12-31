@@ -4240,7 +4240,7 @@
     g.textAlign = 'center';
   }
 
-  function ptLine(k, v) { return '<div class="ptrow"><span>' + k + '</span><b>' + ar(v || 0) + '</b></div>'; }
+  function ptLine(k, v) { return '<div class="ptrow"><span>' + k + '</span><b>' + ar(v || 0) + '<i>نقطة</i></b></div>'; }
 
   /* ---------- طريقة المذاكرة ---------- */
   var sf = { track: 'all', q: '' };

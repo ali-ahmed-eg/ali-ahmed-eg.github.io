@@ -978,7 +978,8 @@ html.pal-3{
 .bfacade .bplay{width:52px;height:52px;font-size:20px;background:#fff;color:var(--verm);
   box-shadow:0 0 0 5px rgba(255,255,255,.22)}
 .bfacade .bfac{font-size:15px;font-weight:800;color:#fff}
-.ptrow b{display:inline-block;min-width:30px;text-align:center;background:rgba(255,255,255,.18);
+.ptrow b i{font-style:normal;font-size:10.5px;font-weight:800;opacity:.72;margin-inline-start:4px}
+.ptrow b{display:inline-block;min-width:52px;text-align:center;background:rgba(255,255,255,.18);
   border-radius:9px;padding:1px 7px;line-height:1.5}
 .ptbig b{background:rgba(255,255,255,.18);border-radius:14px;padding:0 16px 4px}
 
