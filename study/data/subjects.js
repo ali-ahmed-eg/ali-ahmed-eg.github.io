@@ -2292,8 +2292,8 @@ window.SUBJECTS = [
           { "t": "تطور خريطة العالم السياسية — الفيديو الكامل", "dur": "10:59", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@58aa779/videos/geo-4.mp4", "poster": "videos/geo-4-shot.jpg" }
         ],
         "pdf": {
-          "t": "ملزمة تطور خريطة العالم السياسية — ١٢ صفحة + امتحان ٢٠ سؤال",
-          "url": "files/geo-u2b-booklet.pdf"
+          "t": "ملزمة تطور خريطة العالم السياسية — ١٩ صفحة + خط زمني + امتحان ٢٠ سؤال بمفاتيح",
+          "url": "files/geo-u2b-full.pdf"
         }
       },
       {
