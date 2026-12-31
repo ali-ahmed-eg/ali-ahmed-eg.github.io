@@ -2207,8 +2207,8 @@ window.SUBJECTS = [
           { "t": "الجزء ٤: الاستقلالات وعواملها", "dur": "3:26", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@7c27ce5/videos/hist-6-4.mp4", "poster": "videos/hist-6-4-shot.jpg" }
         ],
         "pdf": {
-          "t": "ملزمة التوسع الاستعماري بعد الحرب الأولى — ١٢ صفحة + امتحان ٢٠ سؤال",
-          "url": "files/hist-ch6-booklet.pdf"
+          "t": "ملزمة التوسع الاستعماري بعد الحرب الأولى — ١٥ صفحة + امتحان ٢٥ سؤال",
+          "url": "files/hist-ch6-full.pdf"
         }
       },
       {
