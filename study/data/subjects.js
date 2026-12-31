@@ -2250,8 +2250,8 @@ window.SUBJECTS = [
           { "t": "الدولة في الجغرافيا السياسية — الفيديو الكامل", "dur": "10:08", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@77ea6dd/videos/geo-1.mp4", "poster": "videos/geo-1-shot.jpg" }
         ],
         "pdf": {
-          "t": "ملزمة الدولة في الجغرافيا السياسية — ١٢ صفحة + امتحان ٢٠ سؤال",
-          "url": "files/geo-u1-booklet.pdf"
+          "t": "ملزمة الدولة في الجغرافيا السياسية — ٢٠ صفحة + امتحان ٢٠ سؤال + مراجعة شاملة",
+          "url": "files/geo-u1-full.pdf"
         }
       },
       {
