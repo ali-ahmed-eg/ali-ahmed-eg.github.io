@@ -2280,8 +2280,8 @@ window.SUBJECTS = [
           { "t": "الحدود السياسية: مفهومها وأنواعها — الفيديو الكامل", "dur": "10:03", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@b181b1e/videos/geo-3.mp4", "poster": "videos/geo-3-shot.jpg" }
         ],
         "pdf": {
-          "t": "ملزمة الحدود السياسية — ١٢ صفحة + امتحان ٢٠ سؤال",
-          "url": "files/geo-u2-booklet.pdf"
+          "t": "ملزمة الحدود السياسية — ١٩ صفحة + امتحان ٢٠ سؤال بمفاتيح",
+          "url": "files/geo-u2-full.pdf"
         }
       },
       {
