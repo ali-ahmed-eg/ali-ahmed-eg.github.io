@@ -2192,8 +2192,8 @@ window.SUBJECTS = [
           { "t": "الجزء ٤: ليبيا ومراكش والمقاومة", "dur": "4:01", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@3724f52/videos/hist-5-4.mp4", "poster": "videos/hist-5-4-shot.jpg" }
         ],
         "pdf": {
-          "t": "ملزمة التوسع الاستعماري قبل الحرب الأولى — ١٢ صفحة + امتحان ٢٠ سؤال",
-          "url": "files/hist-ch5-booklet.pdf"
+          "t": "ملزمة التوسع الاستعماري قبل الحرب الأولى — ١٩ صفحة + امتحان ٢٥ سؤال",
+          "url": "files/hist-ch5-full.pdf"
         }
       },
       {
