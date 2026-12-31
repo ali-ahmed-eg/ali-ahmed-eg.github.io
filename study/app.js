@@ -151,7 +151,7 @@
   }
   var WA_GROUP_AT = Date.parse('2026-12-26T13:00:00Z');
   var NEW_FEATURES_AT = Date.parse('2026-12-26T21:00:00+02:00');
-  var PLATFORM_NOTICE_AT = Date.parse('2026-12-31T23:15:00+02:00');
+  var PLATFORM_NOTICE_AT = Date.parse('2026-12-31T22:30:00+02:00');
   var WA_BANNER_KEY = 'wa_group_banner_seen_v1';
   /* بانر جروب الواتساب: بيظهر لحد ما الطالب يدوس عليه أو يقفله */
   function waBanner() {
