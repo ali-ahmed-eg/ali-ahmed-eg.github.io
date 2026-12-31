@@ -1582,7 +1582,7 @@ window.SUBJECTS = [
         "n": 7,
         "name": "Unit 6: Let’s hang out",
         "pdf": {
-          "t": "ملزمة الوحدة السادسة — Let’s Hang Out!",
+          "t": "ملزمة الوحدة السادسة — Let’s Hang Out! (١٢ صفحة + السؤال المنقول + امتحان بمفاتيح)",
           "url": "files/english-u6-booklet.pdf"
         },
         "exam": 6,
