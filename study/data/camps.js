@@ -356,7 +356,7 @@ window.CAMPS = [
      "alt": [
       {"u": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/day2-film-v1/day2-film.mp4", "min": 32, "label": "جودة أعلى 1080p"}
      ],
-     "solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@f967204/videos/geo-solve-2.mp4",
+     "solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@193d4ec/videos/geo-solve-2-v2.mp4",
      "solveMin": 11
     },
     "booklet": "files/geo-u1b-booklet.pdf"
