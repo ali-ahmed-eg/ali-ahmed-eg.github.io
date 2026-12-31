@@ -933,7 +933,7 @@ window.SUBJECTS = [
         "exam": 4,
         "pdf": {
           "t": "ملزمة الباب الرابع: الكيمياء الكهربية",
-          "url": "files/chemistry-ch4-booklet.pdf"
+          "url": "files/chemistry-ch4-full.pdf"
         }
       },
       {
