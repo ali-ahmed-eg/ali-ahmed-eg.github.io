@@ -695,7 +695,7 @@ window.CAMPS = [
      "solve": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/stat-d2-solve-v4/stat-d2-solve.mp4",
      "solveMin": 12
     },
-    "booklet": "files/stat-d2-booklet.pdf"
+    "booklet": "files/stat-d2-full.pdf"
    },
    {
     "n": 3,
@@ -710,7 +710,7 @@ window.CAMPS = [
      "solve": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/stat-d3-v2/stat-d3-solve.mp4",
      "solveMin": 11
     },
-    "booklet": "files/stat-d3-booklet.pdf"
+    "booklet": "files/stat-d3-full.pdf"
    }
   ]
  }
