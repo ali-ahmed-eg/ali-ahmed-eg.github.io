@@ -2922,7 +2922,7 @@
     var h = '<div class="dsteps"><div class="ds-h"><b>خطوات اليوم</b><span>' + (need ? ar(campStepsCount(d.n, cp, d)) + ' من ' + ar(need) : 'مفيش خطوات متاحة النهاردة') + '</span></div>';
     function soon(icon, title) {
       return '<div class="dstep soon"><span class="ds-chk">' + icon + '</span>' +
-        '<span class="ds-tx">' + title + ' — هينزل قريب، ومش مطلوب منك عشان تكمّل</span></div>';
+        '<span class="ds-tx"><b>' + title + '</b><small>مش متاح دلوقتي، ومش مطلوب منك عشان تكمّل</small></span></div>';
     }
     h += av.ex ? row(st.ex, '▶', 'اتفرج على فيديو الشرح', ar(_m.ex || fl.explainMin || 0) + ' دقيقة', 'ex')
                : soon('▶', 'فيديو الشرح');
