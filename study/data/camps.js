@@ -620,7 +620,7 @@ window.CAMPS = [
     "more": [{"ch": 2, "parts": [1, 2, 3, 4, 5]}],
     "min": 57,
     "exam": 1,
-    "booklet": "files/english-u1-booklet.pdf"
+    "booklet": "files/english-u1-booklet-v2.pdf"
    },
    {
     "n": 2,
