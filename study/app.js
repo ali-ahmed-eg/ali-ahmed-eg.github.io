@@ -3639,21 +3639,30 @@
       campPaid = true;
       /* الملفات كلها في باكت خاص: لينك مؤقت بدل اللينك المباشر */
       if (!key) { hideBooklet(); return; }
-      /* الملف في الباكت الخاص بس: مفيش رجوع لنسخة الريبو، عشان اللينك المباشر مايفضلش شغّال */
-      function hideOrTry2() {
-        if (!keyOld || keyOld === key || !Store.signedUrl) { hideBooklet(); return; }
-        Store.signedUrl('camps', keyOld, 900).then(function (u) {
-          return fetch(u, { method: 'HEAD' }).then(function (r) {
-            if (r && r.ok) openBooklet(u, true); else hideBooklet();
-          }, function () { hideBooklet(); });
-        }, function () { hideBooklet(); });
+      /* الملف في الباكت الخاص بس: مفيش رجوع لنسخة الريبو، عشان اللينك المباشر مايفضلش شغّال.
+         لو الاسم الحالي فشل (لينك مؤقت وقع أو الملف اتغيّر اسمه) بنجرّب الأسماء البديلة في نفس الباكت. */
+      function bookletKeys() {
+        var list = [];
+        function add(k) { if (k && list.indexOf(k) < 0) list.push(k); }
+        add(key); add(keyOld);
+        var m = /^(.+?)(-booklet|-full)?(-v\d+)?\.pdf$/i.exec(String(key || ''));
+        if (m) {
+          add(m[1] + '-booklet.pdf'); add(m[1] + '-full.pdf');
+          add(m[1] + '-booklet-v2.pdf'); add(m[1] + '-full-v2.pdf');
+        }
+        return list;
       }
       if (!Store.signedUrl) { hideBooklet(); return; }
-      return Store.signedUrl('camps', key, 900).then(function (u) {
-        return fetch(u, { method: 'HEAD' }).then(function (r) {
-          if (r && r.ok) openBooklet(u, true); else hideOrTry2();
-        }, function () { hideOrTry2(); });
-      }, function () { hideOrTry2(); });
+      var bkKeys = bookletKeys();
+      function tryKey(i) {
+        if (i >= bkKeys.length) { hideBooklet(); return; }
+        Store.signedUrl('camps', bkKeys[i], 900).then(function (u) {
+          return fetch(u, { method: 'HEAD' }).then(function (r) {
+            if (r && r.ok) openBooklet(u, true); else tryKey(i + 1);
+          }, function () { tryKey(i + 1); });
+        }, function () { tryKey(i + 1); });
+      }
+      return tryKey(0);
     }, function () {
       /* السيرفر مش راد: المشترك اللي دفع قبل كده بيفتح الملازم اللي ملفاتها في الريبو زي ٥٨٩ */
       if (!key && paidCache()) { openBooklet(file, false); return; }
