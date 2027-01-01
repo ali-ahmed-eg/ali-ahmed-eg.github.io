@@ -343,19 +343,20 @@
   function setTheme(c) { document.body.className = c; document.documentElement.setAttribute('data-theme', c); }
   window.addEventListener('hashchange', function () { route(); arFix(app); });
 
-  /* ---------- لوحة المالك: توليد أكواد الاشتراك ---------- */
+  /* ---------- صفحة المالك: الإحصائيات + توليد أكواد الاشتراك ---------- */
   function renderOwner() {
     setTheme('theme-dash');
     app.innerHTML = '<div class="app">' +
       '<header class="appbar">' +
         '<a class="mk mkp" href="#/home" aria-label="ذاكرلي"></a>' +
-        '<span class="appbar-title">أكواد الاشتراك</span>' +
+        '<span class="appbar-title">الإحصائيات</span>' +
       '</header>' +
       '<section style="padding:16px 16px 40px">' +
-        '<h1 class="display" style="font-size:24px;margin:8px 0 4px">توليد أكواد</h1>' +
-        '<p style="color:#666;font-size:14.5px;margin:0 0 12px">كل كود بيستخدم مرة واحدة على حساب واحد.</p>' +
         '<div id="owmsg" style="font-size:15px;color:#666;padding:10px 0">بنتأكد من الصلاحية…</div>' +
-        '<div id="owform" style="display:none">' +
+        '<div id="owbody" style="display:none">' +
+          '<div id="owstats" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 6px"></div>' +
+          '<h2 class="sec-t" style="margin:22px 0 6px">توليد أكواد الاشتراك</h2>' +
+          '<p style="color:#666;font-size:14.5px;margin:0 0 10px">كل كود بيستخدم مرة واحدة على حساب واحد.</p>' +
           '<label style="display:block;margin:10px 0 6px;font-weight:700">النوع</label>' +
           '<select id="owkind" style="width:100%;padding:12px;border-radius:12px;border:2px solid #ddd;font-size:16px;font-family:inherit">' +
             '<option value="full">سنوي — المنصة كلها (١٥٠ جنيه)</option>' +
@@ -368,9 +369,19 @@
         '</div>' +
       '</section></div>';
     if (!window.Store || !Store.rpc || !Store.currentUser()) { location.hash = '#/login'; return; }
-    Store.rpc('owner_visits', {}).then(function () {
+    Store.rpc('owner_visits', {}).then(function (res) {
+      var v = (res && res[0]) || res || {};
+      var box = document.getElementById('owstats');
+      function cell(lbl, val) {
+        return '<div style="background:#f2f8f3;border:2px solid #cfe3d4;border-radius:14px;padding:12px;text-align:center">' +
+          '<div style="font-size:26px;font-weight:800;color:#14683f">' + ar(val || 0) + '</div>' +
+          '<div style="font-size:13.5px;color:#5a6b60;margin-top:2px">' + lbl + '</div></div>';
+      }
+      if (box) box.innerHTML = cell('زوار النهاردة', v.today_visitors) + cell('زيارات النهاردة', v.today_hits) +
+        cell('زوار الأسبوع', v.week_visitors) + cell('زيارات الأسبوع', v.week_hits) +
+        cell('كل الزوار', v.all_visitors) + cell('كل الزيارات', v.all_hits);
       var m = document.getElementById('owmsg'); if (m) m.style.display = 'none';
-      var f = document.getElementById('owform'); if (f) f.style.display = 'block';
+      var b = document.getElementById('owbody'); if (b) b.style.display = 'block';
       var go = document.getElementById('owgo');
       if (!go) return;
       go.onclick = function () {
@@ -381,8 +392,8 @@
         out.textContent = 'بنجهز…';
         var fn = kind === 'camp' ? 'owner_issue_camp_codes' : 'owner_issue_platform_codes';
         var args = kind === 'camp' ? { p_n: n } : { p_n: n, p_kind: 'full', p_price: 150 };
-        Store.rpc(fn, args).then(function (res) {
-          var list = Array.isArray(res) ? res : [res];
+        Store.rpc(fn, args).then(function (res2) {
+          var list = Array.isArray(res2) ? res2 : [res2];
           out.innerHTML = '<div style="background:#f2f8f3;border:2px solid #cfe3d4;border-radius:14px;padding:14px">' +
             '<div style="font-weight:700;margin-bottom:10px">' + ar(list.length) + ' كود جديد — مستخدمينش</div>' +
             '<pre id="owlist" dir="ltr" style="font-size:18px;line-height:2;margin:0;white-space:pre-wrap;font-family:monospace">' + list.join('\n') + '</pre>' +
@@ -431,7 +442,7 @@
     if (seg[0] === 'subjects') return renderSubjects();
     if (seg[0] === 'soon') return renderSoon(seg[1] || '');
     if (seg[0] === 'me') return renderMe();
-    if (seg[0] === 'owner') return renderOwner();
+    if (seg[0] === 'owner' || seg[0] === 'stats') return renderOwner();
     if (seg[0] === 'schedule') return renderSchedule();
     if (seg[0] === 'notifs') return renderNotifs();
     if (seg[0] === 'notes') return renderNotes();
