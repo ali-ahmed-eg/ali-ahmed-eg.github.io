@@ -125,7 +125,9 @@ window.CAMPS = [
     "min": 20,
     "films": {
      "explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camp6-explain-v1/camp6-explain.mp4",
-     "explainMin": 22
+     "explainMin": 22,
+     "solve": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camp6-solve-v1/camp6-solve.mp4",
+     "solveMin": 14
     }
    },
    {
