@@ -290,7 +290,7 @@ window.CAMPS = [
     ],
     "min": 42,
     "exam": 3,
-    "booklet": "files/physics-ch3-booklet.pdf"
+    "booklet": "files/physics-ch3-booklet-v2.pdf"
    },
    {
     "n": 4,
@@ -1042,7 +1042,7 @@ window.CAMPS = [
    "ch": 3,
    "lessonCh": 3,
    "exam": 3,
-   "booklet": "files/physics-ch3-booklet.pdf"
+   "booklet": "files/physics-ch3-booklet-v2.pdf"
   },
   {
    "n": 34,
