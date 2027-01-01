@@ -225,7 +225,7 @@ window.CAMPS = [
     ],
     "min": 149,
     "exam": 4,
-    "booklet": "files/chemistry-ch4-full.pdf"
+    "booklet": "files/chemistry-ch4-full-v2.pdf"
    },
    {
     "n": 5,
@@ -1002,7 +1002,7 @@ window.CAMPS = [
    "ch": 4,
    "lessonCh": 4,
    "exam": 4,
-   "booklet": "files/chemistry-ch4-full.pdf"
+   "booklet": "files/chemistry-ch4-full-v2.pdf"
   },
   {
    "n": 30,
