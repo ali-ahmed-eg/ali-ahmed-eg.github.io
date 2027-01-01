@@ -308,7 +308,6 @@ window.CAMPS = [
    }
   ]
  },
-
  {
   "id": "midyear-geo",
   "name": "معسكر جغرافيا — الجزء الأول",
@@ -333,7 +332,11 @@ window.CAMPS = [
      "explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/day1-film-v2/day1-film-1080p.mp4",
      "explainMin": 42,
      "alt": [
-      {"u": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/day1-film-v1/day1-film-720p.mp4", "min": 40, "label": "جودة أقل 720p"}
+      {
+       "u": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/day1-film-v1/day1-film-720p.mp4",
+       "min": 40,
+       "label": "جودة أقل 720p"
+      }
      ],
      "solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@42eaa6d/videos/geo-solve-1-v4.mp4",
      "solveMin": 11
@@ -354,7 +357,11 @@ window.CAMPS = [
      "explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/day2-film-v1/day2-film-720p.mp4",
      "explainMin": 32,
      "alt": [
-      {"u": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/day2-film-v1/day2-film.mp4", "min": 32, "label": "جودة أعلى 1080p"}
+      {
+       "u": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/day2-film-v1/day2-film.mp4",
+       "min": 32,
+       "label": "جودة أعلى 1080p"
+      }
      ],
      "solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@193d4ec/videos/geo-solve-2-v2.mp4",
      "solveMin": 11
@@ -375,7 +382,11 @@ window.CAMPS = [
      "explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/day3-film-v1/day3-film-720p.mp4",
      "explainMin": 25,
      "alt": [
-      {"u": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/day3-film-v1/day3-film.mp4", "min": 25, "label": "جودة أعلى 1080p"}
+      {
+       "u": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/day3-film-v1/day3-film.mp4",
+       "min": 25,
+       "label": "جودة أعلى 1080p"
+      }
      ],
      "solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@e6f79c4/videos/geo-solve-3-v2.mp4",
      "solveMin": 11
@@ -456,14 +467,14 @@ window.CAMPS = [
   "name": "معسكر تاريخ — الجزء الأول",
   "sub": "تاريخ",
   "subject": "history",
-  "start": "2027-01-06",
-  "end": "2027-01-09",
+  "start": "2027-01-08",
+  "end": "2027-01-13",
   "openHour": 6,
-  "blurb": "٤ معسكرات من ٦ لـ ٩ يناير على فصول الترم الأول الأربعة، كل يوم فيديو شرح وفيديو حل وامتحان وملزمة.",
+  "blurb": "٦ معسكرات من ٨ لـ ١٣ يناير على فصول الترم الأول، كل يوم فيديو شرح وفيديو حل وامتحان وملزمة.",
   "days": [
    {
     "n": 1,
-    "date": "2027-01-11",
+    "date": "2027-01-08",
     "title": "معسكر الحملة الفرنسية على مصر والشام",
     "ch": 1,
     "parts": [
@@ -482,7 +493,7 @@ window.CAMPS = [
    },
    {
     "n": 2,
-    "date": "2027-01-12",
+    "date": "2027-01-09",
     "title": "معسكر بناء الدولة الحديثة في مصر",
     "ch": 2,
     "parts": [
@@ -501,8 +512,8 @@ window.CAMPS = [
    },
    {
     "n": 3,
-    "date": "2027-01-13",
-    "title": "معسكر مصر منذ الثورة العربية حتى الحرب العالمية الأولى",
+    "date": "2027-01-10",
+    "title": "معسكر مصر منذ الثورة العرابية حتى الحرب العالمية الأولى",
     "ch": 3,
     "parts": [
      1,
@@ -520,7 +531,7 @@ window.CAMPS = [
    },
    {
     "n": 4,
-    "date": "2027-01-14",
+    "date": "2027-01-11",
     "title": "معسكر مصر بعد الحرب العالمية الأولى",
     "ch": 4,
     "parts": [
@@ -536,6 +547,36 @@ window.CAMPS = [
      "solveMin": 13
     },
     "booklet": "files/hist-ch4-full-v2.pdf"
+   },
+   {
+    "n": 5,
+    "date": "2027-01-12",
+    "title": "معسكر التوسع الاستعماري في البلاد العربية قبل الحرب العالمية الأولى",
+    "ch": 5,
+    "parts": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "min": 20,
+    "exam": 105,
+    "booklet": "files/hist-ch5-full.pdf"
+   },
+   {
+    "n": 6,
+    "date": "2027-01-13",
+    "title": "معسكر التوسع الاستعماري بعد الحرب العالمية الأولى وحتى الاستقلال",
+    "ch": 6,
+    "parts": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "min": 20,
+    "exam": 106,
+    "booklet": "files/hist-ch6-full.pdf"
    }
   ]
  },
@@ -544,44 +585,68 @@ window.CAMPS = [
   "name": "معسكر عربي — الجزء الأول",
   "sub": "لغة عربية",
   "subject": "arabic",
-  "start": "2027-01-18",
-  "end": "2027-01-22",
+  "start": "2027-01-14",
+  "end": "2027-01-18",
   "openHour": 6,
-  "blurb": "٥ معسكرات من ١٨ لـ٢٢ يناير: النحو، البلاغة، الأدب، النصوص والقراءة، قصة الأيام — كل يوم باب كامل بفيديوهاته وامتحانه وملزمته.",
+  "blurb": "٥ معسكرات من ١٤ لـ١٨ يناير: النحو، البلاغة، الأدب، النصوص والقراءة، قصة الأيام — كل يوم باب كامل بفيديوهاته وامتحانه وملزمته.",
   "days": [
    {
     "n": 1,
-    "date": "2027-01-18",
+    "date": "2027-01-14",
     "title": "معسكر النحو",
     "ch": 1,
-    "parts": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    "parts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
     "min": 94,
     "exam": 1,
     "booklet": "files/arabic-ch1-booklet-v2.pdf"
    },
    {
     "n": 2,
-    "date": "2027-01-19",
+    "date": "2027-01-15",
     "title": "معسكر البلاغة",
     "ch": 2,
-    "parts": [1],
+    "parts": [
+     1
+    ],
     "min": 20,
     "exam": 2,
     "booklet": "files/arabic-ch2-booklet-v2.pdf"
    },
    {
     "n": 3,
-    "date": "2027-01-20",
+    "date": "2027-01-16",
     "title": "معسكر الأدب",
     "ch": 3,
-    "parts": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    "parts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
     "min": 134,
     "exam": 3,
     "booklet": "files/arabic-ch3-booklet-v2.pdf"
    },
    {
     "n": 4,
-    "date": "2027-01-21",
+    "date": "2027-01-17",
     "title": "معسكر النصوص والقراءة",
     "ch": 4,
     "parts": [],
@@ -591,10 +656,14 @@ window.CAMPS = [
    },
    {
     "n": 5,
-    "date": "2027-01-22",
+    "date": "2027-01-18",
     "title": "معسكر قصة الأيام + مراجعة",
     "ch": 6,
-    "parts": [1, 2, 3],
+    "parts": [
+     1,
+     2,
+     3
+    ],
     "min": 45,
     "exam": 6,
     "booklet": "files/arabic-ch6-booklet-v2.pdf"
@@ -606,55 +675,116 @@ window.CAMPS = [
   "name": "معسكر إنجليزي — الجزء الأول",
   "sub": "إنجليزي",
   "subject": "english",
-  "start": "2027-01-23",
-  "end": "2027-01-27",
+  "start": "2027-01-19",
+  "end": "2027-01-24",
   "openHour": 6,
-  "blurb": "٥ معسكرات من ٢٣ لـ٢٧ يناير على وحدات الترم الأول: Unit 1+2، Unit 3+4، Unit 5+6، القواعد والترجمة، ومراجعة شاملة.",
+  "blurb": "٦ معسكرات من ١٩ لـ٢٤ يناير على وحدات الترم الأول: Unit 1+2، Unit 3+4، Unit 5+6، القواعد والترجمة، مراجعة شاملة، ومراجعة الوحدات ١–٣.",
   "days": [
    {
     "n": 1,
-    "date": "2027-01-23",
+    "date": "2027-01-19",
     "title": "معسكر Unit 1 + Unit 2",
     "ch": 1,
-    "parts": [1, 2, 3, 4, 5],
-    "more": [{"ch": 2, "parts": [1, 2, 3, 4, 5]}],
+    "parts": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "more": [
+     {
+      "ch": 2,
+      "parts": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     }
+    ],
     "min": 57,
     "exam": 1,
     "booklet": "files/english-u1-booklet-v2.pdf"
    },
    {
     "n": 2,
-    "date": "2027-01-24",
+    "date": "2027-01-20",
     "title": "معسكر Unit 3 + Unit 4",
     "ch": 3,
-    "parts": [1, 2, 3, 4, 5],
-    "more": [{"ch": 5, "parts": [1, 2, 3, 4, 5]}],
+    "parts": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "more": [
+     {
+      "ch": 5,
+      "parts": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     }
+    ],
     "min": 40,
     "exam": 3,
     "booklet": "files/english-u3-booklet-v2.pdf"
    },
    {
     "n": 3,
-    "date": "2027-01-25",
+    "date": "2027-01-21",
     "title": "معسكر Unit 5 + Unit 6 + الرواية",
     "ch": 6,
-    "parts": [1, 2, 3, 4, 5],
-    "more": [{"ch": 7, "parts": [1, 2, 3, 4, 5]}],
+    "parts": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "more": [
+     {
+      "ch": 7,
+      "parts": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     }
+    ],
     "min": 46,
     "exam": 5,
     "booklet": "files/english-u5-booklet-v2.pdf"
    },
    {
     "n": 4,
-    "date": "2027-01-26",
+    "date": "2027-01-22",
     "title": "معسكر القواعد والترجمة",
     "min": 0
    },
    {
     "n": 5,
-    "date": "2027-01-27",
+    "date": "2027-01-23",
     "title": "مراجعة شاملة",
     "min": 0
+   },
+   {
+    "n": 6,
+    "date": "2027-01-24",
+    "title": "معسكر مراجعة الوحدات ١–٣",
+    "ch": 4,
+    "parts": [],
+    "more": [],
+    "min": 20,
+    "booklet": "files/english-u1-3-review-booklet.pdf"
    }
   ]
  },
@@ -663,14 +793,14 @@ window.CAMPS = [
   "name": "معسكر إحصاء — الجزء الأول",
   "sub": "إحصاء",
   "subject": "statistics",
-  "start": "2027-01-15",
-  "end": "2027-01-17",
+  "start": "2027-01-25",
+  "end": "2027-01-30",
   "openHour": 6,
-  "blurb": "٣ أيام من ٢٩ لـ ٣١ يناير: كل يوم باب كامل بفيديو الشرح وفيديو الحل والامتحان والملزمة — وحدات الترم الأول ١–٣.",
+  "blurb": "٦ أيام من ٢٥ لـ ٣٠ يناير: كل يوم باب كامل بفيديو الشرح وفيديو الحل والامتحان والملزمة — الأبواب ١–٥ + مراجعة شاملة.",
   "days": [
    {
     "n": 1,
-    "date": "2027-01-29",
+    "date": "2027-01-25",
     "title": "معسكر الارتباط والانحدار",
     "ch": 1,
     "parts": [],
@@ -684,7 +814,7 @@ window.CAMPS = [
    },
    {
     "n": 2,
-    "date": "2027-01-30",
+    "date": "2027-01-26",
     "title": "معسكر مقاييس متقدمة في الإحصاء",
     "ch": 2,
     "parts": [],
@@ -699,7 +829,7 @@ window.CAMPS = [
    },
    {
     "n": 3,
-    "date": "2027-01-31",
+    "date": "2027-01-27",
     "title": "معسكر الاحتمال",
     "ch": 3,
     "parts": [],
@@ -711,551 +841,573 @@ window.CAMPS = [
      "solveMin": 11
     },
     "booklet": "files/stat-d3-full-v2.pdf"
+   },
+   {
+    "n": 4,
+    "date": "2027-01-28",
+    "title": "معسكر المتغيرات العشوائية والتوزيعات الاحتمالية",
+    "ch": 4,
+    "parts": [],
+    "min": 20
+   },
+   {
+    "n": 5,
+    "date": "2027-01-29",
+    "title": "معسكر التوزيع الطبيعي والتقدير الإحصائي",
+    "ch": 5,
+    "parts": [],
+    "min": 20
+   },
+   {
+    "n": 6,
+    "date": "2027-01-30",
+    "title": "مراجعة شاملة + امتحان المعسكر الشامل",
+    "kind": "final",
+    "min": 30
+   }
+  ]
+ },
+ {
+  "id": "azhar-1",
+  "name": "معسكر الأزهر — الجزء الأول",
+  "sub": "أزهر",
+  "subject": "nahw",
+  "start": "2027-01-01",
+  "end": "2027-02-19",
+  "openHour": 6,
+  "blurb": "٥٠ يوم من ١ يناير لـ١٩ فبراير: النحو ثم البلاغة والأدب والصرف، وبعدهم المواد الشرعية، ثم المواد الكبيرة — كل يوم بيفتح ٦ الصبح.",
+  "days": [
+   {
+    "n": 1,
+    "date": "2027-01-01",
+    "title": "معسكر النحو — اليوم الأول: الشرح والملزمة",
+    "subj": "nahw",
+    "exam": 606,
+    "booklet": "files/nahw-ch1-booklet.pdf"
+   },
+   {
+    "n": 2,
+    "date": "2027-01-02",
+    "title": "معسكر النحو — اليوم الثاني: المراجعة",
+    "subj": "nahw",
+    "kind": "review",
+    "chs": [
+     1
+    ],
+    "booklet": "files/nahw-ch1-booklet.pdf"
+   },
+   {
+    "n": 3,
+    "date": "2027-01-03",
+    "title": "معسكر البلاغة — اليوم الأول: الشرح والملزمة",
+    "subj": "balagha",
+    "exam": 608,
+    "booklet": "files/balagh-ch1-full.pdf"
+   },
+   {
+    "n": 4,
+    "date": "2027-01-04",
+    "title": "معسكر البلاغة — اليوم الثاني: المراجعة",
+    "subj": "balagha",
+    "kind": "review",
+    "chs": [
+     1
+    ],
+    "booklet": "files/balagh-ch1-full.pdf"
+   },
+   {
+    "n": 5,
+    "date": "2027-01-05",
+    "title": "معسكر الأدب وفنون الكتابة — اليوم الأول: الشرح والملزمة",
+    "subj": "adab",
+    "exam": 609,
+    "booklet": "files/adab-ch1-booklet.pdf"
+   },
+   {
+    "n": 6,
+    "date": "2027-01-06",
+    "title": "معسكر الأدب وفنون الكتابة — اليوم الثاني: المراجعة",
+    "subj": "adab",
+    "kind": "review",
+    "chs": [
+     1
+    ],
+    "booklet": "files/adab-ch1-booklet.pdf"
+   },
+   {
+    "n": 7,
+    "date": "2027-01-07",
+    "title": "معسكر الصرف — اليوم الأول: الشرح والملزمة",
+    "subj": "sarf",
+    "exam": 607,
+    "booklet": "files/sarf-ch1-booklet.pdf"
+   },
+   {
+    "n": 8,
+    "date": "2027-01-08",
+    "title": "معسكر الصرف — اليوم الثاني: المراجعة",
+    "subj": "sarf",
+    "kind": "review",
+    "chs": [
+     1
+    ],
+    "booklet": "files/sarf-ch1-booklet.pdf"
+   },
+   {
+    "n": 9,
+    "date": "2027-01-09",
+    "title": "معسكر القرآن الكريم — اليوم الأول: الشرح والملزمة",
+    "subj": "quran",
+    "exam": 601,
+    "booklet": "files/qur-ch1-booklet.pdf"
+   },
+   {
+    "n": 10,
+    "date": "2027-01-10",
+    "title": "معسكر القرآن الكريم — اليوم الثاني: المراجعة",
+    "subj": "quran",
+    "kind": "review",
+    "chs": [
+     1
+    ],
+    "booklet": "files/qur-ch1-booklet.pdf"
+   },
+   {
+    "n": 11,
+    "date": "2027-01-11",
+    "title": "معسكر التوحيد — اليوم الأول: الشرح والملزمة",
+    "subj": "tawheed",
+    "exam": 602,
+    "booklet": "files/taw-ch1-booklet.pdf"
+   },
+   {
+    "n": 12,
+    "date": "2027-01-12",
+    "title": "معسكر التوحيد — اليوم الثاني: المراجعة",
+    "subj": "tawheed",
+    "kind": "review",
+    "chs": [
+     1
+    ],
+    "booklet": "files/taw-ch1-booklet.pdf"
+   },
+   {
+    "n": 13,
+    "date": "2027-01-13",
+    "title": "معسكر التفسير — اليوم الأول: الشرح والملزمة",
+    "subj": "tafseer",
+    "exam": 603,
+    "booklet": "files/taf-ch1-booklet.pdf"
+   },
+   {
+    "n": 14,
+    "date": "2027-01-14",
+    "title": "معسكر التفسير — اليوم الثاني: المراجعة",
+    "subj": "tafseer",
+    "kind": "review",
+    "chs": [
+     1
+    ],
+    "booklet": "files/taf-ch1-booklet.pdf"
+   },
+   {
+    "n": 15,
+    "date": "2027-01-15",
+    "title": "معسكر الحديث — اليوم الأول: الشرح والملزمة",
+    "subj": "hadeeth",
+    "exam": 604,
+    "booklet": "files/had-ch1-booklet.pdf"
+   },
+   {
+    "n": 16,
+    "date": "2027-01-16",
+    "title": "معسكر الحديث — اليوم الثاني: المراجعة",
+    "subj": "hadeeth",
+    "kind": "review",
+    "chs": [
+     1
+    ],
+    "booklet": "files/had-ch1-booklet.pdf"
+   },
+   {
+    "n": 17,
+    "date": "2027-01-17",
+    "title": "معسكر الفقه — اليوم الأول: الشرح والملزمة",
+    "subj": "fiqh",
+    "exam": 605,
+    "booklet": "files/fiq-ch1-booklet.pdf"
+   },
+   {
+    "n": 18,
+    "date": "2027-01-18",
+    "title": "معسكر الفقه — اليوم الثاني: المراجعة",
+    "subj": "fiqh",
+    "kind": "review",
+    "chs": [
+     1
+    ],
+    "booklet": "files/fiq-ch1-booklet.pdf"
+   },
+   {
+    "n": 19,
+    "date": "2027-01-19",
+    "title": "معسكر الاقتصاد — اليوم الأول: الشرح والملزمة",
+    "subj": "econ",
+    "exam": 701,
+    "booklet": "files/econ-ch1-booklet.pdf"
+   },
+   {
+    "n": 20,
+    "date": "2027-01-20",
+    "title": "معسكر الاقتصاد — اليوم الثاني: المراجعة",
+    "subj": "econ",
+    "kind": "review",
+    "chs": [
+     1
+    ],
+    "booklet": "files/econ-ch1-booklet.pdf"
+   },
+   {
+    "n": 21,
+    "date": "2027-01-21",
+    "title": "معسكر الأحياء — اليوم الأول",
+    "subj": "biology",
+    "ch": 1,
+    "lessonCh": 1,
+    "exam": 2,
+    "booklet": "files/biology-ch1-full.pdf"
+   },
+   {
+    "n": 22,
+    "date": "2027-01-22",
+    "title": "معسكر الأحياء — اليوم الثاني",
+    "subj": "biology",
+    "ch": 2,
+    "lessonCh": 2,
+    "exam": 3,
+    "booklet": "files/biology-ch2-full.pdf"
+   },
+   {
+    "n": 23,
+    "date": "2027-01-23",
+    "title": "معسكر الأحياء — اليوم الثالث",
+    "subj": "biology",
+    "ch": 3,
+    "lessonCh": 3,
+    "exam": 4,
+    "booklet": "files/biology-ch3-full.pdf"
+   },
+   {
+    "n": 24,
+    "date": "2027-01-24",
+    "title": "معسكر الأحياء — اليوم الرابع",
+    "subj": "biology",
+    "ch": 4,
+    "lessonCh": 4,
+    "exam": 5
+   },
+   {
+    "n": 25,
+    "date": "2027-01-25",
+    "title": "معسكر الأحياء — اليوم الخامس",
+    "subj": "biology",
+    "ch": 5,
+    "lessonCh": 5,
+    "exam": 6,
+    "booklet": "files/biology-ch5-booklet.pdf"
+   },
+   {
+    "n": 26,
+    "date": "2027-01-26",
+    "title": "معسكر الكيمياء — اليوم الأول",
+    "subj": "chemistry",
+    "ch": 1,
+    "lessonCh": 1,
+    "exam": 1,
+    "booklet": "files/chem-transitions-full.pdf"
+   },
+   {
+    "n": 27,
+    "date": "2027-01-27",
+    "title": "معسكر الكيمياء — اليوم الثاني",
+    "subj": "chemistry",
+    "ch": 2,
+    "lessonCh": 2,
+    "exam": 2,
+    "booklet": "files/chemistry-ch2-full-v3.pdf"
+   },
+   {
+    "n": 28,
+    "date": "2027-01-28",
+    "title": "معسكر الكيمياء — اليوم الثالث",
+    "subj": "chemistry",
+    "ch": 3,
+    "lessonCh": 3,
+    "exam": 3,
+    "booklet": "files/chemistry-ch3-full-v2.pdf"
+   },
+   {
+    "n": 29,
+    "date": "2027-01-29",
+    "title": "معسكر الكيمياء — اليوم الرابع",
+    "subj": "chemistry",
+    "ch": 4,
+    "lessonCh": 4,
+    "exam": 4,
+    "booklet": "files/chemistry-ch4-full-v2.pdf"
+   },
+   {
+    "n": 30,
+    "date": "2027-01-30",
+    "title": "معسكر الكيمياء — اليوم الخامس",
+    "subj": "chemistry",
+    "ch": 5,
+    "lessonCh": 5,
+    "exam": 5,
+    "booklet": "files/chemistry-ch5-full.pdf"
+   },
+   {
+    "n": 31,
+    "date": "2027-01-31",
+    "title": "معسكر الفيزياء — اليوم الأول",
+    "subj": "physics",
+    "ch": 1,
+    "lessonCh": 1,
+    "exam": 1,
+    "booklet": "files/physics-ch1-full-v2.pdf"
+   },
+   {
+    "n": 32,
+    "date": "2027-02-01",
+    "title": "معسكر الفيزياء — اليوم الثاني",
+    "subj": "physics",
+    "ch": 2,
+    "lessonCh": 2,
+    "exam": 2,
+    "booklet": "files/physics-ch2-booklet.pdf"
+   },
+   {
+    "n": 33,
+    "date": "2027-02-02",
+    "title": "معسكر الفيزياء — اليوم الثالث",
+    "subj": "physics",
+    "ch": 3,
+    "lessonCh": 3,
+    "exam": 3,
+    "booklet": "files/physics-ch3-booklet-v2.pdf"
+   },
+   {
+    "n": 34,
+    "date": "2027-02-03",
+    "title": "معسكر الفيزياء — اليوم الرابع",
+    "subj": "physics",
+    "ch": 4,
+    "lessonCh": 4,
+    "exam": 4,
+    "booklet": "files/physics-ch4-booklet.pdf"
+   },
+   {
+    "n": 35,
+    "date": "2027-02-04",
+    "title": "معسكر الفيزياء — اليوم الخامس",
+    "subj": "physics",
+    "ch": 5,
+    "lessonCh": 5,
+    "exam": 5,
+    "booklet": "files/physics-u2-modern-booklet.pdf"
+   },
+   {
+    "n": 36,
+    "date": "2027-02-05",
+    "title": "معسكر الرياضيات — اليوم الأول",
+    "subj": "math",
+    "ch": 1,
+    "lessonCh": 1,
+    "exam": 85,
+    "booklet": "files/math-ch1-booklet.pdf"
+   },
+   {
+    "n": 37,
+    "date": "2027-02-06",
+    "title": "معسكر الرياضيات — اليوم الثاني",
+    "subj": "math",
+    "ch": 2,
+    "lessonCh": 2,
+    "exam": 86,
+    "booklet": "files/math-ch2-booklet.pdf"
+   },
+   {
+    "n": 38,
+    "date": "2027-02-07",
+    "title": "معسكر الرياضيات — اليوم الثالث",
+    "subj": "math",
+    "ch": 3,
+    "lessonCh": 3,
+    "exam": 87,
+    "booklet": "files/math-ch3-booklet.pdf"
+   },
+   {
+    "n": 39,
+    "date": "2027-02-08",
+    "title": "معسكر الرياضيات — اليوم الرابع",
+    "subj": "math",
+    "ch": 4,
+    "lessonCh": 4,
+    "exam": 88,
+    "booklet": "files/math-ch4-booklet.pdf"
+   },
+   {
+    "n": 40,
+    "date": "2027-02-09",
+    "title": "معسكر الرياضيات — اليوم الخامس: مراجعة الأبواب الأربعة",
+    "subj": "math",
+    "kind": "review",
+    "chs": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "n": 41,
+    "date": "2027-02-10",
+    "title": "معسكر الجغرافيا — اليوم الأول: البابان 1 و2",
+    "subj": "geography",
+    "ch": 1,
+    "lessonChs": [
+     1,
+     2
+    ],
+    "more": [
+     {
+      "ch": 2,
+      "subj": "geography"
+     }
+    ],
+    "exam": 201,
+    "booklet": "files/geo-u1-full-v2.pdf"
+   },
+   {
+    "n": 42,
+    "date": "2027-02-11",
+    "title": "معسكر الجغرافيا — اليوم الثاني: البابان 3 و4",
+    "subj": "geography",
+    "ch": 3,
+    "lessonChs": [
+     3,
+     4
+    ],
+    "more": [
+     {
+      "ch": 4,
+      "subj": "geography"
+     }
+    ],
+    "exam": 203,
+    "booklet": "files/geo-u2-full-v3.pdf"
+   },
+   {
+    "n": 43,
+    "date": "2027-02-12",
+    "title": "معسكر الجغرافيا — اليوم الثالث: البابان 5 و6",
+    "subj": "geography",
+    "ch": 5,
+    "lessonChs": [
+     5,
+     6
+    ],
+    "more": [
+     {
+      "ch": 6,
+      "subj": "geography"
+     }
+    ],
+    "exam": 205,
+    "booklet": "files/geo-u2c-full-v3.pdf"
+   },
+   {
+    "n": 44,
+    "date": "2027-02-13",
+    "title": "معسكر الجغرافيا — اليوم الرابع: البابان 7 و8",
+    "subj": "geography",
+    "ch": 7,
+    "lessonChs": [
+     7,
+     8
+    ],
+    "more": [
+     {
+      "ch": 8,
+      "subj": "geography"
+     }
+    ],
+    "exam": 207,
+    "booklet": "files/geo-u3-full-v4.pdf"
+   },
+   {
+    "n": 45,
+    "date": "2027-02-14",
+    "title": "معسكر الجغرافيا — اليوم الخامس: البابان 9 و10",
+    "subj": "geography",
+    "ch": 9,
+    "lessonChs": [
+     9,
+     10
+    ],
+    "more": [
+     {
+      "ch": 10,
+      "subj": "geography"
+     }
+    ],
+    "exam": 209,
+    "booklet": "files/geo-u4-booklet.pdf"
+   },
+   {
+    "n": 46,
+    "date": "2027-02-15",
+    "title": "معسكر الإحصاء — اليوم الأول",
+    "subj": "statistics",
+    "ch": 1,
+    "lessonCh": 1,
+    "exam": 5011,
+    "booklet": "files/stat-ch1-booklet.pdf"
+   },
+   {
+    "n": 47,
+    "date": "2027-02-16",
+    "title": "معسكر الإحصاء — اليوم الثاني",
+    "subj": "statistics",
+    "ch": 2,
+    "lessonCh": 2,
+    "exam": 5012
+   },
+   {
+    "n": 48,
+    "date": "2027-02-17",
+    "title": "معسكر الإحصاء — اليوم الثالث",
+    "subj": "statistics",
+    "ch": 3,
+    "lessonCh": 3,
+    "exam": 5013
+   },
+   {
+    "n": 49,
+    "date": "2027-02-18",
+    "title": "معسكر الإحصاء — اليوم الرابع",
+    "subj": "statistics",
+    "ch": 4,
+    "lessonCh": 4
+   },
+   {
+    "n": 50,
+    "date": "2027-02-19",
+    "title": "معسكر الإحصاء — اليوم الخامس",
+    "subj": "statistics",
+    "ch": 5,
+    "lessonCh": 5
    }
   ]
  }
-,
-{
- "id": "azhar-1",
- "name": "معسكر الأزهر — الجزء الأول",
- "sub": "أزهر",
- "subject": "nahw",
- "start": "2027-01-01",
- "end": "2027-02-19",
- "openHour": 6,
- "blurb": "٥٠ يوم من ١ يناير لـ١٩ فبراير: النحو ثم البلاغة والأدب والصرف، وبعدهم المواد الشرعية، ثم المواد الكبيرة — كل يوم بيفتح ٦ الصبح.",
- "days": [
-  {
-   "n": 1,
-   "date": "2027-01-01",
-   "title": "معسكر النحو — اليوم الأول: الشرح والملزمة",
-   "subj": "nahw",
-   "exam": 606,
-   "booklet": "files/nahw-ch1-booklet.pdf"
-  },
-  {
-   "n": 2,
-   "date": "2027-01-02",
-   "title": "معسكر النحو — اليوم الثاني: المراجعة",
-   "subj": "nahw",
-   "kind": "review",
-   "chs": [
-    1
-   ],
-   "booklet": "files/nahw-ch1-booklet.pdf"
-  },
-  {
-   "n": 3,
-   "date": "2027-01-03",
-   "title": "معسكر البلاغة — اليوم الأول: الشرح والملزمة",
-   "subj": "balagha",
-   "exam": 608,
-   "booklet": "files/balagh-ch1-full.pdf"
-  },
-  {
-   "n": 4,
-   "date": "2027-01-04",
-   "title": "معسكر البلاغة — اليوم الثاني: المراجعة",
-   "subj": "balagha",
-   "kind": "review",
-   "chs": [
-    1
-   ],
-   "booklet": "files/balagh-ch1-full.pdf"
-  },
-  {
-   "n": 5,
-   "date": "2027-01-05",
-   "title": "معسكر الأدب وفنون الكتابة — اليوم الأول: الشرح والملزمة",
-   "subj": "adab",
-   "exam": 609,
-   "booklet": "files/adab-ch1-booklet.pdf"
-  },
-  {
-   "n": 6,
-   "date": "2027-01-06",
-   "title": "معسكر الأدب وفنون الكتابة — اليوم الثاني: المراجعة",
-   "subj": "adab",
-   "kind": "review",
-   "chs": [
-    1
-   ],
-   "booklet": "files/adab-ch1-booklet.pdf"
-  },
-  {
-   "n": 7,
-   "date": "2027-01-07",
-   "title": "معسكر الصرف — اليوم الأول: الشرح والملزمة",
-   "subj": "sarf",
-   "exam": 607,
-   "booklet": "files/sarf-ch1-booklet.pdf"
-  },
-  {
-   "n": 8,
-   "date": "2027-01-08",
-   "title": "معسكر الصرف — اليوم الثاني: المراجعة",
-   "subj": "sarf",
-   "kind": "review",
-   "chs": [
-    1
-   ],
-   "booklet": "files/sarf-ch1-booklet.pdf"
-  },
-  {
-   "n": 9,
-   "date": "2027-01-09",
-   "title": "معسكر القرآن الكريم — اليوم الأول: الشرح والملزمة",
-   "subj": "quran",
-   "exam": 601,
-   "booklet": "files/qur-ch1-booklet.pdf"
-  },
-  {
-   "n": 10,
-   "date": "2027-01-10",
-   "title": "معسكر القرآن الكريم — اليوم الثاني: المراجعة",
-   "subj": "quran",
-   "kind": "review",
-   "chs": [
-    1
-   ],
-   "booklet": "files/qur-ch1-booklet.pdf"
-  },
-  {
-   "n": 11,
-   "date": "2027-01-11",
-   "title": "معسكر التوحيد — اليوم الأول: الشرح والملزمة",
-   "subj": "tawheed",
-   "exam": 602,
-   "booklet": "files/taw-ch1-booklet.pdf"
-  },
-  {
-   "n": 12,
-   "date": "2027-01-12",
-   "title": "معسكر التوحيد — اليوم الثاني: المراجعة",
-   "subj": "tawheed",
-   "kind": "review",
-   "chs": [
-    1
-   ],
-   "booklet": "files/taw-ch1-booklet.pdf"
-  },
-  {
-   "n": 13,
-   "date": "2027-01-13",
-   "title": "معسكر التفسير — اليوم الأول: الشرح والملزمة",
-   "subj": "tafseer",
-   "exam": 603,
-   "booklet": "files/taf-ch1-booklet.pdf"
-  },
-  {
-   "n": 14,
-   "date": "2027-01-14",
-   "title": "معسكر التفسير — اليوم الثاني: المراجعة",
-   "subj": "tafseer",
-   "kind": "review",
-   "chs": [
-    1
-   ],
-   "booklet": "files/taf-ch1-booklet.pdf"
-  },
-  {
-   "n": 15,
-   "date": "2027-01-15",
-   "title": "معسكر الحديث — اليوم الأول: الشرح والملزمة",
-   "subj": "hadeeth",
-   "exam": 604,
-   "booklet": "files/had-ch1-booklet.pdf"
-  },
-  {
-   "n": 16,
-   "date": "2027-01-16",
-   "title": "معسكر الحديث — اليوم الثاني: المراجعة",
-   "subj": "hadeeth",
-   "kind": "review",
-   "chs": [
-    1
-   ],
-   "booklet": "files/had-ch1-booklet.pdf"
-  },
-  {
-   "n": 17,
-   "date": "2027-01-17",
-   "title": "معسكر الفقه — اليوم الأول: الشرح والملزمة",
-   "subj": "fiqh",
-   "exam": 605,
-   "booklet": "files/fiq-ch1-booklet.pdf"
-  },
-  {
-   "n": 18,
-   "date": "2027-01-18",
-   "title": "معسكر الفقه — اليوم الثاني: المراجعة",
-   "subj": "fiqh",
-   "kind": "review",
-   "chs": [
-    1
-   ],
-   "booklet": "files/fiq-ch1-booklet.pdf"
-  },
-  {
-   "n": 19,
-   "date": "2027-01-19",
-   "title": "معسكر الاقتصاد — اليوم الأول: الشرح والملزمة",
-   "subj": "econ",
-   "exam": 701,
-   "booklet": "files/econ-ch1-booklet.pdf"
-  },
-  {
-   "n": 20,
-   "date": "2027-01-20",
-   "title": "معسكر الاقتصاد — اليوم الثاني: المراجعة",
-   "subj": "econ",
-   "kind": "review",
-   "chs": [
-    1
-   ],
-   "booklet": "files/econ-ch1-booklet.pdf"
-  },
-  {
-   "n": 21,
-   "date": "2027-01-21",
-   "title": "معسكر الأحياء — اليوم الأول",
-   "subj": "biology",
-   "ch": 1,
-   "lessonCh": 1,
-   "exam": 2,
-   "booklet": "files/biology-ch1-full.pdf"
-  },
-  {
-   "n": 22,
-   "date": "2027-01-22",
-   "title": "معسكر الأحياء — اليوم الثاني",
-   "subj": "biology",
-   "ch": 2,
-   "lessonCh": 2,
-   "exam": 3,
-   "booklet": "files/biology-ch2-full.pdf"
-  },
-  {
-   "n": 23,
-   "date": "2027-01-23",
-   "title": "معسكر الأحياء — اليوم الثالث",
-   "subj": "biology",
-   "ch": 3,
-   "lessonCh": 3,
-   "exam": 4,
-   "booklet": "files/biology-ch3-full.pdf"
-  },
-  {
-   "n": 24,
-   "date": "2027-01-24",
-   "title": "معسكر الأحياء — اليوم الرابع",
-   "subj": "biology",
-   "ch": 4,
-   "lessonCh": 4,
-   "exam": 5
-  },
-  {
-   "n": 25,
-   "date": "2027-01-25",
-   "title": "معسكر الأحياء — اليوم الخامس",
-   "subj": "biology",
-   "ch": 5,
-   "lessonCh": 5,
-   "exam": 6,
-   "booklet": "files/biology-ch5-booklet.pdf"
-  },
-  {
-   "n": 26,
-   "date": "2027-01-26",
-   "title": "معسكر الكيمياء — اليوم الأول",
-   "subj": "chemistry",
-   "ch": 1,
-   "lessonCh": 1,
-   "exam": 1,
-   "booklet": "files/chem-transitions-full.pdf"
-  },
-  {
-   "n": 27,
-   "date": "2027-01-27",
-   "title": "معسكر الكيمياء — اليوم الثاني",
-   "subj": "chemistry",
-   "ch": 2,
-   "lessonCh": 2,
-   "exam": 2,
-   "booklet": "files/chemistry-ch2-full-v3.pdf"
-  },
-  {
-   "n": 28,
-   "date": "2027-01-28",
-   "title": "معسكر الكيمياء — اليوم الثالث",
-   "subj": "chemistry",
-   "ch": 3,
-   "lessonCh": 3,
-   "exam": 3,
-   "booklet": "files/chemistry-ch3-full-v2.pdf"
-  },
-  {
-   "n": 29,
-   "date": "2027-01-29",
-   "title": "معسكر الكيمياء — اليوم الرابع",
-   "subj": "chemistry",
-   "ch": 4,
-   "lessonCh": 4,
-   "exam": 4,
-   "booklet": "files/chemistry-ch4-full-v2.pdf"
-  },
-  {
-   "n": 30,
-   "date": "2027-01-30",
-   "title": "معسكر الكيمياء — اليوم الخامس",
-   "subj": "chemistry",
-   "ch": 5,
-   "lessonCh": 5,
-   "exam": 5,
-   "booklet": "files/chemistry-ch5-full.pdf"
-  },
-  {
-   "n": 31,
-   "date": "2027-01-31",
-   "title": "معسكر الفيزياء — اليوم الأول",
-   "subj": "physics",
-   "ch": 1,
-   "lessonCh": 1,
-   "exam": 1,
-   "booklet": "files/physics-ch1-full-v2.pdf"
-  },
-  {
-   "n": 32,
-   "date": "2027-02-01",
-   "title": "معسكر الفيزياء — اليوم الثاني",
-   "subj": "physics",
-   "ch": 2,
-   "lessonCh": 2,
-   "exam": 2,
-   "booklet": "files/physics-ch2-booklet.pdf"
-  },
-  {
-   "n": 33,
-   "date": "2027-02-02",
-   "title": "معسكر الفيزياء — اليوم الثالث",
-   "subj": "physics",
-   "ch": 3,
-   "lessonCh": 3,
-   "exam": 3,
-   "booklet": "files/physics-ch3-booklet-v2.pdf"
-  },
-  {
-   "n": 34,
-   "date": "2027-02-03",
-   "title": "معسكر الفيزياء — اليوم الرابع",
-   "subj": "physics",
-   "ch": 4,
-   "lessonCh": 4,
-   "exam": 4,
-   "booklet": "files/physics-ch4-booklet.pdf"
-  },
-  {
-   "n": 35,
-   "date": "2027-02-04",
-   "title": "معسكر الفيزياء — اليوم الخامس",
-   "subj": "physics",
-   "ch": 5,
-   "lessonCh": 5,
-   "exam": 5,
-   "booklet": "files/physics-u2-modern-booklet.pdf"
-  },
-  {
-   "n": 36,
-   "date": "2027-02-05",
-   "title": "معسكر الرياضيات — اليوم الأول",
-   "subj": "math",
-   "ch": 1,
-   "lessonCh": 1,
-   "exam": 85,
-   "booklet": "files/math-ch1-booklet.pdf"
-  },
-  {
-   "n": 37,
-   "date": "2027-02-06",
-   "title": "معسكر الرياضيات — اليوم الثاني",
-   "subj": "math",
-   "ch": 2,
-   "lessonCh": 2,
-   "exam": 86,
-   "booklet": "files/math-ch2-booklet.pdf"
-  },
-  {
-   "n": 38,
-   "date": "2027-02-07",
-   "title": "معسكر الرياضيات — اليوم الثالث",
-   "subj": "math",
-   "ch": 3,
-   "lessonCh": 3,
-   "exam": 87,
-   "booklet": "files/math-ch3-booklet.pdf"
-  },
-  {
-   "n": 39,
-   "date": "2027-02-08",
-   "title": "معسكر الرياضيات — اليوم الرابع",
-   "subj": "math",
-   "ch": 4,
-   "lessonCh": 4,
-   "exam": 88,
-   "booklet": "files/math-ch4-booklet.pdf"
-  },
-  {
-   "n": 40,
-   "date": "2027-02-09",
-   "title": "معسكر الرياضيات — اليوم الخامس: مراجعة الأبواب الأربعة",
-   "subj": "math",
-   "kind": "review",
-   "chs": [
-    1,
-    2,
-    3,
-    4
-   ]
-  },
-  {
-   "n": 41,
-   "date": "2027-02-10",
-   "title": "معسكر الجغرافيا — اليوم الأول: البابان 1 و2",
-   "subj": "geography",
-   "ch": 1,
-   "lessonChs": [
-    1,
-    2
-   ],
-   "more": [
-    {
-     "ch": 2,
-     "subj": "geography"
-    }
-   ],
-   "exam": 201,
-   "booklet": "files/geo-u1-full-v2.pdf"
-  },
-  {
-   "n": 42,
-   "date": "2027-02-11",
-   "title": "معسكر الجغرافيا — اليوم الثاني: البابان 3 و4",
-   "subj": "geography",
-   "ch": 3,
-   "lessonChs": [
-    3,
-    4
-   ],
-   "more": [
-    {
-     "ch": 4,
-     "subj": "geography"
-    }
-   ],
-   "exam": 203,
-   "booklet": "files/geo-u2-full-v3.pdf"
-  },
-  {
-   "n": 43,
-   "date": "2027-02-12",
-   "title": "معسكر الجغرافيا — اليوم الثالث: البابان 5 و6",
-   "subj": "geography",
-   "ch": 5,
-   "lessonChs": [
-    5,
-    6
-   ],
-   "more": [
-    {
-     "ch": 6,
-     "subj": "geography"
-    }
-   ],
-   "exam": 205,
-   "booklet": "files/geo-u2c-full-v3.pdf"
-  },
-  {
-   "n": 44,
-   "date": "2027-02-13",
-   "title": "معسكر الجغرافيا — اليوم الرابع: البابان 7 و8",
-   "subj": "geography",
-   "ch": 7,
-   "lessonChs": [
-    7,
-    8
-   ],
-   "more": [
-    {
-     "ch": 8,
-     "subj": "geography"
-    }
-   ],
-   "exam": 207,
-   "booklet": "files/geo-u3-full-v4.pdf"
-  },
-  {
-   "n": 45,
-   "date": "2027-02-14",
-   "title": "معسكر الجغرافيا — اليوم الخامس: البابان 9 و10",
-   "subj": "geography",
-   "ch": 9,
-   "lessonChs": [
-    9,
-    10
-   ],
-   "more": [
-    {
-     "ch": 10,
-     "subj": "geography"
-    }
-   ],
-   "exam": 209,
-   "booklet": "files/geo-u4-booklet.pdf"
-  },
-  {
-   "n": 46,
-   "date": "2027-02-15",
-   "title": "معسكر الإحصاء — اليوم الأول",
-   "subj": "statistics",
-   "ch": 1,
-   "lessonCh": 1,
-   "exam": 5011,
-   "booklet": "files/stat-ch1-booklet.pdf"
-  },
-  {
-   "n": 47,
-   "date": "2027-02-16",
-   "title": "معسكر الإحصاء — اليوم الثاني",
-   "subj": "statistics",
-   "ch": 2,
-   "lessonCh": 2,
-   "exam": 5012
-  },
-  {
-   "n": 48,
-   "date": "2027-02-17",
-   "title": "معسكر الإحصاء — اليوم الثالث",
-   "subj": "statistics",
-   "ch": 3,
-   "lessonCh": 3,
-   "exam": 5013
-  },
-  {
-   "n": 49,
-   "date": "2027-02-18",
-   "title": "معسكر الإحصاء — اليوم الرابع",
-   "subj": "statistics",
-   "ch": 4,
-   "lessonCh": 4
-  },
-  {
-   "n": 50,
-   "date": "2027-02-19",
-   "title": "معسكر الإحصاء — اليوم الخامس",
-   "subj": "statistics",
-   "ch": 5,
-   "lessonCh": 5
-  }
- ]
-}
 ];
