@@ -90,7 +90,7 @@ window.CAMPS = [
      "solve": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camps-midyear-v1/camp4-solve.mp4",
      "solveMin": 15,
      "explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camp4-explain-bio-v1/camp4-explain.mp4",
-     "explainMin": 12
+     "explainMin": 23
     },
     "min": 20
    },
