@@ -274,7 +274,7 @@ window.CAMPS = [
     ],
     "min": 32,
     "exam": 2,
-    "booklet": "files/physics-ch2-full.pdf"
+    "booklet": "files/physics-ch2-full-v2.pdf"
    },
    {
     "n": 3,
