@@ -597,7 +597,7 @@ window.CAMPS = [
     "parts": [1, 2, 3],
     "min": 45,
     "exam": 6,
-    "booklet": "files/arabic-ch6-booklet.pdf"
+    "booklet": "files/arabic-ch6-booklet-v2.pdf"
    }
   ]
  },
