@@ -567,7 +567,7 @@ window.CAMPS = [
     "parts": [1],
     "min": 20,
     "exam": 2,
-    "booklet": "files/arabic-ch2-booklet.pdf"
+    "booklet": "files/arabic-ch2-booklet-v2.pdf"
    },
    {
     "n": 3,
