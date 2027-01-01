@@ -162,7 +162,7 @@ window.CAMPS = [
     ],
     "min": 90,
     "exam": 1,
-    "booklet": "files/chemistry-ch1-booklet.pdf"
+    "booklet": "files/chemistry-ch1-booklet-v2.pdf"
    },
    {
     "n": 2,
