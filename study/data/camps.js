@@ -535,7 +535,7 @@ window.CAMPS = [
      "solve": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@f9c1fb6/videos/hist-solve-4.mp4",
      "solveMin": 13
     },
-    "booklet": "files/hist-ch4-full.pdf"
+    "booklet": "files/hist-ch4-full-v2.pdf"
    }
   ]
  },
