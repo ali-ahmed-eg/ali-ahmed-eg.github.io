@@ -120,7 +120,11 @@ window.CAMPS = [
     ],
     "exam": 6,
     "booklet": "files/camp6-booklet.pdf",
-    "min": 20
+    "min": 20,
+    "films": {
+     "explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camp6-explain-v1/camp6-explain.mp4",
+     "explainMin": 22
+    }
    },
    {
     "n": 7,
