@@ -848,7 +848,9 @@ window.CAMPS = [
     "title": "معسكر المتغيرات العشوائية والتوزيعات الاحتمالية",
     "ch": 4,
     "parts": [],
-    "min": 20
+    "min": 20,
+    "exam": 5014,
+    "booklet": "files/stat-d4-full.pdf"
    },
    {
     "n": 5,
@@ -856,7 +858,9 @@ window.CAMPS = [
     "title": "معسكر التوزيع الطبيعي والتقدير الإحصائي",
     "ch": 5,
     "parts": [],
-    "min": 20
+    "min": 20,
+    "exam": 5015,
+    "booklet": "files/stat-d5-full.pdf"
    },
    {
     "n": 6,
