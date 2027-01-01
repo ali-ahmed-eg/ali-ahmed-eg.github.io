@@ -271,7 +271,11 @@ window.CAMPS = [
     ],
     "min": 38,
     "exam": 1,
-    "booklet": "files/physics-ch1-full-v2.pdf"
+    "booklet": "files/physics-ch1-full-v2.pdf",
+    "films": {
+     "explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/phys-day1-current-v1/phys-day1.mp4",
+     "explainMin": 38
+    }
    },
    {
     "n": 2,
