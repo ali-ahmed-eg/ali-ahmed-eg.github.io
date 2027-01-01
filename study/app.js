@@ -343,6 +343,66 @@
   function setTheme(c) { document.body.className = c; document.documentElement.setAttribute('data-theme', c); }
   window.addEventListener('hashchange', function () { route(); arFix(app); });
 
+  /* ---------- لوحة المالك: توليد أكواد الاشتراك ---------- */
+  function renderOwner() {
+    setTheme('theme-dash');
+    app.innerHTML = '<div class="app">' +
+      '<header class="appbar">' +
+        '<a class="mk mkp" href="#/home" aria-label="ذاكرلي"></a>' +
+        '<span class="appbar-title">أكواد الاشتراك</span>' +
+      '</header>' +
+      '<section style="padding:16px 16px 40px">' +
+        '<h1 class="display" style="font-size:24px;margin:8px 0 4px">توليد أكواد</h1>' +
+        '<p style="color:#666;font-size:14.5px;margin:0 0 12px">كل كود بيستخدم مرة واحدة على حساب واحد.</p>' +
+        '<div id="owmsg" style="font-size:15px;color:#666;padding:10px 0">بنتأكد من الصلاحية…</div>' +
+        '<div id="owform" style="display:none">' +
+          '<label style="display:block;margin:10px 0 6px;font-weight:700">النوع</label>' +
+          '<select id="owkind" style="width:100%;padding:12px;border-radius:12px;border:2px solid #ddd;font-size:16px;font-family:inherit">' +
+            '<option value="full">سنوي — المنصة كلها (١٥٠ جنيه)</option>' +
+            '<option value="camp">معسكرات منتصف العام</option>' +
+          '</select>' +
+          '<label style="display:block;margin:14px 0 6px;font-weight:700">عدد الأكواد</label>' +
+          '<input id="owcount" type="number" min="1" max="100" value="10" dir="ltr" style="width:100%;padding:12px;border-radius:12px;border:2px solid #ddd;font-size:16px">' +
+          '<button id="owgo" class="btn btn-cobalt" style="margin-top:16px;width:100%">ولّد الأكواد</button>' +
+          '<div id="owout" style="margin-top:16px"></div>' +
+        '</div>' +
+      '</section></div>';
+    if (!window.Store || !Store.rpc || !Store.currentUser()) { location.hash = '#/login'; return; }
+    Store.rpc('owner_visits', {}).then(function () {
+      var m = document.getElementById('owmsg'); if (m) m.style.display = 'none';
+      var f = document.getElementById('owform'); if (f) f.style.display = 'block';
+      var go = document.getElementById('owgo');
+      if (!go) return;
+      go.onclick = function () {
+        var n = parseInt((document.getElementById('owcount').value || '0'), 10);
+        var kind = document.getElementById('owkind').value;
+        var out = document.getElementById('owout');
+        if (!n || n < 1 || n > 100) { out.textContent = 'اكتب عدد من ١ لـ ١٠٠'; return; }
+        out.textContent = 'بنجهز…';
+        var fn = kind === 'camp' ? 'owner_issue_camp_codes' : 'owner_issue_platform_codes';
+        var args = kind === 'camp' ? { p_n: n } : { p_n: n, p_kind: 'full', p_price: 150 };
+        Store.rpc(fn, args).then(function (res) {
+          var list = Array.isArray(res) ? res : [res];
+          out.innerHTML = '<div style="background:#f2f8f3;border:2px solid #cfe3d4;border-radius:14px;padding:14px">' +
+            '<div style="font-weight:700;margin-bottom:10px">' + ar(list.length) + ' كود جديد — مستخدمينش</div>' +
+            '<pre id="owlist" dir="ltr" style="font-size:18px;line-height:2;margin:0;white-space:pre-wrap;font-family:monospace">' + list.join('\n') + '</pre>' +
+            '<button id="owcopy" class="btn btn-cobalt" style="margin-top:12px;width:100%">انسخ الكل</button></div>';
+          var cp = document.getElementById('owcopy');
+          if (cp) cp.onclick = function () {
+            var txt = list.join('\n');
+            if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { toast('اتنسخ'); }, function () { toast(txt); });
+            else toast(txt);
+          };
+        }, function (e) {
+          out.textContent = 'حصل خطأ: ' + ((e && (e.message || e.error_description)) || e);
+        });
+      };
+    }, function () {
+      var m = document.getElementById('owmsg');
+      if (m) m.textContent = 'الصفحة دي لصاحب المنصة بس.';
+    });
+  }
+
   function route() {
     if (examTimer) { clearInterval(examTimer); examTimer = null; }
     if (window.__sprintStop) { try { window.__sprintStop(); } catch (e) {} window.__sprintStop = null; }
@@ -371,6 +431,7 @@
     if (seg[0] === 'subjects') return renderSubjects();
     if (seg[0] === 'soon') return renderSoon(seg[1] || '');
     if (seg[0] === 'me') return renderMe();
+    if (seg[0] === 'owner') return renderOwner();
     if (seg[0] === 'schedule') return renderSchedule();
     if (seg[0] === 'notifs') return renderNotifs();
     if (seg[0] === 'notes') return renderNotes();
