@@ -324,7 +324,11 @@ window.CAMPS = [
     "title": "مراجعة وحل مسائل على الأبواب ١–٣",
     "kind": "review",
     "min": 60,
-    "exam": 102
+    "exam": 102,
+    "films": {
+     "explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/phys-day4-review-v1/phys-day4.mp4",
+     "explainMin": 58
+    }
    },
    {
     "n": 5,
