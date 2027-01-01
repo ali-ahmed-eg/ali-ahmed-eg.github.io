@@ -2153,16 +2153,11 @@ window.SUBJECTS = [
       },
       {
         "n": 3,
-        "name": "مصر منذ الثورة العربية حتى الحرب العالمية الأولى",
+        "name": "مصر منذ الثورة العرابية حتى الحرب العالمية الأولى (١٨٨١–١٩١٤)",
         "exam": 103,
-        "parts": [
-          { "t": "الجزء ١: الحماية والحرب العالمية الأولى", "dur": "3:33", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@6bcb487/videos/hist-3-1.mp4", "poster": "videos/hist-3-1-shot.jpg" },
-          { "t": "الجزء ٢: الثورة العربية وثورة ١٩١٩", "dur": "3:04", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@6bcb487/videos/hist-3-2.mp4", "poster": "videos/hist-3-2-shot.jpg" },
-          { "t": "الجزء ٣: أحداث ١٩١٩ ولجنة ملنر", "dur": "2:41", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@6bcb487/videos/hist-3-3.mp4", "poster": "videos/hist-3-3-shot.jpg" },
-          { "t": "الجزء ٤: الاستقلال الناقص ودستور ١٩٢٣", "dur": "3:04", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@6bcb487/videos/hist-3-4.mp4", "poster": "videos/hist-3-4-shot.jpg" }
-        ],
+        "parts": [],
         "pdf": {
-          "t": "ملزمة مصر والثورة العربية والحرب الأولى — ١٩ صفحة + امتحان ٢٥ سؤال",
+          "t": "ملزمة الحركة الوطنية والثورة العرابية (١٨٧٩–١٨٨٢) — شرح وخريطة زمنية وأسئلة",
           "url": "files/hist-ch3-full.pdf"
         }
       },
@@ -2171,13 +2166,17 @@ window.SUBJECTS = [
         "name": "مصر بعد الحرب العالمية الأولى",
         "exam": 104,
         "parts": [
-          { "t": "الجزء ١: من ١٩٢٢ لمعاهدة ١٩٣٦", "dur": "3:33", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@15aac96/videos/hist-4-1.mp4", "poster": "videos/hist-4-1-shot.jpg" },
-          { "t": "الجزء ٢: الحرب العالمية الثانية و١٩٤٨", "dur": "2:37", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@15aac96/videos/hist-4-2.mp4", "poster": "videos/hist-4-2-shot.jpg" },
-          { "t": "الجزء ٣: ٢٣ يوليو والإنجازات", "dur": "2:39", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@15aac96/videos/hist-4-3.mp4", "poster": "videos/hist-4-3-shot.jpg" },
-          { "t": "الجزء ٤: ٥٦ و٦٧ و٧٣ والسلام", "dur": "3:48", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@15aac96/videos/hist-4-4.mp4", "poster": "videos/hist-4-4-shot.jpg" }
+          { "t": "الجزء ١: الحماية والحرب العالمية الأولى", "dur": "3:33", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@6bcb487/videos/hist-3-1.mp4", "poster": "videos/hist-3-1-shot.jpg" },
+          { "t": "الجزء ٢: الثورة العربية وثورة ١٩١٩", "dur": "3:04", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@6bcb487/videos/hist-3-2.mp4", "poster": "videos/hist-3-2-shot.jpg" },
+          { "t": "الجزء ٣: أحداث ١٩١٩ ولجنة ملنر", "dur": "2:41", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@6bcb487/videos/hist-3-3.mp4", "poster": "videos/hist-3-3-shot.jpg" },
+          { "t": "الجزء ٤: الاستقلال الناقص ودستور ١٩٢٣", "dur": "3:04", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@6bcb487/videos/hist-3-4.mp4", "poster": "videos/hist-3-4-shot.jpg" },
+          { "t": "الجزء ٥: من ١٩٢٢ لمعاهدة ١٩٣٦", "dur": "3:33", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@15aac96/videos/hist-4-1.mp4", "poster": "videos/hist-4-1-shot.jpg" },
+          { "t": "الجزء ٦: الحرب العالمية الثانية و١٩٤٨", "dur": "2:37", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@15aac96/videos/hist-4-2.mp4", "poster": "videos/hist-4-2-shot.jpg" },
+          { "t": "الجزء ٧: ٢٣ يوليو والإنجازات", "dur": "2:39", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@15aac96/videos/hist-4-3.mp4", "poster": "videos/hist-4-3-shot.jpg" },
+          { "t": "الجزء ٨: ٥٦ و٦٧ و٧٣ والسلام", "dur": "3:48", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@15aac96/videos/hist-4-4.mp4", "poster": "videos/hist-4-4-shot.jpg" }
         ],
         "pdf": {
-          "t": "ملزمة مصر بعد الحرب العالمية الأولى — ١٩ صفحة + امتحان ٢٥ سؤال",
+          "t": "ملزمة مصر بعد الحرب العالمية الأولى — ٣٨ صفحة (من الحماية ١٩١٤ لكامب ديفيد)",
           "url": "files/hist-ch4-full.pdf"
         }
       },
