@@ -3412,6 +3412,27 @@
     var chNames = blocks.map(function (b) { return b.ch ? (campChap(cp, b.ch, b.subj) || {}).name : null; }).filter(Boolean);
     var ex = ((campEx(cp, d) || {}).exam) || null;
     var qn = ((ex || {}).questions || []).length;
+    /* يوم لسه محتواه ما اتنزلش: بدل صفحة فاضية، بنعرض كارت «قريب» بهوية المنصة */
+    var hasParts = parts.length > 0;
+    var hasFilms = blocks.some(function (b) { var f = b.films || {}; return !!(f.explain || (f.explainParts && f.explainParts.length) || f.solve); });
+    if (!hasParts && !hasFilms && !qn && !d.booklet) {
+      app.innerHTML = '<div class="app">' +
+        '<header class="appbar">' +
+          '<a class="ic" href="#/camps/' + esc(cp.id) + '" aria-label="رجوع">' + PI.back + '</a>' +
+          '<span class="appbar-title">المعسكر ' + ar(d.n) + ' من ' + ar((cp.days || []).length) + '</span>' +
+          '<a class="mk mkp" href="#/home" aria-label="ذاكرلي"></a>' +
+        '</header>' +
+        '<div class="lhead"><div class="lhi">' +
+          '<span class="kicker lime-k">' + esc(campDateTxt(campDayDate(cp, d.n))) + '</span>' +
+          '<b>' + esc(campDayTitle(cp, d)) + '</b>' +
+          '<span>محتوى اليوم ده بيتجهّز</span>' +
+        '</div></div>' +
+        '<div class="soon"><span>قريب</span></div>' +
+        '<div class="nextbar"><a class="btn" href="#/camps/' + esc(cp.id) + '">ارجع للمعسكر</a></div>' +
+      '</div>';
+      window.scrollTo(0, 0);
+      return;
+    }
     var st = campP(d.n, cp).exam;
     var taken = !!(st && st.best != null);
     var done = taken, finished = campDayComplete(d.n, cp, d);
