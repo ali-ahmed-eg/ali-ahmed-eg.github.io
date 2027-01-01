@@ -225,7 +225,11 @@ window.CAMPS = [
     ],
     "min": 149,
     "exam": 4,
-    "booklet": "files/chemistry-ch4-full-v2.pdf"
+    "booklet": "files/chemistry-ch4-full-v2.pdf",
+    "films": {
+     "explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/chem4-electrochem-v1/camp4-electrochem.mp4",
+     "explainMin": 157
+    }
    },
    {
     "n": 5,
