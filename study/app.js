@@ -3483,6 +3483,16 @@
       });
       h += '<div class="vwrap" id="campfilm"></div>';
     }
+    /* مسائل محلولة للباب: بس اللي اليوم بيحددها في d.probs — مش دروس المادة */
+    if (d.probs && d.probs.length && chn && (chn.probs || []).length) {
+      var _pr = d.probs.map(function (pn) { return chn.probs[pn - 1]; }).filter(function (p) { return p && (p.file || p.vid || (p.files && p.files.length)); });
+      if (_pr.length) {
+        h += '<h2 class="sec-t">مسائل محلولة</h2><div class="camprev">' + _pr.map(function (p, i) {
+          return '<div class="filmrow" data-step="so" data-film="' + esc(plist(p)[0]) + '" data-title="' + esc(p.t || ('مسألة محلولة ' + ar(i + 1))) + '">' +
+            '<span class="fr-ic">' + PI.play + '</span><span class="fr-tx"><b>' + esc(p.t || ('مسألة محلولة ' + ar(i + 1))) + '</b><small>' + esc(p.dur || '') + '</small></span><span class="fr-go">شاهد</span></div>';
+        }).join('') + '</div><div class="vwrap"></div>';
+      }
+    }
     if (d.booklet) {
       h += '<h2 class="sec-t" id="bkh">ملزمة المعسكر</h2>' +
         '<a class="campdl" id="bklnk" href="#/camps/' + esc(cp.id) + '/d/' + d.n + '/booklet">' +

@@ -104,7 +104,9 @@ window.CAMPS = [
     "booklet": "files/camp5-booklet.pdf",
     "films": {
      "solve": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camps-midyear-v1/camp5-solve.mp4",
-     "solveMin": 19
+     "solveMin": 19,
+     "explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/camp5-explain-v1/camp5-explain.mp4",
+     "explainMin": 46
     },
     "min": 20
    },
@@ -290,7 +292,11 @@ window.CAMPS = [
     ],
     "min": 32,
     "exam": 2,
-    "booklet": "files/physics-ch2-full-v2.pdf"
+    "booklet": "files/physics-ch2-full-v2.pdf",
+    "films": {
+     "explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/phys-day2-magnetism-v1/phys-day2.mp4",
+     "explainMin": 34
+    }
    },
    {
     "n": 3,
@@ -306,7 +312,11 @@ window.CAMPS = [
     ],
     "min": 42,
     "exam": 3,
-    "booklet": "files/physics-ch3-booklet-v2.pdf"
+    "booklet": "files/physics-ch3-booklet-v2.pdf",
+    "films": {
+     "explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/phys-day3-induction-v1/phys-day3.mp4",
+     "explainMin": 43
+    }
    },
    {
     "n": 4,
@@ -666,7 +676,14 @@ window.CAMPS = [
     "parts": [],
     "min": 0,
     "exam": 4,
-    "booklet": "files/arabic-ch4-reading-booklet.pdf"
+    "booklet": "files/arabic-ch4-reading-booklet.pdf",
+    "probs": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
    },
    {
     "n": 5,
