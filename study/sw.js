@@ -1,5 +1,5 @@
 /* ذاكرلي — شبكة الأول: البيلد الجديد مايتخباش ورا كاش قديم */
-var CACHE = 'alowa-v734';
+var CACHE = 'alowa-v735';
 var SHELL = [
   'index.html',
   'app.css?v=699',
@@ -15,6 +15,7 @@ var SHELL = [
   'data/camps.js',
   'data/camps-config.js',
   'data/camps-exams.js',
+  'data/ministry-models.js',
   'assets/fonts/cairo-arabic.woff2',
   'assets/fonts/cairo-latin.woff2',
   'img/icon-192.png',

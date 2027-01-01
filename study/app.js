@@ -466,6 +466,7 @@
       return renderCamps();
     }
     if (seg[0] === 'subscribe') return renderSubscribe();
+    if (seg[0] === 'ministry') return renderMinistry();
     if (seg[0] === 's' && seg[1]) {
       if (seg[2] === 'c' && seg[3]) return renderChapter(seg[1], parseInt(seg[3], 10));
       if (seg[2] === 'p' && seg[3] && seg[4] === 'exam') return renderExam(seg[1], parseInt(seg[3], 10));
@@ -1971,6 +1972,8 @@
         '<h1 class="display">اختار مادتك</h1>' +
         '<p>الأبواب مرتّبة زي الكتاب. ادخل الباب اللي إنت فيه.</p></div>' +
       trackChipsHTML() +
+      (window.MINISTRY_MODELS ? '<a class="pdfrow" href="#/ministry" style="margin:12px 14px 2px">' +
+        '<span class="pi">و</span><span class="pn">نماذج الوزارة الرسمية — كل المواد</span><span class="pa">افتح</span></a>' : '') +
       '<div class="slist">';
     subs.forEach(function (s, i) {
       var sst = subjStats(s), pct = sst.total ? Math.round(sst.done / sst.total * 100) : 0;
@@ -1992,6 +1995,47 @@
     app.innerHTML = h;
     window.scrollTo(0, 0);
     wireTrackChips(renderSubjects);
+  }
+
+  /* ---------- نماذج الوزارة ---------- */
+  function ministryList(sid) {
+    var M = window.MINISTRY_MODELS;
+    return (M && M.subjects && M.subjects[sid]) || [];
+  }
+  function ministryRow(m) {
+    return '<a class="pdfrow" href="' + esc(m.url) + '" target="_blank" rel="noopener">' +
+      '<span class="pi">PDF</span><span class="pn">' + esc(m.t) + '</span><span class="pa">تحميل</span></a>';
+  }
+  function ministrySection(sid) {
+    var list = ministryList(sid);
+    if (!list.length) return '';
+    var M = window.MINISTRY_MODELS;
+    var h = '<h2 class="sec-t">نماذج الوزارة</h2>' +
+      '<div class="srcnote">' + esc(M.note || '') + '</div>';
+    list.forEach(function (m) { h += ministryRow(m); });
+    return h;
+  }
+  function renderMinistry() {
+    setTheme('theme-light');
+    var M = window.MINISTRY_MODELS || {};
+    var subs = (window.SUBJECTS || []).filter(function (s) { return trackOk(s) && ministryList(s.id).length; });
+    var total = subs.reduce(function (a, s) { return a + ministryList(s.id).length; }, 0);
+    var h = '<div class="app">' +
+      '<header class="appbar">' +
+        '<a class="ic" href="#/subjects" aria-label="رجوع">' + PI.back + '</a>' +
+        '<span class="appbar-title">نماذج الوزارة</span>' +
+        '<a class="mk mkp" href="#/home" aria-label="ذاكرلي"></a>' +
+      '</header>' +
+      '<div class="page-head"><span class="kicker cobalt">' + ar(total) + ' نموذج · ' + ar(subs.length) + ' مواد · ' + esc(M.year || '') + '</span>' +
+        '<h1 class="display">نماذج الوزارة</h1>' +
+        '<p>' + esc(M.note || '') + '</p></div>';
+    subs.forEach(function (s) {
+      h += '<h2 class="sec-t">' + esc(s.name) + '</h2>';
+      ministryList(s.id).forEach(function (m) { h += ministryRow(m); });
+    });
+    h += '</div>';
+    app.innerHTML = h;
+    window.scrollTo(0, 0);
   }
 
   /* ---------- أدوات الفيديوهات ---------- */
@@ -2149,6 +2193,7 @@
         (g.src ? '<div class="srcnote">' + esc(g.src) + '</div>' : '') +
         vlistHTML(g.parts, sid) + '<div class="vwrap"></div>';
     });
+    h += ministrySection(sid);
     h += '</div>';
     app.innerHTML = h;
     wirePlayers();
