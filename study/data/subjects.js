@@ -2281,7 +2281,7 @@ window.SUBJECTS = [
         ],
         "pdf": {
           "t": "ملزمة الحدود السياسية — ٢١ صفحة + امتحان ٢٠ سؤال بمفاتيح + أسئلة الوزارة",
-          "url": "files/geo-u2-full-v2.pdf"
+          "url": "#/camps/midyear-geo/d/3/booklet"
         }
       },
       {
@@ -2293,7 +2293,7 @@ window.SUBJECTS = [
         ],
         "pdf": {
           "t": "ملزمة تطور خريطة العالم السياسية — ٢١ صفحة + خط زمني + امتحان ٢٠ سؤال بمفاتيح + أسئلة الوزارة",
-          "url": "files/geo-u2b-full-v2.pdf"
+          "url": "#/camps/midyear-geo/d/4/booklet"
         }
       },
       {
@@ -2305,7 +2305,7 @@ window.SUBJECTS = [
         ],
         "pdf": {
           "t": "ملزمة المشكلات الاقتصادية ذات البعد السياسي — ١٨ صفحة + امتحان ٢٠ سؤال بمفاتيح + أسئلة الوزارة",
-          "url": "files/geo-u2c-full-v2.pdf"
+          "url": "#/camps/midyear-geo/d/5/booklet"
         }
       },
       {
@@ -2317,7 +2317,7 @@ window.SUBJECTS = [
         ],
         "pdf": {
           "t": "ملزمة المشكلات الاجتماعية ذات البعد السياسي — ٢٠ صفحة (فيها أسئلة وزارة حقيقية) + امتحان ٢٠ سؤال بمفاتيح",
-          "url": "files/geo-u2d-full-v2.pdf"
+          "url": "#/camps/midyear-geo/d/6/booklet"
         }
       },
       {
@@ -2329,7 +2329,7 @@ window.SUBJECTS = [
         ],
         "pdf": {
           "t": "ملزمة التكتلات الاقتصادية — ٢٢ صفحة (فيها أسئلة وزارة حقيقية) + مراحل التكامل + امتحان ٢٠ سؤال بمفاتيح",
-          "url": "files/geo-u3-full-v2.pdf"
+          "url": "#/camps/midyear-geo/d/7/booklet"
         }
       },
       {
