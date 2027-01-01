@@ -181,7 +181,11 @@ window.CAMPS = [
     ],
     "min": 84,
     "exam": 2,
-    "booklet": "files/chemistry-ch2-full-v3.pdf"
+    "booklet": "files/chemistry-ch2-full-v3.pdf",
+    "films": {
+     "explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/chem2-analysis-v1/camp2-analysis.mp4",
+     "explainMin": 87
+    }
    },
    {
     "n": 3,
