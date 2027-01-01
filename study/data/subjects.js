@@ -220,8 +220,8 @@ window.SUBJECTS = [
         "name": "النصوص",
         "exam": 4,
         "pdf": {
-          "t": "ملزمة النصوص — الباب كامل",
-          "url": "files/arabic-ch4-booklet.pdf"
+          "t": "ملزمة القراءة — الفصل الرابع",
+          "url": "files/arabic-ch4-reading-booklet.pdf"
         }
       },
       {
