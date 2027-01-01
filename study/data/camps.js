@@ -1404,7 +1404,9 @@ window.CAMPS = [
     "title": "معسكر الإحصاء — اليوم الرابع",
     "subj": "statistics",
     "ch": 4,
-    "lessonCh": 4
+    "lessonCh": 4,
+    "exam": 5014,
+    "booklet": "files/stat-d4-full.pdf"
    },
    {
     "n": 50,
@@ -1412,7 +1414,9 @@ window.CAMPS = [
     "title": "معسكر الإحصاء — اليوم الخامس",
     "subj": "statistics",
     "ch": 5,
-    "lessonCh": 5
+    "lessonCh": 5,
+    "exam": 5015,
+    "booklet": "files/stat-d5-full.pdf"
    }
   ]
  }
