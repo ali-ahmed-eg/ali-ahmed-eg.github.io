@@ -563,7 +563,7 @@ window.CAMPS = [
     ],
     "min": 20,
     "exam": 103,
-    "booklet": "files/hist-ch3-full-v2.pdf"
+    "booklet": "files/hist-ch3-full-v3.pdf"
    },
    {
     "n": 4,
