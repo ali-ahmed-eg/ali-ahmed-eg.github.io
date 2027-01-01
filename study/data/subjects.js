@@ -2158,7 +2158,7 @@ window.SUBJECTS = [
         "parts": [],
         "pdf": {
           "t": "ملزمة الحركة الوطنية والثورة العرابية (١٨٧٩–١٨٨٢) — ٥ صفحات + أسئلة وزارة ومقالي واختيار",
-          "url": "files/hist-ch3-arbi-v2.pdf"
+          "url": "files/hist-ch3-arbi-v3.pdf"
         }
       },
       {
