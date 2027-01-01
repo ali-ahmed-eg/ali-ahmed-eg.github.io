@@ -201,7 +201,11 @@ window.CAMPS = [
     ],
     "min": 86,
     "exam": 3,
-    "booklet": "files/chemistry-ch3-full-v2.pdf"
+    "booklet": "files/chemistry-ch3-full-v2.pdf",
+    "films": {
+     "explain": "https://github.com/ali-ahmed-eg/alowa-media/releases/download/chem3-equilibrium-v1/camp3-equilibrium.mp4",
+     "explainMin": 89
+    }
    },
    {
     "n": 4,
