@@ -966,10 +966,14 @@ html.pal-3{
 .btn .pi{width:18px;height:18px}
 /* اللوجو «ذ» كـPNG — المربع والحد والحرف جوّه الصورة نفسها */
 .mkp,.land .brand .mark.mkp,.strip-brand .mark.mkp,.topbar .brand .mkp,.appbar .mkp{border:0!important;box-shadow:none!important;background-color:transparent!important;
-  background-image:url(icons/logo-72.png)!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important}
+  background-image:url(img/zakerly-icon-192.png)!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important}
 .topbar .brand .mkp{width:34px;height:34px}
-.art-badge.mkp{background-image:url(icons/logo-180.png);background-color:transparent!important;border:0!important;box-shadow:none!important}
+.art-badge.mkp{background-image:url(img/zakerly-icon-512.png);background-color:transparent!important;border:0!important;box-shadow:none!important}
 .brand .mark.mkp{width:40px;height:40px;display:inline-block}
+/* الهيدر: لوكأب الاسم الجديد (الذال + ذاكرلي) أخضر غامق — ارتفاع ٤٠px، والملف ٣× للشاشات الحادة */
+.topbar .brand .mkp,.land .brand .mark.mkp{width:auto!important;height:40px!important;aspect-ratio:363/126;
+  background-image:url(img/zakerly-lockup-120.png)!important;background-size:contain!important;background-position:right center!important}
+.topbar .brand>span:not(.mk):not(.mkp),.land .brand>span:not(.mark):not(.mkp){display:none}
 
 /* ---------- فيديو الشرح: واجهة تشغيل بدل إطار أسود ---------- */
 .bfacade{position:absolute;inset:0;width:100%;height:100%;border:0;cursor:pointer;

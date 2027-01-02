@@ -1,5 +1,5 @@
 /* ذاكرلي — شبكة الأول: البيلد الجديد مايتخباش ورا كاش قديم */
-var CACHE = 'alowa-v736';
+var CACHE = 'alowa-v737';
 var SHELL = [
   'index.html',
   'app.css?v=699',
@@ -18,7 +18,9 @@ var SHELL = [
   'data/ministry-models.js',
   'assets/fonts/cairo-arabic.woff2',
   'assets/fonts/cairo-latin.woff2',
-  'img/icon-192.png',
+  'img/zakerly-icon-192.png',
+  'img/zakerly-lockup-120.png',
+  'img/zakerly-favicon-32.png',
   'icons/logo-72.png'
 ];
 
