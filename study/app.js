@@ -483,7 +483,6 @@
     var mq = subs.map(function (s) { return '<span>' + esc(s.name) + '</span>'; }).join('') +
              subs.map(function (s) { return '<span>' + esc(s.name) + '</span>'; }).join('');
     app.innerHTML =
-      '<div class="bismillah-bar"><p class="bismillah">بسم الله الرحمن الرحيم</p></div>' +
       '<header class="topbar">' +
         '<a class="brand" href="#/"><span class="mk mkp"></span><span>ذاكرلي</span></a>' +
         '<a class="btn btn-sm btn-cobalt" href="#/login">' + PI.login + ' سجل دخولك</a>' +
@@ -492,6 +491,7 @@
         waBanner() +
         '<section class="hero">' +
           '<div class="hero-txt">' +
+            '<p class="bismillah">بسم الله الرحمن الرحيم</p>' +
             '<span class="kicker">✧ تالتة ثانوي · ' + st.subjects + ' مواد · ' + st.total + ' باب</span>' +
             '<h1 class="display">ذاكرلي <span class="hl">المنهج كله</span><br>في مكان واحد</h1>' +
             '<p class="tagline">افهم · حل · امتحن · واعرف درجتك</p>' +
