@@ -970,6 +970,12 @@ html.pal-3{
 .topbar .brand .mkp{width:34px;height:34px}
 .art-badge.mkp{background-image:url(img/zakerly-icon-512.png);background-color:transparent!important;border:0!important;box-shadow:none!important}
 .brand .mark.mkp{width:40px;height:40px;display:inline-block}
+/* الشاشة الأولى: خلفية أخضر غامق + بسملة دهبي + وردمارك «منصة ذاكري» — الصفحة الرئيسية بس، مرة كل فتحة */
+.splash{position:fixed;inset:0;z-index:9999;background:#0A332C;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:1;transition:opacity .5s ease;cursor:pointer;padding:24px}
+.splash.hide{opacity:0;pointer-events:none}
+.splash-bis{font-family:var(--disp);font-size:clamp(18px,4.6vw,26px);font-weight:600;color:#F3C969;margin:0;line-height:1.9;text-align:center}
+.splash-mark{width:min(74vw,430px);height:auto;display:block}
+
 /* البسملة: سطر واحد هادي فوق العنوان الكبير في الصفحة الرئيسية بس */
 .bismillah{font-family:var(--disp);font-size:15px;font-weight:600;color:var(--muted,#6b6b6b);margin:0 0 8px;letter-spacing:0;opacity:.85}
 
