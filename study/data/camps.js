@@ -812,14 +812,16 @@ window.CAMPS = [
     "date": "2027-01-22",
     "title": "معسكر القواعد والترجمة",
     "min": 0,
-    "exam": 61
+    "exam": 61,
+    "booklet": "files/english-d4-grammar-booklet.pdf"
    },
    {
     "n": 5,
     "date": "2027-01-23",
     "title": "مراجعة شاملة",
     "min": 0,
-    "exam": 62
+    "exam": 62,
+    "booklet": "files/english-d5-review-booklet.pdf"
    },
    {
     "n": 6,
