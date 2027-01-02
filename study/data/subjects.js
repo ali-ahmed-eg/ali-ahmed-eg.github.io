@@ -105,8 +105,8 @@ window.SUBJECTS = [
         "name": "البلاغة",
         "exam": 2,
         "pdf": {
-          "t": "ملزمة البلاغة — الباب كامل",
-          "url": "files/arabic-ch2-booklet.pdf"
+          "t": "ملزمة البلاغة — الباب الثالث: مفاهيم نقدية (١١ صفحة)",
+          "url": "files/arabic-ch2-balagha-booklet.pdf"
         },
         "parts": [
           {
