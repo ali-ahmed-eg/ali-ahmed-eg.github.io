@@ -811,13 +811,15 @@ window.CAMPS = [
     "n": 4,
     "date": "2027-01-22",
     "title": "معسكر القواعد والترجمة",
-    "min": 0
+    "min": 0,
+    "exam": 61
    },
    {
     "n": 5,
     "date": "2027-01-23",
     "title": "مراجعة شاملة",
-    "min": 0
+    "min": 0,
+    "exam": 62
    },
    {
     "n": 6,
@@ -827,6 +829,7 @@ window.CAMPS = [
     "parts": [],
     "more": [],
     "min": 20,
+    "exam": 33,
     "booklet": "files/english-u1-3-review-booklet.pdf"
    }
   ]
