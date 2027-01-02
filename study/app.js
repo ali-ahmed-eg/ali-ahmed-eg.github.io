@@ -4170,7 +4170,7 @@
     var box = document.getElementById('honorlists');
     if (!box) return;
     var p;
-    try { p = Store.rpc('honor_exams', { p_limit: 200, p_scope: 'camps' }); }
+    try { p = Store.rpc('honor_exams', { p_limit: 200, p_scope: 'camps/pmidyear-geo:1' }); }
     catch (e) { p = Promise.reject(e); }
     p.catch(function () { return null; }).then(function (rows) {
       var b = document.getElementById('honorlists');
