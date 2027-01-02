@@ -130,8 +130,8 @@ window.SUBJECTS = [
         "name": "الأدب",
         "exam": 3,
         "pdf": {
-          "t": "ملزمة الأدب — الباب كامل",
-          "url": "files/arabic-ch3-booklet.pdf"
+          "t": "ملزمة الأدب — الباب كامل — ١٦ صفحة",
+          "url": "files/arabic-ch3-adab-booklet.pdf"
         },
         "parts": [
           {
