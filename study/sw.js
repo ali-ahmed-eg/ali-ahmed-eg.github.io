@@ -1,5 +1,5 @@
 /* ذاكرلي — شبكة الأول: البيلد الجديد مايتخباش ورا كاش قديم */
-var CACHE = 'alowa-v738';
+var CACHE = 'alowa-v739';
 var SHELL = [
   'index.html',
   'app.css?v=699',
@@ -85,7 +85,7 @@ self.addEventListener('push', function (e) {
   var d = {};
   try { d = e.data ? e.data.json() : {}; } catch (err) { d = { title: 'ذاكرلي', body: e.data ? e.data.text() : '' }; }
   e.waitUntil(self.registration.showNotification(d.title || 'ذاكرلي', {
-    body: d.body || '', icon: 'img/icon-192.png', badge: 'img/icon-192.png', tag: d.tag || undefined, dir: 'rtl', lang: 'ar',
+    body: d.body || '', icon: 'img/zakerly-icon-192.png', badge: 'img/zakerly-icon-192.png', tag: d.tag || undefined, dir: 'rtl', lang: 'ar',
     data: { url: d.url || './#/notifs' }
   }));
 });

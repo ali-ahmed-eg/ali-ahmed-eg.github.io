@@ -2891,7 +2891,7 @@
       save();
       if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
         try {
-          new Notification('ذاكرلي — معسكر النهاردة', { body: 'يوم ' + ar(pend.d.n) + ': ' + campDayTitle(pend.cp, pend.d) + ' — خطواتك ' + ar(campStepsCount(pend.d.n, pend.cp, pend.d)) + ' من ' + ar(campStepsNeed(pend.d.n, pend.cp, pend.d) || 0), icon: 'icons/icon-192.png', tag: 'camp-day' });
+          new Notification('ذاكرلي — معسكر النهاردة', { body: 'يوم ' + ar(pend.d.n) + ': ' + campDayTitle(pend.cp, pend.d) + ' — خطواتك ' + ar(campStepsCount(pend.d.n, pend.cp, pend.d)) + ' من ' + ar(campStepsNeed(pend.d.n, pend.cp, pend.d) || 0), icon: 'img/zakerly-icon-192.png', tag: 'camp-day' });
         } catch (e) {}
       }
     } catch (e) {}
