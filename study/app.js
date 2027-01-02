@@ -4199,13 +4199,12 @@
   }
 
   function examRow(r, kind) {
-    var pts = r.exams > 1 ? (ar(r.exams) + ' امتحان') : 'امتحان واحد';
     return '<div class="examrow' + (r.is_me ? ' me' : '') + '">' +
       '<span class="trank">' + ar(r.rnk) + '</span>' +
       '<span class="bav sm">' + esc(initial(r.name)) + '</span>' +
       '<div class="exmain"><b>' + esc(r.name) + (r.is_me ? ' (إنت)' : '') + '</b>' +
         '<small>' + esc(examLabel(r.item_key)) + '</small></div>' +
-      '<div class="exscore"><b>' + ar(Math.round(r.pct)) + '٪</b><small>' + pts + '</small></div>' +
+      '<div class="exscore" style="min-width:66px"><b>' + ar(r.score) + '/' + ar(r.total) + '</b><small>' + ar(Math.round(r.pct)) + '٪</small></div>' +
       (r.is_me ? '<button class="certbtn" type="button" data-cert="camp">شهادتك</button>' : '') +
       '</div>';
   }
