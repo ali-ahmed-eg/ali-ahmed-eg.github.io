@@ -971,7 +971,8 @@ html.pal-3{
 .art-badge.mkp{background-image:url(img/zakerly-icon-512.png);background-color:transparent!important;border:0!important;box-shadow:none!important}
 .brand .mark.mkp{width:40px;height:40px;display:inline-block}
 /* البسملة: سطر واحد هادي فوق العنوان الكبير في الصفحة الرئيسية بس */
-.bismillah{font-family:var(--disp);font-size:15px;font-weight:600;color:var(--muted,#6b6b6b);margin:0 0 8px;letter-spacing:0;opacity:.85}
+.bismillah-bar{background:transparent;text-align:center;padding:8px 12px 2px}
+.bismillah{font-family:var(--disp);font-size:14px;font-weight:600;color:var(--muted,#6b6b6b);margin:0;letter-spacing:0;opacity:.82;line-height:1.6}
 
 /* الهيدر: لوكأب الاسم الجديد (الذال + ذاكرلي) أخضر غامق — ارتفاع ٤٠px، والملف ٣× للشاشات الحادة */
 .topbar .brand .mkp,.land .brand .mark.mkp{width:auto!important;height:40px!important;aspect-ratio:363/126;
