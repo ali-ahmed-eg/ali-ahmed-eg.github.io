@@ -491,6 +491,7 @@
         waBanner() +
         '<section class="hero">' +
           '<div class="hero-txt">' +
+            '<p class="bismillah">بسم الله الرحمن الرحيم</p>' +
             '<span class="kicker">✧ تالتة ثانوي · ' + st.subjects + ' مواد · ' + st.total + ' باب</span>' +
             '<h1 class="display">ذاكرلي <span class="hl">المنهج كله</span><br>في مكان واحد</h1>' +
             '<p class="tagline">افهم · حل · امتحن · واعرف درجتك</p>' +
