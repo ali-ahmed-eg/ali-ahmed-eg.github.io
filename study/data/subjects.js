@@ -17,7 +17,7 @@ window.SUBJECTS = [
         "name": "النحو",
         "exam": 1,
         "pdf": {
-          "t": "ملزمة النحو — الباب كامل",
+          "t": "ملزمة النحو — الباب كامل — ٣٣ صفحة",
           "url": "files/arabic-ch1-booklet.pdf"
         },
         "parts": [
