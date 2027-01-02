@@ -6,117 +6,14 @@ window.SUBJECTS = [
     "name": "اللغة العربية",
     "chapters": [
       {
-        "probs": [
-          { "t": "مسائل محلولة — جزء ١", "dur": "2:17", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/ar-nahw-prob1.mp4" },
-          { "t": "مسائل محلولة — جزء ٢", "dur": "2:17", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/ar-nahw-prob2.mp4" },
-          { "t": "مسائل محلولة — جزء ٣", "dur": "2:17", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/ar-nahw-prob3.mp4" },
-          { "t": "مسائل محلولة — جزء ٤", "dur": "2:17", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/ar-nahw-prob4.mp4" },
-          { "t": "مسائل محلولة — جزء ٥", "dur": "2:17", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/ar-nahw-prob5.mp4" }
-        ],
         "n": 1,
-        "name": "النحو",
-        "exam": 1,
+        "hidden": false,
+        "name": "القراءة",
+        "exam": 5,
         "pdf": {
-          "t": "ملزمة النحو — الباب كامل — ٣٣ صفحة",
-          "url": "files/arabic-ch1-booklet.pdf"
-        },
-        "parts": [
-          {
-            "t": "همزة الوصل وهمزة القطع",
-            "dur": "12:16",
-            "file": "videos/ar-1-1.mp4",
-            "poster": "videos/ar-1-1-shot.jpg",
-            "exam": 7
-          },
-          {
-            "t": "الأبنية",
-            "dur": "12:08",
-            "file": "videos/ar-1-2.mp4",
-            "poster": "videos/ar-1-2-shot.jpg",
-            "exam": 8
-          },
-          {
-            "t": "اسم المرّة والهيئة والمقصور والممدود والمنقوص",
-            "dur": "15:45",
-            "file": "videos/ar-1-3.mp4",
-            "poster": "videos/ar-1-3-shot.png",
-            "exam": 9
-          },
-          {
-            "t": "كان وأخواتها والمقاربة والرجاء والشرط",
-            "dur": "10:00",
-            "file": "videos/ar-1-4.mp4",
-            "poster": "videos/ar-1-4-shot.png",
-            "exam": 10
-          },
-          {
-            "t": "إنّ وأخواتها ومواضع همزتها ولا النافية للجنس",
-            "dur": "8:51",
-            "file": "videos/ar-1-5.mp4",
-            "poster": "videos/ar-1-5-shot.png",
-            "exam": 11
-          },
-          {
-            "t": "المنصوبات — ستة أنواع وأمثلة من الكتاب",
-            "dur": "8:31",
-            "file": "videos/ar-1-6.mp4",
-            "poster": "videos/ar-1-6-shot.png",
-            "exam": 12
-          },
-          {
-            "t": "إعراب الفعل — المبني والمعرب (الوحدة الخامسة)",
-            "dur": "9:20",
-            "file": "videos/ar-1-7.mp4",
-            "poster": "videos/ar-1-7-shot.png",
-            "exam": 13
-          },
-          {
-            "t": "التقديم والتأخير وكلا وكلتا — تكملة",
-            "dur": "4:21",
-            "file": "videos/ar-1-8.mp4",
-            "poster": "videos/ar-1-8-shot.png",
-            "exam": 14
-          },
-          {
-            "t": "الأدوات",
-            "dur": "8:45",
-            "file": "videos/ar-1-9.mp4",
-            "poster": "videos/ar-1-9-shot.png",
-            "exam": 15
-          },
-          {
-            "t": "الممنوع من الصرف",
-            "dur": "8:42",
-            "file": "videos/ar-1-10.mp4",
-            "poster": "videos/ar-1-10-shot.png",
-            "exam": 16
-          }
-        ]
-      },
-      {
-        "probs": [
-          { "t": "مسائل محلولة — جزء ١", "dur": "2:24", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8416126/videos/ar-balagha-prob1.mp4" },
-          { "t": "مسائل محلولة — جزء ٢", "dur": "2:24", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8416126/videos/ar-balagha-prob2.mp4" },
-          { "t": "مسائل محلولة — جزء ٣", "dur": "2:24", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8416126/videos/ar-balagha-prob3.mp4" },
-          { "t": "مسائل محلولة — جزء ٤", "dur": "2:24", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8416126/videos/ar-balagha-prob4.mp4" },
-          { "t": "مسائل محلولة — جزء ٥", "dur": "2:23", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8416126/videos/ar-balagha-prob5.mp4" }
-        ],
-        "n": 2,
-        "name": "البلاغة",
-        "exam": 2,
-        "pdf": {
-          "t": "ملزمة البلاغة — الباب الثالث: مفاهيم نقدية (١١ صفحة)",
-          "url": "files/arabic-ch2-balagha-booklet.pdf"
-        },
-        "parts": [
-          {
-            "t": "التجربة الشعرية والوحدة الفنية",
-            "dur": "10:22",
-            "file": "videos/ar-1-11.mp4",
-            "poster": "videos/ar-1-11-shot.png",
-            "exam": 27
-          }
-        ]
+          "t": "ملزمة القراءة — الفصل الرابع (٥ موضوعات)",
+          "url": "files/arabic-ch4-reading-booklet.pdf"
+        }
       },
       {
         "probs": [
@@ -126,7 +23,7 @@ window.SUBJECTS = [
           { "t": "مسائل محلولة — جزء ٤", "dur": "2:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8b2249b/videos/ar-adab-prob4.mp4" },
           { "t": "مسائل محلولة — جزء ٥", "dur": "2:11", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8b2249b/videos/ar-adab-prob5.mp4" }
         ],
-        "n": 3,
+        "n": 2,
         "name": "الأدب",
         "exam": 3,
         "pdf": {
@@ -215,7 +112,7 @@ window.SUBJECTS = [
           { "t": "مسائل محلولة — جزء ٤", "dur": "2:30", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@0d900e9/videos/ar-nosos-prob4.mp4" },
           { "t": "مسائل محلولة — جزء ٥", "dur": "2:29", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@0d900e9/videos/ar-nosos-prob5.mp4" }
         ],
-        "n": 4,
+        "n": 3,
         "hidden": false,
         "name": "النصوص",
         "exam": 4,
@@ -225,14 +122,117 @@ window.SUBJECTS = [
         }
       },
       {
-        "n": 5,
-        "hidden": false,
-        "name": "القراءة",
-        "exam": 5,
+        "probs": [
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:24", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8416126/videos/ar-balagha-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:24", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8416126/videos/ar-balagha-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:24", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8416126/videos/ar-balagha-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:24", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8416126/videos/ar-balagha-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:23", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@8416126/videos/ar-balagha-prob5.mp4" }
+        ],
+        "n": 4,
+        "name": "البلاغة",
+        "exam": 2,
         "pdf": {
-          "t": "ملزمة القراءة — الفصل الرابع (٥ موضوعات)",
-          "url": "files/arabic-ch4-reading-booklet.pdf"
-        }
+          "t": "ملزمة البلاغة — الباب الثالث: مفاهيم نقدية (١١ صفحة)",
+          "url": "files/arabic-ch2-balagha-booklet.pdf"
+        },
+        "parts": [
+          {
+            "t": "التجربة الشعرية والوحدة الفنية",
+            "dur": "10:22",
+            "file": "videos/ar-1-11.mp4",
+            "poster": "videos/ar-1-11-shot.png",
+            "exam": 27
+          }
+        ]
+      },
+      {
+        "probs": [
+          { "t": "مسائل محلولة — جزء ١", "dur": "2:17", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/ar-nahw-prob1.mp4" },
+          { "t": "مسائل محلولة — جزء ٢", "dur": "2:17", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/ar-nahw-prob2.mp4" },
+          { "t": "مسائل محلولة — جزء ٣", "dur": "2:17", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/ar-nahw-prob3.mp4" },
+          { "t": "مسائل محلولة — جزء ٤", "dur": "2:17", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/ar-nahw-prob4.mp4" },
+          { "t": "مسائل محلولة — جزء ٥", "dur": "2:17", "file": "https://cdn.jsdelivr.net/gh/ali-ahmed-eg/alowa-media@c1c4704/videos/ar-nahw-prob5.mp4" }
+        ],
+        "n": 5,
+        "name": "النحو",
+        "exam": 1,
+        "pdf": {
+          "t": "ملزمة النحو — الباب كامل — ٣٣ صفحة",
+          "url": "files/arabic-ch1-booklet.pdf"
+        },
+        "parts": [
+          {
+            "t": "همزة الوصل وهمزة القطع",
+            "dur": "12:16",
+            "file": "videos/ar-1-1.mp4",
+            "poster": "videos/ar-1-1-shot.jpg",
+            "exam": 7
+          },
+          {
+            "t": "الأبنية",
+            "dur": "12:08",
+            "file": "videos/ar-1-2.mp4",
+            "poster": "videos/ar-1-2-shot.jpg",
+            "exam": 8
+          },
+          {
+            "t": "اسم المرّة والهيئة والمقصور والممدود والمنقوص",
+            "dur": "15:45",
+            "file": "videos/ar-1-3.mp4",
+            "poster": "videos/ar-1-3-shot.png",
+            "exam": 9
+          },
+          {
+            "t": "كان وأخواتها والمقاربة والرجاء والشرط",
+            "dur": "10:00",
+            "file": "videos/ar-1-4.mp4",
+            "poster": "videos/ar-1-4-shot.png",
+            "exam": 10
+          },
+          {
+            "t": "إنّ وأخواتها ومواضع همزتها ولا النافية للجنس",
+            "dur": "8:51",
+            "file": "videos/ar-1-5.mp4",
+            "poster": "videos/ar-1-5-shot.png",
+            "exam": 11
+          },
+          {
+            "t": "المنصوبات — ستة أنواع وأمثلة من الكتاب",
+            "dur": "8:31",
+            "file": "videos/ar-1-6.mp4",
+            "poster": "videos/ar-1-6-shot.png",
+            "exam": 12
+          },
+          {
+            "t": "إعراب الفعل — المبني والمعرب (الوحدة الخامسة)",
+            "dur": "9:20",
+            "file": "videos/ar-1-7.mp4",
+            "poster": "videos/ar-1-7-shot.png",
+            "exam": 13
+          },
+          {
+            "t": "التقديم والتأخير وكلا وكلتا — تكملة",
+            "dur": "4:21",
+            "file": "videos/ar-1-8.mp4",
+            "poster": "videos/ar-1-8-shot.png",
+            "exam": 14
+          },
+          {
+            "t": "الأدوات",
+            "dur": "8:45",
+            "file": "videos/ar-1-9.mp4",
+            "poster": "videos/ar-1-9-shot.png",
+            "exam": 15
+          },
+          {
+            "t": "الممنوع من الصرف",
+            "dur": "8:42",
+            "file": "videos/ar-1-10.mp4",
+            "poster": "videos/ar-1-10-shot.png",
+            "exam": 16
+          }
+        ]
       },
       {
         "parts": [

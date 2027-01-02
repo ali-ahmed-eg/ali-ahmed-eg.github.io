@@ -624,14 +624,25 @@ window.CAMPS = [
   "start": "2027-01-14",
   "end": "2027-01-18",
   "openHour": 6,
-  "blurb": "٥ معسكرات من ١٤ لـ١٨ يناير: النحو، البلاغة، الأدب، النصوص والقراءة، قصة الأيام — كل يوم باب كامل بفيديوهاته وامتحانه وملزمته.",
+  "blurb": "٥ معسكرات من ١٤ لـ١٨ يناير على ترتيب كتاب المدرسة: القراءة، الأدب والنصوص، البلاغة، النحو، قصة الأيام — كل يوم باب كامل بفيديوهاته وامتحانه وملزمته.",
   "days": [
-   {
-    "n": 1,
-    "date": "2027-01-14",
-    "title": "معسكر النحو",
-    "ch": 1,
-    "parts": [
+  {
+   "n": 1,
+   "date": "2027-01-14",
+   "title": "معسكر القراءة والنصوص",
+   "ch": 3,
+   "parts": [],
+   "min": 0,
+   "exam": 4,
+   "booklet": "files/arabic-ch4-reading-booklet.pdf",
+   "probs": [1, 2, 3, 4, 5]
+  },
+  {
+   "n": 2,
+   "date": "2027-01-15",
+   "title": "معسكر الأدب والنصوص",
+   "ch": 2,
+   "parts": [
      1,
      2,
      3,
@@ -642,29 +653,27 @@ window.CAMPS = [
      8,
      9,
      10
-    ],
-    "min": 94,
-    "exam": 1,
-    "booklet": "files/arabic-ch1-booklet-v2.pdf"
-   },
-   {
-    "n": 2,
-    "date": "2027-01-15",
-    "title": "معسكر البلاغة",
-    "ch": 2,
-    "parts": [
-     1
-    ],
-    "min": 20,
-    "exam": 2,
-    "booklet": "files/arabic-ch2-balagha-booklet.pdf"
-   },
-   {
-    "n": 3,
-    "date": "2027-01-16",
-    "title": "معسكر الأدب",
-    "ch": 3,
-    "parts": [
+   ],
+   "min": 134,
+   "exam": 3,
+   "booklet": "files/arabic-ch3-adab-booklet.pdf"
+  },
+  {
+   "n": 3,
+   "date": "2027-01-16",
+   "title": "معسكر البلاغة",
+   "ch": 4,
+   "parts": [1],
+   "min": 20,
+   "exam": 2,
+   "booklet": "files/arabic-ch2-balagha-booklet.pdf"
+  },
+  {
+   "n": 4,
+   "date": "2027-01-17",
+   "title": "معسكر النحو",
+   "ch": 5,
+   "parts": [
      1,
      2,
      3,
@@ -675,43 +684,22 @@ window.CAMPS = [
      8,
      9,
      10
-    ],
-    "min": 134,
-    "exam": 3,
-    "booklet": "files/arabic-ch3-adab-booklet.pdf"
-   },
-   {
-    "n": 4,
-    "date": "2027-01-17",
-    "title": "معسكر النصوص والقراءة",
-    "ch": 4,
-    "parts": [],
-    "min": 0,
-    "exam": 4,
-    "booklet": "files/arabic-ch4-reading-booklet.pdf",
-    "probs": [
-     1,
-     2,
-     3,
-     4,
-     5
-    ]
-   },
-   {
-    "n": 5,
-    "date": "2027-01-18",
-    "title": "معسكر قصة الأيام + مراجعة",
-    "ch": 6,
-    "parts": [
-     1,
-     2,
-     3
-    ],
-    "min": 45,
-    "exam": 6,
-    "booklet": "files/arabic-ch6-booklet-v2.pdf"
-   }
-  ]
+   ],
+   "min": 94,
+   "exam": 1,
+   "booklet": "files/arabic-ch1-booklet-v2.pdf"
+  },
+  {
+   "n": 5,
+   "date": "2027-01-18",
+   "title": "معسكر قصة الأيام + مراجعة",
+   "ch": 6,
+   "parts": [1, 2, 3],
+   "min": 45,
+   "exam": 6,
+   "booklet": "files/arabic-ch6-booklet-v2.pdf"
+  }
+ ]
  },
  {
   "id": "midyear-english",
