@@ -1312,7 +1312,7 @@ window.SUBJECTS = [
         "name": "Unit 1",
         "exam": 1,
         "pdf": {
-          "t": "ملزمة الوحدة الأولى",
+          "t": "ملزمة الوحدة الأولى والتانية (Unit 1 + Unit 2) — ٢٦ صفحة",
           "url": "files/english-u1-booklet.pdf"
         },
         "parts": [
